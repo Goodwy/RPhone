@@ -871,6 +871,47 @@
     <string name="backup_error_read_file">Failed to read backup file</string>
     <string name="backup_error_unknown">Unknown error during restore</string>
 
+    <!-- Backup encryption -->
+    <string name="backup_encryption_section">Backup encryption</string>
+    <string name="backup_encryption_title">Encryption</string>
+    <string name="backup_encryption_mode_none">Off (Unencrypted)</string>
+    <string name="backup_encryption_mode_none_supporting">Standard .rphone archive without encryption</string>
+    <string name="backup_encryption_mode_passphrase">Passphrase (Portable)</string>
+    <string name="backup_encryption_mode_passphrase_supporting">AES-256-GCM with password. Restore on any device.</string>
+    <string name="backup_encryption_mode_keystore">Device Lock (Keystore)</string>
+    <string name="backup_encryption_mode_keystore_supporting">Hardware-backed key unlocked by biometrics or screen lock. This device only.</string>
+    <string name="backup_encryption_mode_keystore_unavailable">Set a screen lock (PIN, pattern, password, or biometric) in Android Settings to use Device Lock encryption.</string>
+    <string name="backup_encryption_passphrase_hint">Protected with AES-256-GCM. You will enter a passphrase when saving, and can restore this backup on any device.</string>
+    <string name="backup_encryption_keystore_hint">Protected with this device\'s hardware Keystore. This backup can only be restored on this device and installation.</string>
+    <string name="backup_encryption_change_passphrase">Change passphrase</string>
+    <string name="backup_encryption_change_passphrase_supporting">Update the passphrase used for scheduled auto-backups</string>
+    <string name="backup_encryption_passphrase_not_set">Passphrase not set • Tap to configure</string>
+    <string name="backup_passphrase_set_title">Set backup passphrase</string>
+    <string name="backup_passphrase_set_supporting">Encrypts your backup with AES-256-GCM. If you forget this passphrase, the backup cannot be recovered.</string>
+    <string name="backup_passphrase_label">Passphrase</string>
+    <string name="backup_passphrase_confirm_label">Confirm passphrase</string>
+    <string name="backup_passphrase_show">Show passphrase</string>
+    <string name="backup_passphrase_hide">Hide passphrase</string>
+    <string name="backup_passphrase_error_short">Passphrase must be at least 6 characters</string>
+    <string name="backup_passphrase_error_mismatch">Passphrases do not match</string>
+    <string name="backup_passphrase_enter_title">Unlock encrypted backup</string>
+    <string name="backup_passphrase_enter_supporting">Enter the passphrase used to encrypt this backup file.</string>
+    <string name="backup_passphrase_unlock_button">Unlock</string>
+    <string name="backup_passphrase_incorrect">Incorrect passphrase. Please try again.</string>
+    <string name="backup_keystore_prompt_title">Unlock encrypted backup</string>
+    <string name="backup_keystore_prompt_subtitle">Authenticate to decrypt this Device Lock backup</string>
+    <string name="backup_keystore_wrong_device_title">Locked to another device</string>
+    <string name="backup_keystore_wrong_device_message">This backup was encrypted with another device\'s hardware key or a previous app installation and cannot be decrypted here.</string>
+    <string name="backup_encrypted_locked_passphrase">Encrypted with a passphrase • Tap Unlock to inspect and restore</string>
+    <string name="backup_encrypted_locked_keystore">Encrypted with Device Lock • Authenticate to inspect and restore</string>
+    <string name="backup_encrypted_badge_passphrase">Encrypted · Passphrase (AES-256-GCM)</string>
+    <string name="backup_encrypted_badge_keystore">Encrypted · Device Lock (Keystore)</string>
+    <string name="backup_unlocking_title">Unlocking backup…</string>
+    <string name="backup_unlocking_message">Deriving encryption key and verifying backup integrity.</string>
+    <string name="backup_error_invalid_file">This file is not a valid or supported RPhone backup.</string>
+    <string name="backup_error_keystore_unavailable">Device Lock encryption requires a screen lock (PIN, pattern, password, or biometric) configured on this device.</string>
+    <string name="backup_error_passphrase_save_failed">Could not save the Auto-Backup passphrase securely.</string>
+
     <!-- Pocket Mode -->
     <string name="pocket_mode_active">Pocket Mode Active</string>
     <string name="pocket_mode_active_description">Screen touches are locked to prevent accidental touches in your pocket.</string>

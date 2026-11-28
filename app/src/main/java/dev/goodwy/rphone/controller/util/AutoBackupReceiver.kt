@@ -10,7 +10,10 @@ class AutoBackupReceiver : BroadcastReceiver() {
         val action = intent?.action ?: return
         when (action) {
             AutoBackupManager.ACTION_AUTO_BACKUP_TRIGGER -> {
-                AutoBackupManager.performAutoBackup(context)
+                val pendingResult = goAsync()
+                AutoBackupManager.performAutoBackup(context) {
+                    pendingResult.finish()
+                }
             }
             Intent.ACTION_BOOT_COMPLETED,
             Intent.ACTION_MY_PACKAGE_REPLACED -> {

@@ -520,6 +520,18 @@ class PreferenceManager(context: Context) {
     fun getAutoDeleteBackupsCountValue(): Int = getInt(KEY_AUTO_DELETE_BACKUPS_COUNT_VALUE, 5)
     fun setAutoDeleteBackupsCountValue(value: Int) = setInt(KEY_AUTO_DELETE_BACKUPS_COUNT_VALUE, value)
 
+    fun getManualBackupEncryptionMode(): BackupEncryptionMode =
+        BackupEncryptionMode.fromPrefValue(getString(KEY_MANUAL_BACKUP_ENCRYPTION_MODE, BackupEncryptionMode.NONE.prefValue))
+
+    fun setManualBackupEncryptionMode(mode: BackupEncryptionMode) =
+        setString(KEY_MANUAL_BACKUP_ENCRYPTION_MODE, mode.prefValue)
+
+    fun getAutoBackupEncryptionMode(): BackupEncryptionMode =
+        BackupEncryptionMode.fromPrefValue(getString(KEY_AUTO_BACKUP_ENCRYPTION_MODE, BackupEncryptionMode.NONE.prefValue))
+
+    fun setAutoBackupEncryptionMode(mode: BackupEncryptionMode) =
+        setString(KEY_AUTO_BACKUP_ENCRYPTION_MODE, mode.prefValue)
+
     companion object {
         const val CONTACT_BACKGROUND_PREFIX = "contact_background_"
         const val CONTACT_BACKGROUND_NUMBER_PREFIX = "contact_background_num_"
@@ -702,6 +714,9 @@ class PreferenceManager(context: Context) {
         const val KEY_AUTO_DELETE_BACKUPS_TIME_UNIT    = "auto_delete_backups_time_unit"  // default: "days"
         const val KEY_AUTO_DELETE_BACKUPS_COUNT_ENABLED = "auto_delete_backups_count_enabled"
         const val KEY_AUTO_DELETE_BACKUPS_COUNT_VALUE   = "auto_delete_backups_count_value" // default: 5
+        // Backup Encryption Configuration (excluded from exported prefs.json)
+        const val KEY_MANUAL_BACKUP_ENCRYPTION_MODE     = "manual_backup_encryption_mode"
+        const val KEY_AUTO_BACKUP_ENCRYPTION_MODE       = "auto_backup_encryption_mode"
         // Tab Sections visibility
         const val KEY_TAB_SHOW_FAVORITES       = "tab_show_favorites"
         const val KEY_TAB_SHOW_CALLS           = "tab_show_calls"

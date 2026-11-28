@@ -31,6 +31,7 @@ import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.rounded.Checklist
 import androidx.compose.material.icons.rounded.Clear
 import androidx.compose.material.icons.rounded.CloudSync
+import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material3.*
@@ -53,12 +54,19 @@ import androidx.compose.ui.unit.dp
 import androidx.documentfile.provider.DocumentFile
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.goodwy.rphone.controller.util.AutoBackupManager
+import dev.goodwy.rphone.controller.util.BackupEncryptionMode
+import dev.goodwy.rphone.controller.util.BackupKeystoreManager
 import dev.goodwy.rphone.controller.util.PreferenceManager
+import dev.goodwy.rphone.controller.util.toast
+import dev.goodwy.rphone.view.components.BackupEncryptionModeDialog
 import dev.goodwy.rphone.view.components.NavBarVisibilityState
 import dev.goodwy.rphone.view.components.RillAnimatedSection
 import dev.goodwy.rphone.view.components.RillExpressiveCard
 import dev.goodwy.rphone.view.components.RillListItem
 import dev.goodwy.rphone.view.components.RillSwitchListItem
+import dev.goodwy.rphone.view.components.SetBackupPassphraseDialog
+import dev.goodwy.rphone.view.components.backupEncryptionModeIcon
+import dev.goodwy.rphone.view.components.backupEncryptionModeLabel
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootGraph
 import com.ramcosta.composedestinations.generated.destinations.DonateScreenDestination
@@ -81,8 +89,10 @@ import dev.goodwy.rphone.view.components.doHapticIfNeed
 import dev.goodwy.rphone.view.components.shake
 import dev.goodwy.rphone.view.theme.MyColors.cardColor
 import dev.goodwy.rphone.view.theme.customColors
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.koin.compose.koinInject
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -147,6 +157,14 @@ fun AutoBackupScreen(
 
     var autoDeleteCountEnabled by remember { mutableStateOf(prefs.isAutoDeleteBackupsCountEnabled()) }
     var autoDeleteCountValueText by remember { mutableStateOf(prefs.getAutoDeleteBackupsCountValue().toString()) }
+
+    // Auto backup encryption state
+    var autoEncryptionMode by remember { mutableStateOf(prefs.getAutoBackupEncryptionMode()) }
+    var hasAutoPassphrase by remember { mutableStateOf(BackupKeystoreManager.hasAutoBackupPassphrase(context)) }
+    var showEncryptionModeDialog by remember { mutableStateOf(false) }
+    var showAutoPassphraseDialog by remember { mutableStateOf(false) }
+    var pendingSelectPassphraseMode by remember { mutableStateOf(false) }
+    val isDeviceLockAvailable = remember(context) { BackupKeystoreManager.isDeviceLockAvailable(context) }
 
     // Folder picker launcher
     val folderPickerLauncher = rememberLauncherForActivityResult(
@@ -437,6 +455,70 @@ fun AutoBackupScreen(
 
                     Spacer(Modifier.height(20.dp))
 
+                    // Auto Backup Encryption
+                    RillAnimatedSection(delayMs = 90L) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .alpha(lowerFeaturesAlpha),
+                        ) {
+                            SettingsSectionLabel(stringResource(R.string.backup_encryption_section))
+                            RillExpressiveCard {
+                                val missingAutoPass = autoEncryptionMode == BackupEncryptionMode.PASSPHRASE && !hasAutoPassphrase
+                                RillListItem(
+                                    headline = stringResource(R.string.backup_encryption_title),
+                                    supporting = if (missingAutoPass) {
+                                        stringResource(R.string.backup_encryption_passphrase_not_set)
+                                    } else {
+                                        backupEncryptionModeLabel(autoEncryptionMode)
+                                    },
+                                    supportingColor = if (missingAutoPass) MaterialTheme.colorScheme.error else null,
+                                    leadingIcon = backupEncryptionModeIcon(autoEncryptionMode),
+                                    iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkPurple,
+                                    iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorPurple,
+                                    trailingIcon = Icons.Default.ChevronRight,
+                                    onClick = {
+                                        if (lowerFeaturesEnabled) {
+                                            doHapticIfNeed(context, prefs)
+                                            showEncryptionModeDialog = true
+                                        }
+                                    }
+                                )
+
+                                RillSettingsAnimatedVisibility(visible = autoEncryptionMode == BackupEncryptionMode.PASSPHRASE) {
+                                    RillListItem(
+                                        headline = stringResource(R.string.backup_encryption_change_passphrase),
+                                        supporting = stringResource(R.string.backup_encryption_change_passphrase_supporting),
+                                        leadingIcon = Icons.Rounded.Key,
+                                        iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkBlue,
+                                        iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorBlue,
+                                        trailingIcon = Icons.Default.ChevronRight,
+                                        onClick = {
+                                            if (lowerFeaturesEnabled) {
+                                                doHapticIfNeed(context, prefs)
+                                                pendingSelectPassphraseMode = true
+                                                showAutoPassphraseDialog = true
+                                            }
+                                        }
+                                    )
+                                }
+
+                                RillSettingsAnimatedVisibility(visible = autoEncryptionMode == BackupEncryptionMode.KEYSTORE) {
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .background(cardColor, RoundedCornerShape(cardCornerExtraSmall))
+                                            .padding(horizontal = 16.dp, vertical = 12.dp)
+                                    ) {
+                                        SupportingText(text = stringResource(R.string.backup_encryption_keystore_hint))
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    Spacer(Modifier.height(20.dp))
+
                     // Auto Delete Backups
                     RillAnimatedSection(delayMs = 120L) {
                         Column(
@@ -646,6 +728,86 @@ fun AutoBackupScreen(
                 }
             }
         }
+    }
+
+    // ── Dialog: Auto-Backup Encryption Mode ─────────────────────────────
+    if (showEncryptionModeDialog) {
+        BackupEncryptionModeDialog(
+            selectedMode = autoEncryptionMode,
+            isDeviceLockAvailable = isDeviceLockAvailable,
+            onModeSelected = { selected ->
+                when (selected) {
+                    BackupEncryptionMode.NONE -> {
+                        BackupKeystoreManager.clearAutoBackupPassphrase(context)
+                        hasAutoPassphrase = false
+                        autoEncryptionMode = BackupEncryptionMode.NONE
+                        prefs.setAutoBackupEncryptionMode(BackupEncryptionMode.NONE)
+                    }
+                    BackupEncryptionMode.PASSPHRASE -> {
+                        if (hasAutoPassphrase) {
+                            autoEncryptionMode = BackupEncryptionMode.PASSPHRASE
+                            prefs.setAutoBackupEncryptionMode(BackupEncryptionMode.PASSPHRASE)
+                        } else {
+                            pendingSelectPassphraseMode = true
+                            showAutoPassphraseDialog = true
+                        }
+                    }
+                    BackupEncryptionMode.KEYSTORE -> {
+                        if (!BackupKeystoreManager.isDeviceLockAvailable(context)) {
+                            context.toast(context.getString(R.string.backup_error_keystore_unavailable))
+                        } else {
+                            scope.launch(Dispatchers.IO) {
+                                val ok = runCatching {
+                                    BackupKeystoreManager.getOrCreateBackupPublicKey(context)
+                                    BackupKeystoreManager.clearAutoBackupPassphrase(context)
+                                }.isSuccess
+                                withContext(Dispatchers.Main) {
+                                    if (ok) {
+                                        hasAutoPassphrase = false
+                                        autoEncryptionMode = BackupEncryptionMode.KEYSTORE
+                                        prefs.setAutoBackupEncryptionMode(BackupEncryptionMode.KEYSTORE)
+                                    } else {
+                                        context.toast(context.getString(R.string.backup_error_keystore_unavailable))
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            onDismissRequest = { showEncryptionModeDialog = false },
+        )
+    }
+
+    if (showAutoPassphraseDialog) {
+        SetBackupPassphraseDialog(
+            onConfirm = { chars ->
+                showAutoPassphraseDialog = false
+                scope.launch(Dispatchers.IO) {
+                    val saved = try {
+                        BackupKeystoreManager.saveAutoBackupPassphrase(context, chars)
+                    } finally {
+                        chars.fill('\u0000')
+                    }
+                    withContext(Dispatchers.Main) {
+                        if (saved) {
+                            hasAutoPassphrase = true
+                            if (pendingSelectPassphraseMode) {
+                                autoEncryptionMode = BackupEncryptionMode.PASSPHRASE
+                                prefs.setAutoBackupEncryptionMode(BackupEncryptionMode.PASSPHRASE)
+                            }
+                        } else {
+                            context.toast(context.getString(R.string.backup_error_passphrase_save_failed))
+                        }
+                        pendingSelectPassphraseMode = false
+                    }
+                }
+            },
+            onDismissRequest = {
+                showAutoPassphraseDialog = false
+                pendingSelectPassphraseMode = false
+            },
+        )
     }
 
     // ── Dialog: What to Backup ──────────────────────────────────────────

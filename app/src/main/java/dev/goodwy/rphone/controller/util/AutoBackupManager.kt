@@ -83,17 +83,51 @@ object AutoBackupManager {
      * Executes the automatic backup process and triggers auto-delete.
      * Runs asynchronously on Dispatchers.IO.
      */
-    fun performAutoBackup(context: Context) {
+    fun performAutoBackup(context: Context, onComplete: (() -> Unit)? = null) {
         CoroutineScope(Dispatchers.IO).launch {
+            var loadedPassphrase: CharArray? = null
             try {
                 val prefs = PreferenceManager(context)
                 if (!prefs.isAutoBackupEnabled()) return@launch
+
+                val encryptionMode = prefs.getAutoBackupEncryptionMode()
+                val encryptionConfig: BackupManager.BackupEncryptionConfig = when (encryptionMode) {
+                    BackupEncryptionMode.NONE -> BackupManager.BackupEncryptionConfig.None
+                    BackupEncryptionMode.PASSPHRASE -> {
+                        val passphrase = BackupKeystoreManager.loadAutoBackupPassphrase(context)
+                        if (passphrase == null || passphrase.isEmpty()) {
+                            android.util.Log.e(
+                                "AutoBackupManager",
+                                "Auto-Backup passphrase unavailable; aborting without writing unencrypted backup"
+                            )
+                            scheduleAutoBackup(context)
+                            return@launch
+                        }
+                        loadedPassphrase = passphrase
+                        BackupManager.BackupEncryptionConfig.Passphrase(passphrase)
+                    }
+                    BackupEncryptionMode.KEYSTORE -> {
+                        val keyReady = BackupKeystoreManager.getCurrentBackupKeyFingerprint() != null ||
+                            BackupKeystoreManager.isDeviceLockAvailable(context)
+                        if (!keyReady) {
+                            android.util.Log.e(
+                                "AutoBackupManager",
+                                "Auto-Backup Keystore key unavailable; aborting without writing unencrypted backup"
+                            )
+                            scheduleAutoBackup(context)
+                            return@launch
+                        }
+                        BackupManager.BackupEncryptionConfig.Keystore
+                    }
+                }
 
                 val timestamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
                 val fileName = "RPhone_AutoBackup_$timestamp.rphone"
 
                 val folderUriStr = prefs.getAutoBackupFolderUri()
                 var outputStream: OutputStream? = null
+                var createdDoc: DocumentFile? = null
+                var createdLocalFile: File? = null
 
                 if (!folderUriStr.isNullOrBlank()) {
                     try {
@@ -102,6 +136,7 @@ object AutoBackupManager {
                         if (dir != null && dir.exists() && dir.canWrite()) {
                             val newDoc = dir.createFile("application/octet-stream", fileName)
                             if (newDoc != null) {
+                                createdDoc = newDoc
                                 outputStream = context.contentResolver.openOutputStream(newDoc.uri)
                             }
                         }
@@ -114,28 +149,39 @@ object AutoBackupManager {
                     val localDir = File(context.getExternalFilesDir(null) ?: context.filesDir, "backups")
                     if (!localDir.exists()) localDir.mkdirs()
                     val targetFile = File(localDir, fileName)
+                    createdLocalFile = targetFile
                     outputStream = targetFile.outputStream()
                 }
 
-                outputStream.use { out ->
+                val ok = outputStream.use { out ->
                     BackupManager.writeBackup(
                         context = context,
                         outputStream = out,
                         backupSettings = prefs.isAutoBackupItemSettings(),
+                        backupCallBackgrounds = prefs.isAutoBackupItemCallingCards(),
                         backupNotes = prefs.isAutoBackupItemNotes(),
                         backupContacts = prefs.isAutoBackupItemContacts(),
                         backupPrivateContacts = prefs.isAutoBackupItemPrivateContacts(),
                         backupCallLogs = prefs.isAutoBackupItemCallLogs(),
+                        encryption = encryptionConfig,
                     )
                 }
 
-                // Perform auto delete for older backups
-                performAutoDelete(context)
+                if (!ok) {
+                    runCatching { createdDoc?.delete() }
+                    runCatching { createdLocalFile?.delete() }
+                } else {
+                    // Perform auto delete for older backups only after a successful backup
+                    performAutoDelete(context)
+                }
 
                 // Reschedule for next run
                 scheduleAutoBackup(context)
             } catch (e: Exception) {
                 e.printStackTrace()
+            } finally {
+                loadedPassphrase?.fill('\u0000')
+                onComplete?.invoke()
             }
         }
     }

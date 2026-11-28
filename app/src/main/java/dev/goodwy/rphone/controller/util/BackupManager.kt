@@ -37,6 +37,17 @@ object BackupManager {
         key.startsWith(PreferenceManager.CONTACT_BACKGROUND_PREFIX) ||
                 key.startsWith(PreferenceManager.CALLING_CARD_STYLE_PREFIX)
 
+    private fun isExcludedFromSettingsBackup(key: String): Boolean =
+        isCallingCardKey(key) ||
+                key == PreferenceManager.KEY_MANUAL_BACKUP_ENCRYPTION_MODE ||
+                key == PreferenceManager.KEY_AUTO_BACKUP_ENCRYPTION_MODE
+
+    sealed class BackupEncryptionConfig {
+        data object None : BackupEncryptionConfig()
+        class Passphrase(val passphrase: CharArray) : BackupEncryptionConfig()
+        data object Keystore : BackupEncryptionConfig()
+    }
+
     data class BackupContents(
         val version: Int = 0,
         val createdAt: Long = 0L,
@@ -46,6 +57,7 @@ object BackupManager {
         val hasContacts: Boolean = false,
         val hasPrivateContacts: Boolean = false,
         val hasCallLogs: Boolean = false,
+        val encryptionMode: BackupEncryptionMode = BackupEncryptionMode.NONE,
     )
 
     fun getBackupDir(context: Context): File {
@@ -64,9 +76,19 @@ object BackupManager {
         backupContacts: Boolean = false,
         backupPrivateContacts: Boolean = false,
         backupCallLogs: Boolean = false,
+        encryption: BackupEncryptionConfig = BackupEncryptionConfig.None,
     ): Boolean = withContext(Dispatchers.IO) {
         return@withContext try {
-            ZipOutputStream(outputStream).use { zip ->
+            val targetStream: OutputStream = when (encryption) {
+                is BackupEncryptionConfig.None -> outputStream
+                is BackupEncryptionConfig.Passphrase ->
+                    BackupCrypto.openPassphraseEncryptingStream(outputStream, encryption.passphrase)
+                is BackupEncryptionConfig.Keystore -> {
+                    val publicKey = BackupKeystoreManager.getOrCreateBackupPublicKey(context)
+                    BackupCrypto.openKeystoreEncryptingStream(outputStream, publicKey)
+                }
+            }
+            ZipOutputStream(targetStream).use { zip ->
                 // 0. Version
                 val versionJson = JSONObject().apply {
                     put("version", BACKUP_VERSION)
@@ -80,7 +102,7 @@ object BackupManager {
                     // 1. Backup Preferences
                     val manager = PreferenceManager(context)
                     val allPrefs = manager.getAllPreferences()
-                    val filtered = allPrefs.filterKeys { !isCallingCardKey(it) }
+                    val filtered = allPrefs.filterKeys { !isExcludedFromSettingsBackup(it) }
                     val prefsJson = prefsToJson(filtered)
                     zip.putNextEntry(ZipEntry("prefs.json"))
                     zip.write(prefsJson.toByteArray(Charsets.UTF_8))
@@ -249,6 +271,7 @@ object BackupManager {
         backupContacts: Boolean = false,
         backupPrivateContacts: Boolean = false,
         backupCallLogs: Boolean = false,
+        encryption: BackupEncryptionConfig = BackupEncryptionConfig.None,
     ): File? = withContext(Dispatchers.IO) {
         return@withContext try {
             val timestamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
@@ -257,15 +280,48 @@ object BackupManager {
                     context
                 ), "RPhone_Backup_$timestamp.rphone")
             val ok = FileOutputStream(backupFile).use { outputStream ->
-                writeBackup(context, outputStream, backupSettings, backupCallBackgrounds, backupNotes, backupContacts, backupPrivateContacts, backupCallLogs)
+                writeBackup(
+                    context = context,
+                    outputStream = outputStream,
+                    backupSettings = backupSettings,
+                    backupCallBackgrounds = backupCallBackgrounds,
+                    backupNotes = backupNotes,
+                    backupContacts = backupContacts,
+                    backupPrivateContacts = backupPrivateContacts,
+                    backupCallLogs = backupCallLogs,
+                    encryption = encryption,
+                )
             }
-            if (ok) backupFile else null
+            if (ok) {
+                backupFile
+            } else {
+                runCatching { backupFile.delete() }
+                null
+            }
         } catch (_: Exception) {
             null
         }
     }
 
-    fun inspectBackup(backupFile: File): BackupContents {
+    fun probeBackup(backupFile: File): BackupCrypto.BackupProbe = BackupCrypto.probe(backupFile)
+
+    private fun openZipInputStream(
+        backupFile: File,
+        encryptedHeader: BackupCrypto.BackupHeader?,
+        dek: ByteArray?,
+    ): ZipInputStream {
+        return if (encryptedHeader != null && dek != null) {
+            ZipInputStream(BackupCrypto.openDecryptingStream(backupFile, encryptedHeader, dek))
+        } else {
+            ZipInputStream(FileInputStream(backupFile))
+        }
+    }
+
+    fun inspectBackup(
+        backupFile: File,
+        encryptedHeader: BackupCrypto.BackupHeader? = null,
+        dek: ByteArray? = null,
+    ): BackupContents {
         var version = 0
         var createdAt = 0L
         var hasSettings = false
@@ -275,8 +331,14 @@ object BackupManager {
         var hasPrivateContacts = false
         var hasCallLogs = false
 
+        val mode = when (encryptedHeader) {
+            is BackupCrypto.BackupHeader.Passphrase -> BackupEncryptionMode.PASSPHRASE
+            is BackupCrypto.BackupHeader.Keystore -> BackupEncryptionMode.KEYSTORE
+            null -> BackupEncryptionMode.NONE
+        }
+
         try {
-            ZipInputStream(FileInputStream(backupFile)).use { zip ->
+            openZipInputStream(backupFile, encryptedHeader, dek).use { zip ->
                 var entry = zip.nextEntry
                 while (entry != null) {
                     val name = entry.name
@@ -323,6 +385,7 @@ object BackupManager {
             hasContacts = hasContacts,
             hasPrivateContacts = hasPrivateContacts,
             hasCallLogs = hasCallLogs,
+            encryptionMode = mode,
         )
     }
 
@@ -347,6 +410,8 @@ object BackupManager {
         restoreContacts: Boolean = true,
         restorePrivateContacts: Boolean = true,
         restoreCallLogs: Boolean = true,
+        encryptedHeader: BackupCrypto.BackupHeader? = null,
+        dek: ByteArray? = null,
     ): Boolean = withContext(Dispatchers.IO) {
         return@withContext try {
             var restoredAny = false
@@ -354,7 +419,7 @@ object BackupManager {
 
             // 1: Photos for keepsakes (map name -> bytes)
             val photos = mutableMapOf<String, ByteArray>()
-            ZipInputStream(FileInputStream(backupFile)).use { zip ->
+            openZipInputStream(backupFile, encryptedHeader, dek).use { zip ->
                 var entry = zip.nextEntry
                 while (entry != null) {
                     if (entry.name.startsWith("contacts/photos/") ||
@@ -368,7 +433,7 @@ object BackupManager {
             }
 
             // 2: Everything else
-            ZipInputStream(FileInputStream(backupFile)).use { zip ->
+            openZipInputStream(backupFile, encryptedHeader, dek).use { zip ->
                 var entry = zip.nextEntry
                 while (entry != null) {
                     val name = entry.name
