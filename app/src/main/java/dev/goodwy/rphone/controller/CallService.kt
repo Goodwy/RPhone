@@ -14,14 +14,23 @@ import android.telecom.DisconnectCause
 import android.telecom.InCallService
 import android.telecom.TelecomManager
 import android.telephony.SmsManager
+import android.telephony.TelephonyManager
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import dev.goodwy.rphone.R
+import dev.goodwy.rphone.controller.util.AfterCallDirection
+import dev.goodwy.rphone.controller.util.AfterCallEngine
+import dev.goodwy.rphone.controller.util.AutoRedialPhase
+import dev.goodwy.rphone.controller.util.AutoRedialStateMachine
 import dev.goodwy.rphone.controller.util.BlockedNumbersManager
 import dev.goodwy.rphone.controller.util.BusyModeExceptionsHelper
+import dev.goodwy.rphone.controller.util.CallDisconnectSnapshot
+import dev.goodwy.rphone.controller.util.DisconnectCauseCodes
 import dev.goodwy.rphone.controller.util.IncomingCallDecision
 import dev.goodwy.rphone.controller.util.PreferenceManager
+import dev.goodwy.rphone.controller.util.isConference
 import dev.goodwy.rphone.controller.util.toast
+import dev.goodwy.rphone.modal.data.AfterCallSession
 import dev.goodwy.rphone.modal.data.CallerMetadata
 import dev.goodwy.rphone.modal.data.SpamCategory
 import dev.goodwy.rphone.modal.data.SpamVerdict
@@ -65,8 +74,9 @@ class CallService : InCallService() {
     )
 
     private val serviceScope = CoroutineScope(Dispatchers.Main + SupervisorJob())
-    private var redialCount = 0
     private val callStartTimes = mutableMapOf<Call, Long>()
+    private val connectedCalls = java.util.Collections.synchronizedSet(HashSet<Call>())
+    private val disconnectedAfterCallHandled = java.util.Collections.synchronizedSet(HashSet<Call>())
     private var lastFloatingCallMetadata: FloatingCallMetadata? = null
     private var notificationUpdateJobs = mutableMapOf<Call, Job>()
     private val incomingEvaluationJobs = mutableMapOf<Call, Job>()
@@ -171,7 +181,8 @@ class CallService : InCallService() {
             updateRingingAlerts()
 
             if (state == Call.STATE_ACTIVE) {
-                redialCount = 0
+                connectedCalls.add(call)
+                callRepository.updateAutoRedialPhase(AutoRedialStateMachine.onCallActive())
             }
 
             if (state == Call.STATE_DISCONNECTED) {
@@ -207,32 +218,137 @@ class CallService : InCallService() {
     }
 
     private fun handleDisconnect(call: Call, cause: DisconnectCause?) {
+        if (!disconnectedAfterCallHandled.add(call)) return
+
         val details = call.details
-        val number = details?.handle?.schemeSpecificPart ?: ""
+        val rawNumber = details?.handle?.schemeSpecificPart ?: ""
+        val number = if (rawNumber.isNotEmpty()) Uri.decode(rawNumber) else ""
+        val isConferenceCall = call.isConference()
+        val isChildConferenceParticipant = call.parent != null
 
-        // Auto Redial on Busy
-        if (cause?.code == DisconnectCause.BUSY &&
-            preferenceManager.getBoolean(PreferenceManager.KEY_AUTO_REDIAL_BUSY, false)) {
-
-            val maxAttempts = preferenceManager.getInt(PreferenceManager.KEY_REDIAL_ATTEMPTS, 3)
-            val delayMs = preferenceManager.getInt(PreferenceManager.KEY_REDIAL_DELAY, 3000).toLong()
-
-            if (redialCount < maxAttempts) {
-                redialCount++
-                serviceScope.launch {
-                    delay(delayMs.milliseconds)
-                    val callUri = Uri.fromParts("tel", number, null)
-                    val intent = Intent(Intent.ACTION_CALL, callUri).apply {
-                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    }
-                    startActivity(intent)
-                }
-            }
+        val trackedStartTime = callStartTimes[call] ?: 0L
+        val detailsConnectTime = details?.connectTimeMillis ?: 0L
+        val effectiveConnectTime = when {
+            trackedStartTime > 0L -> trackedStartTime
+            detailsConnectTime > 0L -> detailsConnectTime
+            else -> 0L
+        }
+        val wasEverConnected = call in connectedCalls || effectiveConnectTime > 0L
+        val durationSeconds = if (wasEverConnected && effectiveConnectTime > 0L) {
+            ((System.currentTimeMillis() - effectiveConnectTime) / 1000L).coerceAtLeast(0L)
+        } else {
+            0L
         }
 
-        val wasNeverConnected = details?.connectTimeMillis == 0L
+        val wasNeverConnected = !wasEverConnected
         val isIncoming = details?.callDirection == Call.Details.DIRECTION_INCOMING
         val isOutgoing = details?.callDirection == Call.Details.DIRECTION_OUTGOING
+        val isAirplane = dev.goodwy.rphone.controller.util.isAirplaneModeOn(this)
+        val remainingActiveCalls = calls?.any {
+            it != call && it.state != Call.STATE_DISCONNECTED && it.parent == null
+        } == true
+
+        if (!isChildConferenceParticipant) {
+            val isEmergency = number.isNotBlank() && runCatching {
+                val tm = getSystemService(Context.TELEPHONY_SERVICE) as? TelephonyManager
+                tm?.isEmergencyNumber(number) == true
+            }.getOrDefault(false)
+
+            val direction = if (isIncoming) AfterCallDirection.INCOMING else AfterCallDirection.OUTGOING
+            val causeCode = cause?.code ?: DisconnectCauseCodes.UNKNOWN
+            val snapshot = CallDisconnectSnapshot(
+                afterCallEnabled = preferenceManager.isAfterCallScreenEnabled(),
+                autoStartRedialEnabled = preferenceManager.isAfterCallAutoRedialAutoStart(),
+                phoneNumber = if (isConferenceCall) "" else number,
+                direction = direction,
+                wasEverConnected = wasEverConnected,
+                durationSeconds = durationSeconds,
+                disconnectCauseCode = causeCode,
+                isConference = isConferenceCall,
+                isBlockedCall = call in handledBlockedCalls,
+                isBusyModeRejected = call in handledBusyCalls,
+                isEmergencyCall = isEmergency,
+                isAirplaneMode = isAirplane,
+                hasRemainingActiveCalls = remainingActiveCalls
+            )
+            val decision = AfterCallEngine.evaluateDisconnect(snapshot)
+            val maxAttempts = preferenceManager.getRedialAttempts()
+            val delaySeconds = preferenceManager.getRedialDelaySeconds()
+            val nextRedialPhase = AutoRedialStateMachine.onCallDisconnected(
+                current = callRepository.autoRedialPhase.value,
+                number = number,
+                decision = decision,
+                maxAttempts = maxAttempts,
+                delaySeconds = delaySeconds
+            )
+
+            if (decision.shouldShowAfterCall) {
+                val metadata = getCallerMetadataFromCache(number)
+                val cnam = try {
+                    if (details?.callerDisplayNamePresentation == TelecomManager.PRESENTATION_ALLOWED) {
+                        details.callerDisplayName?.takeIf { it.isNotBlank() }
+                    } else null
+                } catch (_: Exception) {
+                    null
+                }
+                val displayName = when {
+                    isConferenceCall -> getString(R.string.conference)
+                    metadata?.name?.isNotBlank() == true -> metadata.name
+                    !cnam.isNullOrBlank() -> cnam
+                    number.isNotBlank() -> number
+                    else -> getString(R.string.label_unknown)
+                }
+                val accountHandle = details?.accountHandle
+                val simLabel = accountHandle?.let { handle ->
+                    runCatching {
+                        val telecomManager = getSystemService(Context.TELECOM_SERVICE) as? TelecomManager
+                        telecomManager?.getPhoneAccount(handle)?.label?.toString()
+                            ?.takeIf { it.isNotBlank() }
+                            ?: getString(R.string.call_screen_sim_label, handle.id)
+                    }.getOrNull()
+                }
+
+                val afterCallSession = AfterCallSession(
+                    phoneNumber = if (isConferenceCall) "" else number,
+                    contactName = displayName,
+                    photoUri = if (isConferenceCall) null else metadata?.photoUri,
+                    isSavedContact = !isConferenceCall && metadata?.isLocalContact == true,
+                    hasUsableContactName = !isConferenceCall && metadata?.hasLocalName == true,
+                    isConference = isConferenceCall,
+                    direction = direction,
+                    outcome = decision.outcome,
+                    durationSeconds = durationSeconds,
+                    endedAtMillis = System.currentTimeMillis(),
+                    simLabel = simLabel,
+                    accountHandle = accountHandle,
+                    canManualAutoRedial = decision.canManualAutoRedial,
+                    shouldAutoStartRedial = decision.shouldAutoStartRedial
+                )
+
+                callRepository.updateAfterCallSession(afterCallSession)
+                callRepository.updateAutoRedialPhase(nextRedialPhase)
+                if (nextRedialPhase is AutoRedialPhase.CountingDown) {
+                    callRepository.setAutoRedialAccountHandle(accountHandle)
+                }
+
+                if (!callRepository.isActivityVisible.value) {
+                    val intent = Intent(this@CallService, CallActivity::class.java).apply {
+                        addFlags(
+                            Intent.FLAG_ACTIVITY_NEW_TASK or
+                                Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or
+                                Intent.FLAG_ACTIVITY_SINGLE_TOP
+                        )
+                        putExtra(CallActivity.EXTRA_AFTER_CALL, true)
+                    }
+                    try {
+                        startActivity(intent)
+                    } catch (_: Exception) {
+                    }
+                }
+            } else if (!remainingActiveCalls) {
+                callRepository.updateAutoRedialPhase(AutoRedialPhase.Idle)
+            }
+        }
 
         if (isOutgoing && wasNeverConnected) {
             val failMessage = when {
@@ -629,7 +745,6 @@ class CallService : InCallService() {
 
     override fun onCallAdded(call: Call) {
         super.onCallAdded(call)
-        redialCount = 0
         call.registerCallback(callCallback)
 
         val details = call.details
@@ -645,10 +760,19 @@ class CallService : InCallService() {
         if (isUssd) return
         // ────────────────────────────────────────────────────────────────────
 
+        val incoming = isIncomingCall(call)
+        val nextRedialPhase = AutoRedialStateMachine.onCallAdded(
+            current = callRepository.autoRedialPhase.value,
+            addedNumber = number,
+            isIncoming = incoming
+        )
+        callRepository.updateAutoRedialPhase(nextRedialPhase)
+        callRepository.clearAfterCallSession()
+
         // Update call state synchronously so CallActivity sees active calls immediately
         updateCallState()
 
-        if (isIncomingCall(call)) {
+        if (incoming) {
             evaluateIncomingCall(call)
         } else {
             proceedWithAllowedCall(call)
@@ -664,6 +788,8 @@ class CallService : InCallService() {
         handledBlockedCalls.remove(call)
         handledBusyCalls.remove(call)
         handledSpamCalls.remove(call)
+        connectedCalls.remove(call)
+        disconnectedAfterCallHandled.remove(call)
         call.unregisterCallback(callCallback)
 
         // If the call being deleted is the same one for which a floating window was launched,
@@ -758,6 +884,8 @@ class CallService : InCallService() {
         handledBlockedCalls.clear()
         handledBusyCalls.clear()
         handledSpamCalls.clear()
+        connectedCalls.clear()
+        disconnectedAfterCallHandled.clear()
 
         (callRepository as? CallRepositoryImpl)?.unbindService()
         serviceScope.cancel()

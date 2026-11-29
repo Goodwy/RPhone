@@ -38,6 +38,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.goodwy.rphone.R
+import dev.goodwy.rphone.controller.util.AutoRedialPhase
 import dev.goodwy.rphone.controller.util.CallBackgroundStore
 import dev.goodwy.rphone.controller.util.CallingCardStore
 import dev.goodwy.rphone.controller.util.CallingCardStyle
@@ -48,6 +49,7 @@ import dev.goodwy.rphone.liquidglass.backdrops.rememberLayerBackdrop
 import dev.goodwy.rphone.modal.data.getDisplayName
 import dev.goodwy.rphone.modal.`interface`.CallSession
 import dev.goodwy.rphone.modal.`interface`.IContactsRepository
+import dev.goodwy.rphone.view.screen.AfterCallScreen
 import dev.goodwy.rphone.view.screen.ExpressiveCallScreen
 import dev.goodwy.rphone.view.theme.Rill4Theme
 import kotlinx.coroutines.Dispatchers
@@ -82,6 +84,8 @@ class CallActivity : FragmentActivity() { //ComponentActivity()
     private val identityCache = mutableMapOf<String, CachedCallIdentity>()
 
     companion object {
+        const val EXTRA_AFTER_CALL = "EXTRA_AFTER_CALL"
+
         /** FloatingCallService observes this to hide the bubble when CallActivity is visible. */
         val isInForeground = kotlinx.coroutines.flow.MutableStateFlow(false)
     }
@@ -98,10 +102,12 @@ class CallActivity : FragmentActivity() { //ComponentActivity()
         } catch (e: SecurityException) {
             false
         }
+        val hasAfterCall = callViewModel.afterCallSession.value != null
 
         if (!isTelecomInCall &&
             callViewModel.allCalls.value.none { it.state != Call.STATE_DISCONNECTED } &&
-            callViewModel.currentCallSession.value == null
+            callViewModel.currentCallSession.value == null &&
+            !hasAfterCall
         ) {
             setShowWhenLocked(false)
             setTurnScreenOn(false)
@@ -110,7 +116,7 @@ class CallActivity : FragmentActivity() { //ComponentActivity()
             return
         }
 
-        if (preferenceManager.getBoolean(PreferenceManager.KEY_KEEP_SCREEN_ON, true)) {
+        if (!hasAfterCall && preferenceManager.getBoolean(PreferenceManager.KEY_KEEP_SCREEN_ON, true)) {
             window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         }
 
@@ -126,7 +132,7 @@ class CallActivity : FragmentActivity() { //ComponentActivity()
                 val session by callViewModel.currentCallSession.collectAsStateWithLifecycle()
                 val audioState by callViewModel.audioState.collectAsStateWithLifecycle()
                 val settingsState by preferenceManager.settingsChanged.collectAsStateWithLifecycle()
-//                val callerMetadata by callViewModel.callerMetadata.collectAsStateWithLifecycle()
+                val afterCallSession by callViewModel.afterCallSession.collectAsStateWithLifecycle()
 
                 var retainedSession by remember { mutableStateOf<CallSession?>(null) }
                 LaunchedEffect(session) {
@@ -136,8 +142,10 @@ class CallActivity : FragmentActivity() { //ComponentActivity()
                 val displaySession = session ?: retainedSession
                 val displayCall = displaySession?.call
                 val callState = session?.state
+                val isShowingAfterCall = afterCallSession != null &&
+                    (session == null || session?.state == Call.STATE_DISCONNECTED)
 
-                val identity = if (displayCall != null) {
+                val identity = if (!isShowingAfterCall && displayCall != null) {
                     rememberCallIdentity(displayCall, settingsState)
                 } else {
                     null
@@ -147,15 +155,38 @@ class CallActivity : FragmentActivity() { //ComponentActivity()
                 val darkTheme = themeMode == "dark" || themeMode == "black" ||
                         (themeMode == "auto" && darkSystemTheme) || (themeMode == "auto_bw" && darkSystemTheme)
                 val lightSystemBarIcons = darkTheme ||
-                        identity?.backgroundUri != null ||
-                        identity?.photoUri != null
+                    if (isShowingAfterCall) {
+                        afterCallSession?.backgroundUri != null
+                    } else {
+                        identity?.backgroundUri != null || identity?.photoUri != null
+                    }
 
                 DisposableEffect(lightSystemBarIcons) {
                     applySystemBarStyle(lightSystemBarIcons)
                     onDispose { }
                 }
 
-                LaunchedEffect(callState, settingsState, audioState) {
+                LaunchedEffect(callState) {
+                    if (callState == Call.STATE_DISCONNECTED &&
+                        preferenceManager.getBoolean(PreferenceManager.KEY_VIBRATE_ON_HANGUP, false)
+                    ) {
+                        this@CallActivity.window?.decorView?.performHapticFeedback(
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                                HapticFeedbackConstants.REJECT
+                            } else {
+                                HapticFeedbackConstants.LONG_PRESS
+                            }
+                        )
+                    }
+                }
+
+                LaunchedEffect(callState, settingsState, audioState, isShowingAfterCall) {
+                    if (isShowingAfterCall) {
+                        window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                        releaseProximityLock()
+                        return@LaunchedEffect
+                    }
+
                     val keepScreenOn =
                         preferenceManager.getBoolean(PreferenceManager.KEY_KEEP_SCREEN_ON, true)
                     if (keepScreenOn) {
@@ -190,18 +221,11 @@ class CallActivity : FragmentActivity() { //ComponentActivity()
                         }
 
                         Call.STATE_DISCONNECTED -> {
-                            if (preferenceManager.getBoolean(PreferenceManager.KEY_VIBRATE_ON_HANGUP, false)) {
-                                this@CallActivity.window?.decorView?.performHapticFeedback(
-                                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                                        HapticFeedbackConstants.REJECT
-                                    } else {
-                                        HapticFeedbackConstants.LONG_PRESS
-                                    }
-                                )
-                            }
                             releaseProximityLock()
                             delay(400.milliseconds)
-                            dismissCallScreen()
+                            if (callViewModel.afterCallSession.value == null) {
+                                dismissCallScreen()
+                            }
                         }
 
                         else -> releaseProximityLock()
@@ -209,7 +233,9 @@ class CallActivity : FragmentActivity() { //ComponentActivity()
 
                     if (session == null) {
                         delay(400.milliseconds)
-                        if (callViewModel.allCalls.value.none { it.state != Call.STATE_DISCONNECTED }) {
+                        if (callViewModel.allCalls.value.none { it.state != Call.STATE_DISCONNECTED } &&
+                            callViewModel.afterCallSession.value == null
+                        ) {
                             dismissCallScreen()
                         }
                     }
@@ -221,55 +247,76 @@ class CallActivity : FragmentActivity() { //ComponentActivity()
                         .background(MaterialTheme.colorScheme.surface)
                 ) {
                     AnimatedContent(
-                        targetState = displayCall,
+                        targetState = isShowingAfterCall,
                         transitionSpec = {
-                            (fadeIn(animationSpec = tween(400)) + scaleIn(initialScale = 0.92f, animationSpec = tween(400)))
-                                .togetherWith(fadeOut(animationSpec = tween(300)) + scaleOut(targetScale = 0.95f, animationSpec = tween(300)))
+                            (fadeIn(animationSpec = tween(300)) + scaleIn(initialScale = 0.96f, animationSpec = tween(300)))
+                                .togetherWith(fadeOut(animationSpec = tween(250)))
                         },
-                        label = "CallSwitch"
-                    ) { targetCall ->
-                        val answeredFromNotification = intent?.getBooleanExtra("ANSWERED_FROM_NOTIFICATION", false) ?: false
-
-                        if (targetCall == null) {
-                            Box(modifier = Modifier.fillMaxSize())
-                        } else {
-                            val isDisplayed = targetCall === displayCall
-                            val targetIdentity =
-                                if (isDisplayed && identity != null) {
-                                    identity
-                                } else {
-                                    rememberCallIdentity(targetCall, settingsState)
+                        label = "CallToAfterCall"
+                    ) { showAfterCall ->
+                        val activeAfterCall = afterCallSession
+                        if (showAfterCall && activeAfterCall != null) {
+                            AfterCallScreen(
+                                session = activeAfterCall,
+                                onDismiss = {
+                                    callViewModel.updateAutoRedialPhase(AutoRedialPhase.Idle)
+                                    callViewModel.clearAfterCallSession()
+                                    dismissCallScreen()
                                 }
-                            val targetState = if (isDisplayed) {
-                                session?.state ?: targetCall.state
-                            } else {
-                                targetCall.state
-                            }
-                            val connectTime = if (isDisplayed) {
-                                displaySession?.connectTimeMillis ?: 0L
-                            } else {
-                                targetCall.details?.connectTimeMillis ?: 0L
-                            }
+                            )
+                        } else {
+                            AnimatedContent(
+                                targetState = displayCall,
+                                transitionSpec = {
+                                    (fadeIn(animationSpec = tween(400)) + scaleIn(initialScale = 0.92f, animationSpec = tween(400)))
+                                        .togetherWith(fadeOut(animationSpec = tween(300)) + scaleOut(targetScale = 0.95f, animationSpec = tween(300)))
+                                },
+                                label = "CallSwitch"
+                            ) { targetCall ->
+                                val answeredFromNotification = intent?.getBooleanExtra("ANSWERED_FROM_NOTIFICATION", false) ?: false
 
-                            val liquidGlassBackdrop = rememberLayerBackdrop()
-                            CompositionLocalProvider(LocalLiquidGlassBackdrop provides liquidGlassBackdrop) {
-                                val isConference = targetCall.isConference()
-                                ExpressiveCallScreen(
-                                    call = targetCall,
-                                    callState = targetState,
-                                    contactName = targetIdentity.name,
-                                    phoneNumber = targetIdentity.number,
-                                    photoUri = targetIdentity.photoUri,
-                                    audioState = audioState,
-                                    initialConnectTime = connectTime,
-                                    backgroundUri = targetIdentity.backgroundUri,
-                                    callingCardStyle = targetIdentity.callingCardStyle,
-                                    skipIncomingScreen = answeredFromNotification,
-                                    isConference = isConference,
-                                    liquidGlassBackdrop = liquidGlassBackdrop,
-                                    isSavedContact = targetIdentity.isSavedContact,
-                                    hasUsableContactName = targetIdentity.hasUsableContactName
-                                )
+                                if (targetCall == null) {
+                                    Box(modifier = Modifier.fillMaxSize())
+                                } else {
+                                    val isDisplayed = targetCall === displayCall
+                                    val targetIdentity =
+                                        if (isDisplayed && identity != null) {
+                                            identity
+                                        } else {
+                                            rememberCallIdentity(targetCall, settingsState)
+                                        }
+                                    val targetState = if (isDisplayed) {
+                                        session?.state ?: targetCall.state
+                                    } else {
+                                        targetCall.state
+                                    }
+                                    val connectTime = if (isDisplayed) {
+                                        displaySession?.connectTimeMillis ?: 0L
+                                    } else {
+                                        targetCall.details?.connectTimeMillis ?: 0L
+                                    }
+
+                                    val liquidGlassBackdrop = rememberLayerBackdrop()
+                                    CompositionLocalProvider(LocalLiquidGlassBackdrop provides liquidGlassBackdrop) {
+                                        val isConference = targetCall.isConference()
+                                        ExpressiveCallScreen(
+                                            call = targetCall,
+                                            callState = targetState,
+                                            contactName = targetIdentity.name,
+                                            phoneNumber = targetIdentity.number,
+                                            photoUri = targetIdentity.photoUri,
+                                            audioState = audioState,
+                                            initialConnectTime = connectTime,
+                                            backgroundUri = targetIdentity.backgroundUri,
+                                            callingCardStyle = targetIdentity.callingCardStyle,
+                                            skipIncomingScreen = answeredFromNotification,
+                                            isConference = isConference,
+                                            liquidGlassBackdrop = liquidGlassBackdrop,
+                                            isSavedContact = targetIdentity.isSavedContact,
+                                            hasUsableContactName = targetIdentity.hasUsableContactName
+                                        )
+                                    }
+                                }
                             }
                         }
                     }
@@ -493,13 +540,24 @@ class CallActivity : FragmentActivity() { //ComponentActivity()
         releaseProximityLock()
         proximityWakeLock = null
         callViewModel.setIsActivityVisible(false)
+        if (isFinishing && callViewModel.allCalls.value.none { it.state != Call.STATE_DISCONNECTED }) {
+            if (callViewModel.autoRedialPhase.value is AutoRedialPhase.CountingDown) {
+                callViewModel.updateAutoRedialPhase(AutoRedialPhase.Idle)
+            }
+            callViewModel.clearAfterCallSession()
+        }
         super.onDestroy()
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        if (!isFinishingCall.get() && callViewModel.allCalls.value.any { it.state != Call.STATE_DISCONNECTED }) {
+        val hasActiveCall = callViewModel.allCalls.value.any { it.state != Call.STATE_DISCONNECTED }
+        val hasAfterCall = callViewModel.afterCallSession.value != null
+        if (hasActiveCall || hasAfterCall) {
+            isFinishingCall.set(false)
+        }
+        if (hasActiveCall || intent.getBooleanExtra(EXTRA_AFTER_CALL, false)) {
             turnScreenOnAndShowWhileLocked()
         }
     }
@@ -507,7 +565,9 @@ class CallActivity : FragmentActivity() { //ComponentActivity()
     private fun dismissCallScreen() {
         if (isFinishingCall.getAndSet(true)) return
 
-        if (callViewModel.allCalls.value.any { it.state != Call.STATE_DISCONNECTED }) {
+        if (callViewModel.allCalls.value.any { it.state != Call.STATE_DISCONNECTED } ||
+            callViewModel.afterCallSession.value != null
+        ) {
             isFinishingCall.set(false)
             return
         }

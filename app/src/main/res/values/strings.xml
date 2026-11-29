@@ -1014,4 +1014,53 @@
     <string name="spam_badge_verified">Verified Caller</string>
     <string name="notif_spam_call_title">Spam call filtered</string>
     <string name="notif_spam_call_text">%1$s (%2$s)</string>
+
+    <!-- After-Call Screen & Auto-Redial -->
+    <string name="after_call_section_title">After-call screen</string>
+    <string name="after_call_enable_title">Show after-call screen</string>
+    <string name="after_call_enable_subtitle">Show a summary page with quick actions and auto-redial when a call ends</string>
+    <string name="after_call_auto_close_title">Auto-close delay</string>
+    <string name="after_call_auto_close_subtitle">Closes automatically unless you interact with the screen</string>
+    <string name="after_call_auto_close_never">Never (manual close)</string>
+    <string name="after_call_seconds_option">%d seconds</string>
+    <string name="after_call_auto_redial_auto_start_title">Auto-start redial on no answer</string>
+    <string name="after_call_auto_redial_auto_start_subtitle">Start the redial countdown automatically when an outgoing call goes unanswered</string>
+    <string name="after_call_redial_attempts_title">Max redial attempts</string>
+    <string name="after_call_redial_attempts_option">%d attempts</string>
+    <string name="after_call_redial_delay_title">Delay between redials</string>
+
+    <string name="after_call_outcome_ended">Call ended</string>
+    <string name="after_call_outcome_no_answer">No answer</string>
+    <string name="after_call_outcome_busy">Line busy</string>
+    <string name="after_call_outcome_declined">Call declined</string>
+    <string name="after_call_outcome_missed">Missed call</string>
+    <string name="after_call_outcome_failed">Call failed</string>
+    <string name="after_call_outcome_canceled">Call canceled</string>
+    <string name="after_call_direction_incoming">Incoming</string>
+    <string name="after_call_direction_outgoing">Outgoing</string>
+    <string name="after_call_closing_in">Closing in %ds</string>
+
+    <string name="after_call_auto_redial_title">Auto-redial</string>
+    <string name="after_call_auto_redial_idle_subtitle">Retry up to %1$d times every %2$ds until answered</string>
+    <string name="after_call_auto_redial_start">Start auto-redial</string>
+    <string name="after_call_auto_redial_countdown">Redialing in %1$ds · Attempt %2$d of %3$d</string>
+    <string name="after_call_auto_redial_dialing">Placing attempt %1$d of %2$d…</string>
+    <string name="after_call_auto_redial_completed">No answer after %d attempts</string>
+    <string name="after_call_auto_redial_call_now">Call now</string>
+    <string name="after_call_auto_redial_retry_again">Try again</string>
+
+    <string name="after_call_action_call">Call</string>
+    <string name="after_call_action_message">Message</string>
+    <string name="after_call_action_video">Video</string>
+    <string name="after_call_action_contact">Contact</string>
+    <string name="after_call_action_add_contact">Save</string>
+    <string name="after_call_action_block">Block</string>
+    <string name="after_call_action_unblock">Unblock</string>
+
+    <string name="after_call_note_placeholder">Add a quick note for this call…</string>
+    <string name="after_call_note_saved">Note saved</string>
+    <string name="after_call_block_confirm_title">Block number?</string>
+    <string name="after_call_block_confirm_message">Block calls and messages from %s?</string>
+    <string name="after_call_number_blocked_toast">Number blocked</string>
+    <string name="after_call_number_unblocked_toast">Number unblocked</string>
 </resources>
