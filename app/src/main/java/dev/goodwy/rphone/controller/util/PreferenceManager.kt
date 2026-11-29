@@ -520,6 +520,39 @@ class PreferenceManager(context: Context) {
     fun getAutoDeleteBackupsCountValue(): Int = getInt(KEY_AUTO_DELETE_BACKUPS_COUNT_VALUE, 5)
     fun setAutoDeleteBackupsCountValue(value: Int) = setInt(KEY_AUTO_DELETE_BACKUPS_COUNT_VALUE, value)
 
+    fun isAfterCallScreenEnabled(): Boolean =
+        getBoolean(KEY_POST_CALL_SCREEN, false)
+
+    fun setAfterCallScreenEnabled(enabled: Boolean) =
+        setBoolean(KEY_POST_CALL_SCREEN, enabled)
+
+    fun getAfterCallAutoCloseSeconds(): Int =
+        getInt(KEY_AFTER_CALL_AUTO_CLOSE_SECONDS, DEFAULT_AFTER_CALL_AUTO_CLOSE_SECONDS).coerceAtLeast(0)
+
+    fun setAfterCallAutoCloseSeconds(seconds: Int) =
+        setInt(KEY_AFTER_CALL_AUTO_CLOSE_SECONDS, seconds.coerceAtLeast(0))
+
+    fun isAfterCallAutoRedialAutoStart(): Boolean =
+        getBoolean(KEY_AFTER_CALL_AUTO_REDIAL_AUTO_START, false)
+
+    fun setAfterCallAutoRedialAutoStart(enabled: Boolean) =
+        setBoolean(KEY_AFTER_CALL_AUTO_REDIAL_AUTO_START, enabled)
+
+    fun getRedialAttempts(): Int =
+        getInt(KEY_REDIAL_ATTEMPTS, DEFAULT_REDIAL_ATTEMPTS).coerceIn(1, 20)
+
+    fun setRedialAttempts(attempts: Int) =
+        setInt(KEY_REDIAL_ATTEMPTS, attempts.coerceIn(1, 20))
+
+    fun getRedialDelaySeconds(): Int {
+        val raw = getInt(KEY_REDIAL_DELAY, DEFAULT_REDIAL_DELAY_MS)
+        val seconds = if (raw >= 1000) raw / 1000 else raw
+        return seconds.coerceIn(1, 60)
+    }
+
+    fun setRedialDelaySeconds(seconds: Int) =
+        setInt(KEY_REDIAL_DELAY, seconds.coerceIn(1, 60) * 1000)
+
     companion object {
         const val CONTACT_BACKGROUND_PREFIX = "contact_background_"
         const val CONTACT_BACKGROUND_NUMBER_PREFIX = "contact_background_num_"
@@ -596,6 +629,11 @@ class PreferenceManager(context: Context) {
         const val KEY_RECENTS_FAVORITES_COLLAPSED = "recents_favorites_collapsed"
         const val KEY_IS_SUPPORTER = "is_supporter"
         const val KEY_POST_CALL_SCREEN = "post_call_screen"
+        const val KEY_AFTER_CALL_AUTO_CLOSE_SECONDS = "after_call_auto_close_seconds"
+        const val KEY_AFTER_CALL_AUTO_REDIAL_AUTO_START = "after_call_auto_redial_auto_start"
+        const val DEFAULT_AFTER_CALL_AUTO_CLOSE_SECONDS = 10
+        const val DEFAULT_REDIAL_ATTEMPTS = 3
+        const val DEFAULT_REDIAL_DELAY_MS = 5000
         const val KEY_HIDDEN_CONTACTS_VISIBLE = "hidden_contacts_visible"
 
         const val KEY_APP_LOCK_ENABLED = "app_lock_enabled"

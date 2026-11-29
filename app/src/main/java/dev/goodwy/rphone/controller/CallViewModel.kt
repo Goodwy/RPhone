@@ -3,10 +3,13 @@ package dev.goodwy.rphone.controller
 import android.app.Application
 import android.content.Context
 import android.telecom.Call
+import android.telecom.PhoneAccountHandle
 import android.telecom.TelecomManager
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import dev.goodwy.rphone.R
+import dev.goodwy.rphone.controller.util.AutoRedialPhase
+import dev.goodwy.rphone.modal.data.AfterCallSession
 import dev.goodwy.rphone.modal.data.CallerMetadata
 import dev.goodwy.rphone.modal.data.SpamEvaluationResult
 import dev.goodwy.rphone.modal.`interface`.CallSession
@@ -27,7 +30,8 @@ class CallViewModel(
     val allCalls: StateFlow<List<Call>> = callRepository.allCalls
     val audioState = callRepository.audioState
     val spamEvaluationMap: StateFlow<Map<String, SpamEvaluationResult>> = callStateManager.spamEvaluationMap
-
+    val afterCallSession: StateFlow<AfterCallSession?> = callRepository.afterCallSession
+    val autoRedialPhase: StateFlow<AutoRedialPhase> = callRepository.autoRedialPhase
     val callerMetadata: StateFlow<CallerMetadata?> = combine(
         callRepository.currentCallSession,
         callStateManager.callerMetadataMap
@@ -70,4 +74,8 @@ class CallViewModel(
     fun setAudioRoute(route: Int) = callRepository.setAudioRoute(route)
     fun setPreferredCall(call: Call?) = callRepository.setPreferredCall(call)
     fun setIsActivityVisible(visible: Boolean) = callRepository.setIsActivityVisible(visible)
+    fun clearAfterCallSession() = callRepository.clearAfterCallSession()
+    fun updateAutoRedialPhase(phase: AutoRedialPhase) = callRepository.updateAutoRedialPhase(phase)
+    fun setAutoRedialAccountHandle(handle: PhoneAccountHandle?) = callRepository.setAutoRedialAccountHandle(handle)
+    fun getAutoRedialAccountHandle(): PhoneAccountHandle? = callRepository.getAutoRedialAccountHandle()
 }
