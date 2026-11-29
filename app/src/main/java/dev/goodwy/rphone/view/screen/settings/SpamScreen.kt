@@ -265,7 +265,7 @@ fun SpamScreen(navigator: DestinationsNavigator) {
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
-            // ── On-device privacy & system role card ─────────────────────
+            // On-device privacy & system role card
             item {
                 RillAnimatedSection(delayMs = 0L) {
                     RillExpressiveCard {
@@ -312,7 +312,7 @@ fun SpamScreen(navigator: DestinationsNavigator) {
                 }
             }
 
-            // ── Master toggle & action mode ──────────────────────────────
+            // Master toggle & action mode
             item {
                 RillAnimatedSection(delayMs = 50L) {
                     RillExpressiveCard {
@@ -353,7 +353,7 @@ fun SpamScreen(navigator: DestinationsNavigator) {
                 }
             }
 
-            // ── Local detection rules ────────────────────────────────────
+            // Local detection rules
             item {
                 RillAnimatedSection(delayMs = 100L) {
                     Column {
@@ -443,7 +443,7 @@ fun SpamScreen(navigator: DestinationsNavigator) {
                 }
             }
 
-            // ── Local spam database & offline blocklists ─────────────────
+            // Local spam database & offline blocklists
             item {
                 RillAnimatedSection(delayMs = 150L) {
                     Column {
@@ -526,7 +526,7 @@ fun SpamScreen(navigator: DestinationsNavigator) {
         }
     }
 
-    // ── Report Spam Number Dialog ────────────────────────────────────────
+    // Report Spam Number Dialog
     if (showReportDialog) {
         val invalidMsg = stringResource(R.string.spam_invalid_number_toast)
         RillDialog(
@@ -612,7 +612,7 @@ fun SpamScreen(navigator: DestinationsNavigator) {
         }
     }
 
-    // ── Local Spam List Dialog ───────────────────────────────────────────
+    // Local Spam List Dialog
     if (showSpamListDialog) {
         RillDialog(
             onDismissRequest = { showSpamListDialog = false },
@@ -657,7 +657,7 @@ fun SpamScreen(navigator: DestinationsNavigator) {
         }
     }
 
-    // ── Remove Spam Entry Confirmation ───────────────────────────────────
+    // Remove Spam Entry Confirmation
     entryToRemove?.let { entry ->
         RillDialog(
             onDismissRequest = { entryToRemove = null },
@@ -683,7 +683,7 @@ fun SpamScreen(navigator: DestinationsNavigator) {
         }
     }
 
-    // ── Clear Imported Blocklist Confirmation ────────────────────────────
+    // Clear Imported Blocklist Confirmation
     if (showClearImportedConfirm) {
         RillDialog(
             onDismissRequest = { showClearImportedConfirm = false },

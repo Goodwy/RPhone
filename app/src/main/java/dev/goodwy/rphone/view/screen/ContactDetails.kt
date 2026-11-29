@@ -228,7 +228,7 @@ fun ContactDetailsScreen(
     var contactAccount by remember { mutableStateOf<Account?>(null) }
     var isFullLoading by remember { mutableStateOf(true) }
 
-    // ─── Checking Permissions ───────────────────────────────────
+    // Checking Permissions
     var hasContactsPermission by remember {
         mutableStateOf(
             ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED
@@ -240,7 +240,6 @@ fun ContactDetailsScreen(
     ) { permissions ->
         hasContactsPermission = permissions
     }
-    // ────────────────────────────────────────────────────────────
 
     // Entrance / exit animation
     var screenVisible by remember { mutableStateOf(false) }
@@ -1373,7 +1372,7 @@ fun ContactDetailsScreen(
                                         }
                                     ) {
                                         if (allNotes.isEmpty()) {
-                                            // No notes—display the "Add" button
+                                            // No notes; display the "Add" button
                                             Box(
                                                 modifier = Modifier
                                                     .fillMaxWidth()
@@ -2248,7 +2247,7 @@ fun ContactDetailsScreen(
                                     }
                                 ) {
                                     if (allNotes.isEmpty()) {
-                                        // No notes—display the "Add" button
+                                        // No notes; display the "Add" button
                                         Box(
                                             modifier = Modifier
                                                 .fillMaxWidth()

@@ -223,7 +223,7 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
         viewModel.fetchTrashedContacts()
     }
 
-    // ── Search in Settings ─────────────────────────────────────────────────
+    // Search in Settings
     var settingsSearchQuery by remember { mutableStateOf("") }
     val isGPlay = BuildConfig.FLAVOR == "gplay"
     val isFoss = BuildConfig.FLAVOR == "foss"
@@ -766,7 +766,7 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
         }
     }
 
-    // ── Screen ────────────────────────────────────────────────────────────────
+    // Screen
     @Suppress("DEPRECATION")
     val rotation = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
         @Suppress("UNNECESSARY_SAFE_CALL", "USELESS_ELVIS")
@@ -918,7 +918,7 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
                         }
                     }
 
-                    // ── Appearance ───────────────────────────────────────────────────
+                    // Appearance
                     item {
                         RillAnimatedSection(delayMs = 80L) {
                             Column {
@@ -954,7 +954,7 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
                         }
                     }
 
-                    // ── Calls & System ───────────────────────────────────────────────
+                    // Calls & System
                     item {
                         RillAnimatedSection(delayMs = 120L) {
                             Column {
@@ -1049,7 +1049,7 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
                         }
                     }
 
-                    // ── Contacts ────────────────────────────────────────────────────────
+                    // Contacts
                     item {
                         RillAnimatedSection(delayMs = 160L) {
                             Column {
@@ -1072,7 +1072,7 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
                         }
                     }
 
-                    // ── Other ────────────────────────────────────────────────────────
+                    // Other
                     item {
                         RillAnimatedSection(delayMs = 240L) {
                             Column {

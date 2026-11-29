@@ -831,12 +831,7 @@ fun <T> RillSelectionDialog(
     }
 }
 
-/**
- * Styled context menu that matches Rill Phone's card-based design.
- * Uses a Popup so the menu is statically positioned without jumping on finger release.
- * The shadow is rendered by Compose's draw.shadow (not the window elevation)
- * so it clips correctly to the rounded shape on all API levels.
- */
+/** Styled popup context menu matching Rill Phone's card-based design. */
 @Composable
 fun RillDropdownMenu(
     expanded: Boolean,
@@ -978,11 +973,7 @@ fun RillDropdownMenu(
     }
 }
 
-/**
- * A single styled item for [RillDropdownMenu].
- * Icons are rendered inside a tinted rounded box matching the app's icon containers.
- * Supports destructive (error-coloured) styling.
- */
+/** Single styled menu item for RillDropdownMenu with optional destructive styling. */
 @Composable
 fun RillDropdownMenuItem(
     text: String,
@@ -1028,8 +1019,8 @@ fun RillDropdownMenuItem(
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             if (icon != null) {
-                // solid = LG on AND dropdown toggle on → fully opaque icon bg
-                // translucent = LG off OR LG on but dropdown toggle off → 0.15f alpha (same as settings icons)
+                // solid = LG on AND dropdown toggle on -> fully opaque icon bg
+                // translucent = LG off OR LG on but dropdown toggle off -> 0.15f alpha (same as settings icons)
                 val solidMode = liquidGlass2 && lgDropdown
                 val iconBgColor = when {
                     solidMode && isDestructive -> color_call_end

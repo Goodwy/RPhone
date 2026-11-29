@@ -191,7 +191,7 @@ fun ContactSearchContent(
         }
     }
 
-    // Numbers that show up in the call log but aren't saved as a contact — i.e. what "Non
+    // Numbers that show up in the call log but aren't saved as a contact (i.e. "Non
     // contacts" in the Filter menu refers to. Deduplicated by normalized number, keeping the
     // most recent entry (callLogs is already date-descending).
     val nonContactResults = remember(query, callLogs, filterState.nonContacts) {

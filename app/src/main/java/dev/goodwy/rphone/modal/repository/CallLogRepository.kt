@@ -65,7 +65,7 @@ class CallLogRepository(
             }
         }
 
-        // Write back under lock — only update if no other coroutine already wrote a fresher value
+        // Write back under lock only if no other coroutine already wrote a fresher value
         return contactMapMutex.withLock {
             val now = System.currentTimeMillis()
             val existing = cachedContactMap

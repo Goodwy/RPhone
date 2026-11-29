@@ -235,7 +235,7 @@ fun AutoBackupScreen(
                     }
                 }
 
-                // ── Main Switch  ───────────────────────────────────────
+                // Main Switch
                 item {
                     RillAnimatedSection(delayMs = 0L) {
                         RillExpressiveCard {
@@ -270,7 +270,7 @@ fun AutoBackupScreen(
                     }
                 }
 
-                // ── Features Below Main Switch ─────────────────────────────────
+                // Features Below Main Switch
                 item {
                     val contentAlpha = if (autoBackupEnabled) 1f else 0.38f
                     val isFolderMissing = autoBackupEnabled && !isFolderSet
@@ -648,7 +648,7 @@ fun AutoBackupScreen(
         }
     }
 
-    // ── Dialog: What to Backup ──────────────────────────────────────────
+    // Dialog: What to Backup
     if (showItemsDialog) {
         RillDialog(
             onDismissRequest = { showItemsDialog = false },

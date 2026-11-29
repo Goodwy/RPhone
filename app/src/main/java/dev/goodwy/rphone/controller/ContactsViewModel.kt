@@ -399,7 +399,7 @@ class ContactsViewModel(
 
     private suspend fun trashContact(contactId: String) {
         if (contactId.startsWith("p")) {
-            // Private contact—keep it as is
+            // Private contact; keep it as is
             val fullContact = contactsRepo.getContactById(contactId)
             if (fullContact != null) {
                 trashedContactDao.insert(TrashedContactEntity.fromContact(fullContact))

@@ -552,7 +552,7 @@ object BackupManager {
 
             val contactToSave = c.copy(id = "", photoUri = localPhotoUri, isPrivate = isPrivate)
 
-            // 2. Checking for duplicates (for private accounts—by number)
+            // 2. Checking for duplicates (for private accounts, by number)
             val alreadyExists = existing.any { ec ->
                 ec.displayName.equals(c.displayName, ignoreCase = true) &&
                         (c.phoneNumbers.isEmpty() ||
@@ -570,7 +570,7 @@ object BackupManager {
                 if (c.customRingtone != null) contactsRepo.setCustomRingtone(newId, c.customRingtone)
                 contactsRepo.getContactById(newId)?.let { existing.add(it) }
             } else {
-                // Contact without a phone number—search by displayName
+                // Contact without a phone number; search by displayName
                 contactsRepo.getContactsFull(includePrivate = true, includeHidden = true)
                     .firstOrNull { it.displayName == c.displayName }?.let { existing.add(it) }
             }

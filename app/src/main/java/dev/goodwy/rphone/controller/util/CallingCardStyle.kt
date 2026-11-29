@@ -14,12 +14,7 @@ import androidx.compose.ui.text.font.FontWeight
 import dev.goodwy.rphone.R
 import java.util.Locale
 
-/**
- * Font presets available for the contact name on a calling card.
- *
- * Every bundled font is licensed under the SIL Open Font License 1.1. The
- * licence texts ship in `assets/calling_card_fonts/OFL.txt`.
- */
+/** Font presets available for the contact name on a calling card (bundled under OFL 1.1). */
 enum class CallingCardFont(
     val id: String,
     @StringRes val labelRes: Int,
@@ -36,50 +31,47 @@ enum class CallingCardFont(
 
     @OptIn(ExperimentalTextApi::class)
     val family: FontFamily by lazy {
-//        fontRes?.let { FontFamily(Font(it, weight = FontWeight.Normal)) } ?: FontFamily.Default
-
         when (this) {
             System -> FontFamily.Default
 
             Inter -> FontFamily(
-                Font(R.font.calling_card_inter,  FontWeight.Light, variationSettings = FontVariation.Settings(FontVariation.weight(300))),   // 300
-                Font(R.font.calling_card_inter,  FontWeight.Normal, variationSettings = FontVariation.Settings(FontVariation.weight(400))),   // 400
-                Font(R.font.calling_card_inter,   FontWeight.Medium, variationSettings = FontVariation.Settings(FontVariation.weight(500))),   // 500
-                Font(R.font.calling_card_inter, FontWeight.SemiBold, variationSettings = FontVariation.Settings(FontVariation.weight(600))), // 600
-                Font(R.font.calling_card_inter,     FontWeight.Bold, variationSettings = FontVariation.Settings(FontVariation.weight(700))),      // 700
-                Font(R.font.calling_card_inter,     FontWeight.ExtraBold, variationSettings = FontVariation.Settings(FontVariation.weight(800)))      // 800
+                Font(R.font.calling_card_inter, FontWeight.Light, variationSettings = FontVariation.Settings(FontVariation.weight(300))),
+                Font(R.font.calling_card_inter, FontWeight.Normal, variationSettings = FontVariation.Settings(FontVariation.weight(400))),
+                Font(R.font.calling_card_inter, FontWeight.Medium, variationSettings = FontVariation.Settings(FontVariation.weight(500))),
+                Font(R.font.calling_card_inter, FontWeight.SemiBold, variationSettings = FontVariation.Settings(FontVariation.weight(600))),
+                Font(R.font.calling_card_inter, FontWeight.Bold, variationSettings = FontVariation.Settings(FontVariation.weight(700))),
+                Font(R.font.calling_card_inter, FontWeight.ExtraBold, variationSettings = FontVariation.Settings(FontVariation.weight(800)))
             )
 
             Lora -> FontFamily(
-                Font(R.font.calling_card_lora,  FontWeight.Normal, variationSettings = FontVariation.Settings(FontVariation.weight(400))),    // 400
-                Font(R.font.calling_card_lora,   FontWeight.Medium, variationSettings = FontVariation.Settings(FontVariation.weight(500))),    // 500
-                Font(R.font.calling_card_lora, FontWeight.SemiBold, variationSettings = FontVariation.Settings(FontVariation.weight(600))),  // 600
-                Font(R.font.calling_card_lora,     FontWeight.Bold, variationSettings = FontVariation.Settings(FontVariation.weight(700))),       // 700
+                Font(R.font.calling_card_lora, FontWeight.Normal, variationSettings = FontVariation.Settings(FontVariation.weight(400))),
+                Font(R.font.calling_card_lora, FontWeight.Medium, variationSettings = FontVariation.Settings(FontVariation.weight(500))),
+                Font(R.font.calling_card_lora, FontWeight.SemiBold, variationSettings = FontVariation.Settings(FontVariation.weight(600))),
+                Font(R.font.calling_card_lora, FontWeight.Bold, variationSettings = FontVariation.Settings(FontVariation.weight(700))),
             )
 
             Playfair -> FontFamily(
-//                Font(R.font.calling_card_playfair,  FontWeight.Light, variationSettings = FontVariation.Settings(FontVariation.weight(300))),   // 300
-                Font(R.font.calling_card_playfair,   FontWeight.Normal, variationSettings = FontVariation.Settings(FontVariation.weight(400))),   // 400
-                Font(R.font.calling_card_playfair,    FontWeight.Medium, variationSettings = FontVariation.Settings(FontVariation.weight(500))),   // 500
-                Font(R.font.calling_card_playfair,  FontWeight.SemiBold, variationSettings = FontVariation.Settings(FontVariation.weight(600))), // 600
-                Font(R.font.calling_card_playfair,      FontWeight.Bold, variationSettings = FontVariation.Settings(FontVariation.weight(700))),      // 700
-                Font(R.font.calling_card_playfair,     FontWeight.ExtraBold, variationSettings = FontVariation.Settings(FontVariation.weight(800)))      // 800
+                Font(R.font.calling_card_playfair, FontWeight.Normal, variationSettings = FontVariation.Settings(FontVariation.weight(400))),
+                Font(R.font.calling_card_playfair, FontWeight.Medium, variationSettings = FontVariation.Settings(FontVariation.weight(500))),
+                Font(R.font.calling_card_playfair, FontWeight.SemiBold, variationSettings = FontVariation.Settings(FontVariation.weight(600))),
+                Font(R.font.calling_card_playfair, FontWeight.Bold, variationSettings = FontVariation.Settings(FontVariation.weight(700))),
+                Font(R.font.calling_card_playfair, FontWeight.ExtraBold, variationSettings = FontVariation.Settings(FontVariation.weight(800)))
             )
 
             Mono -> FontFamily(
-                Font(R.font.calling_card_mono,  FontWeight.Light, variationSettings = FontVariation.Settings(FontVariation.weight(300))),   // 300
-                Font(R.font.calling_card_mono,  FontWeight.Normal, variationSettings = FontVariation.Settings(FontVariation.weight(400))),   // 400
-                Font(R.font.calling_card_mono,   FontWeight.Medium, variationSettings = FontVariation.Settings(FontVariation.weight(500))),   // 500
-                Font(R.font.calling_card_mono,  FontWeight.SemiBold, variationSettings = FontVariation.Settings(FontVariation.weight(600))), // 600
-                Font(R.font.calling_card_mono,     FontWeight.Bold, variationSettings = FontVariation.Settings(FontVariation.weight(700))),      // 700
-                Font(R.font.calling_card_mono,     FontWeight.ExtraBold, variationSettings = FontVariation.Settings(FontVariation.weight(800))),      // 800
+                Font(R.font.calling_card_mono, FontWeight.Light, variationSettings = FontVariation.Settings(FontVariation.weight(300))),
+                Font(R.font.calling_card_mono, FontWeight.Normal, variationSettings = FontVariation.Settings(FontVariation.weight(400))),
+                Font(R.font.calling_card_mono, FontWeight.Medium, variationSettings = FontVariation.Settings(FontVariation.weight(500))),
+                Font(R.font.calling_card_mono, FontWeight.SemiBold, variationSettings = FontVariation.Settings(FontVariation.weight(600))),
+                Font(R.font.calling_card_mono, FontWeight.Bold, variationSettings = FontVariation.Settings(FontVariation.weight(700))),
+                Font(R.font.calling_card_mono, FontWeight.ExtraBold, variationSettings = FontVariation.Settings(FontVariation.weight(800))),
             )
 
             Caveat -> FontFamily(
-                Font(R.font.calling_card_caveat, FontWeight.Normal, variationSettings = FontVariation.Settings(FontVariation.weight(400))),  // 400
-                Font(R.font.calling_card_caveat,  FontWeight.Medium, variationSettings = FontVariation.Settings(FontVariation.weight(500))),  // 500
-                Font(R.font.calling_card_caveat, FontWeight.SemiBold, variationSettings = FontVariation.Settings(FontVariation.weight(600))), // 600
-                Font(R.font.calling_card_caveat,    FontWeight.Bold, variationSettings = FontVariation.Settings(FontVariation.weight(700)))     // 700
+                Font(R.font.calling_card_caveat, FontWeight.Normal, variationSettings = FontVariation.Settings(FontVariation.weight(400))),
+                Font(R.font.calling_card_caveat, FontWeight.Medium, variationSettings = FontVariation.Settings(FontVariation.weight(500))),
+                Font(R.font.calling_card_caveat, FontWeight.SemiBold, variationSettings = FontVariation.Settings(FontVariation.weight(600))),
+                Font(R.font.calling_card_caveat, FontWeight.Bold, variationSettings = FontVariation.Settings(FontVariation.weight(700)))
             )
         }
     }
@@ -90,13 +82,7 @@ enum class CallingCardFont(
     }
 }
 
-/**
- * Per-contact or global calling card appearance.
- * (`font|weight|fontSize|color|blur[|bgScale|bgOffsetX|bgOffsetY]`)
- *
- * [textColorArgb] is null when the name should use the app theme colour, which
- * keeps every screen readable without any customization.
- */
+/** Per-contact or global calling card appearance; null textColorArgb uses the app theme color. */
 data class CallingCardStyle(
     val font: CallingCardFont = CallingCardFont.System,
     val fontWeight: Int = DEFAULT_WEIGHT,
@@ -160,11 +146,7 @@ data class CallingCardStyle(
     }
 }
 
-/**
- * Stable string form used in DataStore:
- * `fontId|weight|fontSize|AARRGGBB|blur` with optional trailing `|bgScale|bgOffsetX|bgOffsetY`
- * (colour may be empty; trailing transform fields are omitted when at defaults).
- */
+/** Serializes CallingCardStyle to fontId|weight|fontSize|AARRGGBB|blur with optional transform fields. */
 object CallingCardStyleCodec {
 
     private const val SEPARATOR = "|"
@@ -236,10 +218,7 @@ object CallingCardStyleCodec {
     }
 }
 
-/**
- * A soft shadow keeps the contact name readable on busy photos without
- * changing the theme colour of the phone number.
- */
+/** Returns a soft text shadow to keep the contact name readable over a custom background. */
 fun callingCardNameShadow(color: Color, hasBackground: Boolean): Shadow? {
     if (!hasBackground) return null
     val shadowColor = if (color.luminance() > 0.5f) {

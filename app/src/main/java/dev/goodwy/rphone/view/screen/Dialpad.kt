@@ -127,12 +127,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import java.util.Locale
 import kotlin.time.Duration.Companion.milliseconds
 
-/**
- * Keeps the in-progress dialed digits alive across the dialpad bottom sheet being dismissed
- * (e.g. by swiping down on the drag handle) and reopened. The sheet's composable is fully torn
- * down on dismiss, so a plain `remember` loses the typed number; this small in-memory holder
- * survives that as long as the process is alive, matching what users expect from a dialer.
- */
+/** Keeps the in-progress dialed digits alive while the dialpad sheet is dismissed and reopened. */
 object DialpadDraftHolder {
     var pendingNumber: String = ""
 
@@ -550,20 +545,10 @@ fun DialPadContent(
             val code = input.trim()
             if (code.length < 3) return false
 
-            // ── Pattern 0: *#06# (IMEI) / *#07# (SAR info)  ─────────────────────────────
-            // These look like MMI/USSD codes (they even used to be handled that way in this
-            // app), but they are NOT network requests at all — dialing them out via
-            // TelecomManager.placeCall() sends them to the SIM/carrier as if they were a real
-            // number, which is exactly what was causing the SIM-picker prompt / failed "call"
-            // instead of the expected system info screen. Stock dialers intercept these two
-            // locally, before ever touching Telecom, and this app now does the same.
-            //
-            // Note: reading the real IMEI via TelephonyManager.getImei() requires
-            // READ_PRIVILEGED_PHONE_STATE on Android 10+, which only privileged system apps
-            // can hold — being the default dialer does not grant it. So instead of showing a
-            // (permission-blocked) in-app dialog, we open Android's own "About phone → IMEI
-            // information" settings screen, which is what actually has that privilege and is
-            // guaranteed to exist on every device.
+            // Pattern 0: *#06# (IMEI) / *#07# (SAR info)
+            // Intercepted locally before Telecom because dialing them sends a real carrier call.
+            // Reading IMEI directly requires READ_PRIVILEGED_PHONE_STATE on Android 10+, so we open
+            // the system "About phone -> IMEI information" screen instead.
             if (code == "*#06#") {
                 try {
                     context.startActivity(
@@ -574,10 +559,7 @@ fun DialPadContent(
                 return true
             }
             if (code == "*#07#") {
-                // "SAR information" doesn't have one stable intent action across all OEMs/OS
-                // versions the way IMEI does, so try the couple of known ones first and fall
-                // back to the general device-info settings screen (still a real system menu,
-                // not a failed call) if none of them resolve on this device.
+                // Try known SAR settings actions before falling back to general device info.
                 val sarActions = listOf(
                     "android.settings.SAR_INFORMATION",
                     "android.settings.RF_EXPOSURE_SETTINGS",
@@ -592,20 +574,12 @@ fun DialPadContent(
                 return true
             }
 
-            // ── Pattern 1: *#*#DIGITS#*#*  (Android secret activity codes, e.g. testing menu) ──
-            // These end with #*#* so a plain endsWith("#") check misses them entirely
+            // Pattern 1: *#*#DIGITS#*#* (Android secret activity codes, e.g. testing menu)
             val secretMatch = Regex("^\\*#\\*#(\\d+)#\\*#\\*$").find(code)
             if (secretMatch != null) {
                 val digits = secretMatch.groupValues[1]
-                // Fire every known delivery mechanism unconditionally rather than only
-                // falling back to the classic broadcasts when sendDialerSpecialCode() throws.
-                // sendDialerSpecialCode() is a fire-and-forget AIDL call — it reports no
-                // success/failure back to us, so "didn't throw" is not proof the code was
-                // actually delivered anywhere. Different codes are ultimately owned by
-                // different apps (Settings' Testing menu for 4636, Calendar Storage for 225,
-                // Play Services for 426, an OEM diagnostics app for the hardware-test codes,
-                // etc.) and some only listen on one of these two channels, so sending both
-                // maximizes the chance whichever app owns this particular code receives it.
+                // Send both sendDialerSpecialCode() and legacy SECRET_CODE broadcasts because
+                // sendDialerSpecialCode() does not report delivery and different receivers listen on each.
                 try {
                     val telephonyManager = context.getSystemService(Context.TELEPHONY_SERVICE) as? android.telephony.TelephonyManager
                     telephonyManager?.sendDialerSpecialCode(digits)
@@ -628,23 +602,13 @@ fun DialPadContent(
                 return true
             }
 
-            // ── Pattern 2: USSD / MMI codes  ──────────────────────────────────────────
-            // *124#  *123#  *199#  ##002#  *21*N#  *#21#  *#62#
-            // (*#06# and *#07# are intercepted above and never reach this branch.)
+            // Pattern 2: USSD / MMI codes (*124#, ##002#, *#21#, etc.)
             val decoded = try { android.net.Uri.decode(code) } catch (_: Exception) { code }
             if (!((decoded.startsWith("*") || decoded.startsWith("#")) &&
                         decoded.endsWith("#"))) return false
 
-            // Dial USSD/MMI codes exactly like a normal call via TelecomManager.placeCall()
-            // (same approach RivoPhoneApp uses). The carrier's telephony stack recognises the
-            // MMI/USSD prefix itself and drives the whole USSD session — including any
-            // interactive multi-step menu — through Android's own native USSD dialog, and
-            // placing a real call also lets CallService's connection-event listener (see
-            // isUssdNumber() below) pick up and surface the response inline when the
-            // carrier/OEM supplies one. This is far more reliable than
-            // TelephonyManager.sendUssdRequest(), which only supports a single
-            // non-interactive request/response and fails outright on many devices, carriers,
-            // and dual-SIM setups.
+            // Dial USSD/MMI codes via TelecomManager.placeCall() so the carrier stack drives
+            // interactive USSD menus and CallService can capture inline responses.
             if (ContextCompat.checkSelfPermission(context, Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED) {
                 placeCallWithSimPreference(decoded)
             } else {
@@ -728,7 +692,7 @@ fun DialPadContent(
         val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
 
         if (isLandscape) {
-            // Landscape: side-by-side layout — left=search+search results, right=dialpad keys+number+actions
+            // Landscape: side-by-side layout (left: search+results, right: dialpad+number+actions)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -1094,7 +1058,7 @@ fun DialPadContent(
                                     }
                                 }
                             }
-                            // Action row — below the keys
+                            // Action row below the keys
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -1191,7 +1155,7 @@ fun DialPadContent(
                         modifier = Modifier.fillMaxSize(),
                         contentAlignment = Alignment.BottomEnd
                     ) {
-                        // ── Middle section: results / pills / clipboard (scrollable, fills space) ──
+                        // Middle section: results / pills / clipboard (scrollable, fills space)
                         var isDialpadVisible by remember { mutableStateOf(true) }
                         val listScrollState = rememberScrollState()
 
@@ -1703,7 +1667,7 @@ fun DialPadContent(
                             ) { Icon(Icons.Default.Dialpad, stringResource(R.string.keypad)) }
                         }
 
-                        // ── Dialpad card — hides with animation when search is active ──
+                        // Dialpad card (hides with animation when search is active)
                         AnimatedVisibility(
                             visible = isDialpadVisible,// || number.isEmpty(),
                             enter = slideInVertically(
@@ -1719,7 +1683,7 @@ fun DialPadContent(
                                 animationSpec = tween(durationMillis = 200, easing = FastOutLinearInEasing)
                             )
                         ) {
-                            // ── Dialpad card — always at bottom, never moves ───────────────
+                            // Dialpad card anchored at bottom
                             BoxWithConstraints(
                                 contentAlignment = Alignment.BottomCenter,
                                 modifier = Modifier
@@ -2391,15 +2355,7 @@ fun DialPadKey(
     }
 }
 
-/**
- * Renders a phone number with smooth per-character animations:
- * - New chars slide up + fade + scale in from below
- * - Deleted chars slide down + fade + scale out
- * - Existing chars animate their horizontal position smoothly when neighbours appear/disappear
- *
- * Uses a stable monotonically-increasing ID per character insertion so Compose can
- * distinguish "same char shifted left" from "new char at this slot".
- */
+/** Renders a phone number with per-character enter/exit/shift animations keyed by monotonic ID. */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun DialpadNumberDisplay(
@@ -2417,8 +2373,7 @@ private fun DialpadNumberDisplay(
         fontWeight = FontWeight.Light
     )
 
-    // Stable list of (uniqueId, char) — each insertion gets a fresh monotonic id
-    // so position shifts use animateItem, not a full recompose.
+    // Stable list of (uniqueId, char) so shifts use animateItem without full recompose.
     val idCounter = remember { mutableStateOf(0) }
     val stableChars = remember { mutableStateListOf<Pair<Int, Char>>() }
 
@@ -2426,9 +2381,7 @@ private fun DialpadNumberDisplay(
         val current = stableChars.map { it.second }.joinToString("")
         if (number == current) return@LaunchedEffect
 
-        // Diff by common prefix/suffix so an insert or delete anywhere in the middle of the
-        // string (not just at the end) only touches the characters that actually changed —
-        // everything else keeps its stable id and simply slides over.
+        // Diff by common prefix/suffix so mid-string edits only update changed chars.
         val minLen = minOf(current.length, number.length)
         var prefixLen = 0
         while (prefixLen < minLen && current[prefixLen] == number[prefixLen]) prefixLen++
@@ -2554,8 +2507,7 @@ private fun DialpadNumberDisplay(
                             detectTapGestures(
                                 onLongPress = { onLongPress() }
                             ) { tapOffset ->
-                                // Tapping the left half of a digit places the cursor before it,
-                                // the right half places it after — like a normal text field.
+                                // Tapping left half places cursor before the digit, right half after.
                                 val newPos = if (tapOffset.x < size.width / 2f) index else index + 1
                                 onCursorPositionChange(newPos)
                             }
@@ -2592,14 +2544,7 @@ private fun DialpadNumberDisplay(
     }
 }
 
-/**
- * Removes entries that would be shown twice in the dialer search list.
- *
- * Two contacts are treated as the same entry when they carry the same display name and share at
- * least one phone number. That happens for contacts which live in more than one source (e.g. a
- * device contact and an app-private copy of it) or which exist twice because of a sync, and it is
- * what made contacts show up doubled while typing on the dialpad.
- */
+/** Deduplicates dialpad search contacts sharing the same display name and phone number. */
 private fun Sequence<Contact>.dedupeForDialpad(): Sequence<Contact> {
     val seenIds = mutableSetOf<String>()
     val numbersByName = mutableMapOf<String, MutableSet<String>>()

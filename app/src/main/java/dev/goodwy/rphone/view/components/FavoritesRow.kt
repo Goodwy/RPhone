@@ -57,7 +57,7 @@ fun FavoritesRow(
         }
     }
 
-    // We track using a stable ID—`isDragged` does not depend on the layout index
+    // Track using a stable ID so `isDragged` does not depend on the layout index
     var draggedContactId by remember { mutableStateOf<String?>(null) }
     // The single source of truth for visual displacement.
     // Includes finger displacement, auto-scroll compensation, and swipe correction.

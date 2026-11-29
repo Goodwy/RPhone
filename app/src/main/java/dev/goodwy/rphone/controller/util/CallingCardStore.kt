@@ -11,13 +11,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/**
- * Persists calling card appearance (font + name colour).
- *
- * It follows the same pointer model as [CallBackgroundStore]: a style is
- * written for the contact id and for every known number key, so a style still
- * resolves when a contact is merged, made private, or only a number is known.
- */
+/** Persists calling card styles keyed by contact ID and normalized phone number. */
 object CallingCardStore {
 
     private const val DEFAULT_ID = "default"
@@ -189,11 +183,7 @@ object CallingCardStore {
         ioScope.launch { pruneStaleIdKeys(context) }
     }
 
-    /**
-     * Mirrors the background store: drop id-keyed styles for contacts that no
-     * longer exist. Number-keyed styles are kept because they can still match
-     * a caller even when the address book no longer has the contact.
-     */
+    /** Drops ID-keyed styles for deleted contacts while keeping number-keyed styles. */
     private suspend fun pruneStaleIdKeys(context: Context) {
         if (!hasContactsPermission(context)) return
         val existing = mutableSetOf<String>()

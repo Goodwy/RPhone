@@ -126,59 +126,6 @@ fun ContactScreen(navController: NavController, navigator: DestinationsNavigator
     Scaffold(
         modifier = Modifier
             .fillMaxSize(),
-//            .pointerInput(Unit) {
-//                awaitPointerEventScope {
-//                    while (true) {
-//                        val down = awaitPointerEvent(PointerEventPass.Final).changes.firstOrNull()
-//                            ?: continue
-//                        if (!down.pressed) continue
-//                        val startX = down.position.x
-//                        val startY = down.position.y
-//                        val startTime = System.currentTimeMillis()
-//                        var triggered = false
-//                        while (true) {
-//                            val event = awaitPointerEvent(PointerEventPass.Final)
-//                            val change = event.changes.firstOrNull() ?: break
-//                            val dx = change.position.x - startX
-//                            val dy = change.position.y - startY
-//                            val elapsed = System.currentTimeMillis() - startTime
-//                            if (!triggered && elapsed >= 150L && !change.isConsumed && kotlin.math.abs(
-//                                    dx
-//                                ) > 700f && kotlin.math.abs(dx) > kotlin.math.abs(dy) * 5.5f
-//                            ) {
-//                                triggered = true
-//                                if (dx > 0) {
-//                                    scope.launch {
-//                                        navController.navigate(RecentScreenDestination.route) {
-//                                            popUpTo(navController.graph.findStartDestination().id) {
-//                                                saveState = true
-//                                            }
-//                                            launchSingleTop = true; restoreState = true
-//                                        }
-//                                    }
-//                                } else {
-//                                    // swipe left from Contacts → Notes (wrap around)
-//                                    val route = when {
-//                                        dialpadEnabled -> DialPadScreenDestination().route
-//                                        notesEnabled -> NotesScreenDestination.route
-//                                        favoritesEnabled -> FavoritesScreenDestination.route
-//                                        else -> RecentScreenDestination.route
-//                                    }
-//                                    scope.launch {
-//                                        navController.navigate(route) {
-//                                            popUpTo(navController.graph.findStartDestination().id) {
-//                                                saveState = true
-//                                            }
-//                                            launchSingleTop = true; restoreState = true
-//                                        }
-//                                    }
-//                                }
-//                            }
-//                            if (!change.pressed) break
-//                        }
-//                    }
-//                }
-//            },
         topBar = {
             AnimatedContent(
                 targetState = selectedIds.isNotEmpty(),
@@ -279,69 +226,6 @@ fun ContactScreen(navController: NavController, navigator: DestinationsNavigator
             }
         },
         floatingActionButton = {
-//            if (selectedIds.isEmpty()) {
-//            val globalBackdrop = LocalLiquidGlassBackdrop.current
-//            val settingsVer by prefs_ui.settingsChanged.collectAsStateWithLifecycle()
-//            val liquidGlass = remember(settingsVer) { prefs_ui.getBoolean(PreferenceManager.KEY_LIQUID_GLASS, false) }
-//            val lgContactsFab = remember(settingsVer) { prefs_ui.getBoolean(PreferenceManager.KEY_LG_CONTACTS_FAB, false) }
-//            val blurEffects = remember(settingsVer) { prefs_ui.getBoolean(PreferenceManager.KEY_BLUR_EFFECTS, false) }
-//            val blurContactsFab = remember(settingsVer) { prefs_ui.getBoolean(PreferenceManager.KEY_BLUR_CONTACTS_FAB, false) }
-//            val fabShape = RoundedCornerShape(17.dp)
-//            val useLiquidGlass = liquidGlass && lgContactsFab && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && globalBackdrop != null
-//            val useBlur = blurEffects && blurContactsFab && !useLiquidGlass
-//            val baseModifier = Modifier
-//                .scale(fabScale)
-//                .then(
-//                    if (pillNav) Modifier
-//                        .navigationBarsPadding()
-//                        .padding(bottom = 92.dp)
-//                    else Modifier
-//                        .navigationBarsPadding()
-//                        .padding(bottom = 82.dp)
-//                )
-//                .then(
-//                    if (isLandscape) Modifier
-//                        .navigationBarsPadding()
-//                        .padding(bottom = 8.dp) else Modifier
-//                )
-//            val fabOnClick: () -> Unit = {
-//                  navigator.navigate(ContactEditScreenDestination())
-//            }
-//            if (useLiquidGlass) {
-//                Box(
-//                    modifier = baseModifier.drawBackdrop(
-//                        backdrop = globalBackdrop,
-//                        shape = { fabShape },
-//                        effects = {
-//                            val d = density
-//                            colorControls(brightness = -0.15f)
-//                            lens(refractionHeight = 46f * d, refractionAmount = 64f * d)
-//                        },
-//                        highlight = { Highlight.Default }
-//                    )
-//                ) {
-//                    FloatingActionButton(
-//                        onClick = fabOnClick,
-//                        containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.0f),
-//                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-//                        shape = fabShape,
-//                        elevation = FloatingActionButtonDefaults.elevation(0.dp),
-//                    ) { Icon(Icons.Default.PersonAdd, stringResource(R.string.add_contact)) }
-//                }
-//            } else {
-//                FloatingActionButton(
-//                    onClick = fabOnClick,
-//                    containerColor = if (useBlur)
-//                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.75f)
-//                    else
-//                        MaterialTheme.colorScheme.primaryContainer,
-//                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-//                    shape = fabShape,
-//                    elevation = FloatingActionButtonDefaults.elevation(0.dp),
-//                    modifier = baseModifier
-//                ) { Icon(Icons.Default.PersonAdd, stringResource(R.string.add_contact)) }
-//            }
-//            }
         },
         containerColor = MaterialTheme.colorScheme.surface,
         contentWindowInsets = WindowInsets(0)
@@ -409,7 +293,7 @@ fun AccountFilterBar(
     val showPrivateOnlyAccount = visibleAccounts?.contains(PRIVATE_SOURCE_KEY) ?: true
     LaunchedEffect(Unit) { viewModel.fetchAccounts() }
 
-    // ── Contact count and add pill ────────────────────────────────
+    // Contact count and add pill
     var chipVisible by remember { mutableStateOf(false) }
     val chipAlpha by animateFloatAsState(
         targetValue = if (chipVisible) 1f else 0f,
@@ -629,7 +513,7 @@ fun AccountFilterBar(
                 onDismiss = { showAccountSheet = false }
             )
         }
-    } // ── End Contact count and add pill ────────────────────────────────
+    } // End Contact count and add pill
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

@@ -99,13 +99,7 @@ import dev.goodwy.rphone.view.theme.RillShapeDefaults
 import dev.goodwy.rphone.view.theme.customColors
 import dev.goodwy.rphone.view.theme.rillCornerDp
 
-/**
- * Calculates continuous grouped card corner shapes for items in a section.
- * First item: rounded top corners
- * Middle items: subtle inner corners
- * Last item: rounded bottom corners
- * Single item: all corners rounded
- */
+/** Calculates grouped card corner shapes for an item based on its position in a section. */
 fun rillGroupedItemShape(
     index: Int,
     total: Int,
@@ -139,7 +133,7 @@ fun RillGroupedCardContainer(
     )
 }
 
-// ─── App Haptics Helper ────────────────────────────────────────────────────────
+// App Haptics Helper
 
 fun doHapticIfNeed(context: android.content.Context, prefs: PreferenceManager) {
     if (prefs.getBoolean(PreferenceManager.KEY_APP_HAPTICS, true)) {
@@ -302,7 +296,7 @@ fun ScrollHapticsGridEffect(gridState: androidx.compose.foundation.lazy.grid.Laz
     }
 }
 
-// ─── Animated Section ──────────────────────────────────────────────────────────
+// Animated Section
 /**
  * Wraps content in a staggered fade+slide-up entrance animation.
  * delayMs controls when the animation fires relative to screen entry.
@@ -341,7 +335,7 @@ fun RillAnimatedSection(
     }
 }
 
-// ─── Card ──────────────────────────────────────────────────────────────────────
+// Card
 
 @Composable
 fun RillExpressiveCard(
@@ -418,7 +412,7 @@ fun RillExpressiveCard(
     }
 }
 
-// ─── Section Header ────────────────────────────────────────────────────────────
+// Section Header
 
 @Composable
 fun RillSectionHeader(
@@ -434,7 +428,7 @@ fun RillSectionHeader(
     )
 }
 
-// ─── Expressive Button ─────────────────────────────────────────────────────────
+// Expressive Button
 
 @Composable
 fun RillExpressiveButton(
@@ -497,7 +491,7 @@ fun RillExpressiveButton(
     }
 }
 
-// ─── Stat Card ────────────────────────────────────────────────────────────────
+// Stat Card
 
 @Composable
 fun RillStatCard(
@@ -546,10 +540,10 @@ fun RillStatCard(
     }
 }
 
-// ─── Icon Container Helper ────────────────────────────────────────────────────
+// Icon Container Helper
 /**
  * Renders a colored square icon box with translucent tinted background.
- * iconContainerColor = null → falls back to secondaryContainer theming.
+ * iconContainerColor = null falls back to secondaryContainer theming.
  */
 @Composable
 internal fun RillIconBox(
@@ -597,7 +591,7 @@ internal fun RillIconBox(
     }
 }
 
-// ─── List Item ────────────────────────────────────────────────────────────────
+// List Item
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -1248,7 +1242,7 @@ fun RillListItem(
     }
 }
 
-// ─── Switch List Item ─────────────────────────────────────────────────────────
+// Switch List Item
 
 @Composable
 fun RillSwitchListItem(
@@ -1644,14 +1638,9 @@ fun RillFilterChip(
     )
 }
 
-// ─── Scroll Animated Item ─────────────────────────────────────────────────────
+// Scroll Animated Item
 
-/**
- * Wraps a list item with a scroll-in fade+slide animation, controlled by the
- * scroll animation preference. Uses a unique composition key so that each time
- * the item is composed (or re-composed after filter changes), the entrance
- * animation replays correctly.
- */
+/** Wraps a list item with a scroll-in fade+slide animation when enabled in preferences. */
 @Composable
 fun RillScrollAnimatedItem(
     delayMs: Long = 0L,
@@ -1659,17 +1648,12 @@ fun RillScrollAnimatedItem(
     content: @Composable () -> Unit
 ) {
     val prefs = koinInject<PreferenceManager>()
-    // Must be keyed on settingsVersion (not a bare remember{}) — otherwise a composable
-    // that was already placed in the lazy list keeps its first-read value forever and
-    // flipping the setting in InterfaceScreen has no visible effect until the process
-    // restarts or the item happens to leave/re-enter composition.
+    // Must be keyed on settingsVersion so toggling the setting in InterfaceScreen updates immediately.
     val settingsVersion by prefs.settingsChanged.collectAsStateWithLifecycle()
     val scrollAnimEnabled = remember(settingsVersion) { prefs.getBoolean(PreferenceManager.KEY_SCROLL_ANIMATION, false) }
 
     if (scrollAnimEnabled) {
-        // Use a key that changes each time this composable enters composition,
-        // ensuring LaunchedEffect(Unit) inside RillAnimatedSection always fires
-        // fresh — both on first load and when the item scrolls back into view.
+        // Fresh key on composition entry ensures the entrance animation replays on scroll-back.
         val animKey = remember { Any() }
         key(animKey) {
             RillAnimatedSection(delayMs = delayMs, modifier = modifier, content = content)
@@ -1679,11 +1663,7 @@ fun RillScrollAnimatedItem(
     }
 }
 
-/**
- * A FAB that optionally shows a background-only blur effect (frosted glass).
- * When [useBlur] is true and API >= 31, a blurred background layer is drawn
- * behind the content so the icon remains sharp and fully readable.
- */
+/** FAB that optionally renders a frosted-glass background blur when useBlur is true. */
 @Composable
 fun RillBlurFab(
     onClick: () -> Unit,

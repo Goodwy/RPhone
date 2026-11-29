@@ -75,18 +75,11 @@ fun deduplicatePhoneDetails(details: List<ContactPhoneDetail>): List<ContactPhon
     return result
 }
 
-/**
- * Strips everything except digits and a leading '+' so two differently-formatted
- * representations of the same number ("+1 (555) 123-4567" vs "5551234567") can be compared.
- */
+/** Strips everything except digits and a leading '+'. */
 fun normalizeNumberDigits(number: String): String =
     number.filter { it.isDigit() || it == '+' }
 
-/**
- * Loose equality check for two phone numbers: compares the last 9 digits (enough to avoid
- * false positives while still matching across differing country-code / leading-zero / spacing
- * conventions). Used to decide whether a call-log number belongs to a saved contact.
- */
+/** Compares the last 9 digits to match numbers across formatting or country-code differences. */
 fun numbersLikelyMatch(a: String, b: String): Boolean {
     val da = normalizeNumberDigits(a).filter { it.isDigit() }
     val db = normalizeNumberDigits(b).filter { it.isDigit() }
@@ -96,14 +89,11 @@ fun numbersLikelyMatch(a: String, b: String): Boolean {
     return da.takeLast(tailLen) == db.takeLast(tailLen)
 }
 
-// checks if string is a phone number
 fun String.isPhoneNumber(): Boolean {
     return this.matches("^[0-9+\\-\\)\\( *#]+\$".toRegex())
 }
 
-// if we are comparing phone numbers, compare just the last 9 digits
 fun String.trimToComparableNumber(): String {
-    // don't trim if it's not a phone number
     if (!this.isPhoneNumber()) {
         return this
     }

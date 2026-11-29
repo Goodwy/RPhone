@@ -96,7 +96,7 @@ import dev.goodwy.rphone.view.theme.RillShapeDefaults
 import org.koin.compose.viewmodel.koinActivityViewModel
 import kotlin.time.Duration.Companion.milliseconds
 
-// Tab routes — only show the bar when one of these is active
+// Tab routes; only show the bar when one of these is active
 private val TAB_ROUTES = setOf(
     FavoritesScreenDestination.route,
     ContactScreenDestination.route,
@@ -200,7 +200,7 @@ fun BottomBar(navController: NavController) {
             !NavBarVisibilityState.hideForSearchResult
 
     // If current tab is now hidden, redirect to first visible tab. This must only fire for
-    // tabs the user actually disabled in Settings > Tab Sections — not for a visible tab that's
+    // tabs the user actually disabled in Settings > Tab Sections, not for a visible tab that's
     // just temporarily hiding the nav bar for its own onboarding content (e.g. Recordings'
     // disclaimer/permissions gate), otherwise tapping that tab would immediately get redirected
     // away again in a loop.
@@ -233,12 +233,12 @@ fun BottomBar(navController: NavController) {
         }
     }
 
-    // ── Slide-in animation — slower, re-triggers every time pill re-enters ───
+    // Slide-in animation; re-triggers every time pill re-enters
     var pillVisible by remember { mutableStateOf(false) }
     LaunchedEffect(isOnTabScreen) {
         if (isOnTabScreen) {
             pillVisible = false
-            delay(16.milliseconds) // one frame — lets Compose commit the hidden state
+            delay(16.milliseconds) // one frame so Compose commits the hidden state
             pillVisible = true
         } else {
             pillVisible = false
@@ -604,7 +604,7 @@ fun BottomBar(navController: NavController) {
     }
 }
 
-// ── Animated standard nav bar item ────────────────────────────────────────────
+// Animated standard nav bar item
 
 @Composable
 private fun RowScope.AnimatedNavBarItem(
@@ -665,7 +665,7 @@ private fun RowScope.AnimatedNavBarItem(
     )
 }
 
-// ── Pill nav item ─────────────────────────────────────────────────────────────
+// Pill nav item
 
 @Composable
 private fun PillNavItem(
@@ -692,7 +692,7 @@ private fun PillNavItem(
         animationSpec = tween(durationMillis = 420, easing = FastOutSlowInEasing),
         label         = "${label}IconTint"
     )
-    // Tap-press squish → spring back bounce
+    // Tap-press squish -> spring back bounce
     val scale by animateFloatAsState(
         targetValue   = when {
             isPressed -> 0.82f

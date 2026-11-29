@@ -640,10 +640,9 @@ class CallService : InCallService() {
 
         callStateManager.onNewCallReceived(number, cnam)
 
-        // ── USSD / MMI outgoing calls ────────────────────────────────────────
+        // USSD / MMI outgoing calls
         val isUssd = call.state != Call.STATE_RINGING && isUssdNumber(number)
         if (isUssd) return
-        // ────────────────────────────────────────────────────────────────────
 
         // Update call state synchronously so CallActivity sees active calls immediately
         updateCallState()
