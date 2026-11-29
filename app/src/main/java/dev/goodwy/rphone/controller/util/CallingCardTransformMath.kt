@@ -2,23 +2,14 @@ package dev.goodwy.rphone.controller.util
 
 import kotlin.math.abs
 
-/**
- * Normalized, container-independent calling card wallpaper transform.
- *
- * [scale] multiplies the cover-fitted image size (`1f` fills the container edge-to-edge).
- * [offsetX] and [offsetY] are horizontal and vertical translations expressed as fractions
- * of the container's width and height respectively (`0f` centers the image).
- */
+/** Container-independent calling card wallpaper transform (scale 1f fills the container). */
 data class WallpaperTransform(
     val scale: Float = CallingCardStyle.DEFAULT_BG_SCALE,
     val offsetX: Float = 0f,
     val offsetY: Float = 0f
 )
 
-/**
- * Pixel-space geometry for drawing a transformed wallpaper inside a container of size
- * `(containerWidth, containerHeight)` without ever exposing blank edges.
- */
+/** Pixel-space geometry for drawing a transformed wallpaper inside a container. */
 data class ClampedWallpaperDrawMetrics(
     val drawWidth: Float,
     val drawHeight: Float,
@@ -30,16 +21,9 @@ data class ClampedWallpaperDrawMetrics(
     val maxOffsetYFraction: Float
 )
 
-/**
- * Pure JVM geometry helpers for calling card wallpaper zoom and pan.
- */
 object CallingCardTransformMath {
 
-    /**
-     * Computes exact draw size and edge-clamped offsets for rendering an image with
-     * intrinsic dimensions `(intrinsicWidth, intrinsicHeight)` inside a viewport of
-     * `(containerWidth, containerHeight)`.
-     */
+    /** Computes draw size and edge-clamped offsets for rendering inside the viewport. */
     fun computeDrawMetrics(
         containerWidth: Float,
         containerHeight: Float,
@@ -106,11 +90,7 @@ object CallingCardTransformMath {
         )
     }
 
-    /**
-     * Applies a multi-touch pinch + pan delta anchored at `(centroidX, centroidY)` in
-     * container coordinates and clamps the result so the image never pulls away from
-     * any container edge.
-     */
+    /** Applies a pinch/pan delta anchored at the centroid and clamps to container edges. */
     fun applyTransformGesture(
         current: WallpaperTransform,
         containerWidth: Float,
@@ -172,10 +152,7 @@ object CallingCardTransformMath {
         )
     }
 
-    /**
-     * Computes a double-tap target transform: resets to default when already transformed,
-     * or zooms smoothly to [doubleTapZoom] anchored around `(tapX, tapY)`.
-     */
+    /** Resets transform on double-tap if zoomed/panned, otherwise zooms around the tap point. */
     fun toggleDoubleTapTransform(
         current: WallpaperTransform,
         containerWidth: Float,

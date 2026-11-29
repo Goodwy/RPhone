@@ -116,20 +116,13 @@ fun Context.formatSecondsToShortTimeString(totalSeconds: Int): String {
     return result
 }
 
-/**
- * Formats the event date from ContactsContract (YYYY-MM-DD or --MM-DD)
- * into a format that matches the device's locale.
- *
- * @param rawDate the raw event string
- * @param withYear whether to display the year (set to false for birthdays without a year)
- * @param showAge whether to display the age in parentheses (only for birthdays with a year)
- */
+/** Formats a ContactsContract event date (YYYY-MM-DD or --MM-DD) for the current locale. */
 fun formatContactEventDate(
     rawDate: String,
     withYear: Boolean = true,
     showAge: Boolean = false
 ): String {
-    val millis = stringToUtcMillis(rawDate) ?: return rawDate   // ← UTC
+    val millis = stringToUtcMillis(rawDate) ?: return rawDate
     val hasYear = !rawDate.startsWith("--") && withYear
 
     val pattern = if (hasYear) {
@@ -138,7 +131,7 @@ fun formatContactEventDate(
         android.text.format.DateFormat.getBestDateTimePattern(Locale.getDefault(), "MMMMd")
     }
     val formatted = SimpleDateFormat(pattern, Locale.getDefault()).apply {
-        timeZone = TimeZone.getTimeZone("UTC")                   // ← UTC
+        timeZone = TimeZone.getTimeZone("UTC")
     }.format(Date(millis))
 
     if (showAge && !rawDate.startsWith("--")) {
@@ -148,10 +141,7 @@ fun formatContactEventDate(
     return formatted
 }
 
-/**
- * Age as of the current date, taking into account whether the person's birthday has already occurred this year.
- * Returns -1 if the date is in the future.
- */
+/** Returns age at the current UTC date, or -1 if the date is in the future. */
 private fun calculateAge(birthMillis: Long): Int {
     val utc = TimeZone.getTimeZone("UTC")
     val today = Calendar.getInstance(utc)
@@ -164,10 +154,7 @@ private fun calculateAge(birthMillis: Long): Int {
     return if (age < 0) -1 else age
 }
 
-/**
- * Parses the ISO date from ContactsContract (YYYY-MM-DD or --MM-DD)
- * into milliseconds since UTC midnight - the format expected by the Material3 DatePicker.
- */
+/** Parses an ISO ContactsContract date (YYYY-MM-DD or --MM-DD) into UTC midnight millis. */
 fun stringToUtcMillis(dateString: String): Long? {
     if (dateString.isBlank()) return null
     return try {
@@ -179,7 +166,7 @@ fun stringToUtcMillis(dateString: String): Long? {
                 sdf.parse(dateString)?.time
             }
             dateString.matches(Regex("--\\d{2}-\\d{2}")) -> {
-                val datePart = dateString.substring(2) // "10-22"
+                val datePart = dateString.substring(2)
                 val year = Calendar.getInstance(TimeZone.getTimeZone("UTC")).get(Calendar.YEAR)
                 val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply {
                     timeZone = TimeZone.getTimeZone("UTC")
@@ -193,10 +180,7 @@ fun stringToUtcMillis(dateString: String): Long? {
     }
 }
 
-/**
- * Converts milliseconds since UTC midnight (from DatePicker) back into an ISO string
- * for ContactsContract. Preserves "no year" if originalFormat starts with "--".
- */
+/** Converts UTC midnight millis back to an ISO ContactsContract date string. */
 fun utcMillisToString(dateMillis: Long?, originalFormat: String? = null): String {
     if (dateMillis == null) return ""
     val sdf = SimpleDateFormat(

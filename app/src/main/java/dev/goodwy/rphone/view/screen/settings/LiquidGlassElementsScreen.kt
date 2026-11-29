@@ -80,35 +80,7 @@ private fun rememberLgElements(): List<LgElement> {
                 iconColor = customColors.colorDarkGreen,
                 iconBgColor = customColors.colorGreen,
                 default = false
-            ),
-//    LgElement(
-//        key = PreferenceManager.KEY_LG_DROPDOWN_MENU,
-//        headline = "Dropdown Menu",
-//        supporting = "Apply liquid glass to context and overflow dropdown menus",
-//        icon = Icons.Outlined.MoreVert,
-//        iconColor = Color(0xFF9C27B0)
-//    ),
-//    LgElement(
-//        key = PreferenceManager.KEY_LG_DIALPAD_CALL_BUTTON,
-//        headline = "Dialpad Call Button",
-//        supporting = "Apply liquid glass to the call button on the dialpad",
-//        icon = Icons.Outlined.Dialpad,
-//        iconColor = color_call_button
-//    ),
-//    LgElement(
-//        key = PreferenceManager.KEY_LG_CONTACTS_FAB,
-//        headline = "Contacts Add Button",
-//        supporting = "Apply liquid glass to the add contact floating action button",
-//        icon = Icons.Outlined.PersonAdd,
-//        iconColor = Color(0xFF2196F3)
-//    ),
-//    LgElement(
-//        key = PreferenceManager.KEY_LG_RECENTS_FAB,
-//        headline = "Recents Dialpad Button",
-//        supporting = "Apply liquid glass to the dialpad button on recents screen",
-//        icon = Icons.Outlined.History,
-//        iconColor = Color(0xFFFF9800)
-//    ),
+            )
         )
     }
 }
@@ -148,7 +120,6 @@ fun LiquidGlassElementsScreen(navigator: DestinationsNavigator) {
         androidx.compose.foundation.lazy.LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-//                .padding(padding)
                 .padding(
                     top = padding.calculateTopPadding(),
                     start = 0.dp,

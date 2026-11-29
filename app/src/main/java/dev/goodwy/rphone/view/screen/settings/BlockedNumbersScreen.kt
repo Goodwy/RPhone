@@ -134,7 +134,7 @@ fun BlockedNumbersScreen(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
-            // ── In-app blocked numbers & patterns ────────────────────────
+            // In-app blocked numbers & patterns
             item {
                 RillAnimatedSection(delayMs = 60L) {
                     Column {
@@ -191,7 +191,7 @@ fun BlockedNumbersScreen(
                 }
             }
 
-            // ── System blocked numbers link ──────────────────────────────
+            // System blocked numbers link
             item {
                 RillAnimatedSection(delayMs = 120L) {
                     var showAboutNotesDialog by remember { mutableStateOf(false) }
@@ -255,7 +255,7 @@ fun BlockedNumbersScreen(
                 }
             }
 
-            // ── Settings ─────────────────────────────────────────────────
+            // Settings
             item {
                 RillAnimatedSection(delayMs = 150L) {
                     RillExpressiveCard {
@@ -318,7 +318,7 @@ fun BlockedNumbersScreen(
         }
     }
 
-    // ── Add number / pattern dialog ──────────────────────────────────────
+    // Add number / pattern dialog
     if (showAddDialog) {
         val blockFailedMsg = stringResource(R.string.block_number_failed)
         RillDialog(
@@ -370,7 +370,7 @@ fun BlockedNumbersScreen(
         }
     }
 
-    // ── Delete confirmation dialog ───────────────────────────────────────
+    // Delete confirmation dialog
     numberToDelete?.let { blocked ->
         RillDialog(
             onDismissRequest = { numberToDelete = null },

@@ -87,7 +87,7 @@ import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 import kotlin.time.Duration.Companion.milliseconds
 
-// ─── State machines ────────────────────────────────────────────────────────
+// State machines
 
 private sealed class CheckState {
     object Idle : CheckState()
@@ -150,7 +150,7 @@ fun UpdatesScreen(navigator: DestinationsNavigator) {
         installedNotesLoaded = true
     }
 
-    // ── Download confirmation + progress flow ──────────────────────────────
+    // Download confirmation + progress flow
     when (val ds = downloadState) {
         is DownloadState.Confirm -> {
             val failedText = stringResource(R.string.open_downloads_folder_manually)
@@ -354,22 +354,22 @@ fun UpdatesScreen(navigator: DestinationsNavigator) {
                         .verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    // ── Unified Top Card with Background Container ───────────
+                    // Unified Top Card with Background Container
                     RillAnimatedSection(delayMs = 0L) {
                         RillExpressiveCard {
-                            // ── Top Hero Banner (Dual Pane) ──
+                            // Top Hero Banner (Dual Pane)
                             ExpressiveUpdateHeroCard(checkState = checkState)
 
-                            // ── Version Stat Cards ──
+                            // Version Stat Cards
 //                            VersionStatsRow(checkState = checkState)
 
-                            // ── Release Notes Section ────────────────────────────────
+                            // Release Notes Section
                             if (checkState != CheckState.Failed) ExpressiveReleaseNotesCard(
                                 checkState = checkState,
                                 installedNotes = installedNotes
                             )
 
-                            // ── Action Buttons ──
+                            // Action Buttons
                             ExpressiveActionArea(
                                 checkState = checkState,
                                 onCheckAgain = { runCheck() },
@@ -389,7 +389,7 @@ fun UpdatesScreen(navigator: DestinationsNavigator) {
                         }
                     }
 
-                    // ── Update Preferences Card ──────────────────────────────
+                    // Update Preferences Card
                     RillAnimatedSection(delayMs = 240L) {
                         Column {
 //                            SettingsSectionLabel("Options")
@@ -415,7 +415,7 @@ fun UpdatesScreen(navigator: DestinationsNavigator) {
     }
 }
 
-// ─── Expressive Hero Status Card (Dual Pane Layout) ───────────────────────
+// Expressive Hero Status Card (Dual Pane Layout)
 
 @Composable
 private fun ExpressiveUpdateHeroCard(checkState: CheckState) {
@@ -474,7 +474,7 @@ private fun ExpressiveUpdateHeroCard(checkState: CheckState) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // ── Left Pane: Hero Status Icon & Badge ──
+            // Left Pane: Hero Status Icon & Badge
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -482,7 +482,7 @@ private fun ExpressiveUpdateHeroCard(checkState: CheckState) {
                 HeroStatusIcon(checkState = checkState)
             }
 
-            // ── Right Pane: App Name, Headline & Description ──
+            // Right Pane: App Name, Headline & Description
             Column(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -610,7 +610,7 @@ private fun HeroStatusIcon(checkState: CheckState) {
     }
 }
 
-// ─── Expressive Action Button Area ─────────────────────────────────────────
+// Expressive Action Button Area
 
 @Composable
 private fun ExpressiveActionArea(
@@ -711,7 +711,7 @@ private fun ExpressiveActionArea(
     }
 }
 
-// ─── Expressive Release Notes Card (Dual Pane Layout) ─────────────────────
+// Expressive Release Notes Card (Dual Pane Layout)
 
 @Composable
 private fun ExpressiveReleaseNotesCard(
@@ -745,7 +745,7 @@ private fun ExpressiveReleaseNotesCard(
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
                             verticalArrangement = Arrangement.spacedBy(14.dp)
                         ) {
-                            // ── Dual Pane Header ──
+                            // Dual Pane Header
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -838,7 +838,7 @@ private fun ExpressiveReleaseNotesCard(
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
                             verticalArrangement = Arrangement.spacedBy(14.dp)
                         ) {
-                            // ── Dual Pane Header ──
+                            // Dual Pane Header
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -1304,7 +1304,7 @@ private fun parseMarkdownInline(
     }
 }
 
-// ─── Permission-to-download confirmation dialog ────────────────────────────
+// Permission-to-download confirmation dialog
 
 @Composable
 private fun PermissionToDownloadDialog(
@@ -1370,7 +1370,7 @@ private fun PermissionToDownloadDialog(
     )
 }
 
-// ─── Download complete dialog ───────────────────────────────────────────────
+// Download complete dialog
 
 @Composable
 private fun DownloadCompleteDialog(
@@ -1506,7 +1506,7 @@ private fun DownloadingDialog(
     )
 }
 
-// ─── Compare release notes bottom sheet ─────────────────────────────────────
+// Compare release notes bottom sheet
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

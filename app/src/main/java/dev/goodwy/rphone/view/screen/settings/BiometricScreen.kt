@@ -240,7 +240,7 @@ fun BiometricScreen(navigator: DestinationsNavigator) {
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                // ── Authentication Method card ─────────────────────────────────
+                // Authentication Method card
                 item {
 //                SettingsSectionLabel("Authentication Method")
                     RillExpressiveCard {
@@ -256,7 +256,7 @@ fun BiometricScreen(navigator: DestinationsNavigator) {
                     }
                 }
 
-                // ── Toggles — only visible when a method is configured ─────────
+                // Toggles - only visible when a method is configured
                 item {
                     RillSettingsAnimatedVisibility(visible = biometricsType.isNotEmpty()) {
                         Column {
@@ -523,7 +523,7 @@ fun BiometricScreen(navigator: DestinationsNavigator) {
         callLockEnabled = false
     }
 
-    // ── Type Chooser Bottom Sheet ──────────────────────────────────────────
+    // Type Chooser Bottom Sheet
     var biometricsTypeTemp by remember { mutableStateOf("") }
     if (showTypeSheet) {
         BiometricTypeSheet(
@@ -616,7 +616,7 @@ fun BiometricScreen(navigator: DestinationsNavigator) {
         )
     }
 
-    // ── Contact Picker ─────────────────────────────────────────────────────
+    // Contact Picker
     if (showContactPicker) {
         ContactPickerDialog(
             contacts = allContacts,
@@ -686,7 +686,7 @@ fun BiometricScreen(navigator: DestinationsNavigator) {
     }
 }
 
-// ─── Contact Picker Dialog ────────────────────────────────────────────────────
+// Contact Picker Dialog
 
 @Composable
 private fun ContactPickerDialog(
@@ -697,7 +697,7 @@ private fun ContactPickerDialog(
 ) {
     val prefs = koinInject<PreferenceManager>()
     val cardCorner  = remember { prefs.getInt(PreferenceManager.KEY_CARD_ROUNDNESS, RillShapeDefaults.DefaultRoundness) }
-    // working copy — normalised to last-10-digit strings for matching
+    // working copy - normalised to last-10-digit strings for matching
     var selectedNumbers by remember {
         mutableStateOf(initialSelectedNumbers.map { it.filter(Char::isDigit).takeLast(10) }.toSet())
     }
@@ -938,7 +938,7 @@ private fun ContactPickerDialog(
                     }
                 }
 
-                // ── Floating Done pill ─────────────────────────────────
+                // Floating Done pill
                 val donePillAlpha by animateFloatAsState(
                     targetValue   = if (selectedContactCount > 0) 1f else 0f,
                     animationSpec = tween(durationMillis = 500, easing = FastOutSlowInEasing),
@@ -977,7 +977,7 @@ private fun ContactPickerDialog(
     }
 }
 
-// ─── Biometric Type Selector Sheet ──────────────────────────────────────────
+// Biometric Type Selector Sheet
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -1136,7 +1136,7 @@ private fun BiometricOptionRow(
     }
 }
 
-// ─── PIN Setup Dialog ────────────────────────────────────────────────────────
+// PIN Setup Dialog
 
 @Composable
 fun PinDialogContent(
@@ -1606,7 +1606,7 @@ private fun PinNumpad(
     }
 }
 
-// ─── Password Setup Dialog ───────────────────────────────────────────────────
+// Password Setup Dialog
 
 @Composable
 fun PasswordDialogContent(

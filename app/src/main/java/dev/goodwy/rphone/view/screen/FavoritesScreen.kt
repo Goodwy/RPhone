@@ -130,7 +130,7 @@ fun FavoritesScreen(navController: NavController, navigator: DestinationsNavigat
         }
     }
 
-    // Drag-to-reorder state — declared first so LaunchedEffect can reference draggedContactId
+    // Drag-to-reorder state; declared first so LaunchedEffect can reference draggedContactId
     var draggedContactId       by remember { mutableStateOf<String?>(null) }
     var dragOffset             by remember { mutableStateOf(Offset.Zero) }
     val itemBoundsMap          = remember { mutableStateMapOf<String, Rect>() }
@@ -138,7 +138,7 @@ fun FavoritesScreen(navController: NavController, navigator: DestinationsNavigat
     var fingerAbsPos           by remember { mutableStateOf(Offset.Zero) }
     var expectedDraggedCenter  by remember { mutableStateOf(Offset.Zero) }
 
-    // Ordered favorites — persists custom drag-to-reorder order
+    // Ordered favorites (persists custom drag-to-reorder order)
     val orderedFavorites = remember { mutableStateListOf<Contact>() }
     LaunchedEffect(favorites) {
         // Don't touch the list while the user is actively dragging

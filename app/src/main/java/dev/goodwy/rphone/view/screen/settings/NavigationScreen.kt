@@ -118,7 +118,7 @@ fun NavigationScreen(navigator: DestinationsNavigator) {
         prefs.setString(PreferenceManager.KEY_TAB_ORDER, tabOrder.joinToString(","))
     }
 
-    // ── Default Tab Dialog ─────────────────────────────────────────────────
+    // Default Tab Dialog
     if (showDefaultTabDialog) {
         RillDialog(
             onDismissRequest = { showDefaultTabDialog = false },
@@ -166,7 +166,7 @@ fun NavigationScreen(navigator: DestinationsNavigator) {
         }
     }
 
-    // ── Tab Sections Dialog ──────────────────────────────────────────────────
+    // Tab Sections Dialog
     if (showTabSectionsDialog) {
         val density = LocalDensity.current
         val rowHeightDp = 52.dp
@@ -383,7 +383,7 @@ fun NavigationScreen(navigator: DestinationsNavigator) {
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
 
-            // ── Tabs ────────────────────────────────────────────────────────
+            // Tabs
             item {
                 RillAnimatedSection(delayMs = 0L) {
                     Column {
@@ -415,7 +415,7 @@ fun NavigationScreen(navigator: DestinationsNavigator) {
                 }
             }
 
-            // ── Navigation Style ────────────────────────────
+            // Navigation Style
             item {
                 RillAnimatedSection(delayMs = 60L) {
                     Column {

@@ -319,7 +319,7 @@ fun InterfaceScreen(navigator: DestinationsNavigator) {
                     }
                 }
 
-                // ── App Theme ────────────────────────────────────────
+                // App Theme
                 item {
                     RillAnimatedSection(delayMs = 0L) {
                         Column {
@@ -672,7 +672,7 @@ fun InterfaceScreen(navigator: DestinationsNavigator) {
                     }
                 }
 
-                // ── Liquid Glass ─────────────────────────────────────
+                // Liquid Glass
                 item {
                     RillAnimatedSection(delayMs = 80L) {
                         Column {
@@ -786,7 +786,7 @@ fun InterfaceScreen(navigator: DestinationsNavigator) {
                     }
                 }
 
-                // ── Call UI ───────────────────────────────────────────
+                // Call UI
                 item {
                     RillAnimatedSection(delayMs = 100L) {
                         Column {
@@ -812,7 +812,7 @@ fun InterfaceScreen(navigator: DestinationsNavigator) {
                                     }
                                 )
 
-                                // ── Caller UI → separate page ─────────────────────────
+                                // Caller UI -> separate page
                                 RillListItem(
                                     headline = stringResource(R.string.сaller_ui),
                                     supporting = stringResource(R.string.сaller_ui_subtitle),
@@ -827,7 +827,7 @@ fun InterfaceScreen(navigator: DestinationsNavigator) {
                     }
                 }
 
-                // ── Dialpad ──────────────────────────────────────────
+                // Dialpad
                 item {
                     RillAnimatedSection(delayMs = 160L) {
                         Column {
@@ -861,7 +861,7 @@ fun InterfaceScreen(navigator: DestinationsNavigator) {
                     }
                 }
 
-                // ── Avatars ──────────────────────────────────────────
+                // Avatars
                 item {
                     RillAnimatedSection(delayMs = 160L) {
                         Column {

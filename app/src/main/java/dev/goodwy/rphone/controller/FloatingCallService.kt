@@ -197,7 +197,7 @@ class FloatingCallService : Service() {
         return START_STICKY
     }
 
-    // ── Bubble ────────────────────────────────────────────────────────────────
+    // Bubble
 
     private fun createBubble() {
         val cv = ComposeView(this).apply {
@@ -348,7 +348,7 @@ class FloatingCallService : Service() {
         }
     }
 
-    // ── Menu sheet ────────────────────────────────────────────────────────────
+    // Menu sheet
 
     private fun showMenu() {
         if (menuView != null) return
@@ -650,7 +650,7 @@ class FloatingCallService : Service() {
         }
     }
 
-    // ── Sheet action button ───────────────────────────────────────────────────
+    // Sheet action button
 
     @Composable
     private fun SheetAction(
@@ -766,7 +766,7 @@ class FloatingCallService : Service() {
         }
     }
 
-    // ── Observers ─────────────────────────────────────────────────────────────
+    // Observers
 
     private fun observeAll() {
         scope.launch {
