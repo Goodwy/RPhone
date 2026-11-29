@@ -168,8 +168,6 @@
     <string name="custom_color_subtitle">סכמת צבעים המבוססת על צבע מותאם אישית</string>
     <string name="hex_color">צבע הקסדצימלי</string>
     <string name="hex_color_subtitle">הזן קוד הקסדצימלי תקין של 6 ספרות</string>
-    <string name="custom_font">גופן מותאם אישית</string>
-    <string name="custom_font_subtitle">בחר קובץ .ttf לשימוש באפליקציה</string>
     <string name="font_size">גודל גופן</string>
     <string name="rounding_radius">רדיוס עיגול</string>
     <string name="app_icon">סמל האפליקציה</string>
@@ -211,6 +209,27 @@
     <string name="hide_dialpad_letters">הסתר אותיות בלוח החיוג</string>
     <string name="hide_voice_search">הסתר חיפוש קולי</string>
     <string name="hide_voice_search_subtitle">מסתיר את כפתור החיפוש הקולי</string>
+
+    <!-- Font Settings screen -->
+    <string name="font_settings_title">הגדרות גופן</string>
+    <string name="font_settings_description">בחר את הגופן המשמש באפליקציה והתאם את גודל הטקסט לפי העדפותיך</string>
+    <string name="fonts_section_label">גופנים</string>
+    <!-- Custom font row -->
+    <string name="custom_font">גופן מותאם אישית</string>
+    <string name="custom_font_subtitle">הקש כדי לבחור קובץ .ttf</string>
+    <string name="custom_font_loaded">הגופן המותאם אישית נטען</string>
+    <string name="custom_font_load_failed">טעינת קובץ הגופן נכשלה: %1$s</string>
+    <string name="custom_font_pick_file">בחר קובץ .ttf</string>
+    <string name="custom_font_delete">מחק גופן מותאם אישית</string>
+    <!-- Font info / license dialog -->
+    <string name="font_info_content_description">אודות &amp; רישיון עבור %1$s</string>
+    <string name="font_info_designer_label">מעצב</string>
+    <string name="font_info_about_label">אודות</string>
+    <string name="font_info_license_label">רישיון</string>
+    <string name="font_info_show_license">הצג טקסט רישיון</string>
+    <string name="font_info_hide_license">הסתר טקסט</string>
+    <string name="font_info_view_upstream">הצג</string>
+    <string name="font_info_license_copied">הרישיון הועתק ללוח</string>
 
     <string name="avatars_settings">הגדרות אווטאר</string>
     <string name="avatars_settings_subtitle">התאמה אישית של צבעים, מסגרות ועוד</string>
@@ -354,6 +373,88 @@
     <string name="hide_from_logs">הסתר מיומנים</string>
     <string name="show_in_logs">הצג ביומנים</string>
     <string name="blocked_size">חסומים: %s</string>
+    <string name="blocking_pattern_notifications">התראות חסימת שיחות לפי תבנית</string>
+    <string name="blocking_pattern_notifications_subtitle">הצג התראה בעדיפות נמוכה על שיחות שנחסמו לפי תבנית</string>
+    <string name="add_blocked_number">הוסף מספר או תבנית</string>
+    <string name="add_blocked_number_subtitle">חסום מספר ספציפי או השתמש ב-* כתו כללי</string>
+    <string name="blocked_pattern_label">תבנית עם תו כללי</string>
+    <string name="system_blocked_numbers">רשימת החסימה של המערכת</string>
+    <string name="system_blocked_numbers_subtitle">פתח את הגדרות רשימת החסימה של מערכת ההפעלה</string>
+    <string name="number_or_pattern">מספר או תבנית</string>
+    <string name="pattern_help_text">השתמש ב-* כתו כללי.\nדוגמאות: +1800* (מתחיל ב-), *1919 (מסתיים ב-), *800* (מכיל).</string>
+    <string name="unblock_number">בטל חסימת מספר</string>
+    <string name="unblock_number_confirm">להסיר את %s מרשימת החסימה?</string>
+    <string name="block_number_failed">לא ניתן היה לחסום את המספר. ודא ש-RPhone מוגדר כאפליקציית הטלפון המוגדרת כברירת מחדל.</string>
+
+    <!-- Spam Protection -->
+    <string name="spam_protection">הגנה מפני ספאם</string>
+    <string name="spam_protection_subtitle">זיהוי ספאם במכשיר, STIR/SHAKEN ורשימות חסימה לא מקוונות</string>
+    <string name="spam_enable_protection">הפעל הגנה מפני ספאם</string>
+    <string name="spam_enable_protection_subtitle">סינון שיחות נכנסות באופן מקומי ללא שליחת נתונים לשרת</string>
+    <string name="spam_privacy_badge_title">פרטיות 100% במכשיר</string>
+    <string name="spam_privacy_badge_subtitle">כל בדיקות הספאם פועלות באופן מקומי במכשיר שלך. מספרי טלפון ויומני שיחות לעולם אינם יוצאים מהטלפון שלך.</string>
+    <string name="spam_screening_role_title">הפעל סינון שיחות מערכתי</string>
+    <string name="spam_screening_role_subtitle">הענק את התפקיד \"זיהוי מתקשר והגנה מפני ספאם\" כדי ש-Rill Phone יוכל לסנן שיחות לפני שהן מצלצלות</string>
+    <string name="spam_screening_role_active">סינון שיחות מערכתי פעיל</string>
+    <string name="spam_screening_role_active_subtitle">שיחות נכנסות מסוננות על ידי Rill Phone לפני שהן מצלצלות</string>
+    <string name="spam_screening_grant_action">הפעל</string>
+    <string name="spam_action_mode">כאשר מזוהה ספאם</string>
+    <string name="spam_action_mode_subtitle">בחר כיצד לטפל בשיחות ספאם חשודות</string>
+    <string name="spam_action_warn">התראה במסך השיחה</string>
+    <string name="spam_action_silence">השתקה אוטומטית</string>
+    <string name="spam_action_decline">דחייה אוטומטית</string>
+    <string name="spam_detection_rules">כללי זיהוי</string>
+    <string name="spam_silence_unknown">השתק מתקשרים לא מוכרים</string>
+    <string name="spam_silence_unknown_subtitle">השתק שיחות ממספרים שאינם שמורים באנשי הקשר שלך</string>
+    <string name="spam_block_private">סנן מספרים פרטיים ומוסתרים</string>
+    <string name="spam_block_private_subtitle">השתק או דחה שיחות עם זיהוי מתקשר מוסתר</string>
+    <string name="spam_stir_shaken">בדיקת התחזות לזיהוי מתקשר</string>
+    <string name="spam_stir_shaken_subtitle">סמן שיחות שנכשלות באימות STIR/SHAKEN של המפעיל (Android 11+)</string>
+    <string name="spam_burst_protection">הגנה מפני שיחות חוזרות מהירות</string>
+    <string name="spam_burst_protection_subtitle">סמן מספרים לא מוכרים שמתקשרים שוב ושוב בטווח זמן קצר</string>
+    <string name="spam_neighbor_spoofing">זיהוי התחזות למספרי שכנים</string>
+    <string name="spam_neighbor_spoofing_subtitle">התראה כאשר מתקשר לא מוכר מחקה את קידומת האזור המקומי שלך</string>
+    <string name="spam_notifications">התראות ספאם</string>
+    <string name="spam_notifications_subtitle">הצג התראה בעדיפות נמוכה כאשר שיחת ספאם מסוננת</string>
+    <string name="spam_database_section">רשימת ספאם מקומית</string>
+    <string name="spam_add_number">דווח על מספר ספאם</string>
+    <string name="spam_add_number_subtitle">הוסף מספר לרשימת הספאם המקומית שלך</string>
+    <string name="spam_view_list">רשימת ספאם מקומית (%d)</string>
+    <string name="spam_view_list_empty">אין מספרים ברשימת הספאם המקומית</string>
+    <string name="spam_view_list_subtitle">סקור או הסר מספרי ספאם שדווחו ויובאו</string>
+    <string name="spam_import_blocklist">ייבא רשימת חסימה לא מקוונת</string>
+    <string name="spam_import_blocklist_subtitle">טען מספרים מקובץ CSV או TXT מקומי</string>
+    <string name="spam_export_blocklist">ייצא רשימת ספאם</string>
+    <string name="spam_export_blocklist_subtitle">שמור את מסד נתוני הספאם המקומי כקובץ CSV</string>
+    <string name="spam_manage_blocked_link">מספרים חסומים ותבניות עם תו כללי</string>
+    <string name="spam_manage_blocked_link_subtitle">נהל חסימות מדויקות וכללי תו כללי</string>
+    <string name="spam_category_label">קטגוריה</string>
+    <string name="spam_category_spam">ספאם</string>
+    <string name="spam_category_not_spam">לא ספאם</string>
+    <string name="spam_category_telemarketer">טלמרקטינג</string>
+    <string name="spam_category_scam">הונאה / Fraud</string>
+    <string name="spam_category_robocall">שיחה אוטומטית</string>
+    <string name="spam_category_spoofed">כנראה מזויף</string>
+    <string name="spam_category_private">מספר פרטי</string>
+    <string name="spam_category_unknown">מתקשר לא מוכר</string>
+    <string name="spam_category_reported">דווח על ידי משתמש</string>
+    <string name="spam_also_block_system">הוסף גם לרשימת החסימה של המערכת</string>
+    <string name="spam_report_action">דווח כספאם</string>
+    <string name="spam_reported_toast">%s דווח כספאם</string>
+    <string name="spam_invalid_number_toast">הזן מספר טלפון תקין</string>
+    <string name="spam_import_success">יובאו %1$d מספרים (%2$d דולגו)</string>
+    <string name="spam_import_empty">לא נמצאו מספרים תקינים בקובץ</string>
+    <string name="spam_export_success">רשימת הספאם יוצאה</string>
+    <string name="spam_export_empty">רשימת הספאם המקומית ריקה</string>
+    <string name="spam_add_confirm">להוסיף את %s לרשימת הספאם המקומית שלך?</string>
+    <string name="spam_remove_confirm">להסיר את %s מרשימת הספאם המקומית שלך?</string>
+    <string name="spam_clear_imported">נקה רשימות חסימה מיובאות</string>
+    <string name="spam_clear_imported_confirm">להסיר את כל המספרים שנוספו דרך קובצי רשימות חסימה מיובאים?</string>
+    <string name="spam_badge_suspected">חשד לספאם</string>
+    <string name="spam_badge_spoofed">לא מאומת / כנראה מזויף</string>
+    <string name="spam_badge_verified">מתקשר מאומת</string>
+    <string name="notif_spam_call_title">שיחת ספאם סוננה</string>
+    <string name="notif_spam_call_text">%1$s (%2$s)</string>
 
     <string name="authentication">אימות</string>
     <string name="authentication_method">שיטת אימות</string>
@@ -584,6 +685,8 @@
     <string name="calling_card_override_save_failed">לא ניתן היה לשמור את הרקע</string>
     <string name="calling_card_override_unknown_contact">איש קשר #%1$s</string>
     <string name="calling_card_sync_warning_message">מראה מסך השיחה נשמר רק באפליקציה זו. הוא אינו מסונכרן עם אנשי קשר של Google או פנקסי כתובות אחרים, מכיוון שאין להם שדה לכך. שינויים כאן משפיעים רק על שיחות באפליקציה זו. כדי להעביר הגדרות אלה ותמונות רקע להתקן אחר, השתמש בגיבוי ושחזור.</string>
+    <string name="calling_card_zoom_hint">צבוט כדי להתקרב, גרור כדי להזיז</string>
+    <string name="calling_card_reset_framing">אפס מסגור</string>
 
     <!-- Shortcuts -->
     <string name="add_to_home_screen">הוסף למסך הבית</string>
@@ -741,6 +844,9 @@
     <string name="page_subtitle_warning">אפליקציה זו עדיין בפיתוח. ייתכן שחלק מהתכונות לא יפעלו כמצופה. אנא השתמש בזהירות ודווח על בעיות שאתה נתקל בהן.</string>
 
     <!-- Call notifications (CallService) -->
+    <string name="notif_channel_blocked_calls_silent">שיחות חסומות (שקט)</string>
+    <string name="notif_channel_locked_screen_incoming_calls">התראת שיחה במסך נעול</string>
+    <string name="notif_channel_silent_in_call">שקט במהלך השיחה</string>
     <string name="notif_channel_outgoing_calls">שיחות יוצאות</string>
     <string name="notif_channel_incoming_calls">שיחות נכנסות</string>
     <string name="notif_channel_fullscreen_incoming_calls">שיחות נכנסות (מסך מלא)</string>
@@ -884,6 +990,31 @@
     <string name="busy_mode_call_rejected_sent_sms_toast">השיחה נדחתה (מצב עסוק). SMS נשלח.</string>
     <string name="edit_busy_message">ערוך את הודעת מצב עסוק</string>
     <string name="busy_mode_permission_required">הענק הרשאה לשלוח הודעות SMS בהגדרות האפליקציה</string>
+    <string name="busy_mode_exceptions">חריגים</string>
+    <string name="busy_mode_exceptions_subtitle">אפשר לאנשי קשר ולמספרים נבחרים לצלצל כרגיל כשמצב עסוק פועל</string>
+    <string name="busy_mode_exceptions_none">אין חריגים</string>
+    <plurals name="busy_mode_exceptions_count">
+        <item quantity="one">חריג אחד</item>
+        <item quantity="two">שני חריגים</item>
+        <item quantity="many">%d חריגים</item>
+        <item quantity="other">%d חריגים</item>
+    </plurals>
+    <string name="busy_mode_exceptions_select_contacts">בחר אנשי קשר שמורים</string>
+    <string name="busy_mode_exceptions_select_contacts_subtitle">בחר איש קשר שמור אחד או יותר שמורשה לעקוף את מצב עסוק</string>
+    <string name="busy_mode_exceptions_add_number">הוסף מספר טלפון</string>
+    <string name="busy_mode_exceptions_add_number_subtitle">הזן מספר טלפון ידנית כדי לעקוף את מצב עסוק</string>
+    <string name="busy_mode_exceptions_saved_contacts_section">אנשי קשר שמורים</string>
+    <string name="busy_mode_exceptions_manual_numbers_section">מספרים שהוספו ידנית</string>
+    <string name="busy_mode_exceptions_empty_title">אין חריגים למצב עסוק</string>
+    <string name="busy_mode_exceptions_empty_description">אנשי קשר נבחרים ומספרים שהוספו ידנית יצלצלו כרגיל כשמצב עסוק מופעל. מספרים חסומים תמיד נשארים חסומים.</string>
+    <string name="busy_mode_exceptions_invalid_number">הזן מספר טלפון תקין</string>
+    <string name="busy_mode_exceptions_duplicate_number">מספר טלפון זה כבר נמצא בחריגים שלך</string>
+    <string name="busy_mode_exceptions_contacts_permission_required">אפשר הרשאת אנשי קשר כדי לבחור אנשי קשר שמורים</string>
+    <string name="busy_mode_exceptions_remove_action">הסר חריג</string>
+
+    <!-- Caller UI: Hide Saved Contact Phone Numbers -->
+    <string name="hide_saved_contact_numbers">הסתר מספרי טלפון של אנשי קשר שמורים</string>
+    <string name="hide_saved_contact_numbers_subtitle">הצג רק את שם איש הקשר במהלך שיחות ובבועת השיחה הצפה. מתקשרים לא מוכרים עדיין מציגים מספרים</string>
 
     <!-- Avatar Cropping -->
     <string name="crop_avatar_title">חיתוך וסיבוב</string>

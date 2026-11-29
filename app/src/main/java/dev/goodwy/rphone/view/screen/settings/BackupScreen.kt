@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.view.Surface
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -93,7 +94,6 @@ private sealed class BackupScreenState {
 }
 
 @SuppressLint("LocalContextGetResourceValueCall")
-@OptIn(ExperimentalMaterial3Api::class)
 @Destination<RootGraph>
 @Composable
 fun BackupScreen(
@@ -287,8 +287,14 @@ fun BackupScreen(
         }
     }
 
-    val rotation =
-        (context.getSystemService(Context.WINDOW_SERVICE) as android.view.WindowManager).defaultDisplay.rotation
+    @Suppress("DEPRECATION")
+    val rotation = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        @Suppress("UNNECESSARY_SAFE_CALL", "USELESS_ELVIS")
+        (context.display?.rotation ?: Surface.ROTATION_0)
+    } else {
+        (context.getSystemService(Context.WINDOW_SERVICE) as? android.view.WindowManager)
+            ?.defaultDisplay?.rotation ?: Surface.ROTATION_0
+    }
     val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
     val isRotation90 = rotation == if (isLtr) Surface.ROTATION_90 else Surface.ROTATION_270
     Scaffold(
@@ -454,6 +460,7 @@ fun BackupScreen(
                             Text(
                                 text = stringResource(R.string.select_data_to_backup),
                                 style = MaterialTheme.typography.bodySmall,
+                                lineHeight = MaterialTheme.typography.bodyMedium.fontSize, //14.sp
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 8.dp)
                             )
@@ -578,6 +585,7 @@ fun BackupScreen(
                             Text(
                                 text = stringResource(R.string.restore_select_file_hint),
                                 style = MaterialTheme.typography.bodySmall,
+                                lineHeight = MaterialTheme.typography.bodyMedium.fontSize, //14.sp
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 8.dp)
                             )

@@ -14,6 +14,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.CallMade
 import androidx.compose.material.icons.automirrored.filled.CallMissed
@@ -23,15 +24,11 @@ import androidx.compose.material.icons.rounded.Block
 import androidx.compose.material.icons.rounded.Call
 import androidx.compose.material.icons.rounded.CheckBox
 import androidx.compose.material.icons.rounded.ContentCopy
-import android.widget.Toast
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.History
-import androidx.compose.material.icons.rounded.ReportProblem
+import androidx.compose.material.icons.rounded.Report
+import androidx.compose.material.icons.rounded.ReportOff
 import androidx.compose.material.icons.rounded.TravelExplore
-import dev.goodwy.rphone.modal.data.SpamCategory
-import dev.goodwy.rphone.modal.repository.SpamRepository
-import kotlinx.coroutines.launch
-import org.koin.compose.koinInject
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -51,6 +48,8 @@ import dev.goodwy.rphone.controller.util.formatSecondsToShortTimeString
 import dev.goodwy.rphone.controller.util.getPhoneTypeText
 import dev.goodwy.rphone.controller.util.launchInternetSearch
 import dev.goodwy.rphone.modal.data.CallLogEntry
+import dev.goodwy.rphone.modal.data.SpamCategory
+import dev.goodwy.rphone.modal.db.SpamNumberEntity
 import dev.goodwy.rphone.view.theme.customColors
 
 @Composable
@@ -63,6 +62,7 @@ fun CallLogTileSimple(
     showNumber: Boolean,
     showSimLabel: Boolean
 ) {
+    val context   = LocalContext.current
     val icon = when (log.type) {
         CallLog.Calls.INCOMING_TYPE -> Icons.AutoMirrored.Filled.CallReceived
         CallLog.Calls.OUTGOING_TYPE -> Icons.AutoMirrored.Filled.CallMade
@@ -71,7 +71,6 @@ fun CallLogTileSimple(
         CallLog.Calls.BLOCKED_TYPE   -> Icons.Filled.Block
         else                        -> Icons.Default.Call
     }
-    val context   = LocalContext.current
     val typeText = when (log.type) {
         CallLog.Calls.INCOMING_TYPE -> stringResource(R.string.incoming)
         CallLog.Calls.OUTGOING_TYPE -> stringResource(R.string.outgoing)
@@ -107,18 +106,31 @@ fun CallLogTile(
     onDelete: (() -> Unit)? = null,
     onEdit: () -> Unit,
     onShowHistory: () -> Unit,
+    onSpam: () -> Unit,
+    spamEntry: SpamNumberEntity? = null,
+    protectionEnabled: Boolean,
     doHaptic: () -> Unit,
     isSelected: Boolean = false,
     selectionMode: Boolean = false,
     showSimLabel: Boolean
 ) {
     val context   = LocalContext.current
-    val spamRepository = koinInject<SpamRepository>()
-    val coroutineScope = rememberCoroutineScope()
     var showMenu  by remember { mutableStateOf(false) }
+
+    // Resolve the spam category once for both the badge and the menu item state.
+    val spamCategory = remember(spamEntry) {
+        spamEntry?.let { SpamCategory.fromStorageKey(it.category) }
+    }
+    val isReportedAsSpam = spamEntry != null
+    val isMissed = when (log.type) {
+        CallLog.Calls.MISSED_TYPE, CallLog.Calls.REJECTED_TYPE -> true
+        else -> false
+    }
+    val spamLabelRes = if (isReportedAsSpam && log.type != CallLog.Calls.OUTGOING_TYPE) spamCategoryLabelRes(spamCategory) else null
 
     Box(modifier = Modifier.fillMaxWidth()) {
         val simLabel = if (showSimLabel && log.simLabel != null) " • " + log.simLabel else ""
+        val spamLabel = if (spamLabelRes != null) stringResource(spamLabelRes) + " • " else ""
         val displayName = if (log.name == log.number) log.number.forceLtr() else log.name?.ifEmpty { log.number } ?: log.number.ifEmpty { "Unknown" }
         CallLogListItem(
             log = log,
@@ -129,11 +141,13 @@ fun CallLogTile(
             supporting = buildString {
                 if (log.name != null && log.name != log.number) {
                     val typeLabel = getPhoneTypeText(context, log.phoneType, log.phoneLabel)
-                    append(typeLabel + " • " + context.formatDate(log.date, true) + simLabel)
+                    append(spamLabel + typeLabel + " • " + context.formatDate(log.date, true) + simLabel)
                 } else {
-                    append(context.formatDate(log.date, true) + simLabel)
+                    append(spamLabel + context.formatDate(log.date, true) + simLabel)
                 }
             },
+            supportingTextColor = if (isMissed || spamLabelRes != null) MaterialTheme.colorScheme.error
+                    else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.9f),
             avatarName  = displayName,
             photoUri    = log.photoUri,
             supportingIcon = when (log.type) {
@@ -144,10 +158,8 @@ fun CallLogTile(
                 CallLog.Calls.BLOCKED_TYPE  -> Icons.Filled.Block
                 else                        -> Icons.Rounded.Call
             },
-            supportingColor = when (log.type) {
-                CallLog.Calls.MISSED_TYPE, CallLog.Calls.REJECTED_TYPE -> MaterialTheme.colorScheme.error
-                else -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.9f)
-            },
+            supportingIconColor = if (isMissed) MaterialTheme.colorScheme.error
+                    else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.9f),
             onCallClick = { onCallClick(log) },
             onAvatarClick = { if (onAvatarClick != null) onAvatarClick(log) },
             onAvatarLongClick = { showMenu = true },
@@ -160,7 +172,7 @@ fun CallLogTile(
             doHaptic = doHaptic,
             isSelected = isSelected,
             selectionMode = selectionMode,
-            showSimLabel = showSimLabel
+            showSimLabel = showSimLabel,
         )
 
         AnimatedVisibility(
@@ -252,26 +264,20 @@ fun CallLogTile(
                             context.launchInternetSearch(log.number)
                         }
                     )
-                    val spamReportedMsg = stringResource(R.string.spam_reported_toast, log.number)
-                    val spamInvalidMsg = stringResource(R.string.spam_invalid_number_toast)
-                    DropdownMenuItem(
-                        contentPadding = PaddingValues(start = 20.dp, end = 26.dp),
-                        text = { Text(stringResource(R.string.spam_report_action)) },
-                        leadingIcon = { Icon(Icons.Rounded.ReportProblem, null, tint = MaterialTheme.colorScheme.error) },
-                        onClick = {
-                            showMenu = false
-                            doHaptic()
-                            coroutineScope.launch {
-                                val reported = spamRepository.reportSpam(
-                                    number = log.number,
-                                    category = SpamCategory.USER_REPORTED,
-                                    alsoBlock = false
-                                )
-                                val msg = if (reported) spamReportedMsg else spamInvalidMsg
-                                Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                    if (protectionEnabled) {
+                        DropdownMenuItem(
+                            contentPadding = PaddingValues(start = 20.dp, end = 26.dp),
+                            text = { Text(stringResource(if (isReportedAsSpam) R.string.spam_category_not_spam else R.string.spam_report_action)) },
+                            leadingIcon = {
+                                Icon(
+                                    if (isReportedAsSpam) Icons.Rounded.ReportOff else Icons.Rounded.Report, null,
+                                    tint = if (isReportedAsSpam) LocalContentColor.current else MaterialTheme.colorScheme.error) },
+                            onClick = {
+                                showMenu = false
+                                onSpam()
                             }
-                        }
-                    )
+                        )
+                    }
                 }
                 if (onDelete != null) {
                     HorizontalDivider(
@@ -290,6 +296,18 @@ fun CallLogTile(
             }
         }
     }
+}
+
+private fun spamCategoryLabelRes(category: SpamCategory?): Int = when (category) {
+    SpamCategory.TELEMARKETER -> R.string.spam_category_telemarketer
+    SpamCategory.SCAM -> R.string.spam_category_scam
+    SpamCategory.ROBOCALL -> R.string.spam_category_robocall
+    SpamCategory.SPOOFED -> R.string.spam_category_spoofed
+    SpamCategory.PRIVATE_NUMBER -> R.string.spam_category_private
+    SpamCategory.UNKNOWN_CALLER -> R.string.spam_category_unknown
+    SpamCategory.USER_REPORTED -> R.string.spam_category_reported
+    SpamCategory.SPAM, SpamCategory.NONE -> R.string.spam_category_spam
+    else -> R.string.spam_category_spam
 }
 
 @Composable

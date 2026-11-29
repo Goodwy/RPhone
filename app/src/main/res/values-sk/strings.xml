@@ -166,8 +166,6 @@
     <string name="custom_color_subtitle">Farebná schéma založená na vlastnej farbe</string>
     <string name="hex_color">Hex farba</string>
     <string name="hex_color_subtitle">Zadajte platný šesťmiestny hex kód</string>
-    <string name="custom_font">Vlastné písmo</string>
-    <string name="custom_font_subtitle">Vyberte súbor .ttf na použitie v aplikácii</string>
     <string name="font_size">Veľkosť písma</string>
     <string name="rounding_radius">Polomer zaoblenia</string>
     <string name="app_icon">Ikona aplikácie</string>
@@ -209,6 +207,27 @@
     <string name="hide_dialpad_letters">Skryť písmená na klávesnici</string>
     <string name="hide_voice_search">Skryť hlasové vyhľadávanie</string>
     <string name="hide_voice_search_subtitle">Skryje tlačidlo hlasového vyhľadávania</string>
+
+    <!-- Font Settings screen -->
+    <string name="font_settings_title">Nastavenia písma</string>
+    <string name="font_settings_description">Vyberte písmo používané v aplikácii a upravte veľkosť textu podľa svojich preferencií</string>
+    <string name="fonts_section_label">Písma</string>
+    <!-- Custom font row -->
+    <string name="custom_font">Vlastné písmo</string>
+    <string name="custom_font_subtitle">Klepnite na výber súboru .ttf</string>
+    <string name="custom_font_loaded">Vlastné písmo načítané</string>
+    <string name="custom_font_load_failed">Súbor písma sa nepodarilo načítať: %1$s</string>
+    <string name="custom_font_pick_file">Vybrať súbor .ttf</string>
+    <string name="custom_font_delete">Odstrániť vlastné písmo</string>
+    <!-- Font info / license dialog -->
+    <string name="font_info_content_description">O písme &amp; licencia pre %1$s</string>
+    <string name="font_info_designer_label">DIZAJNÉR</string>
+    <string name="font_info_about_label">O PÍSME</string>
+    <string name="font_info_license_label">LICENCIA</string>
+    <string name="font_info_show_license">Zobraziť text licencie</string>
+    <string name="font_info_hide_license">Skryť text</string>
+    <string name="font_info_view_upstream">Zobraziť</string>
+    <string name="font_info_license_copied">Licencia skopírovaná do schránky</string>
 
     <string name="сaller_ui">Rozhranie volajúceho</string>
     <string name="сaller_ui_subtitle">Prispôsobenie rozloženia a ovládacích prvkov obrazovky hovoru</string>
@@ -352,6 +371,88 @@
     <string name="hide_from_logs">Skryť z protokolov</string>
     <string name="show_in_logs">Zobraziť v protokoloch</string>
     <string name="blocked_size">Blokované: %s</string>
+    <string name="blocking_pattern_notifications">Oznámenia o blokovaní hovorov podľa vzoru</string>
+    <string name="blocking_pattern_notifications_subtitle">Zobraziť oznámenie s nízkou prioritou o hovoroch blokovaných podľa vzoru</string>
+    <string name="add_blocked_number">Pridať číslo alebo vzor</string>
+    <string name="add_blocked_number_subtitle">Zablokujte konkrétne číslo alebo použite * ako zástupný znak</string>
+    <string name="blocked_pattern_label">Vzor so zástupným znakom</string>
+    <string name="system_blocked_numbers">Systémový zoznam blokovaných</string>
+    <string name="system_blocked_numbers_subtitle">Otvoriť nastavenia systémového zoznamu blokovaných</string>
+    <string name="number_or_pattern">Číslo alebo vzor</string>
+    <string name="pattern_help_text">Použite * ako zástupný znak.\nPríklady: +1800* (začína na), *1919 (končí na), *800* (obsahuje).</string>
+    <string name="unblock_number">Odblokovať číslo</string>
+    <string name="unblock_number_confirm">Odstrániť %s zo zoznamu blokovaných?</string>
+    <string name="block_number_failed">Číslo sa nepodarilo zablokovať. Uistite sa, že je RPhone nastavený ako predvolená telefónna aplikácia.</string>
+
+    <!-- Spam Protection -->
+    <string name="spam_protection">Ochrana proti spamu</string>
+    <string name="spam_protection_subtitle">Detekcia spamu v zariadení, STIR/SHAKEN a offline zoznamy blokovaných</string>
+    <string name="spam_enable_protection">Zapnúť ochranu proti spamu</string>
+    <string name="spam_enable_protection_subtitle">Filtrovať prichádzajúce hovory lokálne bez odosielania údajov na server</string>
+    <string name="spam_privacy_badge_title">100% súkromie v zariadení</string>
+    <string name="spam_privacy_badge_subtitle">Všetky kontroly spamu prebiehajú lokálne vo vašom zariadení. Telefónne čísla a protokoly hovorov nikdy neopustia váš telefón.</string>
+    <string name="spam_screening_role_title">Zapnúť systémové filtrovanie hovorov</string>
+    <string name="spam_screening_role_subtitle">Udeľte rolu „Identifikácia volajúceho a ochrana proti spamu“, aby Rill Phone mohol filtrovať hovory pred zazvonením</string>
+    <string name="spam_screening_role_active">Systémové filtrovanie hovorov aktívne</string>
+    <string name="spam_screening_role_active_subtitle">Prichádzajúce hovory sú filtrované aplikáciou Rill Phone pred zazvonením</string>
+    <string name="spam_screening_grant_action">Zapnúť</string>
+    <string name="spam_action_mode">Keď je detegovaný spam</string>
+    <string name="spam_action_mode_subtitle">Zvoľte, ako sa zaobchádza s podozrivými spamovými hovormi</string>
+    <string name="spam_action_warn">Upozorniť na obrazovke hovoru</string>
+    <string name="spam_action_silence">Automaticky stlmiť</string>
+    <string name="spam_action_decline">Automaticky odmietnuť</string>
+    <string name="spam_detection_rules">Pravidlá detekcie</string>
+    <string name="spam_silence_unknown">Stlmiť neznámych volajúcich</string>
+    <string name="spam_silence_unknown_subtitle">Stlmiť hovory z čísel neuložených vo vašich kontaktoch</string>
+    <string name="spam_block_private">Filtrovať súkromné a skryté čísla</string>
+    <string name="spam_block_private_subtitle">Stlmiť alebo odmietnuť hovory so skrytou identifikáciou volajúceho</string>
+    <string name="spam_stir_shaken">Kontrola podvrhnutia identifikácie volajúceho</string>
+    <string name="spam_stir_shaken_subtitle">Označiť hovory, ktoré neprejdú overením STIR/SHAKEN operátora (Android 11+)</string>
+    <string name="spam_burst_protection">Ochrana pred rýchlymi opakovanými hovormi</string>
+    <string name="spam_burst_protection_subtitle">Označiť neznáme čísla, ktoré v krátkom čase opakovane volajú</string>
+    <string name="spam_neighbor_spoofing">Detekcia podvrhnutia susedných čísel</string>
+    <string name="spam_neighbor_spoofing_subtitle">Upozorniť, keď neznámy volajúci napodobňuje predvoľbu vášho miestneho regiónu</string>
+    <string name="spam_notifications">Oznámenia o spame</string>
+    <string name="spam_notifications_subtitle">Zobraziť oznámenie s nízkou prioritou, keď je spamový hovor filtrovaný</string>
+    <string name="spam_database_section">Miestny zoznam spamu</string>
+    <string name="spam_add_number">Nahlásiť spamové číslo</string>
+    <string name="spam_add_number_subtitle">Pridať číslo do miestneho zoznamu spamu</string>
+    <string name="spam_view_list">Miestny zoznam spamu (%d)</string>
+    <string name="spam_view_list_empty">V miestnom zozname spamu nie sú žiadne čísla</string>
+    <string name="spam_view_list_subtitle">Prehliadať alebo odoberať nahlásené a importované spamové čísla</string>
+    <string name="spam_import_blocklist">Importovať offline zoznam blokovaných</string>
+    <string name="spam_import_blocklist_subtitle">Načítať čísla z miestneho súboru CSV alebo TXT</string>
+    <string name="spam_export_blocklist">Exportovať zoznam spamu</string>
+    <string name="spam_export_blocklist_subtitle">Uložiť miestnu databázu spamu ako súbor CSV</string>
+    <string name="spam_manage_blocked_link">Blokované čísla a vzory so zástupným znakom</string>
+    <string name="spam_manage_blocked_link_subtitle">Spravovať presné blokácie a pravidlá so zástupnými znakmi</string>
+    <string name="spam_category_label">Kategória</string>
+    <string name="spam_category_spam">Spam</string>
+    <string name="spam_category_not_spam">Nie je spam</string>
+    <string name="spam_category_telemarketer">Telemarketing</string>
+    <string name="spam_category_scam">Podvod / Fraud</string>
+    <string name="spam_category_robocall">Automatický hovor</string>
+    <string name="spam_category_spoofed">Pravdepodobne podvrhnuté</string>
+    <string name="spam_category_private">Súkromné číslo</string>
+    <string name="spam_category_unknown">Neznámy volajúci</string>
+    <string name="spam_category_reported">Nahlásené používateľom</string>
+    <string name="spam_also_block_system">Pridať aj do systémového zoznamu blokovaných</string>
+    <string name="spam_report_action">Nahlásiť ako spam</string>
+    <string name="spam_reported_toast">%s nahlásené ako spam</string>
+    <string name="spam_invalid_number_toast">Zadajte platné telefónne číslo</string>
+    <string name="spam_import_success">Importovaných %1$d čísel (%2$d preskočených)</string>
+    <string name="spam_import_empty">V súbore sa nenašli žiadne platné čísla</string>
+    <string name="spam_export_success">Zoznam spamu exportovaný</string>
+    <string name="spam_export_empty">Miestny zoznam spamu je prázdny</string>
+    <string name="spam_add_confirm">Pridať %s do miestneho zoznamu spamu?</string>
+    <string name="spam_remove_confirm">Odobrať %s z miestneho zoznamu spamu?</string>
+    <string name="spam_clear_imported">Vymazať importované zoznamy blokovaných</string>
+    <string name="spam_clear_imported_confirm">Odobrať všetky čísla pridané prostredníctvom importovaných súborov zoznamov blokovaných?</string>
+    <string name="spam_badge_suspected">Podozrivý spam</string>
+    <string name="spam_badge_spoofed">Neoverené / pravdepodobne podvrhnuté</string>
+    <string name="spam_badge_verified">Overený volajúci</string>
+    <string name="notif_spam_call_title">Spamový hovor filtrovaný</string>
+    <string name="notif_spam_call_text">%1$s (%2$s)</string>
 
     <string name="authentication">Overovanie</string>
     <string name="authentication_method">Metóda overovania</string>
@@ -584,6 +685,8 @@
     <string name="calling_card_override_save_failed">Pozadie sa nepodarilo uložiť</string>
     <string name="calling_card_override_unknown_contact">Kontakt #%1$s</string>
     <string name="calling_card_sync_warning_message">Vzhľad obrazovky hovoru sa ukladá iba v tejto aplikácii. Nesynchronizuje sa s Kontaktmi Google ani inými adresármi, pretože na to nemajú pole. Zmeny tu ovplyvnia iba hovory v tejto aplikácii. Ak chcete tieto nastavenia a obrázky pozadia preniesť do iného zariadenia, použite Zálohovanie a obnovenie.</string>
+    <string name="calling_card_zoom_hint">Zovretím prstov priblížite, potiahnutím presuniete</string>
+    <string name="calling_card_reset_framing">Obnoviť orezanie</string>
 
     <!-- Shortcuts -->
     <string name="add_to_home_screen">Pridať na domovskú obrazovku</string>
@@ -744,6 +847,9 @@
     <string name="page_subtitle_warning">Táto aplikácia je stále vo vývoji. Niektoré funkcie nemusia fungovať podľa očakávania. Používajte ju prosím opatrne a nahláste akékoľvek problémy, s ktorými sa stretnete.</string>
 
     <!-- Call notifications (CallService) -->
+    <string name="notif_channel_blocked_calls_silent">Blokované hovory (tiché)</string>
+    <string name="notif_channel_locked_screen_incoming_calls">Oznámenie hovoru na uzamknutej obrazovke</string>
+    <string name="notif_channel_silent_in_call">Tichý režim počas hovoru</string>
     <string name="notif_channel_outgoing_calls">Odchádzajúce hovory</string>
     <string name="notif_channel_incoming_calls">Prichádzajúce hovory</string>
     <string name="notif_channel_fullscreen_incoming_calls">Prichádzajúce hovory na celú obrazovku</string>
@@ -887,6 +993,31 @@
     <string name="busy_mode_call_rejected_sent_sms_toast">Hovor odmietnutý (režim Zaneprázdnený). SMS odoslaná.</string>
     <string name="edit_busy_message">Upraviť správu režimu Zaneprázdnený</string>
     <string name="busy_mode_permission_required">Udeľte povolenie na odosielanie SMS v nastaveniach aplikácie</string>
+    <string name="busy_mode_exceptions">Výnimky</string>
+    <string name="busy_mode_exceptions_subtitle">Povoliť vybraným kontaktom a číslam zvoniť normálne, keď je zapnutý režim Zaneprázdnený</string>
+    <string name="busy_mode_exceptions_none">Žiadne výnimky</string>
+    <plurals name="busy_mode_exceptions_count">
+        <item quantity="one">%d výnimka</item>
+        <item quantity="few">%d výnimky</item>
+        <item quantity="many">%d výnimky</item>
+        <item quantity="other">%d výnimiek</item>
+    </plurals>
+    <string name="busy_mode_exceptions_select_contacts">Vybrať uložené kontakty</string>
+    <string name="busy_mode_exceptions_select_contacts_subtitle">Vyberte jeden alebo viac uložených kontaktov, ktorým je povolené obísť režim Zaneprázdnený</string>
+    <string name="busy_mode_exceptions_add_number">Pridať telefónne číslo</string>
+    <string name="busy_mode_exceptions_add_number_subtitle">Zadajte telefónne číslo ručne, aby obišlo režim Zaneprázdnený</string>
+    <string name="busy_mode_exceptions_saved_contacts_section">Uložené kontakty</string>
+    <string name="busy_mode_exceptions_manual_numbers_section">Ručne pridané čísla</string>
+    <string name="busy_mode_exceptions_empty_title">Žiadne výnimky pre režim Zaneprázdnený</string>
+    <string name="busy_mode_exceptions_empty_description">Vybrané kontakty a ručne pridané čísla budú zvoniť normálne, keď je režim Zaneprázdnený zapnutý. Blokované čísla zostávajú vždy blokované.</string>
+    <string name="busy_mode_exceptions_invalid_number">Zadajte platné telefónne číslo</string>
+    <string name="busy_mode_exceptions_duplicate_number">Toto telefónne číslo sa už nachádza vo vašich výnimkách</string>
+    <string name="busy_mode_exceptions_contacts_permission_required">Povoľte prístup ku kontaktom na výber uložených kontaktov</string>
+    <string name="busy_mode_exceptions_remove_action">Odstrániť výnimku</string>
+
+    <!-- Caller UI: Hide Saved Contact Phone Numbers -->
+    <string name="hide_saved_contact_numbers">Skryť telefónne čísla uložených kontaktov</string>
+    <string name="hide_saved_contact_numbers_subtitle">Zobrazovať iba meno kontaktu počas hovorov a v plávajúcej bubline hovoru. Neznámi volajúci stále zobrazujú čísla</string>
 
     <!-- Avatar Cropping -->
     <string name="crop_avatar_title">Orezať a otočiť</string>
