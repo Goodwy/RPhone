@@ -879,10 +879,10 @@
     <string name="backup_encryption_mode_passphrase">Passphrase (Portable)</string>
     <string name="backup_encryption_mode_passphrase_supporting">AES-256-GCM with password. Restore on any device.</string>
     <string name="backup_encryption_mode_keystore">Device Lock (Keystore)</string>
-    <string name="backup_encryption_mode_keystore_supporting">Hardware-backed key unlocked by biometrics or screen lock. This device only.</string>
+    <string name="backup_encryption_mode_keystore_supporting">Unlocked by screen lock. This device only—uninstalling the app erases the key.</string>
     <string name="backup_encryption_mode_keystore_unavailable">Set a screen lock (PIN, pattern, password, or biometric) in Android Settings to use Device Lock encryption.</string>
     <string name="backup_encryption_passphrase_hint">Protected with AES-256-GCM. You will enter a passphrase when saving, and can restore this backup on any device.</string>
-    <string name="backup_encryption_keystore_hint">Protected with this device\'s hardware Keystore. This backup can only be restored on this device and installation.</string>
+    <string name="backup_encryption_keystore_hint">Protected with this device\'s hardware Keystore. Always update the app directly without uninstalling—uninstalling wipes the key and makes this backup unreadable. Use Passphrase if you plan to reinstall or switch devices.</string>
     <string name="backup_encryption_change_passphrase">Change passphrase</string>
     <string name="backup_encryption_change_passphrase_supporting">Update the passphrase used for scheduled auto-backups</string>
     <string name="backup_encryption_passphrase_not_set">Passphrase not set • Tap to configure</string>
