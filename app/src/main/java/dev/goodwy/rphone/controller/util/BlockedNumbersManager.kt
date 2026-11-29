@@ -125,6 +125,15 @@ object BlockedNumbersManager {
         return patterns.any { pattern -> matchesPattern(number, pattern, cleanNumber) }
     }
 
+    fun isNumberBlockedBySystem(context: Context, number: String?): Boolean {
+        if (number.isNullOrBlank()) return false
+        return try {
+            BlockedNumberContract.isBlocked(context, number)
+        } catch (_: Exception) {
+            false
+        }
+    }
+
     /**
      * Checks whether [number] matches any wildcard pattern entry
      * stored in the system block list or app fallback preferences.

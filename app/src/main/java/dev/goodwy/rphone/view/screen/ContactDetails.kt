@@ -88,7 +88,6 @@ import androidx.compose.material.icons.rounded.Wallpaper
 import androidx.compose.material.icons.rounded.Widgets
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Shadow
@@ -116,7 +115,6 @@ import org.koin.compose.koinInject
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
-import coil.request.ImageRequest
 import dev.goodwy.rphone.cardCornerExtraSmall
 import dev.goodwy.rphone.controller.util.ContactNfcHelper
 import dev.goodwy.rphone.controller.util.ContactUtils
@@ -150,7 +148,6 @@ import dev.goodwy.rphone.modal.data.PRIVATE_SOURCE_KEY
 import dev.goodwy.rphone.modal.data.accountSourceKey
 import dev.goodwy.rphone.modal.data.getDisplayName
 import dev.goodwy.rphone.modal.repository.ContactsRepository
-import dev.goodwy.rphone.view.theme.RillDurations
 import dev.goodwy.rphone.view.theme.color_primary
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -387,7 +384,7 @@ fun ContactDetailsScreen(
         ((contact?.phoneNumbers ?: emptyList()) + listOfNotNull(phoneNumber)).distinct()
     }
     val blockedNumbers = remember(knownNumbers, blockedVersion) {
-        knownNumbers.filter { BlockedNumbersManager.isBlocked(context, it) }.toSet()
+        knownNumbers.filter { BlockedNumbersManager.isNumberBlockedBySystem(context, it) }.toSet()
     }
     val isNumberBlocked: (String) -> Boolean = { number ->
         blockedNumbers.any { areNumbersEqual(it, number) }
@@ -1138,14 +1135,19 @@ fun ContactDetailsScreen(
                                                 val interactionSource = remember { MutableInteractionSource() }
                                                 Box {
                                                     var showOverflowMenu by remember { mutableStateOf(false) }
+                                                    val numberBlocked = isNumberBlocked(phoneDetail.number)
                                                     RillListItem(
                                                         headline = phoneDetail.number.forceLtr(),
                                                         supporting = label,
-                                                        leadingIcon = if (isDefault) ImageVector.vectorResource(id = R.drawable.ic_phone_star) else Icons.Rounded.Phone,
+                                                        leadingIcon = if (numberBlocked) Icons.Rounded.Block
+                                                                else if (isDefault) ImageVector.vectorResource(id = R.drawable.ic_phone_star)
+                                                                else Icons.Rounded.Phone,
                                                         iconContainerColor =
-                                                            if (isDefault) MaterialTheme.colorScheme.onSecondaryContainer else null,
+                                                            if (numberBlocked) MaterialTheme.colorScheme.customColors.colorDarkRed
+                                                            else if (isDefault) MaterialTheme.colorScheme.onSecondaryContainer else null,
                                                         iconBgContainerColor =
-                                                            if (isDefault) MaterialTheme.colorScheme.primaryContainer else null,
+                                                            if (numberBlocked) MaterialTheme.colorScheme.customColors.colorRed
+                                                            else if (isDefault) MaterialTheme.colorScheme.primaryContainer else null,
                                                         trailingIcon = messageImageVector,
                                                         modifierTrailingIcon = Modifier
                                                             .padding(end = 8.dp)
@@ -1182,7 +1184,6 @@ fun ContactDetailsScreen(
                                                             onClick = { },
                                                             enabled = false
                                                         )
-                                                        val numberBlocked = isNumberBlocked(phoneDetail.number)
                                                         DropdownMenuItem(
                                                             contentPadding = PaddingValues(horizontal = 24.dp),
                                                             text = { Text(if (numberBlocked) stringResource(R.string.action_unblock_number) else stringResource(R.string.action_block_number)) },
@@ -1981,14 +1982,19 @@ fun ContactDetailsScreen(
                                                 else getPhoneTypeText(context, phoneDetail.type, phoneDetail.label) + recent
                                             Box {
                                                 var showOverflowMenu by remember { mutableStateOf(false) }
+                                                val numberBlocked = isNumberBlocked(phoneDetail.number)
                                                 RillListItem(
                                                     headline = phoneDetail.number.forceLtr(),
                                                     supporting = label,
-                                                    leadingIcon = if (isDefault) ImageVector.vectorResource(id = R.drawable.ic_phone_star) else Icons.Rounded.Phone,
+                                                    leadingIcon = if (numberBlocked) Icons.Rounded.Block
+                                                            else if (isDefault) ImageVector.vectorResource(id = R.drawable.ic_phone_star)
+                                                            else Icons.Rounded.Phone,
                                                     iconContainerColor =
-                                                        if (isDefault) MaterialTheme.colorScheme.onSecondaryContainer else null,
+                                                        if (numberBlocked) MaterialTheme.colorScheme.customColors.colorDarkRed
+                                                        else if (isDefault) MaterialTheme.colorScheme.onSecondaryContainer else null,
                                                     iconBgContainerColor =
-                                                        if (isDefault) MaterialTheme.colorScheme.primaryContainer else null,
+                                                        if (numberBlocked) MaterialTheme.colorScheme.customColors.colorRed
+                                                        else if (isDefault) MaterialTheme.colorScheme.primaryContainer else null,
                                                     preTrailingIcon = if (whatsappInstall) whatsappImageVector else null,
                                                     modifierPreTrailingIcon = Modifier
                                                         .padding(end = 8.dp)
@@ -2041,7 +2047,6 @@ fun ContactDetailsScreen(
                                                         onClick = { },
                                                         enabled = false
                                                     )
-                                                    val numberBlocked = isNumberBlocked(phoneDetail.number)
                                                     DropdownMenuItem(
                                                         contentPadding = PaddingValues(horizontal = 24.dp),
                                                         text = { Text(if (numberBlocked) stringResource(R.string.action_unblock_number) else stringResource(R.string.action_block_number)) },

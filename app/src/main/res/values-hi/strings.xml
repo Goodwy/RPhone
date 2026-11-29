@@ -167,8 +167,6 @@
     <string name="custom_color_subtitle">कस्टम रंग पर आधारित रंग योजना</string>
     <string name="hex_color">हेक्स रंग</string>
     <string name="hex_color_subtitle">एक वैध 6-अंकीय हेक्स कोड दर्ज करें</string>
-    <string name="custom_font">कस्टम फ़ॉन्ट</string>
-    <string name="custom_font_subtitle">ऐप में उपयोग के लिए .ttf फ़ाइल चुनें</string>
     <string name="font_size">फ़ॉन्ट आकार</string>
     <string name="rounding_radius">गोलाई त्रिज्या</string>
     <string name="app_icon">ऐप आइकन</string>
@@ -210,6 +208,27 @@
     <string name="hide_dialpad_letters">डायलपैड पर अक्षर छुपाएं</string>
     <string name="hide_voice_search">वॉइस खोज छुपाएं</string>
     <string name="hide_voice_search_subtitle">वॉइस खोज बटन छुपाता है</string>
+
+    <!-- Font Settings screen -->
+    <string name="font_settings_title">फ़ॉन्ट सेटिंग्स</string>
+    <string name="font_settings_description">ऐप में उपयोग किया जाने वाला टाइपफ़ेस चुनें और टेक्स्ट आकार को अपनी पसंद के अनुसार समायोजित करें</string>
+    <string name="fonts_section_label">फ़ॉन्ट</string>
+    <!-- Custom font row -->
+    <string name="custom_font">कस्टम फ़ॉन्ट</string>
+    <string name="custom_font_subtitle">.ttf फ़ाइल चुनने के लिए टैप करें</string>
+    <string name="custom_font_loaded">कस्टम फ़ॉन्ट लोड हो गया</string>
+    <string name="custom_font_load_failed">फ़ॉन्ट फ़ाइल लोड करने में विफल: %1$s</string>
+    <string name="custom_font_pick_file">.ttf फ़ाइल चुनें</string>
+    <string name="custom_font_delete">कस्टम फ़ॉन्ट हटाएँ</string>
+    <!-- Font info / license dialog -->
+    <string name="font_info_content_description">%1$s के बारे में &amp; लाइसेंस</string>
+    <string name="font_info_designer_label">डिज़ाइनर</string>
+    <string name="font_info_about_label">परिचय</string>
+    <string name="font_info_license_label">लाइसेंस</string>
+    <string name="font_info_show_license">लाइसेंस टेक्स्ट दिखाएँ</string>
+    <string name="font_info_hide_license">टेक्स्ट छुपाएँ</string>
+    <string name="font_info_view_upstream">देखें</string>
+    <string name="font_info_license_copied">लाइसेंस क्लिपबोर्ड पर कॉपी किया गया</string>
 
     <string name="avatars_settings">अवतार सेटिंग्स</string>
     <string name="avatars_settings_subtitle">रंग, फ्रेम और अधिक कस्टमाइज़ करना</string>
@@ -353,6 +372,88 @@
     <string name="hide_from_logs">लॉग से छिपाएँ</string>
     <string name="show_in_logs">लॉग में दिखाएँ</string>
     <string name="blocked_size">अवरुद्ध: %s</string>
+    <string name="blocking_pattern_notifications">पैटर्न-आधारित कॉल ब्लॉकिंग सूचनाएं</string>
+    <string name="blocking_pattern_notifications_subtitle">पैटर्न के आधार पर ब्लॉक की गई कॉल के बारे में कम प्राथमिकता वाली सूचना दिखाएँ</string>
+    <string name="add_blocked_number">नंबर या पैटर्न जोड़ें</string>
+    <string name="add_blocked_number_subtitle">किसी विशिष्ट नंबर को ब्लॉक करें या वाइल्डकार्ड के रूप में * का उपयोग करें</string>
+    <string name="blocked_pattern_label">वाइल्डकार्ड पैटर्न</string>
+    <string name="system_blocked_numbers">सिस्टम ब्लॉक सूची</string>
+    <string name="system_blocked_numbers_subtitle">OS ब्लॉक सूची सेटिंग्स खोलें</string>
+    <string name="number_or_pattern">नंबर या पैटर्न</string>
+    <string name="pattern_help_text">वाइल्डकार्ड के रूप में * का उपयोग करें।\nउदाहरण: +1800* (इससे शुरू होता है), *1919 (इस पर समाप्त होता है), *800* (इसमें शामिल है)।</string>
+    <string name="unblock_number">नंबर अनब्लॉक करें</string>
+    <string name="unblock_number_confirm">%s को ब्लॉक सूची से हटाएँ?</string>
+    <string name="block_number_failed">नंबर ब्लॉक नहीं किया जा सका। सुनिश्चित करें कि RPhone डिफ़ॉल्ट फ़ोन ऐप के रूप में सेट है।</string>
+
+    <!-- Spam Protection -->
+    <string name="spam_protection">स्पैम सुरक्षा</string>
+    <string name="spam_protection_subtitle">डिवाइस पर स्पैम पहचान, STIR/SHAKEN और ऑफ़लाइन ब्लॉकलिस्ट</string>
+    <string name="spam_enable_protection">स्पैम सुरक्षा सक्षम करें</string>
+    <string name="spam_enable_protection_subtitle">किसी सर्वर पर डेटा भेजे बिना इनकमिंग कॉल को स्थानीय रूप से स्क्रीन करें</string>
+    <string name="spam_privacy_badge_title">100% डिवाइस पर गोपनीयता</string>
+    <string name="spam_privacy_badge_subtitle">सभी स्पैम जाँच आपके डिवाइस पर स्थानीय रूप से चलती हैं। फ़ोन नंबर और कॉल लॉग कभी भी आपका फ़ोन नहीं छोड़ते।</string>
+    <string name="spam_screening_role_title">सिस्टम कॉल स्क्रीनिंग सक्षम करें</string>
+    <string name="spam_screening_role_subtitle">Rill Phone को कॉल बजने से पहले स्क्रीन करने की अनुमति देने के लिए \"कॉलर ID और स्पैम सुरक्षा\" भूमिका प्रदान करें</string>
+    <string name="spam_screening_role_active">सिस्टम कॉल स्क्रीनिंग सक्रिय</string>
+    <string name="spam_screening_role_active_subtitle">इनकमिंग कॉल बजने से पहले Rill Phone द्वारा स्क्रीन की जाती हैं</string>
+    <string name="spam_screening_grant_action">सक्षम करें</string>
+    <string name="spam_action_mode">जब स्पैम पहचाना जाए</string>
+    <string name="spam_action_mode_subtitle">चुनें कि संदिग्ध स्पैम कॉल को कैसे संभाला जाए</string>
+    <string name="spam_action_warn">कॉल स्क्रीन पर चेतावनी दें</string>
+    <string name="spam_action_silence">स्वचालित रूप से साइलेंट करें</string>
+    <string name="spam_action_decline">स्वचालित रूप से अस्वीकार करें</string>
+    <string name="spam_detection_rules">पहचान नियम</string>
+    <string name="spam_silence_unknown">अज्ञात कॉलर को साइलेंट करें</string>
+    <string name="spam_silence_unknown_subtitle">आपके संपर्कों में सहेजे न गए नंबरों से कॉल साइलेंट करें</string>
+    <string name="spam_block_private">निजी और छिपे नंबर फ़िल्टर करें</string>
+    <string name="spam_block_private_subtitle">छिपी कॉलर ID वाली कॉल को साइलेंट या अस्वीकार करें</string>
+    <string name="spam_stir_shaken">कॉलर ID स्पूफ़िंग जाँच</string>
+    <string name="spam_stir_shaken_subtitle">ऐसी कॉल को फ़्लैग करें जो कैरियर STIR/SHAKEN सत्यापन में विफल हों (Android 11+)</string>
+    <string name="spam_burst_protection">तेज़ दोहराई गई कॉल सुरक्षा</string>
+    <string name="spam_burst_protection_subtitle">कम समय में बार-बार कॉल करने वाले अज्ञात नंबरों को फ़्लैग करें</string>
+    <string name="spam_neighbor_spoofing">पड़ोसी स्पूफ़िंग पहचान</string>
+    <string name="spam_neighbor_spoofing_subtitle">जब कोई अज्ञात कॉलर आपके स्थानीय क्षेत्र प्रीफ़िक्स की नकल करे तो चेतावनी दें</string>
+    <string name="spam_notifications">स्पैम सूचनाएं</string>
+    <string name="spam_notifications_subtitle">स्पैम कॉल फ़िल्टर होने पर कम प्राथमिकता वाली सूचना दिखाएँ</string>
+    <string name="spam_database_section">स्थानीय स्पैम सूची</string>
+    <string name="spam_add_number">स्पैम नंबर रिपोर्ट करें</string>
+    <string name="spam_add_number_subtitle">अपनी स्थानीय स्पैम सूची में नंबर जोड़ें</string>
+    <string name="spam_view_list">स्थानीय स्पैम सूची (%d)</string>
+    <string name="spam_view_list_empty">स्थानीय स्पैम सूची में कोई नंबर नहीं</string>
+    <string name="spam_view_list_subtitle">रिपोर्ट किए गए और आयातित स्पैम नंबरों की समीक्षा या हटाएँ</string>
+    <string name="spam_import_blocklist">ऑफ़लाइन ब्लॉकलिस्ट आयात करें</string>
+    <string name="spam_import_blocklist_subtitle">स्थानीय CSV या TXT फ़ाइल से नंबर लोड करें</string>
+    <string name="spam_export_blocklist">स्पैम सूची निर्यात करें</string>
+    <string name="spam_export_blocklist_subtitle">अपना स्थानीय स्पैम डेटाबेस CSV फ़ाइल के रूप में सहेजें</string>
+    <string name="spam_manage_blocked_link">ब्लॉक किए गए नंबर और वाइल्डकार्ड पैटर्न</string>
+    <string name="spam_manage_blocked_link_subtitle">सटीक ब्लॉक और वाइल्डकार्ड नियम प्रबंधित करें</string>
+    <string name="spam_category_label">श्रेणी</string>
+    <string name="spam_category_spam">स्पैम</string>
+    <string name="spam_category_not_spam">स्पैम नहीं</string>
+    <string name="spam_category_telemarketer">टेलीमार्केटिंग</string>
+    <string name="spam_category_scam">धोखाधड़ी / Fraud</string>
+    <string name="spam_category_robocall">रोबोकॉल</string>
+    <string name="spam_category_spoofed">संभावित स्पूफ़्ड</string>
+    <string name="spam_category_private">निजी नंबर</string>
+    <string name="spam_category_unknown">अज्ञात कॉलर</string>
+    <string name="spam_category_reported">उपयोगकर्ता द्वारा रिपोर्ट किया गया</string>
+    <string name="spam_also_block_system">सिस्टम ब्लॉक सूची में भी जोड़ें</string>
+    <string name="spam_report_action">स्पैम के रूप में रिपोर्ट करें</string>
+    <string name="spam_reported_toast">%s को स्पैम के रूप में रिपोर्ट किया गया</string>
+    <string name="spam_invalid_number_toast">मान्य फ़ोन नंबर दर्ज करें</string>
+    <string name="spam_import_success">%1$d नंबर आयात किए गए (%2$d छोड़े गए)</string>
+    <string name="spam_import_empty">फ़ाइल में कोई मान्य नंबर नहीं मिला</string>
+    <string name="spam_export_success">स्पैम सूची निर्यात की गई</string>
+    <string name="spam_export_empty">स्थानीय स्पैम सूची खाली है</string>
+    <string name="spam_add_confirm">%s को अपनी स्थानीय स्पैम सूची में जोड़ें?</string>
+    <string name="spam_remove_confirm">%s को अपनी स्थानीय स्पैम सूची से हटाएँ?</string>
+    <string name="spam_clear_imported">आयातित ब्लॉकलिस्ट साफ़ करें</string>
+    <string name="spam_clear_imported_confirm">आयातित ब्लॉकलिस्ट फ़ाइलों से जोड़े गए सभी नंबर हटाएँ?</string>
+    <string name="spam_badge_suspected">संदिग्ध स्पैम</string>
+    <string name="spam_badge_spoofed">असत्यापित / संभावित स्पूफ़्ड</string>
+    <string name="spam_badge_verified">सत्यापित कॉलर</string>
+    <string name="notif_spam_call_title">स्पैम कॉल फ़िल्टर की गई</string>
+    <string name="notif_spam_call_text">%1$s (%2$s)</string>
 
     <string name="authentication">प्रमाणीकरण</string>
     <string name="authentication_method">प्रमाणीकरण विधि</string>
@@ -583,6 +684,8 @@
     <string name="calling_card_override_save_failed">बैकग्राउंड सहेजा नहीं जा सका</string>
     <string name="calling_card_override_unknown_contact">संपर्क #%1$s</string>
     <string name="calling_card_sync_warning_message">कॉल स्क्रीन की उपस्थिति केवल इस ऐप में संग्रहीत होती है। यह Google संपर्कों या अन्य पता पुस्तिकाओं के साथ सिंक नहीं होती, क्योंकि उनमें इसके लिए कोई फ़ील्ड नहीं है। यहाँ किए गए परिवर्तन केवल इस ऐप में कॉल को प्रभावित करते हैं। इन सेटिंग्स और बैकग्राउंड छवियों को किसी अन्य डिवाइस पर ले जाने के लिए, बैकअप और पुनर्स्थापना का उपयोग करें।</string>
+    <string name="calling_card_zoom_hint">ज़ूम करने के लिए पिंच करें, खिसकाने के लिए खींचें</string>
+    <string name="calling_card_reset_framing">फ़्रेमिंग रीसेट करें</string>
 
     <!-- Shortcuts -->
     <string name="add_to_home_screen">होम स्क्रीन पर जोड़ें</string>
@@ -737,6 +840,9 @@
     <string name="page_subtitle_warning">यह ऐप अभी भी विकासाधीन है। कुछ सुविधाएँ अपेक्षा के अनुसार काम नहीं कर सकती हैं। कृपया सावधानी से उपयोग करें और आपके सामने आने वाली किसी भी समस्या की रिपोर्ट करें।</string>
 
     <!-- Call notifications (CallService) -->
+    <string name="notif_channel_blocked_calls_silent">ब्लॉक की गई कॉल (साइलेंट)</string>
+    <string name="notif_channel_locked_screen_incoming_calls">लॉक स्क्रीन पर कॉल सूचना</string>
+    <string name="notif_channel_silent_in_call">कॉल के दौरान साइलेंट</string>
     <string name="notif_channel_outgoing_calls">आउटगोइंग कॉल</string>
     <string name="notif_channel_incoming_calls">इनकमिंग कॉल</string>
     <string name="notif_channel_fullscreen_incoming_calls">इनकमिंग कॉल (फुल-स्क्रीन)</string>
@@ -874,6 +980,29 @@
     <string name="busy_mode_call_rejected_sent_sms_toast">कॉल अस्वीकृत (व्यस्त मोड)। SMS भेजा गया।</string>
     <string name="edit_busy_message">व्यस्त मोड संदेश संपादित करें</string>
     <string name="busy_mode_permission_required">ऐप सेटिंग्स में SMS भेजने की अनुमति दें</string>
+    <string name="busy_mode_exceptions">अपवाद</string>
+    <string name="busy_mode_exceptions_subtitle">व्यस्त मोड चालू होने पर चयनित संपर्कों और नंबरों को सामान्य रूप से बजने दें</string>
+    <string name="busy_mode_exceptions_none">कोई अपवाद नहीं</string>
+    <plurals name="busy_mode_exceptions_count">
+        <item quantity="one">%d अपवाद</item>
+        <item quantity="other">%d अपवाद</item>
+    </plurals>
+    <string name="busy_mode_exceptions_select_contacts">सहेजे गए संपर्क चुनें</string>
+    <string name="busy_mode_exceptions_select_contacts_subtitle">व्यस्त मोड को बायपास करने की अनुमति वाले एक या अधिक सहेजे गए संपर्क चुनें</string>
+    <string name="busy_mode_exceptions_add_number">फ़ोन नंबर जोड़ें</string>
+    <string name="busy_mode_exceptions_add_number_subtitle">व्यस्त मोड को बायपास करने के लिए मैन्युअल रूप से फ़ोन नंबर दर्ज करें</string>
+    <string name="busy_mode_exceptions_saved_contacts_section">सहेजे गए संपर्क</string>
+    <string name="busy_mode_exceptions_manual_numbers_section">मैन्युअल रूप से जोड़े गए नंबर</string>
+    <string name="busy_mode_exceptions_empty_title">व्यस्त मोड के लिए कोई अपवाद नहीं</string>
+    <string name="busy_mode_exceptions_empty_description">व्यस्त मोड सक्षम होने पर चयनित संपर्क और मैन्युअल रूप से जोड़े गए नंबर सामान्य रूप से बजेंगे। ब्लॉक किए गए नंबर हमेशा ब्लॉक रहते हैं।</string>
+    <string name="busy_mode_exceptions_invalid_number">मान्य फ़ोन नंबर दर्ज करें</string>
+    <string name="busy_mode_exceptions_duplicate_number">यह फ़ोन नंबर पहले से ही आपके अपवादों में है</string>
+    <string name="busy_mode_exceptions_contacts_permission_required">सहेजे गए संपर्क चुनने के लिए संपर्क अनुमति दें</string>
+    <string name="busy_mode_exceptions_remove_action">अपवाद हटाएँ</string>
+
+    <!-- Caller UI: Hide Saved Contact Phone Numbers -->
+    <string name="hide_saved_contact_numbers">सहेजे गए संपर्कों के फ़ोन नंबर छुपाएँ</string>
+    <string name="hide_saved_contact_numbers_subtitle">कॉल के दौरान और फ़्लोटिंग कॉल बबल में केवल संपर्क का नाम दिखाएँ। अज्ञात कॉलर अभी भी नंबर दिखाते हैं</string>
 
     <!-- Avatar Cropping -->
     <string name="crop_avatar_title">क्रॉप करें और घुमाएँ</string>

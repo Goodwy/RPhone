@@ -1,6 +1,7 @@
 package dev.goodwy.rphone.view.screen.settings
 
 import android.content.Context
+import android.os.Build
 import android.view.Surface
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.FastOutLinearInEasing
@@ -26,6 +27,7 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -96,8 +98,14 @@ fun ContactMergeDuplicatesScreen(
     )
     LaunchedEffect(Unit) { visible = true }
 
-    val rotation =
-        (context.getSystemService(Context.WINDOW_SERVICE) as android.view.WindowManager).defaultDisplay.rotation
+    @Suppress("DEPRECATION")
+    val rotation = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        @Suppress("UNNECESSARY_SAFE_CALL", "USELESS_ELVIS")
+        (context.display?.rotation ?: Surface.ROTATION_0)
+    } else {
+        (context.getSystemService(Context.WINDOW_SERVICE) as? android.view.WindowManager)
+            ?.defaultDisplay?.rotation ?: Surface.ROTATION_0
+    }
     val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
     val isRotation90 = rotation == if (isLtr) Surface.ROTATION_90 else Surface.ROTATION_270
     Scaffold(
@@ -123,14 +131,9 @@ fun ContactMergeDuplicatesScreen(
                 state = listState,
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(
-                        top = padding.calculateTopPadding(),
-                        start = 0.dp,
-                        end = 0.dp,
-                        bottom = 0.dp
-                    )
+                    .padding(top = padding.calculateTopPadding())
                     .alpha(alpha)
-                    .offset(y = offsetY),
+                    .offset { IntOffset(0, offsetY.roundToPx()) },
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
@@ -143,10 +146,11 @@ fun ContactMergeDuplicatesScreen(
                 } else {
                     item {
                         Text(
-                            stringResource(R.string.merging_contacts_description),
-                            style = MaterialTheme.typography.bodyMedium,
+                            text = stringResource(R.string.merging_contacts_description),
+                            style = MaterialTheme.typography.bodySmall,
+                            lineHeight = MaterialTheme.typography.bodyMedium.fontSize, //14.sp
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(start = 8.dp, end = 8.dp, bottom = 16.dp)
+                            modifier = Modifier.padding(start = 8.dp, end = 8.dp, bottom = 8.dp)
                         )
                     }
 
@@ -200,7 +204,7 @@ fun DuplicateGroupCard(
             .scale(scale)
             .alpha(alpha)
     ) {
-        group.forEachIndexed { index, contact ->
+        group.forEachIndexed { _, contact ->
 //            val displayName = getDisplayName(contact, displayOrder)
 //            RillListItem(
 //                headline = displayName,

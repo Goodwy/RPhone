@@ -167,8 +167,6 @@
     <string name="custom_color_subtitle">Σχέδιο χρωμάτων βασισμένο σε προσαρμοσμένο χρώμα</string>
     <string name="hex_color">Χρώμα Hex</string>
     <string name="hex_color_subtitle">Εισαγάγετε έναν έγκυρο 6ψήφιο δεκαεξαδικό κωδικό</string>
-    <string name="custom_font">Προσαρμοσμένη γραμματοσειρά</string>
-    <string name="custom_font_subtitle">Επιλέξτε ένα αρχείο .ttf για χρήση σε όλη την εφαρμογή</string>
     <string name="font_size">Μέγεθος γραμματοσειράς</string>
     <string name="rounding_radius">Ακτίνα στρογγυλοποίησης</string>
     <string name="app_icon">Εικονίδιο εφαρμογής</string>
@@ -210,6 +208,27 @@
     <string name="hide_dialpad_letters">Απόκρυψη γραμμάτων στο πληκτρολόγιο</string>
     <string name="hide_voice_search">Απόκρυψη φωνητικής αναζήτησης</string>
     <string name="hide_voice_search_subtitle">Αποκρύπτει το κουμπί φωνητικής αναζήτησης</string>
+
+    <!-- Font Settings screen -->
+    <string name="font_settings_title">Ρυθμίσεις γραμματοσειράς</string>
+    <string name="font_settings_description">Επιλέξτε τη γραμματοσειρά που χρησιμοποιείται στην εφαρμογή και προσαρμόστε το μέγεθος κειμένου στις προτιμήσεις σας</string>
+    <string name="fonts_section_label">Γραμματοσειρές</string>
+    <!-- Custom font row -->
+    <string name="custom_font">Προσαρμοσμένη γραμματοσειρά</string>
+    <string name="custom_font_subtitle">Πατήστε για να επιλέξετε αρχείο .ttf</string>
+    <string name="custom_font_loaded">Η προσαρμοσμένη γραμματοσειρά φορτώθηκε</string>
+    <string name="custom_font_load_failed">Αποτυχία φόρτωσης αρχείου γραμματοσειράς: %1$s</string>
+    <string name="custom_font_pick_file">Επιλογή αρχείου .ttf</string>
+    <string name="custom_font_delete">Διαγραφή προσαρμοσμένης γραμματοσειράς</string>
+    <!-- Font info / license dialog -->
+    <string name="font_info_content_description">Σχετικά &amp; άδεια για %1$s</string>
+    <string name="font_info_designer_label">ΣΧΕΔΙΑΣΤΗΣ</string>
+    <string name="font_info_about_label">ΣΧΕΤΙΚΑ</string>
+    <string name="font_info_license_label">ΑΔΕΙΑ</string>
+    <string name="font_info_show_license">Εμφάνιση κειμένου άδειας</string>
+    <string name="font_info_hide_license">Απόκρυψη κειμένου</string>
+    <string name="font_info_view_upstream">Προβολή</string>
+    <string name="font_info_license_copied">Η άδεια αντιγράφηκε στο πρόχειρο</string>
 
     <string name="avatars_settings">Ρυθμίσεις avatar</string>
     <string name="avatars_settings_subtitle">Προσαρμογή χρωμάτων, πλαισίων και άλλων</string>
@@ -353,6 +372,88 @@
     <string name="hide_from_logs">Απόκρυψη από τα αρχεία</string>
     <string name="show_in_logs">Εμφάνιση στα αρχεία</string>
     <string name="blocked_size">Αποκλεισμένες: %s</string>
+    <string name="blocking_pattern_notifications">Ειδοποιήσεις αποκλεισμού κλήσεων βάσει μοτίβου</string>
+    <string name="blocking_pattern_notifications_subtitle">Εμφάνιση ειδοποίησης χαμηλής προτεραιότητας για κλήσεις που αποκλείστηκαν βάσει μοτίβου</string>
+    <string name="add_blocked_number">Προσθήκη αριθμού ή μοτίβου</string>
+    <string name="add_blocked_number_subtitle">Αποκλείστε έναν συγκεκριμένο αριθμό ή χρησιμοποιήστε το * ως χαρακτήρα μπαλαντέρ</string>
+    <string name="blocked_pattern_label">Μοτίβο με μπαλαντέρ</string>
+    <string name="system_blocked_numbers">Λίστα αποκλεισμού συστήματος</string>
+    <string name="system_blocked_numbers_subtitle">Άνοιγμα των ρυθμίσεων της λίστας αποκλεισμού του λειτουργικού</string>
+    <string name="number_or_pattern">Αριθμός ή μοτίβο</string>
+    <string name="pattern_help_text">Χρησιμοποιήστε το * ως χαρακτήρα μπαλαντέρ.\nΠαραδείγματα: +1800* (ξεκινά με), *1919 (τελειώνει με), *800* (περιέχει).</string>
+    <string name="unblock_number">Άρση αποκλεισμού αριθμού</string>
+    <string name="unblock_number_confirm">Αφαίρεση του %s από τη λίστα αποκλεισμού;</string>
+    <string name="block_number_failed">Δεν ήταν δυνατός ο αποκλεισμός του αριθμού. Βεβαιωθείτε ότι το RPhone έχει οριστεί ως η προεπιλεγμένη εφαρμογή τηλεφώνου.</string>
+
+    <!-- Spam Protection -->
+    <string name="spam_protection">Προστασία από spam</string>
+    <string name="spam_protection_subtitle">Τοπική ανίχνευση spam, STIR/SHAKEN και λίστες αποκλεισμού εκτός σύνδεσης</string>
+    <string name="spam_enable_protection">Ενεργοποίηση προστασίας από spam</string>
+    <string name="spam_enable_protection_subtitle">Φιλτράρισμα εισερχόμενων κλήσεων τοπικά χωρίς αποστολή δεδομένων σε διακομιστή</string>
+    <string name="spam_privacy_badge_title">100% απόρρητο στη συσκευή</string>
+    <string name="spam_privacy_badge_subtitle">Όλοι οι έλεγχοι spam εκτελούνται τοπικά στη συσκευή σας. Οι αριθμοί τηλεφώνου και τα αρχεία κλήσεων δεν εγκαταλείπουν ποτέ το τηλέφωνό σας.</string>
+    <string name="spam_screening_role_title">Ενεργοποίηση συστήματος φιλτραρίσματος κλήσεων</string>
+    <string name="spam_screening_role_subtitle">Παραχωρήστε τον ρόλο «Αναγνώριση καλούντος &amp; προστασία από spam» ώστε το Rill Phone να φιλτράρει κλήσεις πριν χτυπήσουν</string>
+    <string name="spam_screening_role_active">Το σύστημα φιλτραρίσματος κλήσεων είναι ενεργό</string>
+    <string name="spam_screening_role_active_subtitle">Οι εισερχόμενες κλήσεις φιλτράρονται από το Rill Phone πριν χτυπήσουν</string>
+    <string name="spam_screening_grant_action">Ενεργοποίηση</string>
+    <string name="spam_action_mode">Όταν ανιχνεύεται spam</string>
+    <string name="spam_action_mode_subtitle">Επιλέξτε πώς αντιμετωπίζονται οι ύποπτες κλήσεις spam</string>
+    <string name="spam_action_warn">Προειδοποίηση στην οθόνη κλήσης</string>
+    <string name="spam_action_silence">Αυτόματη σίγαση</string>
+    <string name="spam_action_decline">Αυτόματη απόρριψη</string>
+    <string name="spam_detection_rules">Κανόνες ανίχνευσης</string>
+    <string name="spam_silence_unknown">Σίγαση άγνωστων καλούντων</string>
+    <string name="spam_silence_unknown_subtitle">Σίγαση κλήσεων από αριθμούς που δεν είναι αποθηκευμένοι στις επαφές σας</string>
+    <string name="spam_block_private">Φιλτράρισμα ιδιωτικών &amp; κρυφών αριθμών</string>
+    <string name="spam_block_private_subtitle">Σίγαση ή απόρριψη κλήσεων με αποκρυμμένη αναγνώριση καλούντος</string>
+    <string name="spam_stir_shaken">Έλεγχος παραποίησης αναγνώρισης καλούντος</string>
+    <string name="spam_stir_shaken_subtitle">Επισήμανση κλήσεων που αποτυγχάνουν στην επαλήθευση STIR/SHAKEN του παρόχου (Android 11+)</string>
+    <string name="spam_burst_protection">Προστασία από γρήγορες επαναλαμβανόμενες κλήσεις</string>
+    <string name="spam_burst_protection_subtitle">Επισήμανση άγνωστων αριθμών που καλούν επανειλημμένα σε σύντομο διάστημα</string>
+    <string name="spam_neighbor_spoofing">Ανίχνευση παραποίησης γειτονικών αριθμών</string>
+    <string name="spam_neighbor_spoofing_subtitle">Προειδοποίηση όταν άγνωστος καλών μιμείται το πρόθεμα της περιοχής σας</string>
+    <string name="spam_notifications">Ειδοποιήσεις spam</string>
+    <string name="spam_notifications_subtitle">Εμφάνιση ειδοποίησης χαμηλής προτεραιότητας όταν φιλτράρεται κλήση spam</string>
+    <string name="spam_database_section">Τοπική λίστα spam</string>
+    <string name="spam_add_number">Αναφορά αριθμού spam</string>
+    <string name="spam_add_number_subtitle">Προσθήκη αριθμού στην τοπική λίστα spam</string>
+    <string name="spam_view_list">Τοπική λίστα spam (%d)</string>
+    <string name="spam_view_list_empty">Δεν υπάρχουν αριθμοί στην τοπική λίστα spam</string>
+    <string name="spam_view_list_subtitle">Προβολή ή αφαίρεση αναφερθέντων και εισαχθέντων αριθμών spam</string>
+    <string name="spam_import_blocklist">Εισαγωγή λίστας αποκλεισμού εκτός σύνδεσης</string>
+    <string name="spam_import_blocklist_subtitle">Φόρτωση αριθμών από τοπικό αρχείο CSV ή TXT</string>
+    <string name="spam_export_blocklist">Εξαγωγή λίστας spam</string>
+    <string name="spam_export_blocklist_subtitle">Αποθήκευση της τοπικής βάσης spam ως αρχείο CSV</string>
+    <string name="spam_manage_blocked_link">Αποκλεισμένοι αριθμοί &amp; μοτίβα με μπαλαντέρ</string>
+    <string name="spam_manage_blocked_link_subtitle">Διαχείριση ακριβών αποκλεισμών και κανόνων με μπαλαντέρ</string>
+    <string name="spam_category_label">Κατηγορία</string>
+    <string name="spam_category_spam">Spam</string>
+    <string name="spam_category_not_spam">Όχι spam</string>
+    <string name="spam_category_telemarketer">Τηλεμάρκετινγκ</string>
+    <string name="spam_category_scam">Απάτη / Fraud</string>
+    <string name="spam_category_robocall">Αυτοματοποιημένη κλήση</string>
+    <string name="spam_category_spoofed">Πιθανή παραποίηση</string>
+    <string name="spam_category_private">Ιδιωτικός αριθμός</string>
+    <string name="spam_category_unknown">Άγνωστος καλών</string>
+    <string name="spam_category_reported">Αναφέρθηκε από χρήστη</string>
+    <string name="spam_also_block_system">Προσθήκη και στη λίστα αποκλεισμού συστήματος</string>
+    <string name="spam_report_action">Αναφορά ως spam</string>
+    <string name="spam_reported_toast">Το %s αναφέρθηκε ως spam</string>
+    <string name="spam_invalid_number_toast">Εισαγάγετε έγκυρο αριθμό τηλεφώνου</string>
+    <string name="spam_import_success">Εισήχθησαν %1$d αριθμοί (%2$d παραλείφθηκαν)</string>
+    <string name="spam_import_empty">Δεν βρέθηκαν έγκυροι αριθμοί στο αρχείο</string>
+    <string name="spam_export_success">Η λίστα spam εξήχθη</string>
+    <string name="spam_export_empty">Η τοπική λίστα spam είναι κενή</string>
+    <string name="spam_add_confirm">Προσθήκη του %s στην τοπική λίστα spam;</string>
+    <string name="spam_remove_confirm">Αφαίρεση του %s από την τοπική λίστα spam;</string>
+    <string name="spam_clear_imported">Εκκαθάριση εισαχθέντων λιστών αποκλεισμού</string>
+    <string name="spam_clear_imported_confirm">Αφαίρεση όλων των αριθμών που προστέθηκαν από εισαχθέντα αρχεία λιστών αποκλεισμού;</string>
+    <string name="spam_badge_suspected">Ύποπτο spam</string>
+    <string name="spam_badge_spoofed">Μη επαληθευμένο / πιθανή παραποίηση</string>
+    <string name="spam_badge_verified">Επαληθευμένος καλών</string>
+    <string name="notif_spam_call_title">Φιλτραρίστηκε κλήση spam</string>
+    <string name="notif_spam_call_text">%1$s (%2$s)</string>
 
     <string name="authentication">Έλεγχος ταυτότητας</string>
     <string name="authentication_method">Μέθοδος ελέγχου ταυτότητας</string>
@@ -583,6 +684,8 @@
     <string name="calling_card_override_save_failed">Δεν ήταν δυνατή η αποθήκευση του φόντου</string>
     <string name="calling_card_override_unknown_contact">Επαφή #%1$s</string>
     <string name="calling_card_sync_warning_message">Η εμφάνιση της οθόνης κλήσης αποθηκεύεται μόνο σε αυτήν την εφαρμογή. Δεν συγχρονίζεται με τις Επαφές Google ή άλλα βιβλία διευθύνσεων, καθώς δεν διαθέτουν αντίστοιχο πεδίο. Οι αλλαγές εδώ επηρεάζουν μόνο τις κλήσεις σε αυτήν την εφαρμογή. Για να μεταφέρετε αυτές τις ρυθμίσεις και τις εικόνες φόντου σε άλλη συσκευή, χρησιμοποιήστε τη «Δημιουργία αντιγράφων ασφαλείας &amp; Επαναφορά».</string>
+    <string name="calling_card_zoom_hint">Τσιμπήστε για μεγέθυνση, σύρετε για μετακίνηση</string>
+    <string name="calling_card_reset_framing">Επαναφορά πλαισίου</string>
 
     <!-- Shortcuts -->
     <string name="add_to_home_screen">Προσθήκη στην αρχική οθόνη</string>
@@ -737,6 +840,9 @@
     <string name="page_subtitle_warning">Αυτή η εφαρμογή είναι ακόμη υπό ανάπτυξη. Ορισμένες λειτουργίες ενδέχεται να μην λειτουργούν όπως αναμένεται. Παρακαλώ χρησιμοποιήστε την με προσοχή και αναφέρετε τυχόν προβλήματα που αντιμετωπίζετε.</string>
 
     <!-- Call notifications (CallService) -->
+    <string name="notif_channel_blocked_calls_silent">Αποκλεισμένες κλήσεις (χωρίς ήχο)</string>
+    <string name="notif_channel_locked_screen_incoming_calls">Ειδοποίηση κλήσης σε κλειδωμένη οθόνη</string>
+    <string name="notif_channel_silent_in_call">Χωρίς ήχο κατά τη διάρκεια της κλήσης</string>
     <string name="notif_channel_outgoing_calls">Εξερχόμενες κλήσεις</string>
     <string name="notif_channel_incoming_calls">Εισερχόμενες κλήσεις</string>
     <string name="notif_channel_fullscreen_incoming_calls">Εισερχόμενες κλήσεις (πλήρης οθόνη)</string>
@@ -874,6 +980,29 @@
     <string name="busy_mode_call_rejected_sent_sms_toast">Η κλήση απορρίφθηκε (λειτουργία απασχόλησης). Το SMS στάλθηκε.</string>
     <string name="edit_busy_message">Επεξεργασία μηνύματος λειτουργίας απασχόλησης</string>
     <string name="busy_mode_permission_required">Παραχωρήστε άδεια αποστολής SMS στις ρυθμίσεις της εφαρμογής</string>
+    <string name="busy_mode_exceptions">Εξαιρέσεις</string>
+    <string name="busy_mode_exceptions_subtitle">Να επιτρέπεται σε επιλεγμένες επαφές και αριθμούς να κουδουνίζουν κανονικά όσο η λειτουργία απασχόλησης είναι ενεργή</string>
+    <string name="busy_mode_exceptions_none">Καμία εξαίρεση</string>
+    <plurals name="busy_mode_exceptions_count">
+        <item quantity="one">%d εξαίρεση</item>
+        <item quantity="other">%d εξαιρέσεις</item>
+    </plurals>
+    <string name="busy_mode_exceptions_select_contacts">Επιλογή αποθηκευμένων επαφών</string>
+    <string name="busy_mode_exceptions_select_contacts_subtitle">Επιλέξτε μία ή περισσότερες αποθηκευμένες επαφές που επιτρέπεται να παρακάμπτουν τη λειτουργία απασχόλησης</string>
+    <string name="busy_mode_exceptions_add_number">Προσθήκη αριθμού τηλεφώνου</string>
+    <string name="busy_mode_exceptions_add_number_subtitle">Εισαγάγετε μη αυτόματα έναν αριθμό τηλεφώνου για να παρακάμπτει τη λειτουργία απασχόλησης</string>
+    <string name="busy_mode_exceptions_saved_contacts_section">Αποθηκευμένες επαφές</string>
+    <string name="busy_mode_exceptions_manual_numbers_section">Αριθμοί που προστέθηκαν μη αυτόματα</string>
+    <string name="busy_mode_exceptions_empty_title">Δεν υπάρχουν εξαιρέσεις για τη λειτουργία απασχόλησης</string>
+    <string name="busy_mode_exceptions_empty_description">Οι επιλεγμένες επαφές και οι μη αυτόματα προστιθέμενοι αριθμοί θα κουδουνίζουν κανονικά όταν είναι ενεργή η λειτουργία απασχόλησης. Οι αποκλεισμένοι αριθμοί παραμένουν πάντα αποκλεισμένοι.</string>
+    <string name="busy_mode_exceptions_invalid_number">Εισαγάγετε έγκυρο αριθμό τηλεφώνου</string>
+    <string name="busy_mode_exceptions_duplicate_number">Αυτός ο αριθμός τηλεφώνου υπάρχει ήδη στις εξαιρέσεις σας</string>
+    <string name="busy_mode_exceptions_contacts_permission_required">Επιτρέψτε την πρόσβαση στις επαφές για να επιλέξετε αποθηκευμένες επαφές</string>
+    <string name="busy_mode_exceptions_remove_action">Αφαίρεση εξαίρεσης</string>
+
+    <!-- Caller UI: Hide Saved Contact Phone Numbers -->
+    <string name="hide_saved_contact_numbers">Απόκρυψη αριθμών αποθηκευμένων επαφών</string>
+    <string name="hide_saved_contact_numbers_subtitle">Εμφάνιση μόνο του ονόματος της επαφής κατά τη διάρκεια κλήσεων και στην αιωρούμενη φυσαλίδα κλήσης. Οι άγνωστοι καλούντες εξακολουθούν να εμφανίζουν αριθμούς</string>
 
     <!-- Avatar Cropping -->
     <string name="crop_avatar_title">Περικοπή &amp; περιστροφή</string>

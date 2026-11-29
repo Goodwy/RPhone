@@ -53,12 +53,12 @@ class SpamRepository(
         return SpamProtectionConfig(
             enabled = preferenceManager.getBoolean(PreferenceManager.KEY_SPAM_PROTECTION_ENABLED, true),
             actionMode = SpamActionMode.fromValue(
-                preferenceManager.getInt(PreferenceManager.KEY_SPAM_ACTION, SpamActionMode.SILENCE.value)
+                preferenceManager.getInt(PreferenceManager.KEY_SPAM_ACTION, SpamActionMode.WARN.value)
             ),
             silenceUnknownCallers = preferenceManager.getBoolean(PreferenceManager.KEY_SILENCE_UNKNOWN, false),
             blockPrivateNumbers = preferenceManager.getBoolean(PreferenceManager.KEY_SPAM_BLOCK_PRIVATE, false),
             stirShakenCheckEnabled = preferenceManager.getBoolean(PreferenceManager.KEY_SPAM_STIR_SHAKEN_ENABLED, true),
-            burstProtectionEnabled = preferenceManager.getBoolean(PreferenceManager.KEY_SPAM_BURST_PROTECTION, true),
+            burstProtectionEnabled = preferenceManager.getBoolean(PreferenceManager.KEY_SPAM_BURST_PROTECTION, false),
             neighborSpoofingEnabled = preferenceManager.getBoolean(PreferenceManager.KEY_SPAM_NEIGHBOR_SPOOFING, false),
             showNotifications = preferenceManager.getBoolean(PreferenceManager.KEY_SPAM_NOTIFICATION, true),
             ownPhoneNumber = readOwnPhoneNumberSafely()
