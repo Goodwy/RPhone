@@ -13,6 +13,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChevronRight
@@ -63,9 +64,13 @@ import androidx.core.net.toUri
 import com.ramcosta.composedestinations.generated.destinations.BusyModeExceptionsScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.QuickResponsesScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.SpeedDialScreenDestination
+import dev.goodwy.rphone.cardSpacedBy
 import dev.goodwy.rphone.view.components.RillSelectListItem
 import dev.goodwy.rphone.view.components.RillSettingsAnimatedVisibility
 import dev.goodwy.rphone.view.components.Title
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Destination<RootGraph>
@@ -73,6 +78,8 @@ import dev.goodwy.rphone.view.components.Title
 fun CallSettingScreen(navigator: DestinationsNavigator) {
     val prefs = koinInject<PreferenceManager>()
     val context = LocalContext.current
+    val listState = rememberLazyListState()
+    val scope = rememberCoroutineScope()
 
     val settingsState by prefs.settingsChanged.collectAsState()
     var proximityBg by remember(settingsState) { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_PROXIMITY_SENSOR, true)) }
@@ -140,6 +147,7 @@ fun CallSettingScreen(navigator: DestinationsNavigator) {
         }
     ) { padding ->
         LazyColumn(
+            state = listState,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(
@@ -443,11 +451,18 @@ fun CallSettingScreen(navigator: DestinationsNavigator) {
                                 onCheckedChange = { enabled ->
                                     afterCallEnabled = enabled
                                     prefs.setAfterCallScreenEnabled(enabled)
+
+                                    if (enabled) {
+                                        scope.launch {
+                                            delay(140.milliseconds)
+                                            listState.animateScrollToItem(listState.layoutInfo.totalItemsCount - 1)
+                                        }
+                                    }
                                 }
                             )
 
                             RillSettingsAnimatedVisibility(visible = afterCallEnabled) {
-                                Column {
+                                Column(verticalArrangement = Arrangement.spacedBy(cardSpacedBy)) {
                                     RillSelectListItem(
                                         headline = stringResource(R.string.after_call_auto_close_title),
                                         supporting = stringResource(R.string.after_call_auto_close_subtitle),

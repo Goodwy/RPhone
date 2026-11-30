@@ -1021,4 +1021,41 @@
     <string name="settings_swipe_actions_reset">Επαναφορά ενεργειών σάρωσης</string>
     <string name="swipe_action_none">Καμία</string>
     <string name="swipe_action_copy_number">Αντιγραφή αριθμού</string>
+
+    <!-- After-Call Screen & Auto-Redial -->
+    <string name="after_call_section_title">Οθόνη μετά την κλήση</string>
+    <string name="after_call_enable_title">Εμφάνιση οθόνης μετά την κλήση</string>
+    <string name="after_call_enable_subtitle">Εμφάνιση σελίδας σύνοψης με γρήγορες ενέργειες και αυτόματη επανάκληση όταν τελειώνει μια κλήση</string>
+    <string name="after_call_auto_close_title">Καθυστέρηση αυτόματου κλεισίματος</string>
+    <string name="after_call_auto_close_subtitle">Κλείνει αυτόματα αν δεν αλληλεπιδράσετε με την οθόνη</string>
+    <string name="after_call_auto_close_never">Ποτέ (χειροκίνητο κλείσιμο)</string>
+    <string name="after_call_seconds_option">%d δευτερόλεπτα</string>
+    <string name="after_call_auto_redial_auto_start_title">Αυτόματη έναρξη επανάκλησης όταν δεν υπάρχει απάντηση</string>
+    <string name="after_call_auto_redial_auto_start_subtitle">Αυτόματη έναρξη της αντίστροφης μέτρησης επανάκλησης όταν μια εξερχόμενη κλήση μείνει αναπάντητη</string>
+    <string name="after_call_redial_attempts_title">Μέγιστες προσπάθειες επανάκλησης</string>
+    <string name="after_call_redial_attempts_option">%d προσπάθειες</string>
+    <string name="after_call_redial_delay_title">Καθυστέρηση μεταξύ επανακλήσεων</string>
+
+    <string name="after_call_outcome_no_answer">Χωρίς απάντηση</string>
+    <string name="after_call_outcome_busy">Γραμμή κατειλημμένη</string>
+    <string name="after_call_outcome_declined">Η κλήση απορρίφθηκε</string>
+    <string name="after_call_outcome_failed">Η κλήση απέτυχε</string>
+    <string name="after_call_outcome_canceled">Η κλήση ακυρώθηκε</string>
+    <string name="after_call_closing_in">Κλείσιμο σε %ds</string>
+
+    <string name="after_call_auto_redial_title">Αυτόματη επανάκληση</string>
+    <string name="after_call_auto_redial_idle_subtitle">Επανάληψη έως %1$d φορές κάθε %2$ds μέχρι να απαντήσει</string>
+    <string name="after_call_auto_redial_start">Έναρξη αυτόματης επανάκλησης</string>
+    <string name="after_call_auto_redial_countdown">Επανάκληση σε %1$ds · Προσπάθεια %2$d από %3$d</string>
+    <string name="after_call_auto_redial_dialing">Προσπάθεια %1$d από %2$d…</string>
+    <string name="after_call_auto_redial_completed">Χωρίς απάντηση μετά από %d προσπάθειες</string>
+    <string name="after_call_auto_redial_call_now">Κλήση τώρα</string>
+    <string name="after_call_action_contact">Επαφή</string>
+
+    <string name="after_call_note_placeholder">Προσθέστε μια γρήγορη σημείωση για αυτήν την κλήση…</string>
+    <string name="after_call_note_saved">Η σημείωση αποθηκεύτηκε</string>
+    <string name="after_call_block_confirm_title">Αποκλεισμός αριθμού;</string>
+    <string name="after_call_block_confirm_message">Αποκλεισμός κλήσεων και μηνυμάτων από %s;</string>
+    <string name="after_call_number_blocked_toast">Ο αριθμός αποκλείστηκε</string>
+    <string name="after_call_number_unblocked_toast">Ο αποκλεισμός του αριθμού ήρθη</string>
 </resources>

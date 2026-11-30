@@ -1033,4 +1033,41 @@
     <string name="settings_swipe_actions_reset">אפס פעולות החלקה</string>
     <string name="swipe_action_none">ללא</string>
     <string name="swipe_action_copy_number">העתק מספר</string>
+
+    <!-- After-Call Screen & Auto-Redial -->
+    <string name="after_call_section_title">מסך לאחר שיחה</string>
+    <string name="after_call_enable_title">הצג מסך לאחר שיחה</string>
+    <string name="after_call_enable_subtitle">הצג עמוד סיכום עם פעולות מהירות וחיוג חוזר אוטומטי כששיחה מסתיימת</string>
+    <string name="after_call_auto_close_title">השהיית סגירה אוטומטית</string>
+    <string name="after_call_auto_close_subtitle">נסגר אוטומטית אם אינך מקיים אינטראקציה עם המסך</string>
+    <string name="after_call_auto_close_never">לעולם לא (סגירה ידנית)</string>
+    <string name="after_call_seconds_option">%d שניות</string>
+    <string name="after_call_auto_redial_auto_start_title">התחל חיוג חוזר אוטומטי כשאין מענה</string>
+    <string name="after_call_auto_redial_auto_start_subtitle">התחל אוטומטית את הספירה לאחור לחיוג חוזר כאשר שיחה יוצאת נשארת ללא מענה</string>
+    <string name="after_call_redial_attempts_title">מקסימום ניסיונות חיוג חוזר</string>
+    <string name="after_call_redial_attempts_option">%d ניסיונות</string>
+    <string name="after_call_redial_delay_title">השהיה בין חיוגים חוזרים</string>
+
+    <string name="after_call_outcome_no_answer">אין מענה</string>
+    <string name="after_call_outcome_busy">הקו תפוס</string>
+    <string name="after_call_outcome_declined">השיחה נדחתה</string>
+    <string name="after_call_outcome_failed">השיחה נכשלה</string>
+    <string name="after_call_outcome_canceled">השיחה בוטלה</string>
+    <string name="after_call_closing_in">נסגר בעוד %ds</string>
+
+    <string name="after_call_auto_redial_title">חיוג חוזר אוטומטי</string>
+    <string name="after_call_auto_redial_idle_subtitle">נסה עד %1$d פעמים כל %2$ds עד למענה</string>
+    <string name="after_call_auto_redial_start">התחל חיוג חוזר אוטומטי</string>
+    <string name="after_call_auto_redial_countdown">חיוג חוזר בעוד %1$ds · ניסיון %2$d מתוך %3$d</string>
+    <string name="after_call_auto_redial_dialing">ניסיון %1$d מתוך %2$d…</string>
+    <string name="after_call_auto_redial_completed">אין מענה לאחר %d ניסיונות</string>
+    <string name="after_call_auto_redial_call_now">התקשר עכשיו</string>
+    <string name="after_call_action_contact">איש קשר</string>
+
+    <string name="after_call_note_placeholder">הוסף הערה מהירה לשיחה זו…</string>
+    <string name="after_call_note_saved">ההערה נשמרה</string>
+    <string name="after_call_block_confirm_title">לחסום מספר?</string>
+    <string name="after_call_block_confirm_message">לחסום שיחות והודעות מ-%s?</string>
+    <string name="after_call_number_blocked_toast">המספר נחסם</string>
+    <string name="after_call_number_unblocked_toast">חסימת המספר בוטלה</string>
 </resources>

@@ -84,6 +84,7 @@ class CallService : InCallService() {
     private val allowedIncomingCalls = java.util.Collections.synchronizedSet(HashSet<Call>())
     private val handledBlockedCalls = java.util.Collections.synchronizedSet(HashSet<Call>())
     private val handledSpamCalls = java.util.Collections.synchronizedSet(HashSet<Call>())
+    private var lastPriorityCall: Call? = null
 
     // BroadcastReceiver for monitoring when the screen is locked or turned off
     private val screenStateReceiver = object : BroadcastReceiver() {
@@ -248,7 +249,10 @@ class CallService : InCallService() {
             it != call && it.state != Call.STATE_DISCONNECTED && it.parent == null
         } == true
 
-        if (!isChildConferenceParticipant) {
+        // After-call only for the most recent priority call
+        val isLastPriority = call == lastPriorityCall
+
+        if (isLastPriority) {
             val isEmergency = number.isNotBlank() && runCatching {
                 val tm = getSystemService(Context.TELEPHONY_SERVICE) as? TelephonyManager
                 tm?.isEmergencyNumber(number) == true
@@ -641,6 +645,7 @@ class CallService : InCallService() {
             ?: topLevelCalls.firstOrNull { it.state != Call.STATE_DISCONNECTED }
 
         if (priorityCall != null) {
+            lastPriorityCall = priorityCall
             val connectTime = callStartTimes[priorityCall] ?: 0L
             callRepository.updateCurrentCallSession(CallSession(priorityCall, priorityCall.state, connectTimeMillis = connectTime))
         } else {
@@ -796,6 +801,10 @@ class CallService : InCallService() {
         val currentMetadata = lastFloatingCallMetadata
         if (currentMetadata != null && currentMetadata.number == number) {
             lastFloatingCallMetadata = null
+        }
+
+        if (call == lastPriorityCall) {
+            lastPriorityCall = null
         }
 
         callStateManager.onCallEnded(number)

@@ -1021,4 +1021,41 @@
     <string name="settings_swipe_actions_reset">Réinitialiser les actions de balayage</string>
     <string name="swipe_action_none">Aucune</string>
     <string name="swipe_action_copy_number">Copier le numéro</string>
+
+    <!-- After-Call Screen & Auto-Redial -->
+    <string name="after_call_section_title">Écran après appel</string>
+    <string name="after_call_enable_title">Afficher l\'écran après appel</string>
+    <string name="after_call_enable_subtitle">Afficher une page récapitulative avec des actions rapides et le rappel automatique à la fin d\'un appel</string>
+    <string name="after_call_auto_close_title">Délai de fermeture automatique</string>
+    <string name="after_call_auto_close_subtitle">Se ferme automatiquement si vous n\'interagissez pas avec l\'écran</string>
+    <string name="after_call_auto_close_never">Jamais (fermeture manuelle)</string>
+    <string name="after_call_seconds_option">%d secondes</string>
+    <string name="after_call_auto_redial_auto_start_title">Démarrer automatiquement le rappel en cas de non-réponse</string>
+    <string name="after_call_auto_redial_auto_start_subtitle">Lancer automatiquement le compte à rebours du rappel lorsqu\'un appel sortant reste sans réponse</string>
+    <string name="after_call_redial_attempts_title">Nombre maximal de tentatives de rappel</string>
+    <string name="after_call_redial_attempts_option">%d tentatives</string>
+    <string name="after_call_redial_delay_title">Délai entre les rappels</string>
+
+    <string name="after_call_outcome_no_answer">Pas de réponse</string>
+    <string name="after_call_outcome_busy">Ligne occupée</string>
+    <string name="after_call_outcome_declined">Appel refusé</string>
+    <string name="after_call_outcome_failed">Échec de l\'appel</string>
+    <string name="after_call_outcome_canceled">Appel annulé</string>
+    <string name="after_call_closing_in">Fermeture dans %ds</string>
+
+    <string name="after_call_auto_redial_title">Rappel automatique</string>
+    <string name="after_call_auto_redial_idle_subtitle">Réessayer jusqu\'à %1$d fois toutes les %2$ds jusqu\'à réponse</string>
+    <string name="after_call_auto_redial_start">Démarrer le rappel automatique</string>
+    <string name="after_call_auto_redial_countdown">Rappel dans %1$ds · Tentative %2$d sur %3$d</string>
+    <string name="after_call_auto_redial_dialing">Tentative %1$d sur %2$d…</string>
+    <string name="after_call_auto_redial_completed">Pas de réponse après %d tentatives</string>
+    <string name="after_call_auto_redial_call_now">Appeler maintenant</string>
+    <string name="after_call_action_contact">Contact</string>
+
+    <string name="after_call_note_placeholder">Ajouter une note rapide pour cet appel…</string>
+    <string name="after_call_note_saved">Note enregistrée</string>
+    <string name="after_call_block_confirm_title">Bloquer le numéro ?</string>
+    <string name="after_call_block_confirm_message">Bloquer les appels et messages de %s ?</string>
+    <string name="after_call_number_blocked_toast">Numéro bloqué</string>
+    <string name="after_call_number_unblocked_toast">Numéro débloqué</string>
 </resources>

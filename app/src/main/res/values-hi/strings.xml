@@ -1021,4 +1021,41 @@
     <string name="settings_swipe_actions_reset">स्वाइप क्रियाएँ रीसेट करें</string>
     <string name="swipe_action_none">कोई नहीं</string>
     <string name="swipe_action_copy_number">नंबर कॉपी करें</string>
+
+    <!-- After-Call Screen & Auto-Redial -->
+    <string name="after_call_section_title">कॉल के बाद की स्क्रीन</string>
+    <string name="after_call_enable_title">कॉल के बाद स्क्रीन दिखाएँ</string>
+    <string name="after_call_enable_subtitle">कॉल समाप्त होने पर त्वरित क्रियाओं और स्वचालित पुनः डायल के साथ सारांश पृष्ठ दिखाएँ</string>
+    <string name="after_call_auto_close_title">स्वचालित बंद होने में देरी</string>
+    <string name="after_call_auto_close_subtitle">यदि आप स्क्रीन के साथ इंटरैक्ट नहीं करते हैं तो स्वचालित रूप से बंद हो जाता है</string>
+    <string name="after_call_auto_close_never">कभी नहीं (मैन्युअल रूप से बंद करें)</string>
+    <string name="after_call_seconds_option">%d सेकंड</string>
+    <string name="after_call_auto_redial_auto_start_title">उत्तर न मिलने पर स्वचालित पुनः डायल शुरू करें</string>
+    <string name="after_call_auto_redial_auto_start_subtitle">आउटगोइंग कॉल का उत्तर न मिलने पर स्वचालित रूप से पुनः डायल उलटी गिनती शुरू करें</string>
+    <string name="after_call_redial_attempts_title">अधिकतम पुनः डायल प्रयास</string>
+    <string name="after_call_redial_attempts_option">%d प्रयास</string>
+    <string name="after_call_redial_delay_title">पुनः डायल के बीच देरी</string>
+
+    <string name="after_call_outcome_no_answer">कोई उत्तर नहीं</string>
+    <string name="after_call_outcome_busy">लाइन व्यस्त</string>
+    <string name="after_call_outcome_declined">कॉल अस्वीकृत</string>
+    <string name="after_call_outcome_failed">कॉल विफल</string>
+    <string name="after_call_outcome_canceled">कॉल रद्द किया गया</string>
+    <string name="after_call_closing_in">%ds में बंद हो रहा है</string>
+
+    <string name="after_call_auto_redial_title">स्वचालित पुनः डायल</string>
+    <string name="after_call_auto_redial_idle_subtitle">उत्तर मिलने तक हर %2$ds पर %1$d बार तक दोहराएँ</string>
+    <string name="after_call_auto_redial_start">स्वचालित पुनः डायल शुरू करें</string>
+    <string name="after_call_auto_redial_countdown">%1$ds में पुनः डायल · प्रयास %2$d / %3$d</string>
+    <string name="after_call_auto_redial_dialing">प्रयास %1$d / %2$d…</string>
+    <string name="after_call_auto_redial_completed">%d प्रयासों के बाद कोई उत्तर नहीं</string>
+    <string name="after_call_auto_redial_call_now">अभी कॉल करें</string>
+    <string name="after_call_action_contact">संपर्क</string>
+
+    <string name="after_call_note_placeholder">इस कॉल के लिए एक त्वरित नोट जोड़ें…</string>
+    <string name="after_call_note_saved">नोट सहेजा गया</string>
+    <string name="after_call_block_confirm_title">नंबर ब्लॉक करें?</string>
+    <string name="after_call_block_confirm_message">%s से कॉल और संदेश ब्लॉक करें?</string>
+    <string name="after_call_number_blocked_toast">नंबर ब्लॉक किया गया</string>
+    <string name="after_call_number_unblocked_toast">नंबर अनब्लॉक किया गया</string>
 </resources>

@@ -1027,4 +1027,41 @@
     <string name="settings_swipe_actions_reset">צוריקשטעל גליט אַקציעס</string>
     <string name="swipe_action_none">קיין</string>
     <string name="swipe_action_copy_number">קאָפּיר נומער</string>
+
+    <!-- After-Call Screen & Auto-Redial -->
+    <string name="after_call_section_title">פאַרשטעל נאָך אַ רוף</string>
+    <string name="after_call_enable_title">ווײַז פאַרשטעל נאָך אַ רוף</string>
+    <string name="after_call_enable_subtitle">ווײַז אַ סיכום בלאַט מיט גיכע אַקציעס און אויטאָ רוף צוריק ווען אַ רוף ענדיקט זיך</string>
+    <string name="after_call_auto_close_title">אויטאָ פֿאַרמאַכן אָפּלייג</string>
+    <string name="after_call_auto_close_subtitle">פֿאַרמאַכט זיך אויטאָמאַטיש אויב דו מישסט זיך נישט מיטן פאַרשטעל</string>
+    <string name="after_call_auto_close_never">קיינמאָל (האַנט פֿאַרמאַכן)</string>
+    <string name="after_call_seconds_option">%d סעקונדעס</string>
+    <string name="after_call_auto_redial_auto_start_title">אָנהייב אויטאָ רוף צוריק ווען קיין ענטפֿער</string>
+    <string name="after_call_auto_redial_auto_start_subtitle">אָנהייב אויטאָמאַטיש דעם אָפּציילן פֿאַר אויטאָ רוף צוריק ווען אַרויסגייענדיקער רוף בלײַבט אָן ענטפֿער</string>
+    <string name="after_call_redial_attempts_title">מאַקסימום פּרובירן צו רופן צוריק</string>
+    <string name="after_call_redial_attempts_option">%d פּרובירן</string>
+    <string name="after_call_redial_delay_title">אָפּלייג צווישן רופן צוריק</string>
+
+    <string name="after_call_outcome_no_answer">קיין ענטפֿער</string>
+    <string name="after_call_outcome_busy">ליניע פֿאַרנומען</string>
+    <string name="after_call_outcome_declined">רוף אָפּגעוואָרפֿן</string>
+    <string name="after_call_outcome_failed">רוף דורכגעפֿאַלן</string>
+    <string name="after_call_outcome_canceled">רוף אַנולירט</string>
+    <string name="after_call_closing_in">פֿאַרמאַכט זיך אין %ds</string>
+
+    <string name="after_call_auto_redial_title">אויטאָ רוף צוריק</string>
+    <string name="after_call_auto_redial_idle_subtitle">פּרוביר ביז %1$d מאָל יעדע %2$ds ביז ענטפֿער</string>
+    <string name="after_call_auto_redial_start">אָנהייב אויטאָ רוף צוריק</string>
+    <string name="after_call_auto_redial_countdown">רופט צוריק אין %1$ds · פּרובירן %2$d פֿון %3$d</string>
+    <string name="after_call_auto_redial_dialing">פּרובירן %1$d פֿון %2$d…</string>
+    <string name="after_call_auto_redial_completed">קיין ענטפֿער נאָך %d פּרובירן</string>
+    <string name="after_call_auto_redial_call_now">רוף איצט</string>
+    <string name="after_call_action_contact">קאָנטאַקט</string>
+
+    <string name="after_call_note_placeholder">צולייג אַ גיכע הערה פֿאַר דעם רוף…</string>
+    <string name="after_call_note_saved">הערה געהיט</string>
+    <string name="after_call_block_confirm_title">בלאָקירן נומער?</string>
+    <string name="after_call_block_confirm_message">בלאָקירן רופן און מעלדונגען פֿון %s?</string>
+    <string name="after_call_number_blocked_toast">נומער בלאָקירט</string>
+    <string name="after_call_number_unblocked_toast">נומער אַנולירט בלאָק</string>
 </resources>

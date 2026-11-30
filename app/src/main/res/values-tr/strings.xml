@@ -1021,4 +1021,41 @@
     <string name="settings_swipe_actions_reset">Kaydırma işlemlerini sıfırla</string>
     <string name="swipe_action_none">Hiçbiri</string>
     <string name="swipe_action_copy_number">Numarayı kopyala</string>
+
+    <!-- After-Call Screen & Auto-Redial -->
+    <string name="after_call_section_title">Arama sonrası ekranı</string>
+    <string name="after_call_enable_title">Arama sonrası ekranını göster</string>
+    <string name="after_call_enable_subtitle">Bir arama bittiğinde hızlı işlemler ve otomatik yeniden arama içeren bir özet sayfası göster</string>
+    <string name="after_call_auto_close_title">Otomatik kapatma gecikmesi</string>
+    <string name="after_call_auto_close_subtitle">Ekranla etkileşime geçmezseniz otomatik olarak kapanır</string>
+    <string name="after_call_auto_close_never">Asla (manuel kapat)</string>
+    <string name="after_call_seconds_option">%d saniye</string>
+    <string name="after_call_auto_redial_auto_start_title">Yanıt yoksa otomatik yeniden aramayı başlat</string>
+    <string name="after_call_auto_redial_auto_start_subtitle">Giden bir arama yanıtsız kaldığında yeniden arama geri sayımını otomatik olarak başlat</string>
+    <string name="after_call_redial_attempts_title">Maksimum yeniden arama denemesi</string>
+    <string name="after_call_redial_attempts_option">%d deneme</string>
+    <string name="after_call_redial_delay_title">Yeniden aramalar arasındaki gecikme</string>
+
+    <string name="after_call_outcome_no_answer">Yanıt yok</string>
+    <string name="after_call_outcome_busy">Hat meşgul</string>
+    <string name="after_call_outcome_declined">Arama reddedildi</string>
+    <string name="after_call_outcome_failed">Arama başarısız</string>
+    <string name="after_call_outcome_canceled">Arama iptal edildi</string>
+    <string name="after_call_closing_in">%ds içinde kapanıyor</string>
+
+    <string name="after_call_auto_redial_title">Otomatik yeniden arama</string>
+    <string name="after_call_auto_redial_idle_subtitle">Yanıtlanana kadar her %2$ds\'de bir en fazla %1$d kez tekrar dene</string>
+    <string name="after_call_auto_redial_start">Otomatik yeniden aramayı başlat</string>
+    <string name="after_call_auto_redial_countdown">%1$ds içinde yeniden aranacak · Deneme %2$d / %3$d</string>
+    <string name="after_call_auto_redial_dialing">Deneme %1$d / %2$d…</string>
+    <string name="after_call_auto_redial_completed">%d denemeden sonra yanıt yok</string>
+    <string name="after_call_auto_redial_call_now">Şimdi ara</string>
+    <string name="after_call_action_contact">Kişi</string>
+
+    <string name="after_call_note_placeholder">Bu arama için hızlı bir not ekleyin…</string>
+    <string name="after_call_note_saved">Not kaydedildi</string>
+    <string name="after_call_block_confirm_title">Numara engellensin mi?</string>
+    <string name="after_call_block_confirm_message">%s kişisinden gelen aramalar ve mesajlar engellensin mi?</string>
+    <string name="after_call_number_blocked_toast">Numara engellendi</string>
+    <string name="after_call_number_unblocked_toast">Numaranın engeli kaldırıldı</string>
 </resources>
