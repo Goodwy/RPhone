@@ -168,8 +168,6 @@
     <string name="custom_color_subtitle">مخطط ألوان يعتمد على لون مخصص</string>
     <string name="hex_color">لون Hex</string>
     <string name="hex_color_subtitle">أدخل رمز سداسي عشري صالح من 6 أرقام</string>
-    <string name="custom_font">خط مخصص</string>
-    <string name="custom_font_subtitle">اختر ملف .ttf لاستخدامه في جميع أنحاء التطبيق</string>
     <string name="font_size">حجم الخط</string>
     <string name="rounding_radius">نصف قطر الاستدارة</string>
     <string name="app_icon">أيقونة التطبيق</string>
@@ -211,6 +209,27 @@
     <string name="hide_dialpad_letters">إخفاء الحروف على لوحة المفاتيح</string>
     <string name="hide_voice_search">إخفاء البحث الصوتي</string>
     <string name="hide_voice_search_subtitle">يخفي زر البحث الصوتي</string>
+
+    <!-- Font Settings screen -->
+    <string name="font_settings_title">إعدادات الخط</string>
+    <string name="font_settings_description">اختر نوع الخط المستخدم في التطبيق واضبط حجم النص حسب تفضيلاتك</string>
+    <string name="fonts_section_label">الخطوط</string>
+    <!-- Custom font row -->
+    <string name="custom_font">خط مخصص</string>
+    <string name="custom_font_subtitle">اضغط لاختيار ملف .ttf</string>
+    <string name="custom_font_loaded">تم تحميل الخط المخصص</string>
+    <string name="custom_font_load_failed">تعذر تحميل ملف الخط: %1$s</string>
+    <string name="custom_font_pick_file">اختيار ملف .ttf</string>
+    <string name="custom_font_delete">حذف الخط المخصص</string>
+    <!-- Font info / license dialog -->
+    <string name="font_info_content_description">حول &amp; ترخيص %1$s</string>
+    <string name="font_info_designer_label">المصمم</string>
+    <string name="font_info_about_label">حول</string>
+    <string name="font_info_license_label">الترخيص</string>
+    <string name="font_info_show_license">إظهار نص الترخيص</string>
+    <string name="font_info_hide_license">إخفاء النص</string>
+    <string name="font_info_view_upstream">عرض</string>
+    <string name="font_info_license_copied">تم نسخ الترخيص إلى الحافظة</string>
 
     <string name="avatars_settings">إعدادات الصور الرمزية</string>
     <string name="avatars_settings_subtitle">تخصيص الألوان والإطارات والمزيد</string>
@@ -354,6 +373,88 @@
     <string name="hide_from_logs">إخفاء من السجلات</string>
     <string name="show_in_logs">إظهار في السجلات</string>
     <string name="blocked_size">محظور: %s</string>
+    <string name="blocking_pattern_notifications">إشعارات حظر المكالمات بناءً على النمط</string>
+    <string name="blocking_pattern_notifications_subtitle">إظهار إشعار منخفض الأولوية حول المكالمات المحظورة بناءً على النمط</string>
+    <string name="add_blocked_number">إضافة رقم أو نمط</string>
+    <string name="add_blocked_number_subtitle">احظر رقمًا معينًا أو استخدم * كحرف بدل</string>
+    <string name="blocked_pattern_label">نمط بحرف بدل</string>
+    <string name="system_blocked_numbers">قائمة الحظر في النظام</string>
+    <string name="system_blocked_numbers_subtitle">فتح إعدادات قائمة الحظر في نظام التشغيل</string>
+    <string name="number_or_pattern">رقم أو نمط</string>
+    <string name="pattern_help_text">استخدم * كحرف بدل.\nأمثلة: +1800* (يبدأ بـ)، *1919 (ينتهي بـ)، *800* (يحتوي على).</string>
+    <string name="unblock_number">إلغاء حظر الرقم</string>
+    <string name="unblock_number_confirm">إزالة %s من قائمة الحظر؟</string>
+    <string name="block_number_failed">تعذر حظر الرقم. تأكد من تعيين RPhone كتطبيق الهاتف الافتراضي.</string>
+
+    <!-- Spam Protection -->
+    <string name="spam_protection">الحماية من الرسائل المزعجة</string>
+    <string name="spam_protection_subtitle">كشف الرسائل المزعجة على الجهاز، STIR/SHAKEN وقوائم الحظر دون اتصال</string>
+    <string name="spam_enable_protection">تمكين الحماية من الرسائل المزعجة</string>
+    <string name="spam_enable_protection_subtitle">فحص المكالمات الواردة محليًا دون إرسال بيانات إلى أي خادم</string>
+    <string name="spam_privacy_badge_title">خصوصية 100% على الجهاز</string>
+    <string name="spam_privacy_badge_subtitle">جميع فحوصات الرسائل المزعجة تعمل محليًا على جهازك. أرقام الهواتف وسجلات المكالمات لا تغادر هاتفك أبدًا.</string>
+    <string name="spam_screening_role_title">تمكين فحص المكالمات في النظام</string>
+    <string name="spam_screening_role_subtitle">امنح دور \"معرّف المتصل والحماية من الرسائل المزعجة\" حتى يتمكن Rill Phone من فحص المكالمات قبل رنينها</string>
+    <string name="spam_screening_role_active">فحص المكالمات في النظام نشط</string>
+    <string name="spam_screening_role_active_subtitle">يتم فحص المكالمات الواردة بواسطة Rill Phone قبل رنينها</string>
+    <string name="spam_screening_grant_action">تمكين</string>
+    <string name="spam_action_mode">عند اكتشاف رسالة مزعجة</string>
+    <string name="spam_action_mode_subtitle">اختر كيفية التعامل مع مكالمات الرسائل المزعجة المشبوهة</string>
+    <string name="spam_action_warn">التحذير على شاشة المكالمة</string>
+    <string name="spam_action_silence">كتم تلقائي</string>
+    <string name="spam_action_decline">رفض تلقائي</string>
+    <string name="spam_detection_rules">قواعد الكشف</string>
+    <string name="spam_silence_unknown">كتم المتصلين غير المعروفين</string>
+    <string name="spam_silence_unknown_subtitle">كتم المكالمات من أرقام غير محفوظة في جهات اتصالك</string>
+    <string name="spam_block_private">تصفية الأرقام الخاصة والمخفية</string>
+    <string name="spam_block_private_subtitle">كتم أو رفض المكالمات ذات معرّف المتصل المخفي</string>
+    <string name="spam_stir_shaken">فحص انتحال معرّف المتصل</string>
+    <string name="spam_stir_shaken_subtitle">وضع علامة على المكالمات التي تفشل في التحقق من STIR/SHAKEN الخاص بالمشغل (Android 11+)</string>
+    <string name="spam_burst_protection">الحماية من المكالمات المتكررة السريعة</string>
+    <string name="spam_burst_protection_subtitle">وضع علامة على الأرقام غير المعروفة التي تتصل بشكل متكرر خلال فترة قصيرة</string>
+    <string name="spam_neighbor_spoofing">كشف انتحال أرقام الجيران</string>
+    <string name="spam_neighbor_spoofing_subtitle">التحذير عندما ينتحل متصل غير معروف بادئة منطقتك المحلية</string>
+    <string name="spam_notifications">إشعارات الرسائل المزعجة</string>
+    <string name="spam_notifications_subtitle">إظهار إشعار منخفض الأولوية عند تصفية مكالمة مزعجة</string>
+    <string name="spam_database_section">قائمة الرسائل المزعجة المحلية</string>
+    <string name="spam_add_number">الإبلاغ عن رقم مزعج</string>
+    <string name="spam_add_number_subtitle">إضافة رقم إلى قائمة الرسائل المزعجة المحلية</string>
+    <string name="spam_view_list">قائمة الرسائل المزعجة المحلية (%d)</string>
+    <string name="spam_view_list_empty">لا توجد أرقام في قائمة الرسائل المزعجة المحلية</string>
+    <string name="spam_view_list_subtitle">مراجعة أو إزالة أرقام الرسائل المزعجة المبلَّغ عنها والمستوردة</string>
+    <string name="spam_import_blocklist">استيراد قائمة حظر دون اتصال</string>
+    <string name="spam_import_blocklist_subtitle">تحميل أرقام من ملف CSV أو TXT محلي</string>
+    <string name="spam_export_blocklist">تصدير قائمة الرسائل المزعجة</string>
+    <string name="spam_export_blocklist_subtitle">حفظ قاعدة بيانات الرسائل المزعجة المحلية كملف CSV</string>
+    <string name="spam_manage_blocked_link">الأرقام المحظورة وأنماط أحرف البدل</string>
+    <string name="spam_manage_blocked_link_subtitle">إدارة الحظر الدقيق وقواعد أحرف البدل</string>
+    <string name="spam_category_label">الفئة</string>
+    <string name="spam_category_spam">رسائل مزعجة</string>
+    <string name="spam_category_not_spam">ليست مزعجة</string>
+    <string name="spam_category_telemarketer">تسويق هاتفي</string>
+    <string name="spam_category_scam">احتيال / Fraud</string>
+    <string name="spam_category_robocall">مكالمة آلية</string>
+    <string name="spam_category_spoofed">منتحل على الأرجح</string>
+    <string name="spam_category_private">رقم خاص</string>
+    <string name="spam_category_unknown">متصل غير معروف</string>
+    <string name="spam_category_reported">تم الإبلاغ بواسطة المستخدم</string>
+    <string name="spam_also_block_system">إضافة أيضًا إلى قائمة حظر النظام</string>
+    <string name="spam_report_action">الإبلاغ كرسالة مزعجة</string>
+    <string name="spam_reported_toast">تم الإبلاغ عن %s كرسالة مزعجة</string>
+    <string name="spam_invalid_number_toast">أدخل رقم هاتف صالحًا</string>
+    <string name="spam_import_success">تم استيراد %1$d رقمًا (تم تخطي %2$d)</string>
+    <string name="spam_import_empty">لم يتم العثور على أرقام صالحة في الملف</string>
+    <string name="spam_export_success">تم تصدير قائمة الرسائل المزعجة</string>
+    <string name="spam_export_empty">قائمة الرسائل المزعجة المحلية فارغة</string>
+    <string name="spam_add_confirm">إضافة %s إلى قائمة الرسائل المزعجة المحلية؟</string>
+    <string name="spam_remove_confirm">إزالة %s من قائمة الرسائل المزعجة المحلية؟</string>
+    <string name="spam_clear_imported">مسح قوائم الحظر المستوردة</string>
+    <string name="spam_clear_imported_confirm">إزالة جميع الأرقام المضافة عبر ملفات قوائم الحظر المستوردة؟</string>
+    <string name="spam_badge_suspected">اشتباه في رسالة مزعجة</string>
+    <string name="spam_badge_spoofed">غير موثّق / منتحل على الأرجح</string>
+    <string name="spam_badge_verified">متصل موثّق</string>
+    <string name="notif_spam_call_title">تم تصفية مكالمة مزعجة</string>
+    <string name="notif_spam_call_text">%1$s (%2$s)</string>
 
     <string name="authentication">المصادقة</string>
     <string name="authentication_method">طريقة المصادقة</string>
@@ -584,6 +685,8 @@
     <string name="calling_card_override_save_failed">تعذر حفظ الخلفية</string>
     <string name="calling_card_override_unknown_contact">جهة الاتصال #%1$s</string>
     <string name="calling_card_sync_warning_message">يتم تخزين مظهر شاشة المكالمة في هذا التطبيق فقط. لا تتم مزامنته مع جهات اتصال Google أو دفاتر العناوين الأخرى، لأنها لا تحتوي على حقل لذلك. التغييرات هنا تؤثر فقط على المكالمات في هذا التطبيق. لنقل هذه الإعدادات وصور الخلفية إلى جهاز آخر، استخدم النسخ الاحتياطي والاستعادة.</string>
+    <string name="calling_card_zoom_hint">اقرص للتكبير، واسحب للتحريك</string>
+    <string name="calling_card_reset_framing">إعادة تعيين التأطير</string>
 
     <!-- Shortcuts -->
     <string name="add_to_home_screen">إضافة إلى الشاشة الرئيسية</string>
@@ -750,6 +853,9 @@
     <string name="page_subtitle_warning">هذا التطبيق لا يزال قيد التطوير. قد لا تعمل بعض الميزات كما هو متوقع. يرجى استخدامه بحذر والإبلاغ عن أي مشاكل تواجهها.</string>
 
     <!-- Call notifications (CallService) -->
+    <string name="notif_channel_blocked_calls_silent">المكالمات المحظورة (صامتة)</string>
+    <string name="notif_channel_locked_screen_incoming_calls">إشعار المكالمة على الشاشة المقفلة</string>
+    <string name="notif_channel_silent_in_call">صامت أثناء المكالمة</string>
     <string name="notif_channel_outgoing_calls">المكالمات الصادرة</string>
     <string name="notif_channel_incoming_calls">المكالمات الواردة</string>
     <string name="notif_channel_fullscreen_incoming_calls">المكالمات الواردة (ملء الشاشة)</string>
@@ -896,6 +1002,32 @@
     <string name="busy_mode_call_rejected_sent_sms_toast">تم رفض المكالمة (وضع الانشغال). تم إرسال SMS.</string>
     <string name="edit_busy_message">تعديل رسالة وضع الانشغال</string>
     <string name="busy_mode_permission_required">امنح الإذن بإرسال رسائل SMS في إعدادات التطبيق</string>
+    <string name="busy_mode_exceptions">الاستثناءات</string>
+    <string name="busy_mode_exceptions_subtitle">السماح لجهات الاتصال والأرقام المحددة بالرنين بشكل طبيعي أثناء تشغيل وضع الانشغال</string>
+    <string name="busy_mode_exceptions_none">لا توجد استثناءات</string>
+    <plurals name="busy_mode_exceptions_count">
+        <item quantity="one">استثناء واحد</item>
+        <item quantity="two">استثناءان</item>
+        <item quantity="few">%d استثناءات</item>
+        <item quantity="many">%d استثناءً</item>
+        <item quantity="other">%d استثناء</item>
+    </plurals>
+    <string name="busy_mode_exceptions_select_contacts">اختيار جهات اتصال محفوظة</string>
+    <string name="busy_mode_exceptions_select_contacts_subtitle">اختر جهة اتصال محفوظة واحدة أو أكثر يُسمح لها بتجاوز وضع الانشغال</string>
+    <string name="busy_mode_exceptions_add_number">إضافة رقم هاتف</string>
+    <string name="busy_mode_exceptions_add_number_subtitle">أدخل رقم هاتف يدويًا لتجاوز وضع الانشغال</string>
+    <string name="busy_mode_exceptions_saved_contacts_section">جهات الاتصال المحفوظة</string>
+    <string name="busy_mode_exceptions_manual_numbers_section">الأرقام المضافة يدويًا</string>
+    <string name="busy_mode_exceptions_empty_title">لا توجد استثناءات لوضع الانشغال</string>
+    <string name="busy_mode_exceptions_empty_description">جهات الاتصال المحددة والأرقام المضافة يدويًا سترن بشكل طبيعي عند تفعيل وضع الانشغال. الأرقام المحظورة تبقى محظورة دائمًا.</string>
+    <string name="busy_mode_exceptions_invalid_number">أدخل رقم هاتف صالحًا</string>
+    <string name="busy_mode_exceptions_duplicate_number">رقم الهاتف هذا موجود بالفعل في استثناءاتك</string>
+    <string name="busy_mode_exceptions_contacts_permission_required">امنح إذن جهات الاتصال لاختيار جهات اتصال محفوظة</string>
+    <string name="busy_mode_exceptions_remove_action">إزالة الاستثناء</string>
+
+    <!-- Caller UI: Hide Saved Contact Phone Numbers -->
+    <string name="hide_saved_contact_numbers">إخفاء أرقام هواتف جهات الاتصال المحفوظة</string>
+    <string name="hide_saved_contact_numbers_subtitle">إظهار اسم جهة الاتصال فقط أثناء المكالمات وفي فقاعة المكالمة العائمة. المتصلون غير المعروفين لا يزالون يظهرون أرقامهم</string>
 
     <!-- Avatar Cropping -->
     <string name="crop_avatar_title">قص وتدوير</string>

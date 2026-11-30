@@ -167,8 +167,6 @@
     <string name="custom_color_subtitle">Özel bir renge dayalı renk şeması</string>
     <string name="hex_color">Hex Rengi</string>
     <string name="hex_color_subtitle">Geçerli bir 6 haneli hex kodu girin</string>
-    <string name="custom_font">Özel Yazı Tipi</string>
-    <string name="custom_font_subtitle">Uygulamada kullanmak için bir .ttf dosyası seçin</string>
     <string name="font_size">Yazı tipi boyutu</string>
     <string name="rounding_radius">Yuvarlatma yarıçapı</string>
     <string name="app_icon">Uygulama simgesi</string>
@@ -210,6 +208,27 @@
     <string name="hide_dialpad_letters">Tuş takımındaki harfleri gizle</string>
     <string name="hide_voice_search">Sesli aramayı gizle</string>
     <string name="hide_voice_search_subtitle">Sesli arama düğmesini gizler</string>
+
+    <!-- Font Settings screen -->
+    <string name="font_settings_title">Yazı Tipi Ayarları</string>
+    <string name="font_settings_description">Uygulamada kullanılan yazı tipini seçin ve metin boyutunu tercihinize göre ayarlayın</string>
+    <string name="fonts_section_label">Yazı Tipleri</string>
+    <!-- Custom font row -->
+    <string name="custom_font">Özel yazı tipi</string>
+    <string name="custom_font_subtitle">.ttf dosyası seçmek için dokunun</string>
+    <string name="custom_font_loaded">Özel yazı tipi yüklendi</string>
+    <string name="custom_font_load_failed">Yazı tipi dosyası yüklenemedi: %1$s</string>
+    <string name="custom_font_pick_file">.ttf dosyası seç</string>
+    <string name="custom_font_delete">Özel yazı tipini sil</string>
+    <!-- Font info / license dialog -->
+    <string name="font_info_content_description">%1$s hakkında &amp; lisans</string>
+    <string name="font_info_designer_label">TASARIMCI</string>
+    <string name="font_info_about_label">HAKKINDA</string>
+    <string name="font_info_license_label">LİSANS</string>
+    <string name="font_info_show_license">Lisans metnini göster</string>
+    <string name="font_info_hide_license">Metni gizle</string>
+    <string name="font_info_view_upstream">Görüntüle</string>
+    <string name="font_info_license_copied">Lisans panoya kopyalandı</string>
 
     <string name="avatars_settings">Avatar Ayarları</string>
     <string name="avatars_settings_subtitle">Renkleri, çerçeveleri ve daha fazlasını özelleştirme</string>
@@ -353,6 +372,88 @@
     <string name="hide_from_logs">Kayıtlardan Gizle</string>
     <string name="show_in_logs">Kayıtlarda Göster</string>
     <string name="blocked_size">Engellenen: %s</string>
+    <string name="blocking_pattern_notifications">Desen tabanlı arama engelleme bildirimleri</string>
+    <string name="blocking_pattern_notifications_subtitle">Desene göre engellenen aramalar hakkında düşük öncelikli bir bildirim göster</string>
+    <string name="add_blocked_number">Numara veya desen ekle</string>
+    <string name="add_blocked_number_subtitle">Belirli bir numarayı engelleyin veya joker karakter olarak * kullanın</string>
+    <string name="blocked_pattern_label">Joker karakterli desen</string>
+    <string name="system_blocked_numbers">Sistem engelleme listesi</string>
+    <string name="system_blocked_numbers_subtitle">İşletim sistemi engelleme listesi ayarlarını aç</string>
+    <string name="number_or_pattern">Numara veya desen</string>
+    <string name="pattern_help_text">Joker karakter olarak * kullanın.\nÖrnekler: +1800* (ile başlar), *1919 (ile biter), *800* (içerir).</string>
+    <string name="unblock_number">Numaranın engelini kaldır</string>
+    <string name="unblock_number_confirm">%s engelleme listesinden kaldırılsın mı?</string>
+    <string name="block_number_failed">Numara engellenemedi. RPhone\'un varsayılan telefon uygulaması olarak ayarlandığından emin olun.</string>
+
+    <!-- Spam Protection -->
+    <string name="spam_protection">Spam koruması</string>
+    <string name="spam_protection_subtitle">Cihaz üzerinde spam algılama, STIR/SHAKEN ve çevrimdışı engel listeleri</string>
+    <string name="spam_enable_protection">Spam korumasını etkinleştir</string>
+    <string name="spam_enable_protection_subtitle">Gelen aramaları sunucuya veri göndermeden yerel olarak filtreleyin</string>
+    <string name="spam_privacy_badge_title">%100 cihaz üzerinde gizlilik</string>
+    <string name="spam_privacy_badge_subtitle">Tüm spam kontrolleri cihazınızda yerel olarak çalışır. Telefon numaraları ve arama kayıtları telefonunuzdan asla ayrılmaz.</string>
+    <string name="spam_screening_role_title">Sistem arama filtrelemeyi etkinleştir</string>
+    <string name="spam_screening_role_subtitle">Rill Phone\'un aramaları çalmadan önce filtreleyebilmesi için \"Arayan kimliği ve spam koruması\" rolünü verin</string>
+    <string name="spam_screening_role_active">Sistem arama filtreleme etkin</string>
+    <string name="spam_screening_role_active_subtitle">Gelen aramalar çalmadan önce Rill Phone tarafından filtrelenir</string>
+    <string name="spam_screening_grant_action">Etkinleştir</string>
+    <string name="spam_action_mode">Spam algılandığında</string>
+    <string name="spam_action_mode_subtitle">Şüpheli spam aramalarının nasıl işleneceğini seçin</string>
+    <string name="spam_action_warn">Arama ekranında uyar</string>
+    <string name="spam_action_silence">Otomatik olarak sessize al</string>
+    <string name="spam_action_decline">Otomatik olarak reddet</string>
+    <string name="spam_detection_rules">Algılama kuralları</string>
+    <string name="spam_silence_unknown">Bilinmeyen arayanları sessize al</string>
+    <string name="spam_silence_unknown_subtitle">Kişilerinizde kayıtlı olmayan numaralardan gelen aramaları sessize al</string>
+    <string name="spam_block_private">Gizli ve özel numaraları filtrele</string>
+    <string name="spam_block_private_subtitle">Arayan kimliği gizlenmiş aramaları sessize al veya reddet</string>
+    <string name="spam_stir_shaken">Arayan kimliği sahtekarlığı kontrolü</string>
+    <string name="spam_stir_shaken_subtitle">Operatörün STIR/SHAKEN doğrulamasından geçemeyen aramaları işaretle (Android 11+)</string>
+    <string name="spam_burst_protection">Hızlı tekrarlanan arama koruması</string>
+    <string name="spam_burst_protection_subtitle">Kısa süre içinde tekrar tekrar arayan bilinmeyen numaraları işaretle</string>
+    <string name="spam_neighbor_spoofing">Komşu numara sahtekarlığı algılama</string>
+    <string name="spam_neighbor_spoofing_subtitle">Bilinmeyen bir arayan yerel alan kodunuzu taklit ettiğinde uyar</string>
+    <string name="spam_notifications">Spam bildirimleri</string>
+    <string name="spam_notifications_subtitle">Bir spam araması filtrelendiğinde düşük öncelikli bir bildirim göster</string>
+    <string name="spam_database_section">Yerel spam listesi</string>
+    <string name="spam_add_number">Spam numarası bildir</string>
+    <string name="spam_add_number_subtitle">Yerel spam listenize bir numara ekleyin</string>
+    <string name="spam_view_list">Yerel spam listesi (%d)</string>
+    <string name="spam_view_list_empty">Yerel spam listesinde numara yok</string>
+    <string name="spam_view_list_subtitle">Bildirilen ve içe aktarılan spam numaralarını inceleyin veya kaldırın</string>
+    <string name="spam_import_blocklist">Çevrimdışı engel listesini içe aktar</string>
+    <string name="spam_import_blocklist_subtitle">Yerel bir CSV veya TXT dosyasından numaraları yükleyin</string>
+    <string name="spam_export_blocklist">Spam listesini dışa aktar</string>
+    <string name="spam_export_blocklist_subtitle">Yerel spam veritabanınızı CSV dosyası olarak kaydedin</string>
+    <string name="spam_manage_blocked_link">Engellenen numaralar ve joker karakterli desenler</string>
+    <string name="spam_manage_blocked_link_subtitle">Tam engellemeleri ve joker karakter kurallarını yönetin</string>
+    <string name="spam_category_label">Kategori</string>
+    <string name="spam_category_spam">Spam</string>
+    <string name="spam_category_not_spam">Spam değil</string>
+    <string name="spam_category_telemarketer">Telemarketing</string>
+    <string name="spam_category_scam">Dolandırıcılık / Sahtekarlık</string>
+    <string name="spam_category_robocall">Otomatik arama</string>
+    <string name="spam_category_spoofed">Muhtemelen sahte</string>
+    <string name="spam_category_private">Özel numara</string>
+    <string name="spam_category_unknown">Bilinmeyen arayan</string>
+    <string name="spam_category_reported">Kullanıcı tarafından bildirildi</string>
+    <string name="spam_also_block_system">Sistem engel listesine de ekle</string>
+    <string name="spam_report_action">Spam olarak bildir</string>
+    <string name="spam_reported_toast">%s spam olarak bildirildi</string>
+    <string name="spam_invalid_number_toast">Geçerli bir telefon numarası girin</string>
+    <string name="spam_import_success">%1$d numara içe aktarıldı (%2$d atlandı)</string>
+    <string name="spam_import_empty">Dosyada geçerli numara bulunamadı</string>
+    <string name="spam_export_success">Spam listesi dışa aktarıldı</string>
+    <string name="spam_export_empty">Yerel spam listesi boş</string>
+    <string name="spam_add_confirm">%s yerel spam listenize eklensin mi?</string>
+    <string name="spam_remove_confirm">%s yerel spam listenizden kaldırılsın mı?</string>
+    <string name="spam_clear_imported">İçe aktarılan engel listelerini temizle</string>
+    <string name="spam_clear_imported_confirm">İçe aktarılan engel listesi dosyalarıyla eklenen tüm numaralar kaldırılsın mı?</string>
+    <string name="spam_badge_suspected">Şüpheli spam</string>
+    <string name="spam_badge_spoofed">Doğrulanmamış / muhtemelen sahte</string>
+    <string name="spam_badge_verified">Doğrulanmış arayan</string>
+    <string name="notif_spam_call_title">Spam araması filtrelendi</string>
+    <string name="notif_spam_call_text">%1$s (%2$s)</string>
 
     <string name="authentication">Kimlik Doğrulama</string>
     <string name="authentication_method">Kimlik Doğrulama Yöntemi</string>
@@ -583,6 +684,8 @@
     <string name="calling_card_override_save_failed">Arka plan kaydedilemedi</string>
     <string name="calling_card_override_unknown_contact">Kişi #%1$s</string>
     <string name="calling_card_sync_warning_message">Arama ekranı görünümü yalnızca bu uygulamada saklanır. Google Kişiler veya diğer adres defterleriyle eşitlenmez, çünkü bunlarda bunun için bir alan yoktur. Buradaki değişiklikler yalnızca bu uygulamadaki aramaları etkiler. Bu ayarları ve arka plan görsellerini başka bir cihaza taşımak için Yedekleme ve Geri Yükleme\'yi kullanın.</string>
+    <string name="calling_card_zoom_hint">Yakınlaştırmak için iki parmakla sıkıştırın, taşımak için sürükleyin</string>
+    <string name="calling_card_reset_framing">Çerçevelemeyi sıfırla</string>
 
     <!-- Shortcuts -->
     <string name="add_to_home_screen">Ana ekrana ekle</string>
@@ -737,6 +840,9 @@
     <string name="page_subtitle_warning">Bu uygulama hala geliştirme aşamasındadır. Bazı özellikler beklendiği gibi çalışmayabilir. Lütfen dikkatli kullanın ve karşılaştığınız sorunları bildirin.</string>
 
     <!-- Call notifications (CallService) -->
+    <string name="notif_channel_blocked_calls_silent">Engellenen aramalar (sessiz)</string>
+    <string name="notif_channel_locked_screen_incoming_calls">Kilitli ekranda arama bildirimi</string>
+    <string name="notif_channel_silent_in_call">Arama sırasında sessiz</string>
     <string name="notif_channel_outgoing_calls">Giden aramalar</string>
     <string name="notif_channel_incoming_calls">Gelen aramalar</string>
     <string name="notif_channel_fullscreen_incoming_calls">Gelen aramalar (tam ekran)</string>
@@ -874,6 +980,29 @@
     <string name="busy_mode_call_rejected_sent_sms_toast">Arama reddedildi (Meşgul modu). SMS gönderildi.</string>
     <string name="edit_busy_message">Meşgul modu mesajını düzenle</string>
     <string name="busy_mode_permission_required">Uygulama ayarlarında SMS gönderme iznini verin</string>
+    <string name="busy_mode_exceptions">İstisnalar</string>
+    <string name="busy_mode_exceptions_subtitle">Meşgul modu açıkken seçili kişilerin ve numaraların normal şekilde çalmasına izin ver</string>
+    <string name="busy_mode_exceptions_none">İstisna yok</string>
+    <plurals name="busy_mode_exceptions_count">
+        <item quantity="one">%d istisna</item>
+        <item quantity="other">%d istisna</item>
+    </plurals>
+    <string name="busy_mode_exceptions_select_contacts">Kayıtlı kişileri seç</string>
+    <string name="busy_mode_exceptions_select_contacts_subtitle">Meşgul modunu atlamasına izin verilen bir veya daha fazla kayıtlı kişi seçin</string>
+    <string name="busy_mode_exceptions_add_number">Telefon numarası ekle</string>
+    <string name="busy_mode_exceptions_add_number_subtitle">Meşgul modunu atlamak için manuel olarak bir telefon numarası girin</string>
+    <string name="busy_mode_exceptions_saved_contacts_section">Kayıtlı kişiler</string>
+    <string name="busy_mode_exceptions_manual_numbers_section">Manuel eklenen numaralar</string>
+    <string name="busy_mode_exceptions_empty_title">Meşgul modu için istisna yok</string>
+    <string name="busy_mode_exceptions_empty_description">Meşgul modu etkinken seçili kişiler ve manuel eklenen numaralar normal şekilde çalar. Engellenen numaralar her zaman engelli kalır.</string>
+    <string name="busy_mode_exceptions_invalid_number">Geçerli bir telefon numarası girin</string>
+    <string name="busy_mode_exceptions_duplicate_number">Bu telefon numarası zaten istisnalarınızda</string>
+    <string name="busy_mode_exceptions_contacts_permission_required">Kayıtlı kişileri seçmek için kişiler iznine izin verin</string>
+    <string name="busy_mode_exceptions_remove_action">İstisnayı kaldır</string>
+
+    <!-- Caller UI: Hide Saved Contact Phone Numbers -->
+    <string name="hide_saved_contact_numbers">Kayıtlı kişilerin telefon numaralarını gizle</string>
+    <string name="hide_saved_contact_numbers_subtitle">Aramalar sırasında ve yüzen arama balonunda yalnızca kişi adını göster. Bilinmeyen arayanlar yine de numaraları gösterir</string>
 
     <!-- Avatar Cropping -->
     <string name="crop_avatar_title">Kırp ve döndür</string>

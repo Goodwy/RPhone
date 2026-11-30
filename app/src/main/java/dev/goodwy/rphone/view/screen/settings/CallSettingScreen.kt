@@ -190,7 +190,7 @@ fun CallSettingScreen(navigator: DestinationsNavigator) {
                 }
             }
 
-            // ── Caller Accounts ───────────────────────────────────────────────
+            // Caller Accounts
             item {
                 RillAnimatedSection(delayMs = 60L) {
                     Column {
@@ -244,7 +244,7 @@ fun CallSettingScreen(navigator: DestinationsNavigator) {
                 }
             }
 
-            // ── Incoming Call Behavior ─────────────────────────────────────────────────
+            // Incoming Call Behavior
             item {
                 RillAnimatedSection(delayMs = 90L) {
                     Column {
@@ -362,7 +362,7 @@ fun CallSettingScreen(navigator: DestinationsNavigator) {
             }
 
 
-            // ── Call Behavior ─────────────────────────────────────────────────
+            // Call Behavior
             item {
                 RillAnimatedSection(delayMs = 120L) {
                     Column {

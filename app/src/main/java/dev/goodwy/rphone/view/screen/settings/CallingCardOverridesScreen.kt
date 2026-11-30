@@ -83,14 +83,14 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.koin.compose.koinInject
 
-// ─── Model ─────────────────────────────────────────────────────────────────
+// Model
 
 private data class CallingCardOverrideEntry(
     val contactId: String? = null,
     val numberKey: String? = null,          // Only for "orphan" numbers
     val displayName: String,
     val phoneNumber: String? = null,        // What to display under the name
-    val numbers: List<String> = emptyList(),// All contact numbers — for save/clear
+    val numbers: List<String> = emptyList(),// All contact numbers - for save/clear
     val photoUri: String? = null,
     val backgroundUri: String? = null,
     val style: CallingCardStyle? = null
@@ -105,7 +105,7 @@ private data class CallingCardOverrideEntry(
     val hasStyle: Boolean get() = style != null && !style.isThemeDefault
 }
 
-// ─── Screen ────────────────────────────────────────────────────────────────
+// Screen
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Destination<RootGraph>
@@ -245,7 +245,7 @@ fun CallingCardOverridesScreen(navigator: DestinationsNavigator) {
     }
 }
 
-// ─── UI parts ──────────────────────────────────────────────────────────────
+// UI parts
 
 @Composable
 private fun EmptyState() {
@@ -364,14 +364,14 @@ private fun Badge(icon: ImageVector, text: String) {
     }
 }
 
-// ─── Data loading ──────────────────────────────────────────────────────────
+// Data loading
 
 private suspend fun loadOverrides(
     context: Context,
     prefs: PreferenceManager,
     contactsRepo: IContactsRepository
 ): List<CallingCardOverrideEntry> = withContext(Dispatchers.IO) {
-    // ── id-ключи ──
+    // id-ключи
     val bgById = prefs.getContactBackgroundEntries()
         .filterKeys {
             !it.startsWith(PreferenceManager.CONTACT_BACKGROUND_NUMBER_PREFIX) &&
@@ -385,7 +385,7 @@ private suspend fun loadOverrides(
         }
         .mapKeys { it.key.removePrefix(PreferenceManager.CALLING_CARD_STYLE_PREFIX) }
 
-    // ── ID keys + numbers associated with contacts that have that ID key ──
+    // ID keys + numbers associated with contacts that have that ID key
     val idKeys = (bgById.keys + styleById.keys).toSet()
     val numberKeysOwnedByIdKeyContacts = mutableSetOf<String>()
     idKeys.forEach { id ->
@@ -395,7 +395,7 @@ private suspend fun loadOverrides(
 
     val result = mutableListOf<CallingCardOverrideEntry>()
 
-    // ── Contacts (ID only) ──
+    // Contacts (ID only)
     idKeys.forEach { id ->
         val contact = runCatching { contactsRepo.getContactById(id) }.getOrNull()
         val numbers = contact?.phoneNumbers.orEmpty()
@@ -414,11 +414,11 @@ private suspend fun loadOverrides(
         )
     }
 
-    // ── Numbered Keys ──
+    // Numbered Keys
     val bgByNumber = prefs.getContactBackgroundNumberEntries()
     val styleByNumber = prefs.getCallingCardStyleNumberEntries()
 
-    // ── Phone numbers (excluding those belonging to contacts with an ID key) ──
+    // Phone numbers (excluding those belonging to contacts with an ID key)
     val numberKeys = (bgByNumber.keys + styleByNumber.keys).toSet()
     numberKeys.forEach { numberKey ->
         if (numberKey in numberKeysOwnedByIdKeyContacts) return@forEach
@@ -445,7 +445,7 @@ private suspend fun loadOverrides(
         .sortedBy { it.displayName.lowercase() }
 }
 
-// ─── Save / delete ─────────────────────────────────────────────────────────
+// Save / delete
 
 private suspend fun deleteOverride(context: Context, entry: CallingCardOverrideEntry) {
     CallBackgroundStore.clearBlocking(context, entry.contactId, entry.numbers)

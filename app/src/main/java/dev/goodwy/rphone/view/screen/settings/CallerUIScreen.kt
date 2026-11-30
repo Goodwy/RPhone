@@ -406,7 +406,7 @@ fun CallerUIScreen(navigator: DestinationsNavigator) {
                     }
                 }
 
-                // ── Hang Up Button ────────────────────────────────────────
+                // Hang Up Button
                 item {
                     RillAnimatedSection(delayMs = 60L) {
                         Column {

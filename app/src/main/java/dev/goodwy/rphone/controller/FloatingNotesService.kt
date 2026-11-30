@@ -148,8 +148,6 @@ class FloatingNotesService : Service() {
     }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-
 @Composable
 private fun FloatingNoteOverlay(
     contactName: String,
@@ -167,7 +165,7 @@ private fun FloatingNoteOverlay(
         text = loadedNote
     }
 
-    // ── Animation state ───────────────────────────────────────────────────────
+    // Animation state
     // `showing` drives both enter and exit. Flip to false to play exit then call onDismiss.
     var showing by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { delay(40.milliseconds); showing = true }
@@ -244,7 +242,7 @@ private fun FloatingNoteOverlay(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
 
-                    // ── Header ────────────────────────────────────────────────
+                    // Header
                     CardElement(index = 0) {
                         Row(
                             modifier              = Modifier.fillMaxWidth(),
@@ -277,7 +275,7 @@ private fun FloatingNoteOverlay(
                         }
                     }
 
-                    // ── Text field ────────────────────────────────────────────
+                    // Text field
                     CardElement(index = 1) {
                         OutlinedTextField(
                             value         = text,
@@ -297,7 +295,7 @@ private fun FloatingNoteOverlay(
                         )
                     }
 
-                    // ── Save & Close button ───────────────────────────────────
+                    // Save & Close button
                     CardElement(index = 2) {
 //                        val btnSrc     = remember { MutableInteractionSource() }
 //                        val btnPressed by btnSrc.collectIsPressedAsState()
@@ -324,7 +322,7 @@ private fun FloatingNoteOverlay(
     }
 }
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
+// Helpers
 
 /** Staggered fade + slide-up entrance for each card element. */
 @Composable

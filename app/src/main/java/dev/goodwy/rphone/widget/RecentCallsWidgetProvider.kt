@@ -72,14 +72,14 @@ class RecentCallsWidgetProvider : AppWidgetProvider() {
         views.setOnClickPendingIntent(R.id.btn_open_app, openAppPi)
         views.setOnClickPendingIntent(R.id.widget_root, openAppPi)
 
-        // RemoteViews adapter — unique data URI per widget
+        // RemoteViews adapter - unique data URI per widget
         val serviceIntent = Intent(context, RecentCallsWidgetService::class.java).apply {
             putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId)
             data = Uri.fromParts("widget", widgetId.toString(), null)
         }
         views.setRemoteAdapter(R.id.widget_call_list, serviceIntent)
 
-        // Template PendingIntent for row taps — MUST use a unique data URI so Android
+        // Template PendingIntent for row taps - MUST use a unique data URI so Android
         // doesn't cache-collide with the open-app intent above
         val dialTemplatePi = PendingIntent.getBroadcast(
             context,

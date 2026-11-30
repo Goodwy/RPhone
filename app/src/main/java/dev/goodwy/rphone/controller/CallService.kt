@@ -137,7 +137,7 @@ class CallService : InCallService() {
 
     private fun isIncomingCall(call: Call): Boolean {
         return call.details?.callDirection == Call.Details.DIRECTION_INCOMING ||
-            call.state == Call.STATE_RINGING
+                call.state == Call.STATE_RINGING
     }
 
     private fun isCallSuppressedOrPendingIncoming(call: Call): Boolean {
@@ -450,7 +450,6 @@ class CallService : InCallService() {
 
     private fun handleBlockedCall(call: Call, number: String) {
         if (!handledBlockedCalls.add(call)) return
-
         val method = preferenceManager.getInt(PreferenceManager.KEY_BLOCK_METHOD, 0) // 0: Decline, 1: Silent
 
         if (method == 0) {
@@ -755,10 +754,9 @@ class CallService : InCallService() {
 
         callStateManager.onNewCallReceived(number, cnam)
 
-        // ── USSD / MMI outgoing calls ────────────────────────────────────────
+        // USSD / MMI outgoing calls
         val isUssd = call.state != Call.STATE_RINGING && isUssdNumber(number)
         if (isUssd) return
-        // ────────────────────────────────────────────────────────────────────
 
         val incoming = isIncomingCall(call)
         val nextRedialPhase = AutoRedialStateMachine.onCallAdded(

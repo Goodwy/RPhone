@@ -3,9 +3,7 @@ package dev.goodwy.rphone.view.screen.settings
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -28,8 +26,6 @@ import dev.goodwy.rphone.controller.util.PreferenceManager
 import android.os.Build
 import android.provider.Settings
 import android.view.Surface
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
@@ -53,7 +49,6 @@ import androidx.compose.material.icons.rounded.BlurLinear
 import androidx.compose.material.icons.rounded.BlurOff
 import androidx.compose.material.icons.rounded.CallEnd
 import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.FormatSize
 import androidx.compose.material.icons.rounded.Layers
 import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.MicNone
@@ -95,11 +90,9 @@ import com.ramcosta.composedestinations.generated.destinations.LiquidGlassElemen
 import dev.goodwy.rphone.R
 import dev.goodwy.rphone.icons.page_header
 import dev.goodwy.rphone.view.components.NavigationIcon
-import dev.goodwy.rphone.view.components.RillIconBox
 import dev.goodwy.rphone.view.components.RillSelectListItem
 import dev.goodwy.rphone.view.components.SupportProjectItem
 import dev.goodwy.rphone.view.components.shake
-import dev.goodwy.rphone.view.theme.color_call_end
 import dev.goodwy.rphone.view.theme.color_default_primary
 import dev.goodwy.rphone.view.theme.customColors
 import dev.goodwy.rphone.bottomBarHeight
@@ -109,12 +102,12 @@ import dev.goodwy.rphone.view.components.RillSliderListItem
 import dev.goodwy.rphone.view.components.Title
 import dev.goodwy.rphone.view.theme.RillShapeDefaults
 import kotlinx.coroutines.delay
-import java.io.File
 import kotlin.math.roundToInt
 import kotlin.time.Duration.Companion.milliseconds
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.vectorResource
 import androidx.core.net.toUri
+import com.ramcosta.composedestinations.generated.destinations.FontPreferenceScreenDestination
 import dev.goodwy.rphone.view.components.ColorSwatch
 import dev.goodwy.rphone.view.components.RillSettingsAnimatedVisibility
 import dev.goodwy.rphone.view.components.doHapticIfNeed
@@ -238,34 +231,14 @@ fun InterfaceScreen(navigator: DestinationsNavigator) {
         }
     }
 
-    // Font state
-    val savedFontPath = prefs.getString(PreferenceManager.KEY_CUSTOM_FONT_PATH, null)
-    var hasFontSet   by remember { mutableStateOf(savedFontPath != null) }
-    var fontSizeScale by remember { mutableFloatStateOf(prefs.getFloat(PreferenceManager.KEY_CUSTOM_FONT_SIZE, 1.0f)) }
-
-    // Font picker
-    val fontPickerLauncher = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
-        if (uri != null) {
-            scope.launch {
-                try {
-                    val fontFile = File(context.filesDir, "custom_font.ttf")
-                    context.contentResolver.openInputStream(uri)?.use { input ->
-                        fontFile.outputStream().use { output -> input.copyTo(output) }
-                    }
-                    prefs.setString(PreferenceManager.KEY_CUSTOM_FONT_PATH, fontFile.absolutePath)
-                    hasFontSet = true
-                    (context as? Activity)?.let { activity ->
-                        val intent = activity.intent
-                        activity.finish()
-                        activity.startActivity(intent)
-                    }
-                } catch (_: Exception) {}
-            }
-        }
+    @Suppress("DEPRECATION")
+    val rotation = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        @Suppress("UNNECESSARY_SAFE_CALL", "USELESS_ELVIS")
+        (context.display?.rotation ?: Surface.ROTATION_0)
+    } else {
+        (context.getSystemService(Context.WINDOW_SERVICE) as? android.view.WindowManager)
+            ?.defaultDisplay?.rotation ?: Surface.ROTATION_0
     }
-
-    val rotation =
-        (context.getSystemService(Context.WINDOW_SERVICE) as android.view.WindowManager).defaultDisplay.rotation
     val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
     val isRotation90 = rotation == if (isLtr) Surface.ROTATION_90 else Surface.ROTATION_270
     Scaffold(
@@ -319,9 +292,9 @@ fun InterfaceScreen(navigator: DestinationsNavigator) {
                     }
                 }
 
-                // ── App Theme ────────────────────────────────────────
+                // App Theme
                 item {
-                    RillAnimatedSection(delayMs = 0L) {
+                    RillAnimatedSection(delayMs = 60L) {
                         Column {
                             SettingsSectionLabel(stringResource(R.string.app_theme))
                             RillExpressiveCard {
@@ -545,110 +518,14 @@ fun InterfaceScreen(navigator: DestinationsNavigator) {
                                         }
                                     }
                                 }
-                                Column(modifier = Modifier
-                                    .clickable {
-                                        if (isPro) {
-                                            fontPickerLauncher.launch("font/ttf")
-                                        } else {
-                                            enabledShake = true
-                                            showSnackbar = true
-                                            scope.launch {
-                                                delay(3000.milliseconds)
-                                                showSnackbar = false
-                                            }
-                                        }
-                                    }
-                                    .alpha(if (isPro) 1f else 0.6f)
-                                    .background(
-                                        color = cardColor,
-                                        shape = RoundedCornerShape(cardCornerExtraSmall)
-                                    )
-                                    .padding(start = 16.dp, end = 6.dp, top = 12.dp, bottom = 12.dp)
-                                ) {
-                                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                                        RillIconBox(
-                                            icon = ImageVector.vectorResource(id = R.drawable.ic_brand_family),
-                                            iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkCyan,
-                                            iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorCyan
-                                        )
-                                        Spacer(Modifier.width(16.dp))
-                                        Column(
-                                            modifier = Modifier.weight(1f),
-                                            verticalArrangement = Arrangement.spacedBy(4.dp),
-                                        ) {
-                                            Text(
-                                                stringResource(R.string.custom_font),
-                                                style = MaterialTheme.typography.bodyLarge,
-                                                lineHeight = MaterialTheme.typography.bodySmall.lineHeight,
-                                            )
-                                            Text(
-                                                if (savedFontPath != null) File(savedFontPath).name
-                                                    else stringResource(R.string.custom_font_subtitle),
-                                                style = MaterialTheme.typography.bodyMedium,
-                                                lineHeight = MaterialTheme.typography.bodySmall.lineHeight,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(0.8f)
-                                            )
-                                        }
-                                        if (hasFontSet) {
-                                            Spacer(Modifier.width(8.dp))
-                                            IconButton(
-                                                onClick = {
-                                                    prefs.setString(PreferenceManager.KEY_CUSTOM_FONT_PATH, null)
-                                                    prefs.setFloat(PreferenceManager.KEY_CUSTOM_FONT_SIZE, 1.0f)
-//                                                    fontSizeScale = 1.0f
-                                                    hasFontSet = false
-                                                    val file = File(context.filesDir, "custom_font.ttf")
-                                                    file.delete()
-                                                    (context as? Activity)?.let { a ->
-                                                        val intent = a.intent
-                                                        a.finish()
-                                                        a.startActivity(intent)
-                                                    }
-                                            }) { Icon(Icons.Default.Refresh, "Revert font", tint = color_call_end) }
-                                        }
-                                    }
-                                }
-
-                                RillSliderListItem(
-                                    headline = stringResource(R.string.font_size),
-                                    supporting = "${(fontSizeScale * 100).roundToInt()}%",
-                                    leadingIcon = Icons.Rounded.FormatSize,
-                                    iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkCyan,
-                                    iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorCyan,
-                                    value = fontSizeScale,
-                                    valueRange = 0.8f..1.4f,
-                                    steps = 11,
-                                    onValueChange = { fontSizeScale = it },
-                                    onValueChangeFinished = {
-                                        prefs.setFloat(PreferenceManager.KEY_CUSTOM_FONT_SIZE, fontSizeScale)
-                                    },
-                                    onValueClick = {
-                                        fontSizeScale = 1.0f
-                                        prefs.setFloat(PreferenceManager.KEY_CUSTOM_FONT_SIZE, fontSizeScale)
-                                    }
-                                )
-
-                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                                    RillListItem(
-                                        headline = stringResource(R.string.language),
-                                        supporting = LocalLocale.current.platformLocale.displayLanguage,
-                                        leadingIcon = Icons.Rounded.Translate,
-                                        iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkCyan,
-                                        iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorCyan,
-                                        trailingIcon = Icons.Default.ChevronRight,
-                                        onClick = {
-                                            try {
-                                                context.startActivity(
-                                                    Intent(
-                                                        Settings.ACTION_APP_LOCALE_SETTINGS,
-                                                        "package:${context.packageName}".toUri()
-                                                    ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                                                )
-                                            } catch (_: Exception) {}
-                                        }
-                                    )
-                                }
-
+                                RillListItem(
+                                    headline = stringResource(R.string.font_settings_title),
+                                    supporting = stringResource(R.string.font_settings_description),
+                                    leadingIcon = ImageVector.vectorResource(id = R.drawable.ic_brand_family),
+                                    iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkPurple,
+                                    iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorPurple,
+                                    trailingIcon = Icons.Default.ChevronRight,
+                                    onClick = { navigator.navigate(FontPreferenceScreenDestination) })
                                 RillSliderListItem(
                                     headline = stringResource(R.string.rounding_radius),
                                     supporting = "$cardRoundness",
@@ -672,9 +549,9 @@ fun InterfaceScreen(navigator: DestinationsNavigator) {
                     }
                 }
 
-                // ── Liquid Glass ─────────────────────────────────────
+                // Liquid Glass
                 item {
-                    RillAnimatedSection(delayMs = 80L) {
+                    RillAnimatedSection(delayMs = 90L) {
                         Column {
                             SettingsSectionLabel(stringResource(R.string.visual_effects))
                             RillExpressiveCard {
@@ -786,9 +663,9 @@ fun InterfaceScreen(navigator: DestinationsNavigator) {
                     }
                 }
 
-                // ── Call UI ───────────────────────────────────────────
+                // Call UI
                 item {
-                    RillAnimatedSection(delayMs = 100L) {
+                    RillAnimatedSection(delayMs = 120L) {
                         Column {
                             SettingsSectionLabel(stringResource(R.string.call_ui))
                             RillExpressiveCard {
@@ -812,7 +689,7 @@ fun InterfaceScreen(navigator: DestinationsNavigator) {
                                     }
                                 )
 
-                                // ── Caller UI → separate page ─────────────────────────
+                                // Caller UI -> separate page
                                 RillListItem(
                                     headline = stringResource(R.string.сaller_ui),
                                     supporting = stringResource(R.string.сaller_ui_subtitle),
@@ -827,9 +704,9 @@ fun InterfaceScreen(navigator: DestinationsNavigator) {
                     }
                 }
 
-                // ── Dialpad ──────────────────────────────────────────
+                // Dialpad
                 item {
-                    RillAnimatedSection(delayMs = 160L) {
+                    RillAnimatedSection(delayMs = 150L) {
                         Column {
                             SettingsSectionLabel(stringResource(R.string.keypad))
                             RillExpressiveCard {
@@ -861,37 +738,11 @@ fun InterfaceScreen(navigator: DestinationsNavigator) {
                     }
                 }
 
-                // ── Avatars ──────────────────────────────────────────
                 item {
-                    RillAnimatedSection(delayMs = 160L) {
+                    RillAnimatedSection(delayMs = 180L) {
                         Column {
                             SettingsSectionLabel(stringResource(R.string.other))
                             RillExpressiveCard {
-                                RillListItem(
-                                    headline = stringResource(R.string.app_name_change),
-                                    supporting = appNamePresets.firstOrNull { it.key == selectedAppNameKey }?.label ?: stringResource(R.string.app_launcher_name),
-                                    leadingIcon = Icons.AutoMirrored.Rounded.Label,
-                                    iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkAmber,
-                                    iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorAmber,
-                                    onClick = { showAppNameDialog = true }
-                                )
-
-                                val icons = remember { buildIcons(context) }
-                                var selectedKey by remember {
-                                    mutableStateOf(prefs.getString(KEY_SELECTED_APP_ICON, "default") ?: "default")
-                                }
-                                val iconBitmaps = remember {
-                                    val entry = icons.firstOrNull { it.key == selectedKey }
-                                    if (entry != null) loadBitmapFromRes(context, entry.previewRes)?.asImageBitmap() else null
-                                }
-                                RillListItem(
-                                    headline = stringResource(R.string.app_icon),
-                                    supporting = stringResource(R.string.app_icon_subtitle),
-                                    leadingImageBitmap = iconBitmaps,
-                                    onClick = {
-                                        navigator.navigate(AppIconScreenDestination)
-                                    }
-                                )
                                 RillListItem(
                                     headline = stringResource(R.string.avatars_settings),
                                     supporting = stringResource(R.string.avatars_settings_subtitle),
@@ -923,6 +774,61 @@ fun InterfaceScreen(navigator: DestinationsNavigator) {
                                     onCheckedChange = {
                                         hideVoiceSearch = it
                                         prefs.setBoolean(PreferenceManager.KEY_HIDE_VOICE_SEARCH, it)
+                                    }
+                                )
+                            }
+                        }
+                    }
+                }
+
+                item {
+                    RillAnimatedSection(delayMs = 210L) {
+                        Column {
+                            RillExpressiveCard {
+                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                                    RillListItem(
+                                        headline = stringResource(R.string.language),
+                                        supporting = LocalLocale.current.platformLocale.displayLanguage,
+                                        leadingIcon = Icons.Rounded.Translate,
+                                        iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkOliva,
+                                        iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorOliva,
+                                        trailingIcon = Icons.Default.ChevronRight,
+                                        onClick = {
+                                            try {
+                                                context.startActivity(
+                                                    Intent(
+                                                        Settings.ACTION_APP_LOCALE_SETTINGS,
+                                                        "package:${context.packageName}".toUri()
+                                                    ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                                )
+                                            } catch (_: Exception) {}
+                                        }
+                                    )
+                                }
+
+                                RillListItem(
+                                    headline = stringResource(R.string.app_name_change),
+                                    supporting = appNamePresets.firstOrNull { it.key == selectedAppNameKey }?.label ?: stringResource(R.string.app_launcher_name),
+                                    leadingIcon = Icons.AutoMirrored.Rounded.Label,
+                                    iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkOliva,
+                                    iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorOliva,
+                                    onClick = { showAppNameDialog = true }
+                                )
+
+                                val icons = remember { buildIcons(context) }
+                                var selectedKey by remember {
+                                    mutableStateOf(prefs.getString(KEY_SELECTED_APP_ICON, "default") ?: "default")
+                                }
+                                val iconBitmaps = remember {
+                                    val entry = icons.firstOrNull { it.key == selectedKey }
+                                    if (entry != null) loadBitmapFromRes(context, entry.previewRes)?.asImageBitmap() else null
+                                }
+                                RillListItem(
+                                    headline = stringResource(R.string.app_icon),
+                                    supporting = stringResource(R.string.app_icon_subtitle),
+                                    leadingImageBitmap = iconBitmaps,
+                                    onClick = {
+                                        navigator.navigate(AppIconScreenDestination)
                                     }
                                 )
                             }

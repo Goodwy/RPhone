@@ -45,22 +45,16 @@ object AutoBackupManager {
         val am = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         val pi = getPendingIntent(context)
 
-        try {
-            am.setAlarmClock(AlarmManager.AlarmClockInfo(triggerAt, pi), pi)
-            return
-        } catch (_: Exception) {
-            // Fall through to exact / idle alarms
+        // If the SCHEDULE_EXACT_ALARM permission is available, we try setting an exact alarm
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || am.canScheduleExactAlarms()) {
+            try {
+                am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pi)
+                return
+            } catch (_: SecurityException) { }
         }
 
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !am.canScheduleExactAlarms()) {
-                am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pi)
-            } else {
-                am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pi)
-            }
-        } catch (_: SecurityException) {
-            am.set(AlarmManager.RTC_WAKEUP, triggerAt, pi)
-        }
+        // Otherwise, we'll use an imprecise timer; the system may defer execution but does not require permission.
+        am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pi)
     }
 
     /**
