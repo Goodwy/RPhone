@@ -22,10 +22,14 @@ import androidx.compose.material.icons.rounded.CropFree
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.PhoneInTalk
 import androidx.compose.material.icons.rounded.PictureInPicture
+import androidx.compose.material.icons.rounded.Repeat
+import androidx.compose.material.icons.rounded.Replay
 import androidx.compose.material.icons.rounded.ScreenLockPortrait
 import androidx.compose.material.icons.rounded.SettingsPhone
 import androidx.compose.material.icons.rounded.SimCard
 import androidx.compose.material.icons.rounded.SpatialTracking
+import androidx.compose.material.icons.rounded.Summarize
+import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.VideogameAsset
 import androidx.compose.material.icons.rounded.VideogameAssetOff
 import androidx.compose.material3.*
@@ -80,6 +84,12 @@ fun CallSettingScreen(navigator: DestinationsNavigator) {
     var openCallScreen by remember(settingsState) { mutableStateOf(prefs.isOpenCallScreen()) }
     var speedDial by remember(settingsState) { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_SPEED_DIAL, true)) }
     var callLogLimit by remember(settingsState) { mutableStateOf(prefs.getCallLogLimit()) }
+
+    var afterCallEnabled by remember(settingsState) { mutableStateOf(prefs.isAfterCallScreenEnabled()) }
+    var afterCallAutoCloseSeconds by remember(settingsState) { mutableStateOf(prefs.getAfterCallAutoCloseSeconds()) }
+    var afterCallAutoRedialAutoStart by remember(settingsState) { mutableStateOf(prefs.isAfterCallAutoRedialAutoStart()) }
+    var redialAttempts by remember(settingsState) { mutableStateOf(prefs.getRedialAttempts()) }
+    var redialDelaySeconds by remember(settingsState) { mutableStateOf(prefs.getRedialDelaySeconds()) }
 
     val defaultBusyMsg = stringResource(R.string.busy_mode_default_message)
     var busyMode by remember(settingsState) { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_BUSY_MODE_ENABLED, false)) }
@@ -412,6 +422,103 @@ fun CallSettingScreen(navigator: DestinationsNavigator) {
 //                                    prefs.setBoolean(PreferenceManager.KEY_AUTO_SPEAKER, it)
 //                                }
 //                            )
+                        }
+                    }
+                }
+            }
+
+            // ── After-Call Screen & Auto-Redial ───────────────────────────────
+            item {
+                RillAnimatedSection(delayMs = 150L) {
+                    Column {
+                        SettingsSectionLabel(stringResource(R.string.after_call_section_title))
+                        RillExpressiveCard {
+                            RillSwitchListItem(
+                                headline = stringResource(R.string.after_call_enable_title),
+                                supporting = stringResource(R.string.after_call_enable_subtitle),
+                                leadingIcon = Icons.Rounded.Summarize,
+                                iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkIndigo,
+                                iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorIndigo,
+                                checked = afterCallEnabled,
+                                onCheckedChange = { enabled ->
+                                    afterCallEnabled = enabled
+                                    prefs.setAfterCallScreenEnabled(enabled)
+                                }
+                            )
+
+                            RillSettingsAnimatedVisibility(visible = afterCallEnabled) {
+                                Column {
+                                    RillSelectListItem(
+                                        headline = stringResource(R.string.after_call_auto_close_title),
+                                        supporting = stringResource(R.string.after_call_auto_close_subtitle),
+                                        leadingIcon = Icons.Rounded.Timer,
+                                        iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkBlue,
+                                        iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorBlue,
+                                        options = listOf(
+                                            stringResource(R.string.after_call_seconds_option, 5) to 5,
+                                            stringResource(R.string.after_call_seconds_option, 10) to 10,
+                                            stringResource(R.string.after_call_seconds_option, 15) to 15,
+                                            stringResource(R.string.after_call_seconds_option, 30) to 30,
+                                            stringResource(R.string.after_call_auto_close_never) to 0
+                                        ),
+                                        selectedValue = afterCallAutoCloseSeconds,
+                                        onValueChange = { value ->
+                                            afterCallAutoCloseSeconds = value
+                                            prefs.setAfterCallAutoCloseSeconds(value)
+                                        }
+                                    )
+
+                                    RillSwitchListItem(
+                                        headline = stringResource(R.string.after_call_auto_redial_auto_start_title),
+                                        supporting = stringResource(R.string.after_call_auto_redial_auto_start_subtitle),
+                                        leadingIcon = Icons.Rounded.Replay,
+                                        iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkGreen,
+                                        iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorGreen,
+                                        checked = afterCallAutoRedialAutoStart,
+                                        onCheckedChange = { enabled ->
+                                            afterCallAutoRedialAutoStart = enabled
+                                            prefs.setAfterCallAutoRedialAutoStart(enabled)
+                                        }
+                                    )
+
+                                    RillSelectListItem(
+                                        headline = stringResource(R.string.after_call_redial_attempts_title),
+                                        leadingIcon = Icons.Rounded.Repeat,
+                                        iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkOrange,
+                                        iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorOrange,
+                                        options = listOf(
+                                            stringResource(R.string.after_call_redial_attempts_option, 2) to 2,
+                                            stringResource(R.string.after_call_redial_attempts_option, 3) to 3,
+                                            stringResource(R.string.after_call_redial_attempts_option, 5) to 5,
+                                            stringResource(R.string.after_call_redial_attempts_option, 10) to 10
+                                        ),
+                                        selectedValue = redialAttempts,
+                                        onValueChange = { attempts ->
+                                            redialAttempts = attempts
+                                            prefs.setRedialAttempts(attempts)
+                                        }
+                                    )
+
+                                    RillSelectListItem(
+                                        headline = stringResource(R.string.after_call_redial_delay_title),
+                                        leadingIcon = Icons.Rounded.Timer,
+                                        iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkAmber,
+                                        iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorAmber,
+                                        options = listOf(
+                                            stringResource(R.string.after_call_seconds_option, 3) to 3,
+                                            stringResource(R.string.after_call_seconds_option, 5) to 5,
+                                            stringResource(R.string.after_call_seconds_option, 10) to 10,
+                                            stringResource(R.string.after_call_seconds_option, 15) to 15,
+                                            stringResource(R.string.after_call_seconds_option, 30) to 30
+                                        ),
+                                        selectedValue = redialDelaySeconds,
+                                        onValueChange = { delaySec ->
+                                            redialDelaySeconds = delaySec
+                                            prefs.setRedialDelaySeconds(delaySec)
+                                        }
+                                    )
+                                }
+                            }
                         }
                     }
                 }
