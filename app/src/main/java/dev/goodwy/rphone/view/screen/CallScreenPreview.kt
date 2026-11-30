@@ -17,7 +17,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -36,12 +35,7 @@ import dev.goodwy.rphone.controller.util.callingCardNameShadow
 import dev.goodwy.rphone.liquidglass.backdrops.rememberLayerBackdrop
 import org.koin.compose.koinInject
 
-/**
- * Typography and avatar sizing for [CallScreenPreview].
- *
- * Kept as a small data class so per-contact font customization can extend it later
- * without changing the preview composable signature.
- */
+/** Typography and avatar sizing for CallScreenPreview. */
 data class CallScreenPreviewStyle(
     val statusFontSize: TextUnit = 13.sp,
     val nameFontSize: TextUnit = 22.sp,
@@ -60,13 +54,7 @@ data class CallScreenPreviewStyle(
     }
 }
 
-/**
- * Outgoing-style call screen preview used while a calling-card background is being edited.
- *
- * This renders the real background treatment and the hero block only. It has no Telecom
- * dependency, no call controls, and no incoming-call variant. The avatar visibility rule
- * is shared with the live call screen through [CallBackgroundStore.shouldShowAvatar].
- */
+/** Outgoing-style call screen preview used while editing a calling-card background. */
 @Composable
 fun CallScreenPreview(
     contactName: String,

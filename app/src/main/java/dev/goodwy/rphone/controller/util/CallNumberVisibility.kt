@@ -9,14 +9,7 @@ private val BIDI_CONTROL_CHARS = setOf(
 internal fun stripBidiControls(value: String): String =
     value.filterNot { it in BIDI_CONTROL_CHARS }.trim()
 
-/**
- * Determines whether the secondary phone number should be displayed on call surfaces
- * (incoming/outgoing call screen, conference participants, floating call sheet).
- *
- * Hides the visual phone number only when [hideSavedContactNumber] is enabled AND the caller
- * is explicitly identified as a saved contact with a usable contact name. Unknown callers,
- * CNAM-only non-saved callers, and saved contacts without a usable name retain their existing display.
- */
+/** Returns true when the secondary phone number should be shown on call surfaces. */
 fun shouldShowCallPhoneNumber(
     contactName: String,
     phoneNumber: String,

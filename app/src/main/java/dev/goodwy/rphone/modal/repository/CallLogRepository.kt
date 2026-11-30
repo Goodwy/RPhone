@@ -5,7 +5,6 @@ import android.content.ContentResolver
 import android.content.ContentValues
 import android.content.Context
 import android.database.Cursor
-import android.os.Bundle
 import android.provider.CallLog
 import android.telecom.PhoneAccountHandle
 import android.telecom.TelecomManager
@@ -65,7 +64,7 @@ class CallLogRepository(
             }
         }
 
-        // Write back under lock — only update if no other coroutine already wrote a fresher value
+        // Write back under lock only if no other coroutine already wrote a fresher value
         return contactMapMutex.withLock {
             val now = System.currentTimeMillis()
             val existing = cachedContactMap
@@ -211,8 +210,8 @@ class CallLogRepository(
             var simLabel: String? = null
 
             val isBlocked = type == CallLog.Calls.BLOCKED_TYPE ||
-                ((type == CallLog.Calls.REJECTED_TYPE || type == CallLog.Calls.MISSED_TYPE) &&
-                    BlockedNumbersManager.matchesAnyPattern(number, blockedPatterns))
+                    ((type == CallLog.Calls.REJECTED_TYPE || type == CallLog.Calls.MISSED_TYPE) &&
+                            BlockedNumbersManager.matchesAnyPattern(number, blockedPatterns))
 
             // If label is missing, try to resolve it from account ID
             if (accountIdIdx != -1 && componentNameIdx != -1) {

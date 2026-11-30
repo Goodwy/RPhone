@@ -57,14 +57,7 @@ private const val TopScrimFraction = 0.36f
 private const val BottomScrimFraction = 0.54f
 private const val MAX_WALLPAPER_DECODE_PX = 2048
 
-/**
- * Renders a calling card wallpaper image with non-destructive zoom (`[scale]`) and
- * viewport-normalized pan (`[offsetX]`, `[offsetY]`) clamped cleanly to the image edges.
- *
- * Drawing the Coil painter directly into a clipped canvas preserves the full cover-fit
- * overflow so wide or tall photos can be repositioned even at `1.0x`, and keeps full
- * bitmap resolution when zoomed in up to `4.0x`.
- */
+/** Renders a calling card wallpaper image with zoom and edge-clamped pan. */
 @Composable
 fun CallingCardWallpaperImage(
     model: Any?,

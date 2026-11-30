@@ -39,10 +39,7 @@ import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import dev.goodwy.rphone.view.theme.RillShapeDefaults
 import org.koin.compose.koinInject
 
-/** The pill-shaped, non-editable "Search in Ever Dialer" bar — tapping it opens the single
- *  unified [SearchScreenDestination] (contacts, non-contacts, contact notes, recording notes).
- *  Shown at the top of the main tabs (via [TopBar]) as well as Settings, Notes, and Recordings,
- *  so every entry point into search looks and behaves identically. */
+/** Non-editable Search pill that opens the unified SearchScreenDestination. */
 @Composable
 fun SearchBarPill(navigator: DestinationsNavigator, modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -132,7 +129,7 @@ fun TopBar(
     val context = LocalContext.current
     val configuration = LocalConfiguration.current
     val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
-    // In landscape, search/settings are in the NavigationRail — just provide status bar inset
+    // In landscape, search/settings are in the NavigationRail; just provide status bar inset
     if (isLandscape) {
         Spacer(modifier = Modifier.windowInsetsPadding(WindowInsets.statusBars))
         return

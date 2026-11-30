@@ -51,7 +51,10 @@ import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.shape.CornerSize
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.rounded.Block
 import androidx.compose.material.icons.rounded.Call
+import androidx.compose.material.icons.rounded.Report
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -70,6 +73,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.core.net.toUri
@@ -87,11 +91,16 @@ import com.ramcosta.composedestinations.generated.destinations.DialPadScreenDest
 import com.ramcosta.composedestinations.generated.destinations.SettingsScreenDestination
 import dev.goodwy.rphone.controller.CallNotificationManager
 import dev.goodwy.rphone.controller.util.BlockedNumbersManager
+import dev.goodwy.rphone.controller.util.BusyModeExceptionsHelper
 import dev.goodwy.rphone.controller.util.ContactUtils.getPhoneNumber
 import dev.goodwy.rphone.controller.util.SocialUtils
 import dev.goodwy.rphone.controller.util.copyToClipboard
 import dev.goodwy.rphone.controller.util.hasDualSim
+import dev.goodwy.rphone.controller.util.toast
+import dev.goodwy.rphone.modal.data.SpamCategory
 import dev.goodwy.rphone.modal.data.SwipeActionType
+import dev.goodwy.rphone.modal.db.SpamNumberEntity
+import dev.goodwy.rphone.modal.repository.SpamRepository
 import dev.goodwy.rphone.view.theme.RillShapeDefaults
 import dev.goodwy.rphone.view.theme.customColors
 import kotlin.collections.component1
@@ -209,102 +218,10 @@ fun RecentScreen(navController: NavController, navigator: DestinationsNavigator)
         }
     }
 
-//    var childHScrolling by remember { mutableStateOf(false) }
-//    val nestedScrollConnection = remember {
-//        object : NestedScrollConnection {
-//            override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
-//                // A child LazyRow is consuming horizontal scroll – block our swipe nav
-//                if (kotlin.math.abs(available.x) > kotlin.math.abs(available.y)) {
-//                    childHScrolling = true
-//                }
-//                return Offset.Zero
-//            }
-//        }
-//    }
-
     val showBottomBar = favoritesEnabled || contactsEnabled || dialpadEnabled ||notesEnabled || searchEnabled || settingsEnabled
     Scaffold(
         modifier = Modifier
             .fillMaxSize(),
-//            .nestedScroll(nestedScrollConnection),
-//            .pointerInput(Unit) {
-//                // Use PointerEventPass.Final so children (LazyColumn) get events first.
-//                // Only trigger navigation when the horizontal movement clearly dominates
-//                // vertical movement, preventing accidental swipes during scrolling.
-//                awaitPointerEventScope {
-//                    while (true) {
-//                        val down = awaitPointerEvent(PointerEventPass.Final).changes.firstOrNull()
-//                            ?: continue
-//                        if (!down.pressed) continue
-//                        val startX = down.position.x
-//                        val startY = down.position.y
-//                        val startTime = System.currentTimeMillis()
-//                        var triggered = false
-//                        childHScrolling = false // reset at start of each gesture
-//                        while (true) {
-//                            val event = awaitPointerEvent(PointerEventPass.Final)
-//                            val change = event.changes.firstOrNull() ?: break
-//
-//                            // If dragging begins DURING the swipe gesture, we cancel it
-//                            if (currentIsDraggingFavorite) {
-//                                triggered = false // We're resetting it so the navigation definitely won't work
-//                                break // We exit the swipe loop; the outer loop will take over and wait for the button to be released
-//                            }
-//
-//                            val dx = change.position.x - startX
-//                            val dy = change.position.y - startY
-//                            val elapsed = System.currentTimeMillis() - startTime
-//                            if (!triggered &&
-//                                !childHScrolling &&
-//                                elapsed >= 150L &&
-//                                kotlin.math.abs(dx) > 700f &&
-//                                kotlin.math.abs(dx) > kotlin.math.abs(dy) * 5.5f
-//                            ) {
-//                                triggered = true
-//                                if (showBottomBar) {
-//                                    if (dx < 0) {
-//                                        val route = when {
-//                                            contactsEnabled -> ContactScreenDestination.route
-//                                            dialpadEnabled -> DialPadScreenDestination().route
-//                                            notesEnabled -> NotesScreenDestination.route
-//                                            else -> FavoritesScreenDestination.route
-//                                        }
-//                                        scope.launch {
-//                                            navController.navigate(route) {
-//                                                popUpTo(navController.graph.findStartDestination().id) {
-//                                                    saveState = true
-//                                                }
-//                                                launchSingleTop = true
-//                                                restoreState = true
-//                                            }
-//                                        }
-//                                    } else {
-//                                        val route = when {
-//                                            favoritesEnabled -> FavoritesScreenDestination.route
-//                                            notesEnabled -> NotesScreenDestination.route
-//                                            dialpadEnabled -> DialPadScreenDestination().route
-//                                            else -> ContactScreenDestination.route
-//                                        }
-//                                        scope.launch {
-//                                            navController.navigate(route) {
-//                                                popUpTo(navController.graph.findStartDestination().id) {
-//                                                    saveState = true
-//                                                }
-//                                                launchSingleTop = true
-//                                                restoreState = true
-//                                            }
-//                                        }
-//                                    }
-//                                }
-//                            }
-//                            if (!change.pressed) {
-//                                childHScrolling = false
-//                                break
-//                            }
-//                        }
-//                    }
-//                }
-//            },
         topBar = {
             AnimatedContent(
                 targetState = selectedEntries.isNotEmpty(),
@@ -567,23 +484,37 @@ fun CallLogFullContent(
     onToggleSelection: (CallLogEntry) -> Unit,
 ) {
     val prefs = koinInject<PreferenceManager>()
+    val spamRepository = koinInject<SpamRepository>()
     val favouritesEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_FAVORITES, false)
     val contactsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_CONTACTS, true)
     val cardCornerExtraLarge  = prefs.getInt(PreferenceManager.KEY_CARD_ROUNDNESS, RillShapeDefaults.DefaultRoundness).dp
     val haptics = prefs.getBoolean(PreferenceManager.KEY_APP_HAPTICS, true)
     val hapticsStrength = prefs.getString(PreferenceManager.KEY_APP_HAPTICS_STRENGTH, "light") ?: "light"
     val hapticsIntensity = prefs.getFloat(PreferenceManager.KEY_HAPTICS_CUSTOM_INTENSITY, 0.5f)
-    var pendingDeleteIds by remember { mutableStateOf<List<Long>>(emptyList()) }
+
+    val scope = rememberCoroutineScope()
 
     val videoLauncher = rememberVideoLauncher()
 
     if (isGranted) {
+        val context = LocalContext.current
         val viewModel: CallLogViewModel = koinActivityViewModel()
         val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()
         val logs by viewModel.allCallLogs.collectAsStateWithLifecycle()
         val filteredLogs by viewModel.filteredLogs.collectAsStateWithLifecycle()
         val selectedFilter by viewModel.selectedFilter.collectAsStateWithLifecycle()
-        val context = LocalContext.current
+
+        val spamNumbers by spamRepository.observeSpamNumbers()
+            .collectAsStateWithLifecycle(initialValue = emptyList())
+        val spamByNumber = remember(spamNumbers) {
+            HashMap<String, SpamNumberEntity>(spamNumbers.size).apply {
+                spamNumbers.forEach { put(it.normalizedNumber, it) }
+            }
+        }
+        var pendingDeleteIds by remember { mutableStateOf<List<Long>>(emptyList()) }
+        var pendingSpamNumber by remember { mutableStateOf<String?>(null) }
+        var reportCategory by remember { mutableStateOf(SpamCategory.SPAM) }
+        var reportAlsoBlock by remember { mutableStateOf(false) }
 
         val contactsVM: ContactsViewModel = koinActivityViewModel()
         val settingsState by prefs.settingsChanged.collectAsStateWithLifecycle()
@@ -617,10 +548,11 @@ fun CallLogFullContent(
         var pendingNumber by remember { mutableStateOf<String?>(null) }
         val simPref = remember(settingsState) { prefs.getInt(PreferenceManager.KEY_DEFAULT_SIM, prefs.getDefaultSimIndexDefault()) }
         val includeDayOfWeek = remember(settingsState) { prefs.getBoolean(PreferenceManager.KEY_INCLUDE_DAY_OF_WEEK, true) }
-        var swipeEnabled by remember(settingsState) { mutableStateOf(prefs.isSwipeActionsEnabled()) }
-        var swipeRightAction by remember(settingsState) { mutableStateOf(SwipeActionType.fromId(prefs.getSwipeRightAction())) }
-        var swipeLeftAction by remember(settingsState) { mutableStateOf(SwipeActionType.fromId(prefs.getSwipeLeftAction())) }
-        var swipeLeftSecondAction by remember(settingsState) { mutableStateOf(SwipeActionType.fromId(prefs.getSwipeLeftSecondAction())) }
+        val swipeEnabled by remember(settingsState) { mutableStateOf(prefs.isSwipeActionsEnabled()) }
+        val swipeRightAction by remember(settingsState) { mutableStateOf(SwipeActionType.fromId(prefs.getSwipeRightAction())) }
+        val swipeLeftAction by remember(settingsState) { mutableStateOf(SwipeActionType.fromId(prefs.getSwipeLeftAction())) }
+        val swipeLeftSecondAction by remember(settingsState) { mutableStateOf(SwipeActionType.fromId(prefs.getSwipeLeftSecondAction())) }
+        val protectionEnabled by remember(settingsState) { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_SPAM_PROTECTION_ENABLED, true)) }
 
         // Track previous filter index for slide direction
         val filterEntries = CallLogFilter.entries
@@ -721,7 +653,7 @@ fun CallLogFullContent(
                 }
             } else {
                 Column(modifier = Modifier.fillMaxSize()) {
-                    // ── Animated content: slides left/right on filter change ──────
+                    // Animated content: slides left/right on filter change
                     // On the very first data load (startup) we use a slow fade-in so the
                     // list appears gracefully instead of jumping. Once the user starts
                     // changing filters the normal slide transition takes over.
@@ -999,6 +931,11 @@ fun CallLogFullContent(
                                     ) {
                                         val isSelected = selectedEntries.any { it.id == lg.id }
                                         val selectionMode = selectedEntries.isNotEmpty()
+                                        val spamEntry = remember(lg.number, spamByNumber) {
+                                            val normalized = BusyModeExceptionsHelper.normalizeManualNumber(lg.number)
+                                            if (normalized.isEmpty()) null
+                                            else spamByNumber[normalized]
+                                        }
                                         RillScrollAnimatedItem(delayMs = (index.coerceAtMost(5) * 30).toLong()) {
                                             Box(modifier = Modifier.padding(horizontal = 16.dp)) {
                                                 SwipeableContainer(
@@ -1101,6 +1038,12 @@ fun CallLogFullContent(
                                                                     )
                                                                 )
                                                             },
+                                                            onSpam = {
+                                                                doHapticIfNeed(context, prefs)
+                                                                pendingSpamNumber = lg.number
+                                                            },
+                                                            spamEntry = spamEntry,
+                                                            protectionEnabled = protectionEnabled,
                                                             doHaptic = { doHapticIfNeed(context, prefs) },
                                                             showSimLabel = showSimLabel,
                                                         )
@@ -1112,6 +1055,124 @@ fun CallLogFullContent(
                                     }
                                 }
                             }
+                        }
+                    }
+                }
+            }
+        }
+
+        // ── Report Spam Number Dialog ────────────────────────────────────────
+        if (pendingSpamNumber != null) {
+            val spamReportedMsg = stringResource(R.string.spam_reported_toast, pendingSpamNumber ?: "")
+            val spamInvalidMsg = stringResource(R.string.spam_invalid_number_toast)
+            val spamEntry = remember(pendingSpamNumber, spamByNumber) {
+                val normalized = BusyModeExceptionsHelper.normalizeManualNumber(pendingSpamNumber ?: "")
+                if (normalized.isEmpty()) null
+                else spamByNumber[normalized]
+            }
+            if (spamEntry != null) {
+                spamEntry.let { entry ->
+                    RillDialog(
+                        onDismissRequest = { pendingSpamNumber = null },
+                        title = stringResource(R.string.spam_database_section),
+                        icon = Icons.Rounded.Block,
+                        confirmButton = {
+                            TextButton(onClick = {
+                                scope.launch {
+                                    spamRepository.removeSpamNumber(entry.normalizedNumber)
+                                    pendingSpamNumber = null
+                                }
+                            }) {
+                                Text(stringResource(R.string.delete))
+                            }
+                        },
+                        dismissButton = {
+                            TextButton(onClick = { pendingSpamNumber = null }) {
+                                Text(stringResource(R.string.cancel))
+                            }
+                        }
+                    ) {
+                        Text(stringResource(R.string.spam_remove_confirm, entry.rawNumber))
+                    }
+                }
+            } else {
+                RillDialog(
+                    onDismissRequest = { pendingSpamNumber = null },
+                    title = stringResource(R.string.spam_add_number),
+                    icon = Icons.Rounded.Report,
+                    iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkOrange,
+                    iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorOrange,
+                    confirmButton = {
+                        TextButton(
+                            onClick = {
+                                val raw = pendingSpamNumber?.trim()
+                                scope.launch {
+                                    if (raw != null) {
+                                        val ok = spamRepository.reportSpam(
+                                            number = raw,
+                                            category = reportCategory,
+                                            alsoBlock = reportAlsoBlock
+                                        )
+                                        val msg = if (ok) spamReportedMsg else spamInvalidMsg
+                                        context.toast(msg)
+                                    }
+                                    pendingSpamNumber = null
+                                }
+                            },
+                            enabled = pendingSpamNumber != null
+                        ) {
+                            Text(stringResource(R.string.spam_report_action), textAlign = TextAlign.End)
+                        }
+                    },
+                    dismissButton = {
+                        TextButton(onClick = { pendingSpamNumber = null }) {
+                            Text(stringResource(R.string.cancel))
+                        }
+                    }
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                        Text(stringResource(R.string.spam_add_confirm, pendingSpamNumber ?: ""))
+
+                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Text(
+                                text = stringResource(R.string.spam_category_label),
+                                style = MaterialTheme.typography.labelLarge,
+                                modifier = Modifier.padding(horizontal = 4.dp)
+                            )
+                            val selectableCategories = listOf(
+                                SpamCategory.SPAM to R.string.spam_category_spam,
+                                SpamCategory.TELEMARKETER to R.string.spam_category_telemarketer,
+                                SpamCategory.SCAM to R.string.spam_category_scam,
+                                SpamCategory.ROBOCALL to R.string.spam_category_robocall
+                            )
+                            FlowRow(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                selectableCategories.forEach { (cat, labelRes) ->
+                                    FilterChip(
+                                        selected = reportCategory == cat,
+                                        onClick = { reportCategory = cat },
+                                        label = { Text(stringResource(labelRes)) },
+                                        modifier = Modifier.height(32.dp)
+                                    )
+                                }
+                            }
+                        }
+
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Checkbox(
+                                checked = reportAlsoBlock,
+                                onCheckedChange = { reportAlsoBlock = it }
+                            )
+                            Text(
+                                text = stringResource(R.string.spam_also_block_system),
+                                style = MaterialTheme.typography.bodyMedium
+                            )
                         }
                     }
                 }

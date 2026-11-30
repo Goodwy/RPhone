@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.view.Surface
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -194,8 +195,14 @@ fun AutoBackupScreen(
         if (list.isEmpty()) context.getString(R.string.auto_backup_what_summary_none) else list.joinToString(", ")
     }
 
-    val rotation =
-        (context.getSystemService(Context.WINDOW_SERVICE) as android.view.WindowManager).defaultDisplay.rotation
+    @Suppress("DEPRECATION")
+    val rotation = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        @Suppress("UNNECESSARY_SAFE_CALL", "USELESS_ELVIS")
+        (context.display?.rotation ?: Surface.ROTATION_0)
+    } else {
+        (context.getSystemService(Context.WINDOW_SERVICE) as? android.view.WindowManager)
+            ?.defaultDisplay?.rotation ?: Surface.ROTATION_0
+    }
     val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
     val isRotation90 = rotation == if (isLtr) Surface.ROTATION_90 else Surface.ROTATION_270
     Scaffold(
@@ -235,7 +242,7 @@ fun AutoBackupScreen(
                     }
                 }
 
-                // ── Main Switch  ───────────────────────────────────────
+                // Main Switch
                 item {
                     RillAnimatedSection(delayMs = 0L) {
                         RillExpressiveCard {
@@ -270,7 +277,7 @@ fun AutoBackupScreen(
                     }
                 }
 
-                // ── Features Below Main Switch ─────────────────────────────────
+                // Features Below Main Switch
                 item {
                     val contentAlpha = if (autoBackupEnabled) 1f else 0.38f
                     val isFolderMissing = autoBackupEnabled && !isFolderSet
@@ -648,7 +655,7 @@ fun AutoBackupScreen(
         }
     }
 
-    // ── Dialog: What to Backup ──────────────────────────────────────────
+    // Dialog: What to Backup
     if (showItemsDialog) {
         RillDialog(
             onDismissRequest = { showItemsDialog = false },

@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.view.Surface
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -93,7 +94,6 @@ private sealed class BackupScreenState {
 }
 
 @SuppressLint("LocalContextGetResourceValueCall")
-@OptIn(ExperimentalMaterial3Api::class)
 @Destination<RootGraph>
 @Composable
 fun BackupScreen(
@@ -110,7 +110,7 @@ fun BackupScreen(
     var folderUriStr by remember { mutableStateOf(prefs.getAutoBackupFolderUri()) }
     val isFolderSet = !folderUriStr.isNullOrBlank()
 
-    // ── Backup options state ──────────────────────────────────────────────────
+    // Backup options state
     var backupSettings by remember { mutableStateOf(true) }
     var backupCallBackgrounds by remember { mutableStateOf(true) }
     var backupNotes by remember { mutableStateOf(true) }
@@ -121,7 +121,7 @@ fun BackupScreen(
     val hasAnyBackupSelected = backupSettings || backupCallBackgrounds || backupNotes ||
             backupContacts || backupPrivateContacts || backupCallLogs
 
-    // ── Restore state ─────────────────────────────────────────────────────────
+    // Restore state
     var selectedRestoreFile by remember { mutableStateOf<File?>(null) }
     var restoreContents by remember { mutableStateOf<BackupManager.BackupContents?>(null) }
     var restoreSettings by remember { mutableStateOf(true) }
@@ -143,7 +143,7 @@ fun BackupScreen(
             (restoreCallLogs && restoreContents!!.hasCallLogs)
     )
 
-    // ── File Launchers ────────────────────────────────────────────────────────
+    // File Launchers
     val saveBackupLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("application/octet-stream")
     ) { uri: Uri? ->
@@ -287,8 +287,14 @@ fun BackupScreen(
         }
     }
 
-    val rotation =
-        (context.getSystemService(Context.WINDOW_SERVICE) as android.view.WindowManager).defaultDisplay.rotation
+    @Suppress("DEPRECATION")
+    val rotation = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        @Suppress("UNNECESSARY_SAFE_CALL", "USELESS_ELVIS")
+        (context.display?.rotation ?: Surface.ROTATION_0)
+    } else {
+        (context.getSystemService(Context.WINDOW_SERVICE) as? android.view.WindowManager)
+            ?.defaultDisplay?.rotation ?: Surface.ROTATION_0
+    }
     val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
     val isRotation90 = rotation == if (isLtr) Surface.ROTATION_90 else Surface.ROTATION_270
     Scaffold(
@@ -355,7 +361,7 @@ fun BackupScreen(
                 }
             }
 
-            // ── Pill Tab Selector ─────────────────────────────────────────────
+            // Pill Tab Selector
             item {
                 RillAnimatedSection(delayMs = 60L) {
                     Row(
@@ -446,7 +452,7 @@ fun BackupScreen(
                 }
             }
 
-            // ── Tab Create Backup ──────────────────────────────────────────
+            // Tab Create Backup
             if (selectedTab == 0) {
                 item {
                     RillAnimatedSection(delayMs = 90L) {
@@ -454,6 +460,7 @@ fun BackupScreen(
                             Text(
                                 text = stringResource(R.string.select_data_to_backup),
                                 style = MaterialTheme.typography.bodySmall,
+                                lineHeight = MaterialTheme.typography.bodyMedium.fontSize, //14.sp
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 8.dp)
                             )
@@ -570,7 +577,7 @@ fun BackupScreen(
                 }
             }
 
-            // ── Tab Restore Backup ─────────────────────────────────────────
+            // Tab Restore Backup
             if (selectedTab == 1) {
                 item {
                     RillAnimatedSection(delayMs = 150L) {
@@ -578,6 +585,7 @@ fun BackupScreen(
                             Text(
                                 text = stringResource(R.string.restore_select_file_hint),
                                 style = MaterialTheme.typography.bodySmall,
+                                lineHeight = MaterialTheme.typography.bodyMedium.fontSize, //14.sp
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 8.dp)
                             )
@@ -815,7 +823,7 @@ fun BackupScreen(
         }
     }
 
-    // ── Dialogs for States ────────────────────────────────────────────────────
+    // Dialogs for States
     when (val state = screenState) {
         is BackupScreenState.Creating -> {
             AlertDialog(

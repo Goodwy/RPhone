@@ -31,15 +31,7 @@ object BlockedNumbersManager {
         }
     }
 
-    /**
-     * Checks if a number is blocked, either by exact match via the system
-     * [BlockedNumberContract] or by a wildcard pattern stored in the block list.
-     *
-     * Pattern syntax (uses `*` as wildcard):
-     * - Prefix / starts-with: `+1800*`
-     * - Suffix / ends-with:   `*1919`
-     * - Contains:             `*800*`
-     */
+    /** Checks whether a number is blocked by system BlockedNumberContract or a wildcard pattern. */
     fun isBlocked(context: Context, number: String?): Boolean {
         if (number.isNullOrBlank()) return false
         val systemBlocked = try {
@@ -123,6 +115,15 @@ object BlockedNumbersManager {
         if (number.isBlank()) return false
         val cleanNumber = strippedNumber ?: stripSeparatorsSafe(number)
         return patterns.any { pattern -> matchesPattern(number, pattern, cleanNumber) }
+    }
+
+    fun isNumberBlockedBySystem(context: Context, number: String?): Boolean {
+        if (number.isNullOrBlank()) return false
+        return try {
+            BlockedNumberContract.isBlocked(context, number)
+        } catch (_: Exception) {
+            false
+        }
     }
 
     /**

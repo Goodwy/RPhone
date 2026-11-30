@@ -94,13 +94,7 @@ object CallBackgroundStore {
         return numbers.mapNotNull { numberKey(it) }.distinct()
     }
 
-    /**
-     * Decides whether the circular caller avatar is shown on the call screen.
-     *
-     * A custom per-contact or per-number background always hides the avatar. The global
-     * default background follows [hideAvatarWithBg], and no background leaves the avatar
-     * visible when [showCallScreenAvatar] is enabled.
-     */
+    /** Returns true when the circular caller avatar should be shown on the call screen. */
     fun shouldShowAvatar(
         showCallScreenAvatar: Boolean,
         hideAvatarWithBg: Boolean,

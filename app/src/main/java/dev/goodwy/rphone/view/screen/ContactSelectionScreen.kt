@@ -197,7 +197,7 @@ fun ContactSelectionScreen(
         }
     }
 
-    // ─── Checking Permissions ───────────────────────────────────
+    // Checking Permissions
     var hasContactsPermission by remember {
         mutableStateOf(
             ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED
@@ -220,7 +220,6 @@ fun ContactSelectionScreen(
             permissionLauncher.launch(Manifest.permission.READ_CONTACTS)
         }
     }
-    // ────────────────────────────────────────────────────────────
 
     val baseContacts = remember(allContacts, isExternalPick, pickMimeType) {
         if (!isExternalPick || pickMimeType.isNullOrEmpty()) {
@@ -603,7 +602,7 @@ fun ContactSelectionScreen(
                         }
                     } else {
                         groupedContacts.forEach { (initial, contactsInGroup) ->
-                            // ── Letter header ──────────────────────────────────────────
+                            // Letter header
                             stickyHeader(key = "header_$initial", contentType = "letterHeader") {
                                 Box(
                                     modifier = Modifier

@@ -122,7 +122,7 @@ val BuiltInAppFonts: List<AppFontItem> = listOf(
         name = "System (Default)",
         styleTag = "Default Android Typeface",
         designer = "Google / Device Manufacturer",
-        about = "The default typography provided by the Android OS (such as Roboto or Google Sans, matching your system settings and device theme).",
+        about = "The default typography provided by your device's operating system.",
         upstreamUrl = "https://source.android.com",
         copyrightNotice = "Android Open Source Project / Device System",
         licenseName = "Apache License 2.0 / System Default",
@@ -131,87 +131,98 @@ val BuiltInAppFonts: List<AppFontItem> = listOf(
     ),
     AppFontItem(
         id = AppFontConstants.FONT_ID_INTER,
-        name = "Playwrite USA Modern",
-        styleTag = "Elegant Cursive Script",
-        designer = "TypeTogether, Veronika Burian, José Scaglione",
+        name = "Inter",
+        styleTag = "Screen-optimized UI sans-serif",
+        designer = "Rasmus Andersson",
         about = """
-In the absence of a unified national approach, elementary education in the United States is supported by several private companies that espouse different approaches to teaching handwriting. According to American handwriting expert Kate Gladstone, it is difficult to confidently determine which handwriting models are most commonly taught in the country, but among the most widespread are Zaner-Bloser and D’Nealian, both following a traditional style, and Handwriting Without Tears. Two other programs featuring modern cursive models — Getty-Dubay and Barchowsky Fluent Hand — are rapidly gaining interest as writing models not only for children but also for adults seeking to improve their handwriting.
+Inter is a variable font family carefully crafted & designed for computer screens.
 
-Playwrite USA Modern is a variable font with a weight range from Thin (100) to Regular (400), and supports over 150 Latin-based languages. It has a single-weight sibling with Guides, Playwrite US Modern Guides, designed to harmonize seamlessly with this main font while providing a visual aid for primary school children.
+Inter features a tall x-height to aid in readability of mixed-case and lower-case text. Several OpenType features are provided as well, like contextual alternates that adjusts punctuation depending on the shape of surrounding glyphs, slashed zero for when you need to disambiguate "0" from "o", tabular numbers, etc.
 
-To contribute, see github.com/TypeTogether/Playwrite.
+The Inter project is led by Rasmus Andersson, a Swedish maker–of–software living in San Francisco. To contribute, see github.com/rsms/inter
         """.trimIndent(),
-        upstreamUrl = "https://fonts.google.com/specimen/Playwrite+US+Modern",
-        copyrightNotice = "Copyright 2023 The Playwrite Project Authors (https://github.com/TypeTogether/Playwrite)",
+        upstreamUrl = "https://fonts.google.com/specimen/Inter",
+        copyrightNotice = "Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)",
         licenseName = "SIL Open Font License, Version 1.1",
         licenseText = AppFontConstants.OFL_1_1_LICENSE_TEXT,
         fontFamily = InterFontFamily
     ),
     AppFontItem(
         id = AppFontConstants.FONT_ID_LORA,
-        name = "Comfortaa",
-        styleTag = "Rounded Geometric Sans",
-        designer = "Johan Aakerlund",
+        name = "Lora",
+        styleTag = "Contemporary serif for body text",
+        designer = "Cyreal",
         about = """
-Comfortaa is a rounded geometric sans-serif type design intended for large sizes. It is absolutely free, both for personal and commercial use.
+Lora is a well-balanced contemporary serif with roots in calligraphy. It is a text typeface with moderate contrast well suited for body text.
 
-If you like it please visit my DeviantArt page and fav it (but obviously only if you like it.) You are also more than welcome to comment about anything you want (I'm open to critique). I obviously would love to see how my font is being used, so feel free to comment with a link to your work, or send me a message.
+A paragraph set in Lora will make a memorable appearance because of its brushed curves in contrast with driving serifs. The overall typographic voice of Lora perfectly conveys the mood of a modern-day story, or an art essay.
 
-I hope you will enjoy using my font!
+Technically Lora is optimised for screen appearance, and works equally well in print.
+
+In March 2019, the family has been updated to a variable font family.
+
+To contribute, see github.com/cyrealtype/Lora-Cyrillic.
         """.trimIndent(),
-        upstreamUrl = "https://fonts.google.com/specimen/Comfortaa",
-        copyrightNotice = "Copyright 2011 The Comfortaa Project Authors (https://github.com/alexeiva/comfortaa), with Reserved Font Name \"Comfortaa\".",
+        upstreamUrl = "https://fonts.google.com/specimen/Lora",
+        copyrightNotice = "Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name \"Lora\".",
         licenseName = "SIL Open Font License, Version 1.1",
         licenseText = AppFontConstants.OFL_1_1_LICENSE_TEXT,
         fontFamily = LoraFontFamily
     ),
     AppFontItem(
         id = AppFontConstants.FONT_ID_PLAYFAIR,
-        name = "Patrick Hand",
-        styleTag = "Warm Handwriting Script",
-        designer = "Patrick Wagesreiter",
+        name = "Playfair",
+        styleTag = "High-contrast elegant display",
+        designer = "Claus Eggers Sørensen",
         about = """
-Patrick Hand is a font based on the designer's own handwriting. It is developed to bring an impressive and useful handwriting effect to your texts.
+Playfair is well suited for general purpose typesetting. Playfair can be interpolated in three dimensions: Width, Weight and Optical Size.
 
-It has all the basic latin characters as well as most of the latin extended ones. It also includes some fancy glyphs like heavy quotation marks and the floral heart! Ligatures, small caps and old style numbers are available as OpenType features in the downloaded version of this font.
-Updated with support for more European languages and Vietnamese, and a Small Caps sister family.
+The optical size axis is the most extreme of the axes. Along that axis you can seamlessly change the letterforms from the extremely small Agate (5pt) to the extremely big Needlepoint (1200pt). The Agate has a very low contrast between the thickest and thinnest parts of its strokes, in fact the contrast is even slightly negative, meaning the the horisontal strokes are heavier than the vertical strokes. At the other end the Needlepoint is as high contrast as practically possible. The thinnest strokes are but a single unit wide, meaning that if you were to typeset in 1000 points using a Needlepoint weight, the resulting thinnest strokes would be one point wide. The weight axis adds a second dimension by allowing you to seamlessly change from a light regular to a dark black.
+
+An update in June 2023 slightly modifies the width axis, giving the text a narrower appearance.
+
+In February 2025, a glyphset update improves the language support by adding African.
+
+To contribute, see github.com/googlefonts/Playfair.
         """.trimIndent(),
-        upstreamUrl = "https://fonts.google.com/specimen/Patrick+Hand",
-        copyrightNotice = "Copyright (c) 2010-2012 Patrick Wagesreiter (mail@patrickwagesreiter.at)",
+        upstreamUrl = "https://fonts.google.com/specimen/Playfair",
+        copyrightNotice = "Copyright 2005 The Playfair Project Authors (https://github.com/googlefonts/Playfair)",
         licenseName = "SIL Open Font License, Version 1.1",
         licenseText = AppFontConstants.OFL_1_1_LICENSE_TEXT,
         fontFamily = PlayfairFontFamily
     ),
     AppFontItem(
         id = AppFontConstants.FONT_ID_MONO,
-        name = "Gochi Hand",
-        styleTag = "Spontaneous Casual Script",
-        designer = "HT Fonts, Juan Pablo del Peral",
+        name = "JetBrains Mono",
+        styleTag = "Monospaced font for developers",
+        designer = "JetBrains, Philipp Nurullin, Konstantin Bulenkov",
         about = """
-Gochi Hand is a typographic interpretation of the handwriting of a teenager. The style is fresh, not like the letters made by a calligrapher, but those of an ordinary person. The text line is spontaneous but solid and consistent, expressive and works well on screen, even in small sizes. The glyphs were carefully designed with a good curve quality that makes it able to look good when printed too.
+JetBrains Mono is a typeface made for the specific needs of developers. Find more informations about font features, design and language support on www.jetbrains.com/.
 
-Designed by Juan Pablo del Peral for HT Fonts. To contribute, see github.com/huertatipografica/gochi-hand.
+JetBrains Mono is designed by Philipp Nurullin and Konstantin Bulenkov. To contribute, see github.com/JetBrains/JetBrainsMono
         """.trimIndent(),
-        upstreamUrl = "https://fonts.google.com/specimen/Gochi+Hand",
-        copyrightNotice = "Copyright (c) 2011, Juan Pablo del Peral (juandelperal@htfonts.com), with Reserved Font Names \"Gochi\" and \"Gochi Hand\"",
+        upstreamUrl = "https://fonts.google.com/specimen/JetBrains+Mono",
+        copyrightNotice = "Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)",
         licenseName = "SIL Open Font License, Version 1.1",
         licenseText = AppFontConstants.OFL_1_1_LICENSE_TEXT,
         fontFamily = MonoFontFamily
     ),
     AppFontItem(
         id = AppFontConstants.FONT_ID_CAVEAT,
-        name = "Advent Pro",
-        styleTag = "Modern Sans-Serif Variable",
-        designer = "VivaRado",
+        name = "Caveat",
+        styleTag = "Casual handwritten script font",
+        designer = "Impallari Type",
         about = """
-Advent Pro is a modern font designed for web and print. Advent Pro utilizes some of the universal characteristics of the sans-serif genre with modern characteristics to give an edge to your typography.
+Caveat is a handwriting type family designed by Pablo Impallari. It is designed for both short annotations and body text usage. For a different style, there is also a sister family, Caveat Brush
 
-The family was upgraded to a variable font with additional Italic styles in December 2022. The spacing and kerning was improved, which could lead to a slightly different text line length than the previous version.
+The fonts have OpenType features that enable the letters to have slight variations according to their occurrence within a word, for a natural handwritten feel.
 
-To contribute, see github.com/googlefonts/Advent.
+The Caveat project was commissioned by Google from Impallari Type, a type design foundry in Rosario, Argentina. To contribute, see github.com/googlefonts/caveat
+
+Updated June 2019 to v1.500: Adding extended Cyrillic, by Cyreal, a type design foundry in Moscow, Russia.
         """.trimIndent(),
-        upstreamUrl = "https://github.com/googlefonts/Advent",
-        copyrightNotice = "Copyright 2018 The Advent Pro Project Authors (https://github.com/googlefonts/Advent)",
+        upstreamUrl = "https://fonts.google.com/specimen/Caveat",
+        copyrightNotice = "Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)\n",
         licenseName = "SIL Open Font License, Version 1.1",
         licenseText = AppFontConstants.OFL_1_1_LICENSE_TEXT,
         fontFamily = CaveatFontFamily

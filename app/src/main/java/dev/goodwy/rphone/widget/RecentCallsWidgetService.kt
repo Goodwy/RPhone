@@ -160,7 +160,7 @@ class RecentCallsFactory(
         views.setImageViewResource(R.id.iv_call_type, iconRes)
 
         // Fill-in intent carries the phone number into the template PendingIntent.
-        // Must set on the btn_dial view — the root view of a list item cannot
+        // Must set on the btn_dial view - the root view of a list item cannot
         // receive setOnClickFillInIntent reliably on all launchers.
         val fillIn = Intent().apply {
             putExtra(RecentCallsWidgetProvider.EXTRA_PHONE_NUMBER, entry.number)

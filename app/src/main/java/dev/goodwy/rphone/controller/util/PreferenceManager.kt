@@ -83,14 +83,12 @@ class PreferenceManager(context: Context) {
         } catch (_: Exception) { 1 }
     }
 
-    /** "Show SIM badges in call logs" should only default to on for dual-SIM (or more)
-     *  devices — on a single-SIM device the badge is pure clutter since every entry
-     *  would show the same "SIM 1" chip. */
+    /** "Show SIM badges in call logs" defaults to on only for multi-SIM devices,
+     *  since a single-SIM device would show the same "SIM 1" chip on every entry. */
     fun getShowSimsInCallLogsDefault(): Boolean = getActiveSimCount() >= 2
 
-    /** Default-SIM-for-calling behavior should only default to "always ask" on
-     *  dual-SIM (or more) devices. On a single-SIM device there is nothing to ask —
-     *  default straight to that one SIM so every call just goes out immediately. */
+    /** Default-SIM-for-calling behavior defaults to "always ask" only on multi-SIM
+     *  devices; single-SIM devices default straight to that one SIM. */
     fun getDefaultSimAskEveryTimeDefault(): Boolean = getActiveSimCount() >= 2
 
     /** Default value for the "default_sim" pref (0 = ask every time, 1 = SIM 1, 2 = SIM 2).
@@ -474,7 +472,7 @@ class PreferenceManager(context: Context) {
         setString(KEY_VISIBLE_ACCOUNTS, accounts.joinToString(","))
     }
 
-    // ── Auto Backup Configuration Helpers ─────────────────────────────────
+    // Auto Backup Configuration Helpers
     fun isAutoBackupEnabled(): Boolean = getBoolean(KEY_AUTO_BACKUP_ENABLED, false)
     fun setAutoBackupEnabled(enabled: Boolean) = setBoolean(KEY_AUTO_BACKUP_ENABLED, enabled)
 
@@ -723,7 +721,7 @@ class PreferenceManager(context: Context) {
         const val KEY_FLOATING_CALL            = "floating_ongoing_call"
         const val KEY_FLOATING_BUBBLE_X         = "floating_bubble_x"
         const val KEY_FLOATING_BUBBLE_Y         = "floating_bubble_y"
-        // ── Auto Backup Configuration ───────────────────────────────────────
+        // Auto Backup Configuration
         const val KEY_AUTO_BACKUP_ENABLED              = "auto_backup_enabled"
         const val KEY_AUTO_BACKUP_FOLDER_URI           = "auto_backup_folder_uri"
         const val KEY_AUTO_BACKUP_INTERVAL_VALUE       = "auto_backup_interval_value" // default: 2
@@ -760,13 +758,11 @@ class PreferenceManager(context: Context) {
         const val KEY_BIOMETRICS_CALL_LOCK     = "biometrics_call_lock"
         const val KEY_BIOMETRICS_CALL_LOCK_MODE    = "biometrics_call_lock_mode"    // "all" | "specified" | "skip_specified"
         const val KEY_BIOMETRICS_CALL_LOCK_NUMBERS = "biometrics_call_lock_numbers" // comma-separated phone numbers
-        // Updates — version tag of the APK currently sitting in Downloads (if any)
+        // Updates: version tag of the APK currently sitting in Downloads (if any)
         const val KEY_DOWNLOADED_UPDATE_VERSION = "downloaded_update_version"
-        // Search filter (Dialpad / Calls / Contacts / Favourites search bars) — the "Filter"
+        // Search filter (Dialpad / Calls / Contacts / Favourites search bars) for the "Filter"
         // button beside the search bar. All four default to true (checked) so search behaves
-        // as broadly as possible until the user deliberately narrows it down. Persisted here
-        // (rather than in-memory) so the chosen filter survives the app being closed and
-        // reopened.
+        // as broadly as possible until narrowed down. Persisted here across restarts.
         const val KEY_SEARCH_FILTER_CONTACTS        = "search_filter_contacts"
         const val KEY_SEARCH_FILTER_NON_CONTACTS    = "search_filter_non_contacts"
         const val KEY_SEARCH_FILTER_RECORDINGS      = "search_filter_recordings"
