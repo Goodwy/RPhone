@@ -4,8 +4,11 @@ import android.os.Build
 import android.telecom.Call
 import android.telecom.CallAudioState
 import android.telecom.InCallService
+import android.telecom.PhoneAccountHandle
 import android.telecom.VideoProfile
 import android.util.Log
+import dev.goodwy.rphone.controller.util.AutoRedialPhase
+import dev.goodwy.rphone.modal.data.AfterCallSession
 import dev.goodwy.rphone.modal.`interface`.CallSession
 import dev.goodwy.rphone.modal.`interface`.ICallRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -27,7 +30,14 @@ class CallRepositoryImpl : ICallRepository {
     private val _isActivityVisible = MutableStateFlow(false)
     override val isActivityVisible: StateFlow<Boolean> = _isActivityVisible.asStateFlow()
 
+    private val _afterCallSession = MutableStateFlow<AfterCallSession?>(null)
+    override val afterCallSession: StateFlow<AfterCallSession?> = _afterCallSession.asStateFlow()
+
+    private val _autoRedialPhase = MutableStateFlow<AutoRedialPhase>(AutoRedialPhase.Idle)
+    override val autoRedialPhase: StateFlow<AutoRedialPhase> = _autoRedialPhase.asStateFlow()
+
     private val _preferredCall = MutableStateFlow<Call?>(null)
+    private var autoRedialAccountHandle: PhoneAccountHandle? = null
 
     private var inCallServiceRef: WeakReference<InCallService>? = null
 
@@ -58,6 +68,27 @@ class CallRepositoryImpl : ICallRepository {
     override fun setIsActivityVisible(visible: Boolean) {
         _isActivityVisible.value = visible
     }
+
+    override fun updateAfterCallSession(session: AfterCallSession?) {
+        _afterCallSession.value = session
+    }
+
+    override fun clearAfterCallSession() {
+        _afterCallSession.value = null
+    }
+
+    override fun updateAutoRedialPhase(phase: AutoRedialPhase) {
+        _autoRedialPhase.value = phase
+        if (phase is AutoRedialPhase.Idle || phase is AutoRedialPhase.Completed) {
+            autoRedialAccountHandle = null
+        }
+    }
+
+    override fun setAutoRedialAccountHandle(handle: PhoneAccountHandle?) {
+        autoRedialAccountHandle = handle
+    }
+
+    override fun getAutoRedialAccountHandle(): PhoneAccountHandle? = autoRedialAccountHandle
 
     override fun setPreferredCall(call: Call?) {
         _preferredCall.value = call
