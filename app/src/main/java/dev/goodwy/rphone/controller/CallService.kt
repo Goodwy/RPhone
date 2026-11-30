@@ -127,7 +127,7 @@ class CallService : InCallService() {
 
     private fun isIncomingCall(call: Call): Boolean {
         return call.details?.callDirection == Call.Details.DIRECTION_INCOMING ||
-            call.state == Call.STATE_RINGING
+                call.state == Call.STATE_RINGING
     }
 
     private fun isCallSuppressedOrPendingIncoming(call: Call): Boolean {
@@ -334,7 +334,6 @@ class CallService : InCallService() {
 
     private fun handleBlockedCall(call: Call, number: String) {
         if (!handledBlockedCalls.add(call)) return
-
         val method = preferenceManager.getInt(PreferenceManager.KEY_BLOCK_METHOD, 0) // 0: Decline, 1: Silent
 
         if (method == 0) {

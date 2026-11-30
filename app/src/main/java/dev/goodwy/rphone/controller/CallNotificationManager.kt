@@ -35,6 +35,7 @@ class CallNotificationManager(
         const val FULLSCREEN_INCOMING_CHANNEL_ID = "fullscreen_incoming_call_channel_v3"
         const val MISSED_CHANNEL_ID = "missed_call_channel_v3"
         const val SILENT_CHANNEL_ID = "silent_call_channel_v3"
+        const val BLOCKED_SILENT_CHANNEL_ID = "blocked_call_silent_v1"
         const val NOTIFICATION_ID = 101
     }
 
@@ -60,7 +61,7 @@ class CallNotificationManager(
         val channel = when (channelId) {
             SILENT_CHANNEL_ID -> NotificationChannel(
                 SILENT_CHANNEL_ID,
-                "Silent in-call",
+                context.getString(R.string.notif_channel_silent_in_call),
                 NotificationManager.IMPORTANCE_LOW
             ).apply {
                 setSound(null, null)
@@ -87,7 +88,7 @@ class CallNotificationManager(
             }
             CHANNEL_ID_HIGH -> NotificationChannel(
                 CHANNEL_ID_HIGH,
-                "Call Notification on a Locked Screen",
+                context.getString(R.string.notif_channel_locked_screen_incoming_calls),
                 NotificationManager.IMPORTANCE_HIGH
             ).apply {
                 lockscreenVisibility = Notification.VISIBILITY_PUBLIC
@@ -100,6 +101,16 @@ class CallNotificationManager(
             ).apply {
                 lockscreenVisibility = Notification.VISIBILITY_PUBLIC
                 enableVibration(true)
+                setShowBadge(true)
+            }
+            BLOCKED_SILENT_CHANNEL_ID -> NotificationChannel(
+                BLOCKED_SILENT_CHANNEL_ID,
+                context.getString(R.string.notif_channel_blocked_calls_silent),
+                NotificationManager.IMPORTANCE_LOW
+            ).apply {
+                setSound(null, null)
+                enableVibration(false)
+                lockscreenVisibility = Notification.VISIBILITY_PRIVATE
                 setShowBadge(true)
             }
             else -> NotificationChannel(
@@ -330,12 +341,14 @@ class CallNotificationManager(
     }
 
     fun showBlockedNotification(number: String) {
-        val builder = NotificationCompat.Builder(context, CHANNEL_ID_LOW)
-            .setSmallIcon(R.drawable.ic_close)
+        ensureChannel(BLOCKED_SILENT_CHANNEL_ID)
+        val builder = NotificationCompat.Builder(context, BLOCKED_SILENT_CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_phone_missed)
             .setContentTitle(context.getString(R.string.notif_blocked_call_title))
             .setContentText(context.getString(R.string.notif_blocked_call_text, number))
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setAutoCancel(true)
+            .setSilent(true)
 
         notificationManager.notify(number.hashCode(), builder.build())
     }
@@ -344,7 +357,7 @@ class CallNotificationManager(
         ensureChannel(CHANNEL_ID_LOW)
         val displayNum = number.ifBlank { context.getString(R.string.label_unknown) }
         val builder = NotificationCompat.Builder(context, CHANNEL_ID_LOW)
-            .setSmallIcon(R.drawable.ic_close)
+            .setSmallIcon(R.drawable.ic_phone_missed)
             .setContentTitle(context.getString(R.string.notif_spam_call_title))
             .setContentText(context.getString(R.string.notif_spam_call_text, displayNum, categoryLabel))
             .setPriority(NotificationCompat.PRIORITY_LOW)

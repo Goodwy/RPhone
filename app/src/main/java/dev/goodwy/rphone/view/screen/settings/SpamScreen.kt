@@ -9,6 +9,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -28,6 +29,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.DoDisturb
 import androidx.compose.material.icons.rounded.Block
 import androidx.compose.material.icons.rounded.CallEnd
 import androidx.compose.material.icons.rounded.Close
@@ -36,14 +38,13 @@ import androidx.compose.material.icons.rounded.FileDownload
 import androidx.compose.material.icons.rounded.FileUpload
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.PhoneDisabled
-import androidx.compose.material.icons.rounded.PrivacyTip
 import androidx.compose.material.icons.rounded.Radar
 import androidx.compose.material.icons.rounded.Repeat
+import androidx.compose.material.icons.rounded.Report
 import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.VerifiedUser
 import androidx.compose.material.icons.rounded.VisibilityOff
-import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -121,7 +122,7 @@ fun SpamScreen(navigator: DestinationsNavigator) {
         mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_SPAM_PROTECTION_ENABLED, true))
     }
     var spamActionMode by remember(settingsState) {
-        mutableIntStateOf(prefs.getInt(PreferenceManager.KEY_SPAM_ACTION, SpamActionMode.SILENCE.value))
+        mutableIntStateOf(prefs.getInt(PreferenceManager.KEY_SPAM_ACTION, SpamActionMode.WARN.value))
     }
     var silenceUnknown by remember(settingsState) {
         mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_SILENCE_UNKNOWN, false))
@@ -133,7 +134,7 @@ fun SpamScreen(navigator: DestinationsNavigator) {
         mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_SPAM_STIR_SHAKEN_ENABLED, true))
     }
     var burstProtectionEnabled by remember(settingsState) {
-        mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_SPAM_BURST_PROTECTION, true))
+        mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_SPAM_BURST_PROTECTION, false))
     }
     var neighborSpoofingEnabled by remember(settingsState) {
         mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_SPAM_NEIGHBOR_SPOOFING, false))
@@ -233,11 +234,15 @@ fun SpamScreen(navigator: DestinationsNavigator) {
     LaunchedEffect(Unit) { visible = true }
 
     @Suppress("DEPRECATION")
-    val rotation =
-        (context.getSystemService(Context.WINDOW_SERVICE) as android.view.WindowManager).defaultDisplay.rotation
+    val rotation = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        @Suppress("UNNECESSARY_SAFE_CALL", "USELESS_ELVIS")
+        (context.display?.rotation ?: Surface.ROTATION_0)
+    } else {
+        (context.getSystemService(Context.WINDOW_SERVICE) as? android.view.WindowManager)
+            ?.defaultDisplay?.rotation ?: Surface.ROTATION_0
+    }
     val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
     val isRotation90 = rotation == if (isLtr) Surface.ROTATION_90 else Surface.ROTATION_270
-
     Scaffold(
         topBar = {
             TopAppBar(
@@ -255,28 +260,33 @@ fun SpamScreen(navigator: DestinationsNavigator) {
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(
-                    top = padding.calculateTopPadding(),
-                    start = 0.dp,
-                    end = 0.dp,
-                    bottom = 0.dp
-                )
+                .padding(top = padding.calculateTopPadding())
                 .alpha(screenAlpha),
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
-            // On-device privacy & system role card
             item {
-                RillAnimatedSection(delayMs = 0L) {
+                Text(
+                    text = stringResource(R.string.spam_privacy_badge_subtitle),
+                    style = MaterialTheme.typography.bodySmall,
+                    lineHeight = MaterialTheme.typography.bodyMedium.fontSize, //14.sp
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(start = 8.dp, end = 8.dp, bottom = 0.dp)
+                )
+            }
+
+            // ── On-device privacy & system role card ─────────────────────
+            item {
+                RillAnimatedSection(delayMs = 50L) {
                     RillExpressiveCard {
-                        RillListItem(
-                            headline = stringResource(R.string.spam_privacy_badge_title),
-                            supporting = stringResource(R.string.spam_privacy_badge_subtitle),
-                            leadingIcon = Icons.Rounded.PrivacyTip,
-                            iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkGreen,
-                            iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorGreen,
-                            onClick = {}
-                        )
+//                        RillListItem(
+//                            headline = stringResource(R.string.spam_privacy_badge_title),
+//                            supporting = stringResource(R.string.spam_privacy_badge_subtitle),
+//                            leadingIcon = Icons.Rounded.PrivacyTip,
+//                            iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkGreen,
+//                            iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorGreen,
+//                            onClick = {}
+//                        )
                         if (isRoleAvailable) {
                             RillListItem(
                                 headline = stringResource(
@@ -308,14 +318,8 @@ fun SpamScreen(navigator: DestinationsNavigator) {
                                 }
                             )
                         }
-                    }
-                }
-            }
 
-            // Master toggle & action mode
-            item {
-                RillAnimatedSection(delayMs = 50L) {
-                    RillExpressiveCard {
+                        // ── Master toggle & action mode ──────────────────────────────
                         RillSwitchListItem(
                             headline = stringResource(R.string.spam_enable_protection),
                             supporting = stringResource(R.string.spam_enable_protection_subtitle),
@@ -332,7 +336,7 @@ fun SpamScreen(navigator: DestinationsNavigator) {
                             headline = stringResource(R.string.spam_action_mode),
                             supporting = stringResource(R.string.spam_action_mode_subtitle),
                             leadingIcon = when (spamActionMode) {
-                                SpamActionMode.WARN.value -> Icons.Rounded.Warning
+                                SpamActionMode.WARN.value -> Icons.Rounded.Report
                                 SpamActionMode.DECLINE.value -> Icons.Rounded.CallEnd
                                 else -> Icons.Rounded.PhoneDisabled
                             },
@@ -508,15 +512,15 @@ fun SpamScreen(navigator: DestinationsNavigator) {
                                     onClick = { showClearImportedConfirm = true }
                                 )
                             }
-                            RillListItem(
-                                headline = stringResource(R.string.spam_manage_blocked_link),
-                                supporting = stringResource(R.string.spam_manage_blocked_link_subtitle),
-                                leadingIcon = Icons.Rounded.Block,
-                                iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkRed,
-                                iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorRed,
-                                trailingIcon = Icons.Default.ChevronRight,
-                                onClick = { navigator.navigate(BlockedNumbersScreenDestination) }
-                            )
+//                            RillListItem(
+//                                headline = stringResource(R.string.spam_manage_blocked_link),
+//                                supporting = stringResource(R.string.spam_manage_blocked_link_subtitle),
+//                                leadingIcon = Icons.Outlined.DoDisturb,
+//                                iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkRed,
+//                                iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorRed,
+//                                trailingIcon = Icons.Default.ChevronRight,
+//                                onClick = { navigator.navigate(BlockedNumbersScreenDestination) }
+//                            )
                         }
                     }
                 }
@@ -532,7 +536,9 @@ fun SpamScreen(navigator: DestinationsNavigator) {
         RillDialog(
             onDismissRequest = { showReportDialog = false },
             title = stringResource(R.string.spam_add_number),
-            icon = Icons.Rounded.Warning,
+            icon = Icons.Rounded.Report,
+            iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkOrange,
+            iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorOrange,
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -560,7 +566,7 @@ fun SpamScreen(navigator: DestinationsNavigator) {
                 }
             }
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 OutlinedTextField(
                     value = reportNumberInput,
                     onValueChange = { reportNumberInput = it },
@@ -571,26 +577,30 @@ fun SpamScreen(navigator: DestinationsNavigator) {
                     modifier = Modifier.fillMaxWidth()
                 )
 
-                Text(
-                    text = stringResource(R.string.spam_category_label),
-                    style = MaterialTheme.typography.labelLarge
-                )
-                val selectableCategories = listOf(
-                    SpamCategory.SPAM to R.string.spam_category_spam,
-                    SpamCategory.TELEMARKETER to R.string.spam_category_telemarketer,
-                    SpamCategory.SCAM to R.string.spam_category_scam,
-                    SpamCategory.ROBOCALL to R.string.spam_category_robocall
-                )
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    selectableCategories.chunked(2).forEach { pair ->
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            pair.forEach { (cat, labelRes) ->
-                                FilterChip(
-                                    selected = reportCategory == cat,
-                                    onClick = { reportCategory = cat },
-                                    label = { Text(stringResource(labelRes)) }
-                                )
-                            }
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(
+                        text = stringResource(R.string.spam_category_label),
+                        style = MaterialTheme.typography.labelLarge,
+                        modifier = Modifier.padding(horizontal = 4.dp)
+                    )
+                    val selectableCategories = listOf(
+                        SpamCategory.SPAM to R.string.spam_category_spam,
+                        SpamCategory.TELEMARKETER to R.string.spam_category_telemarketer,
+                        SpamCategory.SCAM to R.string.spam_category_scam,
+                        SpamCategory.ROBOCALL to R.string.spam_category_robocall
+                    )
+                    FlowRow(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        selectableCategories.forEach { (cat, labelRes) ->
+                            FilterChip(
+                                selected = reportCategory == cat,
+                                onClick = { reportCategory = cat },
+                                label = { Text(stringResource(labelRes)) },
+                                modifier = Modifier.height(32.dp)
+                            )
                         }
                     }
                 }
@@ -642,8 +652,8 @@ fun SpamScreen(navigator: DestinationsNavigator) {
                             RillListItem(
                                 headline = entry.rawNumber,
                                 supporting = spamCategoryLabel(SpamCategory.fromStorageKey(entry.category)) +
-                                    (entry.label?.let { " • $it" } ?: ""),
-                                leadingIcon = Icons.Rounded.Warning,
+                                        (entry.label?.let { " • $it" } ?: ""),
+                                leadingIcon = Icons.Rounded.Report,
                                 iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkRed,
                                 iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorRed,
                                 trailingIcon = Icons.Rounded.Close,

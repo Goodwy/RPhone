@@ -4,7 +4,9 @@ import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.content.res.Configuration
+import android.os.Build
 import android.view.Surface
+import android.view.WindowManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
@@ -126,7 +128,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.koin.compose.koinInject
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Destination<RootGraph>
 @Composable
 fun BusyModeExceptionsScreen(navigator: DestinationsNavigator) {
@@ -214,8 +215,14 @@ fun BusyModeExceptionsScreen(navigator: DestinationsNavigator) {
     )
     LaunchedEffect(Unit) { visible = true }
 
-    val rotation =
-        (context.getSystemService(Context.WINDOW_SERVICE) as android.view.WindowManager).defaultDisplay.rotation
+    @Suppress("DEPRECATION")
+    val rotation = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        @Suppress("UNNECESSARY_SAFE_CALL", "USELESS_ELVIS")
+        (context.display?.rotation ?: Surface.ROTATION_0)
+    } else {
+        (context.getSystemService(Context.WINDOW_SERVICE) as? android.view.WindowManager)
+            ?.defaultDisplay?.rotation ?: Surface.ROTATION_0
+    }
     val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
     val isRotation90 = rotation == if (isLtr) Surface.ROTATION_90 else Surface.ROTATION_270
 
@@ -236,12 +243,7 @@ fun BusyModeExceptionsScreen(navigator: DestinationsNavigator) {
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(
-                    top = padding.calculateTopPadding(),
-                    start = 0.dp,
-                    end = 0.dp,
-                    bottom = 0.dp
-                )
+                .padding(top = padding.calculateTopPadding())
                 .alpha(screenAlpha),
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)

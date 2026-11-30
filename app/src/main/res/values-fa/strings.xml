@@ -167,8 +167,6 @@
     <string name="custom_color_subtitle">طرح رنگی بر اساس رنگ سفارشی</string>
     <string name="hex_color">رنگ هگزادسیمال</string>
     <string name="hex_color_subtitle">یک کد هگزادسیمال معتبر 6 رقمی وارد کنید</string>
-    <string name="custom_font">فونت سفارشی</string>
-    <string name="custom_font_subtitle">یک فایل .ttf برای استفاده در سراسر برنامه انتخاب کنید</string>
     <string name="font_size">اندازه قلم</string>
     <string name="rounding_radius">شعاع گرد کردن</string>
     <string name="app_icon">نماد برنامه</string>
@@ -210,6 +208,27 @@
     <string name="hide_dialpad_letters">پنهان کردن حروف روی صفحه کلید</string>
     <string name="hide_voice_search">پنهان کردن جستجوی صوتی</string>
     <string name="hide_voice_search_subtitle">دکمه جستجوی صوتی را پنهان می‌کند</string>
+
+    <!-- Font Settings screen -->
+    <string name="font_settings_title">تنظیمات قلم</string>
+    <string name="font_settings_description">قلم مورد استفاده در برنامه را انتخاب کنید و اندازه متن را مطابق سلیقه خود تنظیم کنید</string>
+    <string name="fonts_section_label">قلم‌ها</string>
+    <!-- Custom font row -->
+    <string name="custom_font">قلم سفارشی</string>
+    <string name="custom_font_subtitle">برای انتخاب فایل .ttf ضربه بزنید</string>
+    <string name="custom_font_loaded">قلم سفارشی بارگذاری شد</string>
+    <string name="custom_font_load_failed">بارگذاری فایل قلم ناموفق بود: %1$s</string>
+    <string name="custom_font_pick_file">انتخاب فایل .ttf</string>
+    <string name="custom_font_delete">حذف قلم سفارشی</string>
+    <!-- Font info / license dialog -->
+    <string name="font_info_content_description">درباره &amp; مجوز %1$s</string>
+    <string name="font_info_designer_label">طراح</string>
+    <string name="font_info_about_label">درباره</string>
+    <string name="font_info_license_label">مجوز</string>
+    <string name="font_info_show_license">نمایش متن مجوز</string>
+    <string name="font_info_hide_license">پنهان کردن متن</string>
+    <string name="font_info_view_upstream">مشاهده</string>
+    <string name="font_info_license_copied">مجوز در کلیپ‌بورد کپی شد</string>
 
     <string name="avatars_settings">تنظیمات آواتار</string>
     <string name="avatars_settings_subtitle">سفارشی‌سازی رنگ‌ها، قاب‌ها و موارد بیشتر</string>
@@ -353,6 +372,88 @@
     <string name="hide_from_logs">پنهان از لاگ‌ها</string>
     <string name="show_in_logs">نمایش در لاگ‌ها</string>
     <string name="blocked_size">مسدود شده: %s</string>
+    <string name="blocking_pattern_notifications">اعلان‌های مسدودسازی تماس بر اساس الگو</string>
+    <string name="blocking_pattern_notifications_subtitle">نمایش اعلان با اولویت پایین درباره تماس‌های مسدودشده بر اساس الگو</string>
+    <string name="add_blocked_number">افزودن شماره یا الگو</string>
+    <string name="add_blocked_number_subtitle">یک شماره خاص را مسدود کنید یا از * به عنوان نویسه عام استفاده کنید</string>
+    <string name="blocked_pattern_label">الگو با نویسه عام</string>
+    <string name="system_blocked_numbers">لیست مسدودسازی سیستم</string>
+    <string name="system_blocked_numbers_subtitle">باز کردن تنظیمات لیست مسدودسازی سیستم‌عامل</string>
+    <string name="number_or_pattern">شماره یا الگو</string>
+    <string name="pattern_help_text">از * به عنوان نویسه عام استفاده کنید.\nمثال‌ها: +1800* (شروع می‌شود با), *1919 (پایان می‌یابد با), *800* (شامل).</string>
+    <string name="unblock_number">رفع مسدودیت شماره</string>
+    <string name="unblock_number_confirm">حذف %s از لیست مسدودسازی؟</string>
+    <string name="block_number_failed">مسدود کردن شماره ممکن نشد. مطمئن شوید RPhone به عنوان برنامه تلفن پیش‌فرض تنظیم شده است.</string>
+
+    <!-- Spam Protection -->
+    <string name="spam_protection">محافظت در برابر هرزنامه</string>
+    <string name="spam_protection_subtitle">تشخیص هرزنامه روی دستگاه، STIR/SHAKEN و لیست‌های مسدودسازی آفلاین</string>
+    <string name="spam_enable_protection">فعال‌سازی محافظت در برابر هرزنامه</string>
+    <string name="spam_enable_protection_subtitle">بررسی تماس‌های ورودی به‌صورت محلی بدون ارسال داده به هیچ سروری</string>
+    <string name="spam_privacy_badge_title">حریم خصوصی ۱۰۰٪ روی دستگاه</string>
+    <string name="spam_privacy_badge_subtitle">همه بررسی‌های هرزنامه به‌صورت محلی روی دستگاه شما اجرا می‌شوند. شماره‌های تلفن و لاگ‌های تماس هرگز گوشی شما را ترک نمی‌کنند.</string>
+    <string name="spam_screening_role_title">فعال‌سازی بررسی تماس سیستمی</string>
+    <string name="spam_screening_role_subtitle">نقش «شناسه تماس‌گیرنده و محافظت در برابر هرزنامه» را اعطا کنید تا Rill Phone بتواند تماس‌ها را قبل از زنگ خوردن بررسی کند</string>
+    <string name="spam_screening_role_active">بررسی تماس سیستمی فعال است</string>
+    <string name="spam_screening_role_active_subtitle">تماس‌های ورودی قبل از زنگ خوردن توسط Rill Phone بررسی می‌شوند</string>
+    <string name="spam_screening_grant_action">فعال‌سازی</string>
+    <string name="spam_action_mode">وقتی هرزنامه تشخیص داده می‌شود</string>
+    <string name="spam_action_mode_subtitle">انتخاب کنید تماس‌های مشکوک به هرزنامه چگونه مدیریت شوند</string>
+    <string name="spam_action_warn">هشدار روی صفحه تماس</string>
+    <string name="spam_action_silence">بی‌صدا کردن خودکار</string>
+    <string name="spam_action_decline">رد خودکار</string>
+    <string name="spam_detection_rules">قواعد تشخیص</string>
+    <string name="spam_silence_unknown">بی‌صدا کردن تماس‌گیرندگان ناشناس</string>
+    <string name="spam_silence_unknown_subtitle">بی‌صدا کردن تماس‌های شماره‌هایی که در مخاطبان شما ذخیره نشده‌اند</string>
+    <string name="spam_block_private">فیلتر شماره‌های خصوصی و مخفی</string>
+    <string name="spam_block_private_subtitle">بی‌صدا کردن یا رد تماس‌های با شناسه تماس‌گیرنده مخفی</string>
+    <string name="spam_stir_shaken">بررسی جعل شناسه تماس‌گیرنده</string>
+    <string name="spam_stir_shaken_subtitle">علامت‌گذاری تماس‌هایی که در تأیید STIR/SHAKEN اپراتور شکست می‌خورند (Android 11+)</string>
+    <string name="spam_burst_protection">محافظت در برابر تماس‌های تکراری سریع</string>
+    <string name="spam_burst_protection_subtitle">علامت‌گذاری شماره‌های ناشناسی که در مدت کوتاه مکرراً تماس می‌گیرند</string>
+    <string name="spam_neighbor_spoofing">تشخیص جعل شماره‌های همسایه</string>
+    <string name="spam_neighbor_spoofing_subtitle">هشدار وقتی تماس‌گیرنده ناشناس پیشوند منطقه محلی شما را تقلید می‌کند</string>
+    <string name="spam_notifications">اعلان‌های هرزنامه</string>
+    <string name="spam_notifications_subtitle">نمایش اعلان با اولویت پایین هنگام فیلتر شدن تماس هرزنامه</string>
+    <string name="spam_database_section">لیست هرزنامه محلی</string>
+    <string name="spam_add_number">گزارش شماره هرزنامه</string>
+    <string name="spam_add_number_subtitle">افزودن شماره به لیست هرزنامه محلی شما</string>
+    <string name="spam_view_list">لیست هرزنامه محلی (%d)</string>
+    <string name="spam_view_list_empty">هیچ شماره‌ای در لیست هرزنامه محلی وجود ندارد</string>
+    <string name="spam_view_list_subtitle">بررسی یا حذف شماره‌های هرزنامه گزارش‌شده و واردشده</string>
+    <string name="spam_import_blocklist">واردات لیست مسدودسازی آفلاین</string>
+    <string name="spam_import_blocklist_subtitle">بارگذاری شماره‌ها از فایل CSV یا TXT محلی</string>
+    <string name="spam_export_blocklist">صادرات لیست هرزنامه</string>
+    <string name="spam_export_blocklist_subtitle">ذخیره پایگاه داده هرزنامه محلی به‌صورت فایل CSV</string>
+    <string name="spam_manage_blocked_link">شماره‌های مسدودشده و الگوهای نویسه عام</string>
+    <string name="spam_manage_blocked_link_subtitle">مدیریت مسدودسازی‌های دقیق و قواعد نویسه عام</string>
+    <string name="spam_category_label">دسته‌بندی</string>
+    <string name="spam_category_spam">هرزنامه</string>
+    <string name="spam_category_not_spam">هرزنامه نیست</string>
+    <string name="spam_category_telemarketer">بازاریابی تلفنی</string>
+    <string name="spam_category_scam">کلاهبرداری / Fraud</string>
+    <string name="spam_category_robocall">تماس خودکار</string>
+    <string name="spam_category_spoofed">احتمالاً جعلی</string>
+    <string name="spam_category_private">شماره خصوصی</string>
+    <string name="spam_category_unknown">تماس‌گیرنده ناشناس</string>
+    <string name="spam_category_reported">گزارش‌شده توسط کاربر</string>
+    <string name="spam_also_block_system">افزودن به لیست مسدودسازی سیستم نیز</string>
+    <string name="spam_report_action">گزارش به‌عنوان هرزنامه</string>
+    <string name="spam_reported_toast">%s به‌عنوان هرزنامه گزارش شد</string>
+    <string name="spam_invalid_number_toast">یک شماره تلفن معتبر وارد کنید</string>
+    <string name="spam_import_success">%1$d شماره وارد شد (%2$d رد شد)</string>
+    <string name="spam_import_empty">هیچ شماره معتبری در فایل یافت نشد</string>
+    <string name="spam_export_success">لیست هرزنامه صادر شد</string>
+    <string name="spam_export_empty">لیست هرزنامه محلی خالی است</string>
+    <string name="spam_add_confirm">%s به لیست هرزنامه محلی شما اضافه شود؟</string>
+    <string name="spam_remove_confirm">%s از لیست هرزنامه محلی شما حذف شود؟</string>
+    <string name="spam_clear_imported">پاک کردن لیست‌های مسدودسازی واردشده</string>
+    <string name="spam_clear_imported_confirm">همه شماره‌های افزوده‌شده از طریق فایل‌های لیست مسدودسازی واردشده حذف شوند؟</string>
+    <string name="spam_badge_suspected">هرزنامه مشکوک</string>
+    <string name="spam_badge_spoofed">تأییدنشده / احتمالاً جعلی</string>
+    <string name="spam_badge_verified">تماس‌گیرنده تأییدشده</string>
+    <string name="notif_spam_call_title">تماس هرزنامه فیلتر شد</string>
+    <string name="notif_spam_call_text">%1$s (%2$s)</string>
 
     <string name="authentication">احراز هویت</string>
     <string name="authentication_method">روش احراز هویت</string>
@@ -583,6 +684,8 @@
     <string name="calling_card_override_save_failed">ذخیره پس‌زمینه ممکن نشد</string>
     <string name="calling_card_override_unknown_contact">مخاطب #%1$s</string>
     <string name="calling_card_sync_warning_message">ظاهر صفحه تماس فقط در این برنامه ذخیره می‌شود. با مخاطبان Google یا دفترچه‌های آدرس دیگر همگام‌سازی نمی‌شود، زیرا آنها فیلدی برای آن ندارند. تغییرات اینجا فقط بر تماس‌های این برنامه تأثیر می‌گذارد. برای انتقال این تنظیمات و تصاویر پس‌زمینه به دستگاه دیگر، از پشتیبان‌گیری و بازیابی استفاده کنید.</string>
+    <string name="calling_card_zoom_hint">برای بزرگ‌نمایی دو انگشت را جمع کنید، برای جابه‌جایی بکشید</string>
+    <string name="calling_card_reset_framing">بازنشانی کادربندی</string>
 
     <!-- Shortcuts -->
     <string name="add_to_home_screen">افزودن به صفحه اصلی</string>
@@ -737,6 +840,9 @@
     <string name="page_subtitle_warning">این برنامه هنوز در حال توسعه است. برخی از ویژگی‌ها ممکن است مطابق انتظار کار نکنند. لطفاً با احتیاط استفاده کنید و هر گونه مشکلی را گزارش دهید.</string>
 
     <!-- Call notifications (CallService) -->
+    <string name="notif_channel_blocked_calls_silent">تماس‌های مسدودشده (بی‌صدا)</string>
+    <string name="notif_channel_locked_screen_incoming_calls">اعلان تماس روی صفحه قفل‌شده</string>
+    <string name="notif_channel_silent_in_call">بی‌صدا در حین تماس</string>
     <string name="notif_channel_outgoing_calls">تماس‌های خروجی</string>
     <string name="notif_channel_incoming_calls">تماس‌های ورودی</string>
     <string name="notif_channel_fullscreen_incoming_calls">تماس‌های ورودی (تمام صفحه)</string>
@@ -874,6 +980,29 @@
     <string name="busy_mode_call_rejected_sent_sms_toast">تماس رد شد (حالت مشغول). SMS ارسال شد.</string>
     <string name="edit_busy_message">ویرایش پیام حالت مشغول</string>
     <string name="busy_mode_permission_required">در تنظیمات برنامه اجازه ارسال SMS را اعطا کنید</string>
+    <string name="busy_mode_exceptions">استثناها</string>
+    <string name="busy_mode_exceptions_subtitle">اجازه دادن به مخاطبان و شماره‌های انتخاب‌شده برای زنگ خوردن عادی هنگام فعال بودن حالت مشغول</string>
+    <string name="busy_mode_exceptions_none">بدون استثنا</string>
+    <plurals name="busy_mode_exceptions_count">
+        <item quantity="one">%d استثنا</item>
+        <item quantity="other">%d استثنا</item>
+    </plurals>
+    <string name="busy_mode_exceptions_select_contacts">انتخاب مخاطبان ذخیره‌شده</string>
+    <string name="busy_mode_exceptions_select_contacts_subtitle">یک یا چند مخاطب ذخیره‌شده را انتخاب کنید که مجاز به عبور از حالت مشغول هستند</string>
+    <string name="busy_mode_exceptions_add_number">افزودن شماره تلفن</string>
+    <string name="busy_mode_exceptions_add_number_subtitle">برای عبور از حالت مشغول، یک شماره تلفن را به‌صورت دستی وارد کنید</string>
+    <string name="busy_mode_exceptions_saved_contacts_section">مخاطبان ذخیره‌شده</string>
+    <string name="busy_mode_exceptions_manual_numbers_section">شماره‌های افزوده‌شده به‌صورت دستی</string>
+    <string name="busy_mode_exceptions_empty_title">هیچ استثنایی برای حالت مشغول وجود ندارد</string>
+    <string name="busy_mode_exceptions_empty_description">مخاطبان انتخاب‌شده و شماره‌های افزوده‌شده به‌صورت دستی هنگام فعال بودن حالت مشغول به‌صورت عادی زنگ می‌خورند. شماره‌های مسدودشده همیشه مسدود باقی می‌مانند.</string>
+    <string name="busy_mode_exceptions_invalid_number">یک شماره تلفن معتبر وارد کنید</string>
+    <string name="busy_mode_exceptions_duplicate_number">این شماره تلفن از قبل در استثناهای شما وجود دارد</string>
+    <string name="busy_mode_exceptions_contacts_permission_required">برای انتخاب مخاطبان ذخیره‌شده، مجوز مخاطبان را اعطا کنید</string>
+    <string name="busy_mode_exceptions_remove_action">حذف استثنا</string>
+
+    <!-- Caller UI: Hide Saved Contact Phone Numbers -->
+    <string name="hide_saved_contact_numbers">پنهان کردن شماره تلفن مخاطبان ذخیره‌شده</string>
+    <string name="hide_saved_contact_numbers_subtitle">در طول تماس‌ها و در حباب شناور تماس فقط نام مخاطب را نمایش دهید. تماس‌گیرندگان ناشناس همچنان شماره نمایش می‌دهند</string>
 
     <!-- Avatar Cropping -->
     <string name="crop_avatar_title">برش و چرخش</string>

@@ -167,8 +167,6 @@
     <string name="custom_color_subtitle">Farbschema basierend auf einer benutzerdefinierten Farbe</string>
     <string name="hex_color">Hex-Farbe</string>
     <string name="hex_color_subtitle">Geben Sie einen gültigen 6-stelligen Hex-Code ein</string>
-    <string name="custom_font">Benutzerdefinierte Schriftart</string>
-    <string name="custom_font_subtitle">Wählen Sie eine .ttf-Datei für die App</string>
     <string name="font_size">Schriftgröße</string>
     <string name="rounding_radius">Eckenradius</string>
     <string name="app_icon">App-Symbol</string>
@@ -210,6 +208,27 @@
     <string name="hide_dialpad_letters">Buchstaben auf dem Wählfeld ausblenden</string>
     <string name="hide_voice_search">Sprachsuche ausblenden</string>
     <string name="hide_voice_search_subtitle">Blendet die Schaltfläche für die Sprachsuche aus</string>
+
+    <!-- Font Settings screen -->
+    <string name="font_settings_title">Schrifteinstellungen</string>
+    <string name="font_settings_description">Wählen Sie die in der App verwendete Schriftart und passen Sie die Textgröße an Ihre Wünsche an</string>
+    <string name="fonts_section_label">Schriftarten</string>
+    <!-- Custom font row -->
+    <string name="custom_font">Benutzerdefinierte Schriftart</string>
+    <string name="custom_font_subtitle">Tippen, um eine .ttf-Datei auszuwählen</string>
+    <string name="custom_font_loaded">Benutzerdefinierte Schriftart geladen</string>
+    <string name="custom_font_load_failed">Schriftdatei konnte nicht geladen werden: %1$s</string>
+    <string name="custom_font_pick_file">.ttf-Datei auswählen</string>
+    <string name="custom_font_delete">Benutzerdefinierte Schriftart löschen</string>
+    <!-- Font info / license dialog -->
+    <string name="font_info_content_description">Über &amp; Lizenz für %1$s</string>
+    <string name="font_info_designer_label">DESIGNER</string>
+    <string name="font_info_about_label">ÜBER</string>
+    <string name="font_info_license_label">LIZENZ</string>
+    <string name="font_info_show_license">Lizenztext anzeigen</string>
+    <string name="font_info_hide_license">Text ausblenden</string>
+    <string name="font_info_view_upstream">Anzeigen</string>
+    <string name="font_info_license_copied">Lizenz in die Zwischenablage kopiert</string>
 
     <string name="avatars_settings">Avatar-Einstellungen</string>
     <string name="avatars_settings_subtitle">Farben, Rahmen und mehr anpassen</string>
@@ -353,6 +372,88 @@
     <string name="hide_from_logs">Aus Protokoll ausblenden</string>
     <string name="show_in_logs">Im Protokoll anzeigen</string>
     <string name="blocked_size">Gesperrt: %s</string>
+    <string name="blocking_pattern_notifications">Musterbasierte Anrufblockierungs-Benachrichtigungen</string>
+    <string name="blocking_pattern_notifications_subtitle">Eine Benachrichtigung mit niedriger Priorität über musterbasierte blockierte Anrufe anzeigen</string>
+    <string name="add_blocked_number">Nummer oder Muster hinzufügen</string>
+    <string name="add_blocked_number_subtitle">Eine bestimmte Nummer blockieren oder * als Platzhalter verwenden</string>
+    <string name="blocked_pattern_label">Platzhaltermuster</string>
+    <string name="system_blocked_numbers">System-Sperrliste</string>
+    <string name="system_blocked_numbers_subtitle">Die Sperrlisteneinstellungen des Systems öffnen</string>
+    <string name="number_or_pattern">Nummer oder Muster</string>
+    <string name="pattern_help_text">Verwenden Sie * als Platzhalter.\nBeispiele: +1800* (beginnt mit), *1919 (endet mit), *800* (enthält).</string>
+    <string name="unblock_number">Nummer entblockieren</string>
+    <string name="unblock_number_confirm">%s aus der Sperrliste entfernen?</string>
+    <string name="block_number_failed">Nummer konnte nicht blockiert werden. Stellen Sie sicher, dass RPhone als Standard-Telefon-App festgelegt ist.</string>
+
+    <!-- Spam Protection -->
+    <string name="spam_protection">Spamschutz</string>
+    <string name="spam_protection_subtitle">Spam-Erkennung auf dem Gerät, STIR/SHAKEN &amp; Offline-Blocklisten</string>
+    <string name="spam_enable_protection">Spamschutz aktivieren</string>
+    <string name="spam_enable_protection_subtitle">Eingehende Anrufe lokal prüfen, ohne Daten an einen Server zu senden</string>
+    <string name="spam_privacy_badge_title">100 % Datenschutz auf dem Gerät</string>
+    <string name="spam_privacy_badge_subtitle">Alle Spam-Prüfungen laufen lokal auf Ihrem Gerät. Telefonnummern und Anrufprotokolle verlassen niemals Ihr Telefon.</string>
+    <string name="spam_screening_role_title">Systemweite Anrufprüfung aktivieren</string>
+    <string name="spam_screening_role_subtitle">Erteilen Sie die Rolle „Anrufer-ID &amp; Spamschutz“, damit Rill Phone Anrufe vor dem Klingeln prüfen kann</string>
+    <string name="spam_screening_role_active">Systemweite Anrufprüfung aktiv</string>
+    <string name="spam_screening_role_active_subtitle">Eingehende Anrufe werden von Rill Phone vor dem Klingeln geprüft</string>
+    <string name="spam_screening_grant_action">Aktivieren</string>
+    <string name="spam_action_mode">Wenn Spam erkannt wird</string>
+    <string name="spam_action_mode_subtitle">Wählen Sie, wie verdächtige Spam-Anrufe behandelt werden</string>
+    <string name="spam_action_warn">Auf dem Anrufbildschirm warnen</string>
+    <string name="spam_action_silence">Automatisch stumm schalten</string>
+    <string name="spam_action_decline">Automatisch ablehnen</string>
+    <string name="spam_detection_rules">Erkennungsregeln</string>
+    <string name="spam_silence_unknown">Unbekannte Anrufer stumm schalten</string>
+    <string name="spam_silence_unknown_subtitle">Anrufe von Nummern stumm schalten, die nicht in Ihren Kontakten gespeichert sind</string>
+    <string name="spam_block_private">Private &amp; verdeckte Nummern filtern</string>
+    <string name="spam_block_private_subtitle">Anrufe mit unterdrückter Anrufer-ID stumm schalten oder ablehnen</string>
+    <string name="spam_stir_shaken">Prüfung auf Anrufer-ID-Spoofing</string>
+    <string name="spam_stir_shaken_subtitle">Anrufe markieren, die die STIR/SHAKEN-Prüfung des Netzbetreibers nicht bestehen (Android 11+)</string>
+    <string name="spam_burst_protection">Schutz vor schnellen Wiederholungsanrufen</string>
+    <string name="spam_burst_protection_subtitle">Unbekannte Nummern markieren, die innerhalb kurzer Zeit wiederholt anrufen</string>
+    <string name="spam_neighbor_spoofing">Erkennung von Nachbar-Spoofing</string>
+    <string name="spam_neighbor_spoofing_subtitle">Warnen, wenn ein unbekannter Anrufer Ihre lokale Vorwahl nachahmt</string>
+    <string name="spam_notifications">Spam-Benachrichtigungen</string>
+    <string name="spam_notifications_subtitle">Eine Benachrichtigung mit niedriger Priorität anzeigen, wenn ein Spam-Anruf gefiltert wird</string>
+    <string name="spam_database_section">Lokale Spam-Liste</string>
+    <string name="spam_add_number">Spam-Nummer melden</string>
+    <string name="spam_add_number_subtitle">Eine Nummer zur lokalen Spam-Liste hinzufügen</string>
+    <string name="spam_view_list">Lokale Spam-Liste (%d)</string>
+    <string name="spam_view_list_empty">Keine Nummern in der lokalen Spam-Liste</string>
+    <string name="spam_view_list_subtitle">Gemeldete und importierte Spam-Nummern prüfen oder entfernen</string>
+    <string name="spam_import_blocklist">Offline-Blockliste importieren</string>
+    <string name="spam_import_blocklist_subtitle">Nummern aus einer lokalen CSV- oder TXT-Datei laden</string>
+    <string name="spam_export_blocklist">Spam-Liste exportieren</string>
+    <string name="spam_export_blocklist_subtitle">Ihre lokale Spam-Datenbank als CSV-Datei speichern</string>
+    <string name="spam_manage_blocked_link">Blockierte Nummern &amp; Platzhaltermuster</string>
+    <string name="spam_manage_blocked_link_subtitle">Exakte Sperren und Platzhalterregeln verwalten</string>
+    <string name="spam_category_label">Kategorie</string>
+    <string name="spam_category_spam">Spam</string>
+    <string name="spam_category_not_spam">Kein Spam</string>
+    <string name="spam_category_telemarketer">Telemarketing</string>
+    <string name="spam_category_scam">Betrug / Schwindel</string>
+    <string name="spam_category_robocall">Roboteranruf</string>
+    <string name="spam_category_spoofed">Wahrscheinlich gefälscht</string>
+    <string name="spam_category_private">Private Nummer</string>
+    <string name="spam_category_unknown">Unbekannter Anrufer</string>
+    <string name="spam_category_reported">Von Benutzern gemeldet</string>
+    <string name="spam_also_block_system">Auch zur System-Sperrliste hinzufügen</string>
+    <string name="spam_report_action">Als Spam melden</string>
+    <string name="spam_reported_toast">%s als Spam gemeldet</string>
+    <string name="spam_invalid_number_toast">Geben Sie eine gültige Telefonnummer ein</string>
+    <string name="spam_import_success">%1$d Nummern importiert (%2$d übersprungen)</string>
+    <string name="spam_import_empty">Keine gültigen Nummern in der Datei gefunden</string>
+    <string name="spam_export_success">Spam-Liste exportiert</string>
+    <string name="spam_export_empty">Die lokale Spam-Liste ist leer</string>
+    <string name="spam_add_confirm">%s zur lokalen Spam-Liste hinzufügen?</string>
+    <string name="spam_remove_confirm">%s aus der lokalen Spam-Liste entfernen?</string>
+    <string name="spam_clear_imported">Importierte Blocklisten löschen</string>
+    <string name="spam_clear_imported_confirm">Alle Nummern entfernen, die über importierte Blocklistendateien hinzugefügt wurden?</string>
+    <string name="spam_badge_suspected">Verdächtiger Spam</string>
+    <string name="spam_badge_spoofed">Nicht verifiziert / wahrscheinlich gefälscht</string>
+    <string name="spam_badge_verified">Verifizierter Anrufer</string>
+    <string name="notif_spam_call_title">Spam-Anruf gefiltert</string>
+    <string name="notif_spam_call_text">%1$s (%2$s)</string>
 
     <string name="authentication">Authentifizierung</string>
     <string name="authentication_method">Authentifizierungsmethode</string>
@@ -583,6 +684,8 @@
     <string name="calling_card_override_save_failed">Hintergrund konnte nicht gespeichert werden</string>
     <string name="calling_card_override_unknown_contact">Kontakt #%1$s</string>
     <string name="calling_card_sync_warning_message">Das Erscheinungsbild des Anrufbildschirms wird nur in dieser App gespeichert. Es wird nicht mit Google Kontakten oder anderen Adressbüchern synchronisiert, da diese kein entsprechendes Feld haben. Änderungen hier betreffen nur Anrufe in dieser App. Um diese Einstellungen und Hintergrundbilder auf ein anderes Gerät zu übertragen, verwenden Sie Backup &amp; Wiederherstellung.</string>
+    <string name="calling_card_zoom_hint">Zum Zoomen zusammenziehen, zum Verschieben ziehen</string>
+    <string name="calling_card_reset_framing">Bildausschnitt zurücksetzen</string>
 
     <!-- Shortcuts -->
     <string name="add_to_home_screen">Zum Startbildschirm hinzufügen</string>
@@ -737,6 +840,9 @@
     <string name="page_subtitle_warning">Diese App befindet sich noch in der Entwicklung. Einige Funktionen funktionieren möglicherweise nicht wie erwartet. Bitte verwenden Sie sie mit Vorsicht und melden Sie alle Probleme, die Ihnen auffallen.</string>
 
     <!-- Call notifications (CallService) -->
+    <string name="notif_channel_blocked_calls_silent">Blockierte Anrufe (lautlos)</string>
+    <string name="notif_channel_locked_screen_incoming_calls">Anrufbenachrichtigung auf dem Sperrbildschirm</string>
+    <string name="notif_channel_silent_in_call">Lautlos während des Anrufs</string>
     <string name="notif_channel_outgoing_calls">Ausgehende Anrufe</string>
     <string name="notif_channel_incoming_calls">Eingehende Anrufe</string>
     <string name="notif_channel_fullscreen_incoming_calls">Eingehende Anrufe (Vollbild)</string>
@@ -874,6 +980,29 @@
     <string name="busy_mode_call_rejected_sent_sms_toast">Anruf abgelehnt (Beschäftigt-Modus). SMS gesendet.</string>
     <string name="edit_busy_message">Nachricht für den Beschäftigt-Modus bearbeiten</string>
     <string name="busy_mode_permission_required">Erteilen Sie die Berechtigung zum Senden von SMS in den App-Einstellungen</string>
+    <string name="busy_mode_exceptions">Ausnahmen</string>
+    <string name="busy_mode_exceptions_subtitle">Ausgewählten Kontakten und Nummern erlauben, normal zu klingeln, während der Beschäftigt-Modus aktiv ist</string>
+    <string name="busy_mode_exceptions_none">Keine Ausnahmen</string>
+    <plurals name="busy_mode_exceptions_count">
+        <item quantity="one">%d Ausnahme</item>
+        <item quantity="other">%d Ausnahmen</item>
+    </plurals>
+    <string name="busy_mode_exceptions_select_contacts">Gespeicherte Kontakte auswählen</string>
+    <string name="busy_mode_exceptions_select_contacts_subtitle">Wählen Sie einen oder mehrere gespeicherte Kontakte aus, die den Beschäftigt-Modus umgehen dürfen</string>
+    <string name="busy_mode_exceptions_add_number">Telefonnummer hinzufügen</string>
+    <string name="busy_mode_exceptions_add_number_subtitle">Geben Sie eine Telefonnummer manuell ein, um den Beschäftigt-Modus zu umgehen</string>
+    <string name="busy_mode_exceptions_saved_contacts_section">Gespeicherte Kontakte</string>
+    <string name="busy_mode_exceptions_manual_numbers_section">Manuell hinzugefügte Nummern</string>
+    <string name="busy_mode_exceptions_empty_title">Keine Ausnahmen für den Beschäftigt-Modus</string>
+    <string name="busy_mode_exceptions_empty_description">Ausgewählte Kontakte und manuell hinzugefügte Nummern klingeln normal, wenn der Beschäftigt-Modus aktiviert ist. Blockierte Nummern bleiben immer blockiert.</string>
+    <string name="busy_mode_exceptions_invalid_number">Geben Sie eine gültige Telefonnummer ein</string>
+    <string name="busy_mode_exceptions_duplicate_number">Diese Telefonnummer ist bereits in Ihren Ausnahmen</string>
+    <string name="busy_mode_exceptions_contacts_permission_required">Erlauben Sie den Zugriff auf Kontakte, um gespeicherte Kontakte auszuwählen</string>
+    <string name="busy_mode_exceptions_remove_action">Ausnahme entfernen</string>
+
+    <!-- Caller UI: Hide Saved Contact Phone Numbers -->
+    <string name="hide_saved_contact_numbers">Telefonnummern gespeicherter Kontakte ausblenden</string>
+    <string name="hide_saved_contact_numbers_subtitle">Nur den Kontaktnamen während Anrufen und in der schwebenden Anrufblase anzeigen. Unbekannte Anrufer zeigen weiterhin Nummern</string>
 
     <!-- Avatar Cropping -->
     <string name="crop_avatar_title">Zuschneiden &amp; drehen</string>

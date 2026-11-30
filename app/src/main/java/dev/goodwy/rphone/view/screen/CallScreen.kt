@@ -485,7 +485,7 @@ fun ExpressiveCallScreen(
                         val showSimLabel = hasDualSim(context) && currentSimLabel != null
                         val isHD = call.isHD()
                         if (spamEvaluation != null && (spamEvaluation.isSuspectedSpam ||
-                                spamEvaluation.stirShakenStatus == dev.goodwy.rphone.modal.data.StirShakenStatus.PASSED)
+                                    spamEvaluation.stirShakenStatus == dev.goodwy.rphone.modal.data.StirShakenStatus.PASSED)
                         ) {
                             Spacer(modifier = Modifier.height(10.dp))
                             val isSpam = spamEvaluation.isSuspectedSpam
@@ -515,7 +515,7 @@ fun ExpressiveCallScreen(
                                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
                                 ) {
                                     Icon(
-                                        imageVector = if (isSpam) Icons.Rounded.Warning else Icons.Rounded.VerifiedUser,
+                                        imageVector = if (isSpam) Icons.Rounded.Report else Icons.Rounded.VerifiedUser,
                                         contentDescription = null,
                                         tint = badgeContent,
                                         modifier = Modifier.size(15.dp)
