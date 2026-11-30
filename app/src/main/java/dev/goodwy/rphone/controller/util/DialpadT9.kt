@@ -7,15 +7,7 @@ import kotlinx.serialization.json.Json
 
 private typealias CharMap = HashMap<Char, Int>
 
-/**
- * A helper class to map chars of various alphabets to T9 numbers.
- *
- * - `letters`      → all characters for matching (charMap), including extended variants
- * - `displayLetters`→ short version shown on dialpad keys
- *
- * Latin (English) is always available ( initialised in the init block ).
- * Additional languages are loaded from `assets/t9_languages.json` via [init].
- */
+/** Maps alphabet characters to T9 digits; extra languages load via [init]. */
 object DialpadT9 {
 
     const val LOCALE_EN = "en"
@@ -28,8 +20,8 @@ object DialpadT9 {
     )
 
     private class T9Language {
-        val letters = Array(8) { "" }          // full set — used for charMap (matching)
-        val displayLetters = Array(8) { "" }   // short set — used for display on keys
+        val letters = Array(8) { "" }
+        val displayLetters = Array(8) { "" }
         val charMap = CharMap()
     }
 
@@ -41,12 +33,11 @@ object DialpadT9 {
         initLatinChars()
     }
 
-    /* ── Latin (always available) ──────────────────────────────────────── */
+    // Latin (always available)
 
     private fun initLatinChars() {
         val lang = T9Language()
 
-        // Standard ITU E.161 / ISO 9995-8 layout
         val standard = arrayOf("ABC", "DEF", "GHI", "JKL", "MNO", "PQRS", "TUV", "WXYZ")
         for ((i, letters) in standard.withIndex()) {
             val digit = i + 2
@@ -55,10 +46,10 @@ object DialpadT9 {
             for (c in letters) lang.charMap[c] = digit
         }
 
-        // Digits 0-9 → map to themselves (needed so T9Matcher can handle digits in names)
+        // Digits 0-9 map to themselves for T9 matching on digits in names
         for (c in '0'..'9') lang.charMap[c] = c.digitToInt()
 
-        // Extended Latin characters (Vietnamese, Polish, Czech, Slovak, Turkish, etc.)
+        // Extended Latin characters
         val extended = mapOf(
             2 to "ÀÁÂÃÄÅÆÇĄĆĀĂẢẠẦẤẬẨẪẰẮẶẲẴČ",
             3 to "ÈÉÊËĘĖĒĐĎẼẺẸỀẾỆỂỄĚ",
@@ -73,8 +64,7 @@ object DialpadT9 {
             for (c in chars) lang.charMap[c] = digit
         }
 
-        // Hebrew final letters mapping (for T9 search only)
-        // We associate the final letters with the same numbers as their standard forms
+        // Hebrew final letters
         val hebrewFinals = mapOf(
             'ך' to 5,
             'ם' to 4,
@@ -89,7 +79,7 @@ object DialpadT9 {
         languages[LOCALE_EN] = lang
     }
 
-    /* ── Load extra languages from JSON ────────────────────────────────── */
+    // Load extra languages from JSON
 
     fun init(context: Context) {
         if (Initialized) return
@@ -133,16 +123,14 @@ object DialpadT9 {
         Initialized = true
     }
 
-    /* ── Public API ────────────────────────────────────────────────────── */
+    // Public API
 
-    /** Returns the short display letters for a dialpad key (e.g. "АБВГ" for key 2, lang "ru"). */
     fun getLettersForNumber(number: Int, language: String): String {
         val lang = languages[language]
         return if (lang == null || number < 2 || number > 9) ""
         else lang.displayLetters[number - 2]
     }
 
-    /** Converts a whole string to its T9 digit sequence. */
     fun convertLettersToNumbers(letters: String, language: String): String {
         val lang = languages[language]
         val langEn = languages[LOCALE_EN]
@@ -160,7 +148,6 @@ object DialpadT9 {
         return sb.toString()
     }
 
-    /** Maps a single character to its T9 digit, or null if unmapped. */
     fun charToT9(c: Char, language: String): Char? {
         val lang = languages[language]
         val langEn = languages[LOCALE_EN]
@@ -173,14 +160,10 @@ object DialpadT9 {
         return number?.digitToChar()
     }
 
-    /** All secondary (non-English) languages that have been loaded. */
     fun getSupportedSecondaryLanguages(): List<String> =
         languages.keys.filter { it != LOCALE_EN }.sorted()
 
-    /**
-     * Returns the best-matching language code for the given locale,
-     * falling back to English.  Handles the "iw" → "he" alias.
-     */
+    // Resolves the best matching language code, mapping legacy "iw" to "he".
     fun getCurrentLanguage(locale: java.util.Locale = java.util.Locale.getDefault()): String {
         val lang = locale.language
         val normalized = if (lang == "iw") "he" else lang

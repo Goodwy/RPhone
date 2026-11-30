@@ -110,7 +110,7 @@ fun NotesScreen(navController: NavController, navigator: DestinationsNavigator, 
         }
     }
 
-    // Build phone → photoUri lookup map
+    // Build phone -> photoUri lookup map
     val phoneToPhotoUri = remember(allContacts) {
         buildMap {
             allContacts.forEach { c ->
@@ -255,7 +255,7 @@ fun NotesScreen(navController: NavController, navigator: DestinationsNavigator, 
 //                                        contactsEnabled -> ContactScreenDestination.route
 //                                        else -> RecentScreenDestination.route
 //                                    }
-//                                    // swipe right from Notes → Contacts
+//                                    // swipe right from Notes -> Contacts
 //                                    coroutineScope.launch {
 //                                        navController.navigate(route) {
 //                                            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
@@ -267,7 +267,7 @@ fun NotesScreen(navController: NavController, navigator: DestinationsNavigator, 
 //                                        favouritesEnabled -> FavoritesScreenDestination.route
 //                                        else -> RecentScreenDestination.route
 //                                    }
-//                                    // swipe left from Notes → Favorites (wrap)
+//                                    // swipe left from Notes -> Favorites (wrap)
 //                                    coroutineScope.launch {
 //                                        navController.navigate(route) {
 //                                            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
@@ -538,7 +538,7 @@ fun NotesScreen(navController: NavController, navigator: DestinationsNavigator, 
 }
 
 /** Highlights every case-insensitive occurrence of [query] with a tinted background span inside
- *  the note editor's text field, so the word that matched a search is visible while editing —
+ *  the note editor's text field, so the word that matched a search is visible while editing,
  *  not just on the note card in the list. Character offsets are unchanged, so identity mapping
  *  is used. */
 private class NoteHighlightTransformation(
@@ -574,7 +574,7 @@ private class NoteHighlightTransformation(
     }
 }
 
-/** Wraps every case-insensitive occurrence of [query] in [text] with a highlighted span — used
+/** Wraps every case-insensitive occurrence of [query] in [text] with a highlighted span, used
  *  to show at a glance which word matched when a note was opened from search results. */
 @Composable
 private fun highlightedText(text: String, query: String?): androidx.compose.ui.text.AnnotatedString {

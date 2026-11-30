@@ -9,18 +9,7 @@ import android.provider.MediaStore
 import androidx.core.content.FileProvider
 import java.io.File
 
-/**
- * Small helpers for the four calling-card photo actions.
- *
- * Camera capture uses the documented system camera intent with a FileProvider
- * URI inside the app cache. No CAMERA permission is declared, which is the
- * Android-recommended way to take a photo through another app.
- *
- * Google Photos support uses the Android photo picker. Android 14 added cloud
- * media providers to that picker, so the app only has to check whether Google
- * Photos is installed and selected as the current provider. No private intents
- * and no account access are involved.
- */
+/** Helpers for calling-card camera capture and Android 14+ cloud photo picker actions. */
 object CallingCardPhotoSupport {
 
     private const val CAPTURE_DIRECTORY = "calling_card_captures"
@@ -46,9 +35,7 @@ object CallingCardPhotoSupport {
         FALLBACK
     }
 
-    /**
-     * Pure decision helper so the fallback rules can be unit tested on the JVM.
-     */
+    /** Pure decision helper for cloud photo picker fallback rules. */
     fun cloudPhotoAction(status: CloudPhotoStatus): CloudPhotoAction = when {
         !status.cloudPickerSupported -> CloudPhotoAction.FALLBACK
         status.googlePhotosEnabled -> CloudPhotoAction.OPEN_PICKER
@@ -65,11 +52,7 @@ object CallingCardPhotoSupport {
         }
     }
 
-    /**
-     * Deletes ALL capture files except the active one (if provided).
-     * Called when the editor starts to prevent "recent" files
-     * from unfinished sessions from accumulating.
-     */
+    /** Deletes all capture files in cache except the optional active URI. */
     fun pruneAllCapturesExcept(context: Context, activeUri: Uri? = null) {
         runCatching {
             val directory = File(context.cacheDir, CAPTURE_DIRECTORY)
@@ -109,19 +92,13 @@ object CallingCardPhotoSupport {
         runCatching { target.file.delete() }
     }
 
-    /**
-     * Deletes a pending capture after the camera app reported cancellation or
-     * failure. Only files inside the app capture directory are touched.
-     */
+    /** Deletes a pending capture file inside the app capture directory. */
     fun deleteCaptureUri(context: Context, uriString: String?) {
         if (uriString.isNullOrBlank()) return
         deleteIfCapture(context, uriString)
     }
 
-    /**
-     * Removes a draft capture when it is replaced or discarded, so cache files
-     * do not pile up. Saved app-owned images are never affected.
-     */
+    /** Removes a draft capture file when replaced or discarded; saved images are untouched. */
     fun deleteIfCapture(context: Context, uriString: String?) {
         if (uriString.isNullOrBlank()) return
         val uri = try {
@@ -147,11 +124,7 @@ object CallingCardPhotoSupport {
         }
     }
 
-    /**
-     * Camera output is only usable when the FileProvider still points at a
-     * non-empty file. This catches a camera app that returned success without
-     * writing anything.
-     */
+    /** Verifies that the FileProvider capture URI points to a non-empty readable file. */
     fun isCaptureReadable(context: Context, uriString: String?): Boolean {
         if (uriString.isNullOrBlank()) return false
         val uri = try {

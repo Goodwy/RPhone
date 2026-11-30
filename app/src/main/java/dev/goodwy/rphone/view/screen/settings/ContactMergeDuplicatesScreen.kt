@@ -222,7 +222,7 @@ fun DuplicateGroupCard(
 
         Button(
             onClick = {
-                // Target contact—first in the group
+                // Target contact - first in the group
 //                onMerge(group.first(), group.drop(1))
 
                 isUnmerging = true

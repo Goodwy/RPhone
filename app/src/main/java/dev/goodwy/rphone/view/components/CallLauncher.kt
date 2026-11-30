@@ -123,7 +123,7 @@ fun rememberCallLauncher(): CallLauncher {
         }
     }
 
-    // ── SimPicker ──────────────────────────────────────
+    // SimPicker
     if (showSimPicker && simPickerNumber.isNotEmpty()) {
         SimPickerDialog(
             onDismissRequest = { showSimPicker = false },

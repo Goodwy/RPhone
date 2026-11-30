@@ -218,102 +218,10 @@ fun RecentScreen(navController: NavController, navigator: DestinationsNavigator)
         }
     }
 
-//    var childHScrolling by remember { mutableStateOf(false) }
-//    val nestedScrollConnection = remember {
-//        object : NestedScrollConnection {
-//            override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
-//                // A child LazyRow is consuming horizontal scroll – block our swipe nav
-//                if (kotlin.math.abs(available.x) > kotlin.math.abs(available.y)) {
-//                    childHScrolling = true
-//                }
-//                return Offset.Zero
-//            }
-//        }
-//    }
-
     val showBottomBar = favoritesEnabled || contactsEnabled || dialpadEnabled ||notesEnabled || searchEnabled || settingsEnabled
     Scaffold(
         modifier = Modifier
             .fillMaxSize(),
-//            .nestedScroll(nestedScrollConnection),
-//            .pointerInput(Unit) {
-//                // Use PointerEventPass.Final so children (LazyColumn) get events first.
-//                // Only trigger navigation when the horizontal movement clearly dominates
-//                // vertical movement, preventing accidental swipes during scrolling.
-//                awaitPointerEventScope {
-//                    while (true) {
-//                        val down = awaitPointerEvent(PointerEventPass.Final).changes.firstOrNull()
-//                            ?: continue
-//                        if (!down.pressed) continue
-//                        val startX = down.position.x
-//                        val startY = down.position.y
-//                        val startTime = System.currentTimeMillis()
-//                        var triggered = false
-//                        childHScrolling = false // reset at start of each gesture
-//                        while (true) {
-//                            val event = awaitPointerEvent(PointerEventPass.Final)
-//                            val change = event.changes.firstOrNull() ?: break
-//
-//                            // If dragging begins DURING the swipe gesture, we cancel it
-//                            if (currentIsDraggingFavorite) {
-//                                triggered = false // We're resetting it so the navigation definitely won't work
-//                                break // We exit the swipe loop; the outer loop will take over and wait for the button to be released
-//                            }
-//
-//                            val dx = change.position.x - startX
-//                            val dy = change.position.y - startY
-//                            val elapsed = System.currentTimeMillis() - startTime
-//                            if (!triggered &&
-//                                !childHScrolling &&
-//                                elapsed >= 150L &&
-//                                kotlin.math.abs(dx) > 700f &&
-//                                kotlin.math.abs(dx) > kotlin.math.abs(dy) * 5.5f
-//                            ) {
-//                                triggered = true
-//                                if (showBottomBar) {
-//                                    if (dx < 0) {
-//                                        val route = when {
-//                                            contactsEnabled -> ContactScreenDestination.route
-//                                            dialpadEnabled -> DialPadScreenDestination().route
-//                                            notesEnabled -> NotesScreenDestination.route
-//                                            else -> FavoritesScreenDestination.route
-//                                        }
-//                                        scope.launch {
-//                                            navController.navigate(route) {
-//                                                popUpTo(navController.graph.findStartDestination().id) {
-//                                                    saveState = true
-//                                                }
-//                                                launchSingleTop = true
-//                                                restoreState = true
-//                                            }
-//                                        }
-//                                    } else {
-//                                        val route = when {
-//                                            favoritesEnabled -> FavoritesScreenDestination.route
-//                                            notesEnabled -> NotesScreenDestination.route
-//                                            dialpadEnabled -> DialPadScreenDestination().route
-//                                            else -> ContactScreenDestination.route
-//                                        }
-//                                        scope.launch {
-//                                            navController.navigate(route) {
-//                                                popUpTo(navController.graph.findStartDestination().id) {
-//                                                    saveState = true
-//                                                }
-//                                                launchSingleTop = true
-//                                                restoreState = true
-//                                            }
-//                                        }
-//                                    }
-//                                }
-//                            }
-//                            if (!change.pressed) {
-//                                childHScrolling = false
-//                                break
-//                            }
-//                        }
-//                    }
-//                }
-//            },
         topBar = {
             AnimatedContent(
                 targetState = selectedEntries.isNotEmpty(),
@@ -745,7 +653,7 @@ fun CallLogFullContent(
                 }
             } else {
                 Column(modifier = Modifier.fillMaxSize()) {
-                    // ── Animated content: slides left/right on filter change ──────
+                    // Animated content: slides left/right on filter change
                     // On the very first data load (startup) we use a slow fade-in so the
                     // list appears gracefully instead of jumping. Once the user starts
                     // changing filters the normal slide transition takes over.

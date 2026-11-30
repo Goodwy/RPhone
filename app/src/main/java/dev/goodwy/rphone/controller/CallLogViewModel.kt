@@ -82,7 +82,7 @@ class CallLogViewModel(
         }
     }
 
-    /** Mark flat cache stale — do NOT clear the UI list. */
+    /** Marks flat cache stale without clearing the UI list. */
     private fun invalidateUngrouped() {
         ungroupedLoaded = false
     }
@@ -143,13 +143,13 @@ class CallLogViewModel(
 
         viewModelScope.launch {
             if (hasReadCallLogPermission()) {
-                // Step 1: serve disk cache immediately so UI is instant
+                // Serve disk cache immediately so UI is instant
                 val diskCache = loadFromDisk()
                 if (diskCache.isNotEmpty()) {
                     cachedLogs = diskCache
                     _allCallLogs.value = diskCache
                 }
-                // Step 2: refresh from provider in background
+                // Refresh from provider in background
                 fetchLogsInternal()
             } else {
                 _isLoading.value = false
@@ -229,7 +229,7 @@ class CallLogViewModel(
 
     private fun fetchLogs(forceRefresh: Boolean = false, cancelInFlight: Boolean = false) {
         if (!hasReadCallLogPermission()) {
-            // Permission was revoked (e.g. after default-dialer change) — stop spinner,
+            // Permission was revoked (e.g. after default-dialer change); stop spinner,
             // keep whatever we have; UI will show permission view.
             _isLoading.value = false
             return
@@ -262,7 +262,7 @@ class CallLogViewModel(
                 val result = try {
                     callLogRepo.getCallLogs()
                 } catch (_: SecurityException) {
-                    // Permission revoked mid-call (default-dialer scenario) — bail out.
+                    // Permission revoked mid-call (default-dialer scenario); bail out.
                     _isLoading.value = false
                     return
                 }
@@ -293,7 +293,7 @@ class CallLogViewModel(
         }
     }
 
-    // ── Disk cache helpers ────────────────────────────────────────────────────
+    // Disk cache helpers
 
     private val json = Json { ignoreUnknownKeys = true }
 
@@ -318,7 +318,7 @@ class CallLogViewModel(
             delete()
             invalidateUngrouped()
             if (hadUngrouped) loadUngroupedLogs(forceRefresh = true)
-            // DO NOT call `fetchLogs`—ContentObserver will do this on its own after 300 ms
+            // DO NOT call `fetchLogs`; ContentObserver will do this on its own after 300 ms
 //            fetchLogs(forceRefresh = true, cancelInFlight = true)
         }
     }

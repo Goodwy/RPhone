@@ -144,24 +144,13 @@ import org.koin.compose.koinInject
 import java.util.Locale
 import kotlin.math.roundToInt
 
-/**
- * Draft produced by the two-step calling card editor.
- *
- * A null [style] means "remove this customization and fall back to the app
- * default". The caller decides when that draft is persisted.
- */
+/** Draft produced by the calling card editor; null style resets to the app default. */
 data class CallingCardEditorResult(
     val backgroundUri: String?,
     val style: CallingCardStyle?
 )
 
-/**
- * Full-screen, two-step editor.
- *
- * Step 1 picks the portrait card photo. Step 2 previews the real call screen
- * while the user changes the font and name colour. Nothing is written to
- * storage here: [onDone] returns a draft.
- */
+/** Full-screen calling card editor for picking a photo and previewing font/color styling. */
 @Composable
 fun CallingCardEditorDialog(
     contactName: String,

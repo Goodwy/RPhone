@@ -33,13 +33,7 @@ import dev.goodwy.rphone.R
 import dev.goodwy.rphone.controller.util.PreferenceManager
 import org.koin.compose.koinInject
 
-/**
- * Snapshot of the persisted "Filter" checkboxes shown beside the search bar on the Dialpad,
- * Calls, Contacts, and Favourites screens. Every field defaults to true (ticked) — matching
- * [PreferenceManager.getBoolean]'s default-value semantics — so a fresh install searches
- * everything until the user deliberately narrows it down. The choice is stored in
- * [PreferenceManager] (SharedPreferences), so it survives the app being closed and reopened.
- */
+/** Persisted search filter flags, defaulting to all enabled. */
 data class SearchFilterState(
     val contacts: Boolean = true,
     val nonContacts: Boolean = true,
@@ -58,14 +52,7 @@ fun PreferenceManager.getSearchFilterState(): SearchFilterState = SearchFilterSt
     recordingNotes = getBoolean(PreferenceManager.KEY_SEARCH_FILTER_RECORDING_NOTES, true),
 )
 
-/**
- * The round "Filter" button that sits to the right of a search bar. Tapping it opens a
- * checklist (Contacts / Non contacts / Contact notes / Recording notes); every toggle is
- * written straight to [PreferenceManager] so it's remembered even after the app is fully
- * closed and reopened. Callers read the current selection with
- * `koinInject<PreferenceManager>().getSearchFilterState()`, recomputed off
- * `prefs.settingsChanged` so results update live as boxes are (un)checked.
- */
+/** Toolbar button that toggles the search filter checklist menu. */
 @Composable
 fun SearchFilterButton(modifier: Modifier = Modifier, size: Dp = 52.dp) {
     val context = LocalContext.current

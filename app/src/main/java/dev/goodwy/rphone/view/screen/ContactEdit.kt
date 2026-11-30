@@ -549,7 +549,7 @@ fun ContactEditScreen(
         scope.launch {
             // Guard: creating a Local contact (no account, not private) is
             //    forbidden by the system when the default account for new contacts
-            //    is Cloud/SIM (Android 16+). Do not save — show a message instead,
+            //    is Cloud/SIM (Android 16+). Do not save; show a message instead,
             //    keep the user's input on screen.
             val isCreatingNew = !isEditingSource && (contactId == null || contactId == "0" || contactId == "null")
             if (isCreatingNew && !isPrivate && selectedAccount == null &&
