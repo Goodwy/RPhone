@@ -167,8 +167,6 @@
     <string name="custom_color_subtitle">Färgschema baserat på en anpassad färg</string>
     <string name="hex_color">Hex-färg</string>
     <string name="hex_color_subtitle">Ange en giltig 6-siffrig hex-kod</string>
-    <string name="custom_font">Anpassat typsnitt</string>
-    <string name="custom_font_subtitle">Välj en .ttf-fil för användning i appen</string>
     <string name="font_size">Teckenstorlek</string>
     <string name="rounding_radius">Avrundningsradie</string>
     <string name="app_icon">Appikon</string>
@@ -210,6 +208,27 @@
     <string name="hide_dialpad_letters">Dölj bokstäverna på knappsatsen</string>
     <string name="hide_voice_search">Dölj röstsökning</string>
     <string name="hide_voice_search_subtitle">Döljer knappen för röstsökning</string>
+
+    <!-- Font Settings screen -->
+    <string name="font_settings_title">Teckensnittsinställningar</string>
+    <string name="font_settings_description">Välj det typsnitt som används i appen och justera textstorleken efter dina önskemål</string>
+    <string name="fonts_section_label">Teckensnitt</string>
+    <!-- Custom font row -->
+    <string name="custom_font">Anpassat teckensnitt</string>
+    <string name="custom_font_subtitle">Tryck för att välja en .ttf-fil</string>
+    <string name="custom_font_loaded">Anpassat teckensnitt laddat</string>
+    <string name="custom_font_load_failed">Kunde inte ladda teckensnittsfilen: %1$s</string>
+    <string name="custom_font_pick_file">Välj .ttf-fil</string>
+    <string name="custom_font_delete">Ta bort anpassat teckensnitt</string>
+    <!-- Font info / license dialog -->
+    <string name="font_info_content_description">Om &amp; licens för %1$s</string>
+    <string name="font_info_designer_label">FORMGIVARE</string>
+    <string name="font_info_about_label">OM</string>
+    <string name="font_info_license_label">LICENS</string>
+    <string name="font_info_show_license">Visa licenstext</string>
+    <string name="font_info_hide_license">Dölj text</string>
+    <string name="font_info_view_upstream">Visa</string>
+    <string name="font_info_license_copied">Licensen kopierad till urklipp</string>
 
     <string name="avatars_settings">Avatar-inställningar</string>
     <string name="avatars_settings_subtitle">Anpassa färger, ramar och mer</string>
@@ -353,6 +372,88 @@
     <string name="hide_from_logs">Dölj i loggar</string>
     <string name="show_in_logs">Visa i loggar</string>
     <string name="blocked_size">Blockerade: %s</string>
+    <string name="blocking_pattern_notifications">Mönsterbaserade aviseringar om samtalsblockering</string>
+    <string name="blocking_pattern_notifications_subtitle">Visa en avisering med låg prioritet om mönsterbaserade blockerade samtal</string>
+    <string name="add_blocked_number">Lägg till nummer eller mönster</string>
+    <string name="add_blocked_number_subtitle">Blockera ett specifikt nummer eller använd * som jokertecken</string>
+    <string name="blocked_pattern_label">Mönster med jokertecken</string>
+    <string name="system_blocked_numbers">Systemets blockeringslista</string>
+    <string name="system_blocked_numbers_subtitle">Öppna inställningarna för systemets blockeringslista</string>
+    <string name="number_or_pattern">Nummer eller mönster</string>
+    <string name="pattern_help_text">Använd * som jokertecken.\nExempel: +1800* (börjar med), *1919 (slutar med), *800* (innehåller).</string>
+    <string name="unblock_number">Avblockera nummer</string>
+    <string name="unblock_number_confirm">Ta bort %s från blockeringslistan?</string>
+    <string name="block_number_failed">Kunde inte blockera numret. Se till att RPhone är inställt som standardtelefonapp.</string>
+
+    <!-- Spam Protection -->
+    <string name="spam_protection">Spamskydd</string>
+    <string name="spam_protection_subtitle">Spamdetektering på enheten, STIR/SHAKEN och offline-blocklistor</string>
+    <string name="spam_enable_protection">Aktivera spamskydd</string>
+    <string name="spam_enable_protection_subtitle">Granska inkommande samtal lokalt utan att skicka data till någon server</string>
+    <string name="spam_privacy_badge_title">100 % integritet på enheten</string>
+    <string name="spam_privacy_badge_subtitle">Alla spamkontroller körs lokalt på din enhet. Telefonnummer och samtalsloggar lämnar aldrig din telefon.</string>
+    <string name="spam_screening_role_title">Aktivera systemets samtalsgranskning</string>
+    <string name="spam_screening_role_subtitle">Bevilja rollen ”Nummerpresentation &amp; spamskydd” så att Rill Phone kan granska samtal innan de ringer</string>
+    <string name="spam_screening_role_active">Systemets samtalsgranskning aktiv</string>
+    <string name="spam_screening_role_active_subtitle">Inkommande samtal granskas av Rill Phone innan de ringer</string>
+    <string name="spam_screening_grant_action">Aktivera</string>
+    <string name="spam_action_mode">När spam upptäcks</string>
+    <string name="spam_action_mode_subtitle">Välj hur misstänkta spamsamtal hanteras</string>
+    <string name="spam_action_warn">Varna på samtalskärmen</string>
+    <string name="spam_action_silence">Tysta automatiskt</string>
+    <string name="spam_action_decline">Avvisa automatiskt</string>
+    <string name="spam_detection_rules">Detekteringsregler</string>
+    <string name="spam_silence_unknown">Tysta okända uppringare</string>
+    <string name="spam_silence_unknown_subtitle">Tysta samtal från nummer som inte är sparade i dina kontakter</string>
+    <string name="spam_block_private">Filtrera privata &amp; dolda nummer</string>
+    <string name="spam_block_private_subtitle">Tysta eller avvisa samtal med dold nummerpresentation</string>
+    <string name="spam_stir_shaken">Kontroll av nummerpresentationsbedrägeri</string>
+    <string name="spam_stir_shaken_subtitle">Flagga samtal som misslyckas med operatörens STIR/SHAKEN-verifiering (Android 11+)</string>
+    <string name="spam_burst_protection">Skydd mot snabba upprepade samtal</string>
+    <string name="spam_burst_protection_subtitle">Flagga okända nummer som ringer upprepade gånger inom kort tid</string>
+    <string name="spam_neighbor_spoofing">Detektering av grannnummerbedrägeri</string>
+    <string name="spam_neighbor_spoofing_subtitle">Varna när en okänd uppringare imiterar ditt lokala riktnummer</string>
+    <string name="spam_notifications">Spamaviseringar</string>
+    <string name="spam_notifications_subtitle">Visa en avisering med låg prioritet när ett spamsamtal filtreras</string>
+    <string name="spam_database_section">Lokal spamlista</string>
+    <string name="spam_add_number">Rapportera spamnummer</string>
+    <string name="spam_add_number_subtitle">Lägg till ett nummer i din lokala spamlista</string>
+    <string name="spam_view_list">Lokal spamlista (%d)</string>
+    <string name="spam_view_list_empty">Inga nummer i den lokala spamlistan</string>
+    <string name="spam_view_list_subtitle">Granska eller ta bort rapporterade och importerade spamnummer</string>
+    <string name="spam_import_blocklist">Importera offline-blocklista</string>
+    <string name="spam_import_blocklist_subtitle">Läs in nummer från en lokal CSV- eller TXT-fil</string>
+    <string name="spam_export_blocklist">Exportera spamlista</string>
+    <string name="spam_export_blocklist_subtitle">Spara din lokala spamdatabas som en CSV-fil</string>
+    <string name="spam_manage_blocked_link">Blockerade nummer &amp; jokerteckenmönster</string>
+    <string name="spam_manage_blocked_link_subtitle">Hantera exakta blockeringar och jokerteckenregler</string>
+    <string name="spam_category_label">Kategori</string>
+    <string name="spam_category_spam">Spam</string>
+    <string name="spam_category_not_spam">Inte spam</string>
+    <string name="spam_category_telemarketer">Telemarketing</string>
+    <string name="spam_category_scam">Bedrägeri / Svindel</string>
+    <string name="spam_category_robocall">Robotsamtal</string>
+    <string name="spam_category_spoofed">Troligen förfalskat</string>
+    <string name="spam_category_private">Privat nummer</string>
+    <string name="spam_category_unknown">Okänd uppringare</string>
+    <string name="spam_category_reported">Rapporterat av användare</string>
+    <string name="spam_also_block_system">Lägg även till i systemets blockeringslista</string>
+    <string name="spam_report_action">Rapportera som spam</string>
+    <string name="spam_reported_toast">%s rapporterades som spam</string>
+    <string name="spam_invalid_number_toast">Ange ett giltigt telefonnummer</string>
+    <string name="spam_import_success">%1$d nummer importerade (%2$d överhoppade)</string>
+    <string name="spam_import_empty">Inga giltiga nummer hittades i filen</string>
+    <string name="spam_export_success">Spamlistan exporterad</string>
+    <string name="spam_export_empty">Den lokala spamlistan är tom</string>
+    <string name="spam_add_confirm">Lägg till %s i din lokala spamlista?</string>
+    <string name="spam_remove_confirm">Ta bort %s från din lokala spamlista?</string>
+    <string name="spam_clear_imported">Rensa importerade blocklistor</string>
+    <string name="spam_clear_imported_confirm">Ta bort alla nummer som lagts till via importerade blocklistefiler?</string>
+    <string name="spam_badge_suspected">Misstänkt spam</string>
+    <string name="spam_badge_spoofed">Overifierad / troligen förfalskad</string>
+    <string name="spam_badge_verified">Verifierad uppringare</string>
+    <string name="notif_spam_call_title">Spamsamtal filtrerat</string>
+    <string name="notif_spam_call_text">%1$s (%2$s)</string>
 
     <string name="authentication">Autentisering</string>
     <string name="authentication_method">Autentiseringsmetod</string>
@@ -583,6 +684,8 @@
     <string name="calling_card_override_save_failed">Kunde inte spara bakgrunden</string>
     <string name="calling_card_override_unknown_contact">Kontakt #%1$s</string>
     <string name="calling_card_sync_warning_message">Samtalskärmens utseende lagras endast i den här appen. Det synkroniseras inte med Google Kontakter eller andra adressböcker, eftersom de inte har något fält för det. Ändringar här påverkar endast samtal i den här appen. För att flytta dessa inställningar och bakgrundsbilder till en annan enhet, använd Säkerhetskopiering och återställning.</string>
+    <string name="calling_card_zoom_hint">Nyp för att zooma, dra för att flytta</string>
+    <string name="calling_card_reset_framing">Återställ beskärning</string>
 
     <!-- Shortcuts -->
     <string name="add_to_home_screen">Lägg till på startsidan</string>
@@ -737,6 +840,9 @@
     <string name="page_subtitle_warning">Den här appen är fortfarande under utveckling. Vissa funktioner kanske inte fungerar som förväntat. Använd med försiktighet och rapportera eventuella problem du stöter på.</string>
 
     <!-- Call notifications (CallService) -->
+    <string name="notif_channel_blocked_calls_silent">Blockerade samtal (tysta)</string>
+    <string name="notif_channel_locked_screen_incoming_calls">Samtalsavisering på låst skärm</string>
+    <string name="notif_channel_silent_in_call">Tyst under samtalet</string>
     <string name="notif_channel_outgoing_calls">Utgående samtal</string>
     <string name="notif_channel_incoming_calls">Inkommande samtal</string>
     <string name="notif_channel_fullscreen_incoming_calls">Inkommande samtal (helskärm)</string>
@@ -874,6 +980,29 @@
     <string name="busy_mode_call_rejected_sent_sms_toast">Samtal avvisat (Upptagen-läge). SMS skickat.</string>
     <string name="edit_busy_message">Redigera meddelandet för Upptagen-läget</string>
     <string name="busy_mode_permission_required">Bevilja behörighet att skicka SMS i appens inställningar</string>
+    <string name="busy_mode_exceptions">Undantag</string>
+    <string name="busy_mode_exceptions_subtitle">Tillåt valda kontakter och nummer att ringa normalt medan Upptagen-läget är på</string>
+    <string name="busy_mode_exceptions_none">Inga undantag</string>
+    <plurals name="busy_mode_exceptions_count">
+        <item quantity="one">%d undantag</item>
+        <item quantity="other">%d undantag</item>
+    </plurals>
+    <string name="busy_mode_exceptions_select_contacts">Välj sparade kontakter</string>
+    <string name="busy_mode_exceptions_select_contacts_subtitle">Välj en eller flera sparade kontakter som får kringgå Upptagen-läget</string>
+    <string name="busy_mode_exceptions_add_number">Lägg till telefonnummer</string>
+    <string name="busy_mode_exceptions_add_number_subtitle">Ange ett telefonnummer manuellt för att kringgå Upptagen-läget</string>
+    <string name="busy_mode_exceptions_saved_contacts_section">Sparade kontakter</string>
+    <string name="busy_mode_exceptions_manual_numbers_section">Manuellt tillagda nummer</string>
+    <string name="busy_mode_exceptions_empty_title">Inga undantag för Upptagen-läget</string>
+    <string name="busy_mode_exceptions_empty_description">Valda kontakter och manuellt tillagda nummer ringer normalt när Upptagen-läget är aktiverat. Blockerade nummer förblir alltid blockerade.</string>
+    <string name="busy_mode_exceptions_invalid_number">Ange ett giltigt telefonnummer</string>
+    <string name="busy_mode_exceptions_duplicate_number">Detta telefonnummer finns redan i dina undantag</string>
+    <string name="busy_mode_exceptions_contacts_permission_required">Tillåt åtkomst till kontakter för att välja sparade kontakter</string>
+    <string name="busy_mode_exceptions_remove_action">Ta bort undantag</string>
+
+    <!-- Caller UI: Hide Saved Contact Phone Numbers -->
+    <string name="hide_saved_contact_numbers">Dölj telefonnummer för sparade kontakter</string>
+    <string name="hide_saved_contact_numbers_subtitle">Visa endast kontaktnamnet under samtal och i den flytande samtalsbubblan. Okända uppringare visar fortfarande nummer</string>
 
     <!-- Avatar Cropping -->
     <string name="crop_avatar_title">Beskär och rotera</string>

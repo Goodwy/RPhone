@@ -80,12 +80,15 @@ import dev.goodwy.rphone.view.theme.MyColors.bottomBarColor
 import com.ramcosta.composedestinations.generated.destinations.AboutAppScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.AppIconScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.AvatarsPreferenceScreenDestination
+import com.ramcosta.composedestinations.generated.destinations.BackupScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.BiometricScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.BlockedNumbersScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.BlurEffectsElementsScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.BusyModeExceptionsScreenDestination
+import com.ramcosta.composedestinations.generated.destinations.CallAnalyticsScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.CallSettingScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.CallerUIScreenDestination
+import com.ramcosta.composedestinations.generated.destinations.CallingCardOverridesScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.ContactManagementScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.ContactMergeDuplicatesScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.ContactScreenDestination
@@ -96,16 +99,21 @@ import com.ramcosta.composedestinations.generated.destinations.ContributorsScree
 import com.ramcosta.composedestinations.generated.destinations.DefaultDialerScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.DonateScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.FavoritesScreenDestination
+import com.ramcosta.composedestinations.generated.destinations.FontPreferenceScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.InterfaceScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.LiquidGlassElementsScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.NavigationScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.NotesScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.PrivateContactsScreenDestination
+import com.ramcosta.composedestinations.generated.destinations.QuickResponsesScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.RecentScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.SearchScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.SettingsScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.SoundVibrationScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.SpamScreenDestination
+import com.ramcosta.composedestinations.generated.destinations.SpeedDialScreenDestination
+import com.ramcosta.composedestinations.generated.destinations.SwipeActionsScreenDestination
+import com.ramcosta.composedestinations.generated.destinations.TrashContactsScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.UpdatesScreenDestination
 import dev.goodwy.rphone.controller.CallViewModel
 import dev.goodwy.rphone.controller.MainViewModel
@@ -665,7 +673,12 @@ class MainActivity : FragmentActivity() {
                                                                     it.route == SoundVibrationScreenDestination.route || it.route == SpamScreenDestination.route ||
                                                                     it.route == ContactManagementScreenDestination.route || it.route == PrivateContactsScreenDestination.route ||
                                                                     it.route == ContactVisibilityScreenDestination.route || it.route == ContactMergeDuplicatesScreenDestination.route ||
-                                                                    it.route == ContactUnmergeDuplicatesScreenDestination.route || it.route == AvatarsPreferenceScreenDestination.route
+                                                                    it.route == ContactUnmergeDuplicatesScreenDestination.route || it.route == AvatarsPreferenceScreenDestination.route ||
+                                                                    it.route == BackupScreenDestination.route || it.route == CallAnalyticsScreenDestination.route ||
+                                                                    it.route == CallingCardOverridesScreenDestination.route || it.route == FontPreferenceScreenDestination.route ||
+                                                                    it.route == QuickResponsesScreenDestination.route || it.route == SpeedDialScreenDestination.route ||
+                                                                    it.route == SwipeActionsScreenDestination.route || it.route == TrashContactsScreenDestination.route ||
+                                                                    it.route == UpdatesScreenDestination.route
                                                         } == true,
                                                         icon = { sel ->
                                                             Icon(

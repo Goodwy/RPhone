@@ -91,6 +91,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
@@ -577,6 +578,7 @@ fun RillConfirmationDialog(
 fun RillDialog(
     onDismissRequest: () -> Unit,
     title: String? = null,
+    subtitle: String? = null,
     icon: ImageVector? = null,
     modifierIcon: Modifier = Modifier,
     iconContainerColor: Color? = null,
@@ -667,16 +669,30 @@ fun RillDialog(
                             Spacer(modifier = Modifier.width(20.dp))
                         }
 
-                        if (title != null) {
-                            Text(
-                                text = title,
-                                style = MaterialTheme.typography.headlineSmall,
-                                lineHeight = MaterialTheme.typography.titleMedium.lineHeight,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                textAlign = TextAlign.Start,
-                                modifier = Modifier.weight(1f).padding(end = 8.dp)
-                            )
+                        Column(
+                            modifier = Modifier.weight(1f).padding(end = 8.dp),
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            if (title != null) {
+                                Text(
+                                    text = title,
+                                    style = MaterialTheme.typography.headlineSmall,
+                                    lineHeight = MaterialTheme.typography.titleMedium.lineHeight,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    textAlign = TextAlign.Start
+                                )
+                            }
+
+                            if (subtitle != null) {
+                                Text(
+                                    text = subtitle,
+                                    style = MaterialTheme.typography.titleSmall,
+                                    lineHeight = MaterialTheme.typography.bodySmall.lineHeight,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    textAlign = TextAlign.Start
+                                )
+                            }
                         }
                     }
 
@@ -799,6 +815,7 @@ fun <T> RillSelectionDialog(
                             Text(
                                 itemLabel(item),
                                 style = MaterialTheme.typography.titleMedium,
+                                lineHeight = MaterialTheme.typography.titleSmall.lineHeight,
                                 fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
                                 color = if (selected) MaterialTheme.colorScheme.onPrimaryContainer
                                 else MaterialTheme.colorScheme.onSurface
@@ -809,6 +826,7 @@ fun <T> RillSelectionDialog(
                                     Text(
                                         supporting,
                                         style = MaterialTheme.typography.bodySmall,
+                                        lineHeight = MaterialTheme.typography.bodyMedium.fontSize, //14.sp
                                         color = if (selected) MaterialTheme.colorScheme.onPrimaryContainer.copy(
                                             alpha = 0.8f
                                         ) else MaterialTheme.colorScheme.onSurfaceVariant

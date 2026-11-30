@@ -26,8 +26,9 @@ class CallViewModel(
     val currentCallSession: StateFlow<CallSession?> = callRepository.currentCallSession
     val allCalls: StateFlow<List<Call>> = callRepository.allCalls
     val audioState = callRepository.audioState
-    val spamEvaluationMap: StateFlow<Map<String, SpamEvaluationResult>> = callStateManager.spamEvaluationMap
 
+    val spamEvaluationMap: StateFlow<Map<String, SpamEvaluationResult>> = callStateManager.spamEvaluationMap
+    
     val callerMetadata: StateFlow<CallerMetadata?> = combine(
         callRepository.currentCallSession,
         callStateManager.callerMetadataMap

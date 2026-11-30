@@ -248,9 +248,6 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
                 stringResource(R.string.custom_color_subtitle),
                 stringResource(R.string.hex_color),
                 stringResource(R.string.hex_color_subtitle),
-                stringResource(R.string.custom_font),
-                stringResource(R.string.custom_font_subtitle),
-                stringResource(R.string.font_size),
                 stringResource(R.string.rounding_radius),
                 stringResource(R.string.app_name_change),
                 stringResource(R.string.language),
@@ -282,6 +279,18 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
                 stringResource(R.string.hide_voice_search_subtitle),
             )
         ) { navigator.navigate(InterfaceScreenDestination) },
+        SettingsSearchEntry(
+            headline = stringResource(R.string.font_settings_title),
+            supporting = stringResource(R.string.font_settings_description),
+            leadingIcon = ImageVector.vectorResource(id = R.drawable.ic_brand_family),
+            iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkPurple,
+            iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorPurple,
+            options = listOf(
+                stringResource(R.string.custom_font),
+                stringResource(R.string.custom_font_pick_file),
+                stringResource(R.string.font_settings_title),
+            )
+        ) { navigator.navigate(FontPreferenceScreenDestination) },
         SettingsSearchEntry(
             headline = stringResource(R.string.app_icon),
             supporting = stringResource(R.string.app_icon_subtitle),
@@ -494,22 +503,6 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
             )
         ) { navigator.navigate(SoundVibrationScreenDestination) },
         SettingsSearchEntry(
-            headline = stringResource(R.string.manage_blocked),
-            supporting = stringResource(R.string.manage_blocked_subtitle),
-            leadingIcon = Icons.Outlined.DoDisturb,
-            iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkRed,
-            iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorRed,
-            options = listOf(
-                stringResource(R.string.blocked_numbers),
-                stringResource(R.string.blocked_numbers_system_info),
-                stringResource(R.string.log_visibility),
-                stringResource(R.string.log_visibility_subtitle),
-                stringResource(R.string.hide_from_logs),
-                stringResource(R.string.show_in_logs),
-                stringResource(R.string.blocked_size),
-            )
-        ) { navigator.navigate(BlockedNumbersScreenDestination) },
-        SettingsSearchEntry(
             headline = stringResource(R.string.spam_protection),
             supporting = stringResource(R.string.spam_protection_subtitle),
             leadingIcon = Icons.Rounded.Security,
@@ -527,6 +520,24 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
                 stringResource(R.string.spam_export_blocklist),
             )
         ) { navigator.navigate(SpamScreenDestination) },
+        SettingsSearchEntry(
+            headline = stringResource(R.string.spam_manage_blocked_link),
+            supporting = stringResource(R.string.spam_manage_blocked_link_subtitle),
+            leadingIcon = Icons.Outlined.DoDisturb,
+            iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkRed,
+            iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorRed,
+            options = listOf(
+                stringResource(R.string.blocked_numbers),
+                stringResource(R.string.blocked_numbers_system_info),
+                stringResource(R.string.log_visibility),
+                stringResource(R.string.log_visibility_subtitle),
+                stringResource(R.string.hide_from_logs),
+                stringResource(R.string.show_in_logs),
+                stringResource(R.string.blocked_size),
+                stringResource(R.string.add_blocked_number),
+                stringResource(R.string.blocked_pattern_label),
+            )
+        ) { navigator.navigate(BlockedNumbersScreenDestination) },
         SettingsSearchEntry(
             headline = stringResource(R.string.authentication),
             leadingIcon = Icons.Rounded.Fingerprint,
@@ -983,19 +994,6 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
                                         }
                                     )
                                     RillListItem(
-                                        headline = stringResource(R.string.manage_blocked),
-                                        supporting = stringResource(R.string.manage_blocked_subtitle),
-                                        leadingIcon = Icons.Outlined.DoDisturb,
-                                        iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkRed,
-                                        iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorRed,
-                                        trailingIcon = Icons.Default.ChevronRight,
-                                        onClick = {
-                                            navigator.navigate(
-                                                BlockedNumbersScreenDestination
-                                            )
-                                        }
-                                    )
-                                    RillListItem(
                                         headline = stringResource(R.string.spam_protection),
                                         supporting = stringResource(R.string.spam_protection_subtitle),
                                         leadingIcon = Icons.Rounded.Security,
@@ -1005,6 +1003,19 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
                                         onClick = {
                                             navigator.navigate(
                                                 SpamScreenDestination
+                                            )
+                                        }
+                                    )
+                                    RillListItem(
+                                        headline = stringResource(R.string.spam_manage_blocked_link),
+                                        supporting = stringResource(R.string.spam_manage_blocked_link_subtitle),
+                                        leadingIcon = Icons.Outlined.DoDisturb,
+                                        iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkRed,
+                                        iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorRed,
+                                        trailingIcon = Icons.Default.ChevronRight,
+                                        onClick = {
+                                            navigator.navigate(
+                                                BlockedNumbersScreenDestination
                                             )
                                         }
                                     )

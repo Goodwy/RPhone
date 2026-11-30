@@ -166,8 +166,6 @@
     <string name="custom_color_subtitle">Цветовая схема, основанная на пользовательском цвете</string>
     <string name="hex_color">Hex цвет</string>
     <string name="hex_color_subtitle">Введите действительный 6-значный Hex код цвета</string>
-    <string name="custom_font">Пользовательский шрифт</string>
-    <string name="custom_font_subtitle">Выберите файл .ttf для использования шрифта в приложении</string>
     <string name="font_size">Размер шрифта</string>
     <string name="rounding_radius">Радиус скругления</string>
     <string name="app_icon">Значок приложения</string>
@@ -209,6 +207,27 @@
     <string name="hide_dialpad_letters">Скрыть буквы на клавиатуре</string>
     <string name="hide_voice_search">Скрыть голосовой поиск</string>
     <string name="hide_voice_search_subtitle">Скрывает кнопку голосового поиска</string>
+
+    <!-- Font Settings screen -->
+    <string name="font_settings_title">Настройки шрифта</string>
+    <string name="font_settings_description">Выберите шрифт, который используется в приложении, и настройте размер текста под себя</string>
+    <string name="fonts_section_label">Шрифты</string>
+    <!-- Custom font row -->
+    <string name="custom_font">Свой шрифт</string>
+    <string name="custom_font_subtitle">Нажмите, чтобы выбрать файл .ttf</string>
+    <string name="custom_font_loaded">Свой шрифт загружен</string>
+    <string name="custom_font_load_failed">Не удалось загрузить файл шрифта: %1$s</string>
+    <string name="custom_font_pick_file">Выбрать файл .ttf</string>
+    <string name="custom_font_delete">Удалить свой шрифт</string>
+    <!-- Font info / license dialog -->
+    <string name="font_info_content_description">О шрифте и лицензия: %1$s</string>
+    <string name="font_info_designer_label">ДИЗАЙНЕР</string>
+    <string name="font_info_about_label">ОПИСАНИЕ</string>
+    <string name="font_info_license_label">ЛИЦЕНЗИЯ</string>
+    <string name="font_info_show_license">Показать текст лицензии</string>
+    <string name="font_info_hide_license">Скрыть текст</string>
+    <string name="font_info_view_upstream">Открыть</string>
+    <string name="font_info_license_copied">Лицензия скопирована в буфер обмена</string>
 
     <string name="avatars_settings">Настройки аватаров</string>
     <string name="avatars_settings_subtitle">Настройка цветов, рамок и других параметров</string>
@@ -353,6 +372,88 @@
     <string name="hide_from_logs">Скрыть из истории</string>
     <string name="show_in_logs">Показывать в истории</string>
     <string name="blocked_size">Заблокировано: %s</string>
+    <string name="blocking_pattern_notifications">Уведомления о блокировке по шаблону</string>
+    <string name="blocking_pattern_notifications_subtitle">Отображать уведомление низкого приоритета о заблокированных звонках по шаблону</string>
+    <string name="add_blocked_number">Добавить номер или шаблон</string>
+    <string name="add_blocked_number_subtitle">Заблокируйте конкретный номер или используйте * вместо любых цифр</string>
+    <string name="blocked_pattern_label">Шаблон</string>
+    <string name="system_blocked_numbers">Системный список блокировки</string>
+    <string name="system_blocked_numbers_subtitle">Открыть настройки списка блокировки ОС</string>
+    <string name="number_or_pattern">Номер или шаблон</string>
+    <string name="pattern_help_text">Символ * заменяет любые цифры.\nПримеры: +1800* (начинается с), *1919 (заканчивается на), *800* (содержит).</string>
+    <string name="unblock_number">Разблокировать номер</string>
+    <string name="unblock_number_confirm">Удалить %s из списка блокировки?</string>
+    <string name="block_number_failed">Не удалось заблокировать номер. Убедитесь, что RPhone установлен как приложение телефона по умолчанию.</string>
+
+    <!-- Spam Protection -->
+    <string name="spam_protection">Защита от спама</string>
+    <string name="spam_protection_subtitle">Локальное обнаружение спама, STIR/SHAKEN и офлайн-блоклисты</string>
+    <string name="spam_enable_protection">Включить защиту от спама</string>
+    <string name="spam_enable_protection_subtitle">Проверка входящих вызовов на устройстве без отправки данных на сервер</string>
+    <string name="spam_privacy_badge_title">100% конфиденциальность на устройстве</string>
+    <string name="spam_privacy_badge_subtitle">Все проверки на спам выполняются локально. Номера телефонов и журналы вызовов никогда не покидают ваше устройство.</string>
+    <string name="spam_screening_role_title">Включить системную фильтрацию вызовов</string>
+    <string name="spam_screening_role_subtitle">Предоставьте роль «Определитель номера и защита от спама», чтобы Rill Phone мог фильтровать вызовы до звонка</string>
+    <string name="spam_screening_role_active">Системная фильтрация вызовов активна</string>
+    <string name="spam_screening_role_active_subtitle">Входящие вызовы проверяются Rill Phone до звонка</string>
+    <string name="spam_screening_grant_action">Включить</string>
+    <string name="spam_action_mode">При обнаружении спама</string>
+    <string name="spam_action_mode_subtitle">Выберите, как обрабатывать подозрительные спам-звонки</string>
+    <string name="spam_action_warn">Предупреждать на экране вызова</string>
+    <string name="spam_action_silence">Автоматически отключать звук</string>
+    <string name="spam_action_decline">Автоматически отклонять</string>
+    <string name="spam_detection_rules">Правила обнаружения</string>
+    <string name="spam_silence_unknown">Отключать звук для неизвестных звонящих</string>
+    <string name="spam_silence_unknown_subtitle">Отключать звук для звонков с номеров, не сохранённых в контактах</string>
+    <string name="spam_block_private">Фильтровать скрытые и приватные номера</string>
+    <string name="spam_block_private_subtitle">Отключать звук или отклонять вызовы со скрытым определителем номера</string>
+    <string name="spam_stir_shaken">Проверка подмены номера</string>
+    <string name="spam_stir_shaken_subtitle">Помечать вызовы, не прошедшие проверку STIR/SHAKEN оператора (Android 11+)</string>
+    <string name="spam_burst_protection">Защита от повторных вызовов</string>
+    <string name="spam_burst_protection_subtitle">Помечать неизвестные номера, звонящие повторно за короткое время</string>
+    <string name="spam_neighbor_spoofing">Обнаружение подмены соседних номеров</string>
+    <string name="spam_neighbor_spoofing_subtitle">Предупреждать, когда неизвестный звонящий имитирует префикс вашего региона</string>
+    <string name="spam_notifications">Уведомления о спаме</string>
+    <string name="spam_notifications_subtitle">Показывать уведомление низкого приоритета при фильтрации спам-звонка</string>
+    <string name="spam_database_section">Локальный список спама</string>
+    <string name="spam_add_number">Сообщить о спам-номере</string>
+    <string name="spam_add_number_subtitle">Добавить номер в локальный список спама</string>
+    <string name="spam_view_list">Локальный список спама (%d)</string>
+    <string name="spam_view_list_empty">В локальном списке спама нет номеров</string>
+    <string name="spam_view_list_subtitle">Просмотр или удаление добавленных и импортированных спам-номеров</string>
+    <string name="spam_import_blocklist">Импортировать офлайн-блоклист</string>
+    <string name="spam_import_blocklist_subtitle">Загрузить номера из локального файла CSV или TXT</string>
+    <string name="spam_export_blocklist">Экспортировать список спама</string>
+    <string name="spam_export_blocklist_subtitle">Сохранить локальную базу спама в файл CSV</string>
+    <string name="spam_manage_blocked_link">Заблокированные номера и шаблоны</string>
+    <string name="spam_manage_blocked_link_subtitle">Управление точными блокировками и правилами</string>
+    <string name="spam_category_label">Категория</string>
+    <string name="spam_category_spam">Спам</string>
+    <string name="spam_category_not_spam">Не спам</string>
+    <string name="spam_category_telemarketer">Телемаркетинг</string>
+    <string name="spam_category_scam">Мошенничество</string>
+    <string name="spam_category_robocall">Робозвонок</string>
+    <string name="spam_category_spoofed">Вероятна подмена</string>
+    <string name="spam_category_private">Приватный номер</string>
+    <string name="spam_category_unknown">Неизвестный звонящий</string>
+    <string name="spam_category_reported">Сообщено пользователем</string>
+    <string name="spam_also_block_system">Также добавить в системный чёрный список</string>
+    <string name="spam_report_action">Сообщить о спаме</string>
+    <string name="spam_reported_toast">%s отмечен как спам</string>
+    <string name="spam_invalid_number_toast">Введите корректный номер телефона</string>
+    <string name="spam_import_success">Импортировано %1$d номеров (%2$d пропущено)</string>
+    <string name="spam_import_empty">В файле не найдено корректных номеров</string>
+    <string name="spam_export_success">Список спама экспортирован</string>
+    <string name="spam_export_empty">Локальный список спама пуст</string>
+    <string name="spam_add_confirm">Добавить %s в локальный список спама?</string>
+    <string name="spam_remove_confirm">Удалить %s из локального списка спама?</string>
+    <string name="spam_clear_imported">Очистить импортированные блоклисты</string>
+    <string name="spam_clear_imported_confirm">Удалить все номера, добавленные из импортированных файлов?</string>
+    <string name="spam_badge_suspected">Подозрение на спам</string>
+    <string name="spam_badge_spoofed">Не подтверждён / вероятна подмена</string>
+    <string name="spam_badge_verified">Проверенный звонящий</string>
+    <string name="notif_spam_call_title">Спам-звонок отфильтрован</string>
+    <string name="notif_spam_call_text">%1$s (%2$s)</string>
 
     <string name="authentication">Аутентификация</string>
     <string name="authentication_method">Метод аутентификации</string>
@@ -585,6 +686,8 @@
     <string name="calling_card_override_save_failed">Не удалось сохранить обои</string>
     <string name="calling_card_override_unknown_contact">Контакт #%1$s</string>
     <string name="calling_card_sync_warning_message">Оформление экрана звонка хранится только в этом приложении. Оно не синхронизируется с контактами Google и другими адресными книгами, потому что в них нет такого поля. Изменения здесь влияют только на звонки в этом приложении. Чтобы перенести эти настройки и изображения фонов на другое устройство, используйте «Резервное копирование и восстановление».</string>
+    <string name="calling_card_zoom_hint">Сведите пальцы для масштабирования, перетащите для перемещения</string>
+    <string name="calling_card_reset_framing">Сбросить кадрирование</string>
 
     <!-- Shortcuts -->
     <string name="add_to_home_screen">Добавить на главный экран</string>
@@ -745,6 +848,9 @@
     <string name="page_subtitle_warning">Это приложение пока находится в стадии разработки. Некоторые функции могут работать не так, как ожидается. Пожалуйста, пользуйтесь им с осторожностью и сообщайте о любых возникших проблемах.</string>
 
     <!-- Call notifications (CallService) -->
+    <string name="notif_channel_blocked_calls_silent">Заблокированные вызовы (без звука)</string>
+    <string name="notif_channel_locked_screen_incoming_calls">Уведомление о входящем звонке на заблокированном экране</string>
+    <string name="notif_channel_silent_in_call">Беззвучный режим во время звонка</string>
     <string name="notif_channel_outgoing_calls">Исходящие вызовы</string>
     <string name="notif_channel_incoming_calls">Входящие вызовы</string>
     <string name="notif_channel_fullscreen_incoming_calls">Входящие вызовы (полноэкранный режим)</string>
@@ -888,6 +994,31 @@
     <string name="busy_mode_call_rejected_sent_sms_toast">Звонок отклонен (режим «Занято»). SMS отправлено.</string>
     <string name="edit_busy_message">Изменить сообщение в режиме «Занят»</string>
     <string name="busy_mode_permission_required">Предоставьте разрешение на отправку SMS в настройках приложения</string>
+    <string name="busy_mode_exceptions">Исключения</string>
+    <string name="busy_mode_exceptions_subtitle">Разрешить выбранным контактам и номерам звонить как обычно, пока включён режим «Занят»</string>
+    <string name="busy_mode_exceptions_none">Без исключений</string>
+    <plurals name="busy_mode_exceptions_count">
+        <item quantity="one">%d исключение</item>
+        <item quantity="few">%d исключения</item>
+        <item quantity="many">%d исключений</item>
+        <item quantity="other">%d исключения</item>
+    </plurals>
+    <string name="busy_mode_exceptions_select_contacts">Выбрать сохранённые контакты</string>
+    <string name="busy_mode_exceptions_select_contacts_subtitle">Выберите один или несколько сохранённых контактов, которым разрешено обходить режим «Занят»</string>
+    <string name="busy_mode_exceptions_add_number">Добавить номер телефона</string>
+    <string name="busy_mode_exceptions_add_number_subtitle">Введите номер телефона вручную, чтобы он обходил режим «Занят»</string>
+    <string name="busy_mode_exceptions_saved_contacts_section">Сохранённые контакты</string>
+    <string name="busy_mode_exceptions_manual_numbers_section">Номера, добавленные вручную</string>
+    <string name="busy_mode_exceptions_empty_title">Нет исключений для режима «Занят»</string>
+    <string name="busy_mode_exceptions_empty_description">Выбранные контакты и добавленные вручную номера будут звонить как обычно, когда включён режим «Занят». Заблокированные номера остаются заблокированными всегда.</string>
+    <string name="busy_mode_exceptions_invalid_number">Введите корректный номер телефона</string>
+    <string name="busy_mode_exceptions_duplicate_number">Этот номер уже есть в исключениях</string>
+    <string name="busy_mode_exceptions_contacts_permission_required">Разрешите доступ к контактам, чтобы выбрать сохранённые контакты</string>
+    <string name="busy_mode_exceptions_remove_action">Удалить исключение</string>
+
+    <!-- Caller UI: Hide Saved Contact Phone Numbers -->
+    <string name="hide_saved_contact_numbers">Скрывать номера сохранённых контактов</string>
+    <string name="hide_saved_contact_numbers_subtitle">Показывать только имя контакта во время звонков и во всплывающем окне вызова. Для неизвестных абонентов номера по-прежнему отображаются</string>
 
     <!-- Avatar Cropping -->
     <string name="crop_avatar_title">Кадрирование и поворот</string>

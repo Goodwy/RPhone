@@ -599,11 +599,12 @@ fun CallLogListItem(
     log: CallLogEntry,
     headline: String,
     supporting: String? = null,
+    supportingTextColor: Color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.9f),
     leadingIcon: ImageVector? = null,
     iconContainerColor: Color? = null,
     iconBgContainerColor: Color? = null,
     supportingIcon: ImageVector? = null,
-    supportingColor: Color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.9f),
+    supportingIconColor: Color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.9f),
     avatarName: String? = null,
     photoUri: String? = null,
     onClick: () -> Unit,
@@ -752,7 +753,7 @@ fun CallLogListItem(
                             if (supportingIcon != null) {
                                 Icon(
                                     supportingIcon, null,
-                                    tint = supportingColor,
+                                    tint = supportingIconColor,
                                     modifier = Modifier.size(MaterialTheme.typography.bodyLarge.fontSize.value.dp)
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
@@ -762,7 +763,7 @@ fun CallLogListItem(
                                 Text(
                                     text = supporting,
                                     style = MaterialTheme.typography.bodyMedium,
-                                    color = supportingColor,
+                                    color = supportingTextColor,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )

@@ -167,8 +167,6 @@
     <string name="custom_color_subtitle">פֿאַרבן סכעמע באַזירט אויף אַ פּערזענלעכער פֿאַרב</string>
     <string name="hex_color">העקס פֿאַרב</string>
     <string name="hex_color_subtitle">אַרײַן אַ גילטיקן 6-ציפֿעריקן העקס קאָד</string>
-    <string name="custom_font">פּערזענלעכער שריפֿט</string>
-    <string name="custom_font_subtitle">קלויב אַ .ttf טעקע פֿאַר נוץ אין דער אַפּ</string>
     <string name="font_size">שריפֿט גרייס</string>
     <string name="rounding_radius">ראַונדינג ראַדיוס</string>
     <string name="app_icon">אַפּ סימבאָל</string>
@@ -210,6 +208,27 @@
     <string name="hide_dialpad_letters">באַהאַלטן אותיות אויף דעם ווייל לוח</string>
     <string name="hide_voice_search">באַהאַלטן שטים זוכן</string>
     <string name="hide_voice_search_subtitle">באַהאַלטן דעם שטים זוכן קנעפּל</string>
+
+    <!-- Font Settings screen -->
+    <string name="font_settings_title">שריפֿט איינשטעלונגען</string>
+    <string name="font_settings_description">קלויב דעם שריפֿט וואָס ווערט גענוצט אין דער אַפּ און פּאַס צו די טעקסט גרייס צו דײַן פֿאַרליבעניש</string>
+    <string name="fonts_section_label">שריפֿטן</string>
+    <!-- Custom font row -->
+    <string name="custom_font">פּערזענלעכער שריפֿט</string>
+    <string name="custom_font_subtitle">קלאַפּ צו קלויבן אַ .ttf טעקע</string>
+    <string name="custom_font_loaded">פּערזענלעכער שריפֿט אַראָפּגעלאָדן</string>
+    <string name="custom_font_load_failed">האָט נישט געקענט אַראָפּלאָדן די שריפֿט טעקע: %1$s</string>
+    <string name="custom_font_pick_file">קלויב .ttf טעקע</string>
+    <string name="custom_font_delete">אויסמעקן פּערזענלעכן שריפֿט</string>
+    <!-- Font info / license dialog -->
+    <string name="font_info_content_description">וועגן &amp; ליצענץ פֿאַר %1$s</string>
+    <string name="font_info_designer_label">דעזיינער</string>
+    <string name="font_info_about_label">וועגן</string>
+    <string name="font_info_license_label">ליצענץ</string>
+    <string name="font_info_show_license">ווײַז ליצענץ טעקסט</string>
+    <string name="font_info_hide_license">באַהאַלט טעקסט</string>
+    <string name="font_info_view_upstream">ווײַז</string>
+    <string name="font_info_license_copied">ליצענץ קאָפּירט צו קליפּבאָרד</string>
 
     <string name="avatars_settings">אַוואַטאַר איינשטעלונגען</string>
     <string name="avatars_settings_subtitle">פּערזענליכטיק פֿאַרבן, ראַמען און מער</string>
@@ -353,6 +372,88 @@
     <string name="hide_from_logs">באַהאַלטן פֿון לאָגס</string>
     <string name="show_in_logs">ווײַזן אין לאָגס</string>
     <string name="blocked_size">געבלאָקירט: %s</string>
+    <string name="blocking_pattern_notifications">מוסטער-באַזירטע רוף בלאָקירונג נאָטיפיקאַציעס</string>
+    <string name="blocking_pattern_notifications_subtitle">ווײַז אַ נאָטיפיקאַציע מיט נידעריקער פּריאָריטעט וועגן בלאָקירטע רופן לויט מוסטער</string>
+    <string name="add_blocked_number">צולייגן נומער אָדער מוסטער</string>
+    <string name="add_blocked_number_subtitle">בלאָקיר אַ ספּעציפֿישן נומער אָדער נוץ * ווי אַ וויילדקאַרד</string>
+    <string name="blocked_pattern_label">מוסטער מיט וויילדקאַרד</string>
+    <string name="system_blocked_numbers">סיסטעם בלאָק ליסטע</string>
+    <string name="system_blocked_numbers_subtitle">עפֿענען די OS בלאָק ליסטע איינשטעלונגען</string>
+    <string name="number_or_pattern">נומער אָדער מוסטער</string>
+    <string name="pattern_help_text">נוץ * ווי אַ וויילדקאַרד.\nביישפּילן: +1800* (אָנהייבט מיט), *1919 (ענדיקט זיך מיט), *800* (אַנטהאַלט).</string>
+    <string name="unblock_number">אַנוליר בלאָק פֿון נומער</string>
+    <string name="unblock_number_confirm">אַראָפּנעמען %s פֿון דער בלאָק ליסטע?</string>
+    <string name="block_number_failed">האָט נישט געקענט בלאָקירן דעם נומער. פֿאַרזיכער זיך אַז RPhone איז איינגעשטעלט ווי די סטאנדאַרד טעלעפֿאָן אַפּ.</string>
+
+    <!-- Spam Protection -->
+    <string name="spam_protection">ספּאַם שוץ</string>
+    <string name="spam_protection_subtitle">ספּאַם דערקענונג אויף דעם גערעט, STIR/SHAKEN און אָפֿליין בלאָק ליסטעס</string>
+    <string name="spam_enable_protection">אַקטיוויזיר ספּאַם שוץ</string>
+    <string name="spam_enable_protection_subtitle">פֿילטער איינקומענדיקע רופן לאָקאַל אָן שיקן דאַטן צו אַ סערווער</string>
+    <string name="spam_privacy_badge_title">100% פּריוואַטקייט אויף דעם גערעט</string>
+    <string name="spam_privacy_badge_subtitle">אַלע ספּאַם פּרובונגען לויפֿן לאָקאַל אויף דײַן גערעט. טעלעפֿאָן נומערן און רוף לאָגס פֿאַרלאָזן קיינמאָל דײַן טעלעפֿאָן.</string>
+    <string name="spam_screening_role_title">אַקטיוויזיר סיסטעם רוף פֿילטערונג</string>
+    <string name="spam_screening_role_subtitle">גיב די ראָלע „רופֿער ID און ספּאַם שוץ“ אַזוי Rill Phone זאָל קענען פֿילטערן רופן איידער זיי קלינגען</string>
+    <string name="spam_screening_role_active">סיסטעם רוף פֿילטערונג אַקטיוו</string>
+    <string name="spam_screening_role_active_subtitle">איינקומענדיקע רופן ווערן געפֿילטערט דורך Rill Phone איידער זיי קלינגען</string>
+    <string name="spam_screening_grant_action">אַקטיוויזיר</string>
+    <string name="spam_action_mode">ווען ספּאַם ווערט דערקענט</string>
+    <string name="spam_action_mode_subtitle">קלויב ווי צו באַהאַנדלען פֿאַרדעכטיקע ספּאַם רופן</string>
+    <string name="spam_action_warn">וואָרענען אויף רוף פאַרשטעל</string>
+    <string name="spam_action_silence">אויטאָמאַטיש שטיל</string>
+    <string name="spam_action_decline">אויטאָמאַטיש אָפּוואַרפן</string>
+    <string name="spam_detection_rules">דערקענונג כּללים</string>
+    <string name="spam_silence_unknown">שטיל אומבאַקאַנטע רופֿער</string>
+    <string name="spam_silence_unknown_subtitle">שטיל רופן פֿון נומערן נישט געהיט אין דײַנע קאָנטאַקטן</string>
+    <string name="spam_block_private">פֿילטער פּריוואַטע און פֿאַרבאָרגענע נומערן</string>
+    <string name="spam_block_private_subtitle">שטיל אָדער אָפּוואַרף רופן מיט פֿאַרבאָרגענעם רופֿער ID</string>
+    <string name="spam_stir_shaken">רופֿער ID פֿאַלשונג פּרובונג</string>
+    <string name="spam_stir_shaken_subtitle">מאַרק רופן וואָס פֿאַלן דורך דער אָפּעראַטאָר STIR/SHAKEN וועריפֿיקאַציע (Android 11+)</string>
+    <string name="spam_burst_protection">שוץ פֿון גיכע איבערחזרנדיקע רופן</string>
+    <string name="spam_burst_protection_subtitle">מאַרק אומבאַקאַנטע נומערן וואָס רופן איבערחזרנדיק אין אַ קורץ צײַט</string>
+    <string name="spam_neighbor_spoofing">דערקענונג פֿון שכן נומער פֿאַלשונג</string>
+    <string name="spam_neighbor_spoofing_subtitle">וואָרענען ווען אַן אומבאַקאַנטער רופֿער נאָכמאַכט דײַן לאָקאַלן געגנט פּרעפֿיקס</string>
+    <string name="spam_notifications">ספּאַם נאָטיפיקאַציעס</string>
+    <string name="spam_notifications_subtitle">ווײַז אַ נאָטיפיקאַציע מיט נידעריקער פּריאָריטעט ווען אַ ספּאַם רוף ווערט געפֿילטערט</string>
+    <string name="spam_database_section">לאָקאַלע ספּאַם ליסטע</string>
+    <string name="spam_add_number">מעלד ספּאַם נומער</string>
+    <string name="spam_add_number_subtitle">צולייגן אַ נומער צו דײַן לאָקאַלער ספּאַם ליסטע</string>
+    <string name="spam_view_list">לאָקאַלע ספּאַם ליסטע (%d)</string>
+    <string name="spam_view_list_empty">קיין נומערן אין דער לאָקאַלער ספּאַם ליסטע</string>
+    <string name="spam_view_list_subtitle">דורכקוק אָדער אַראָפּנעמען געמאָלדעטע און אימפּאָרטירטע ספּאַם נומערן</string>
+    <string name="spam_import_blocklist">אימפּאָרטיר אָפֿליין בלאָק ליסטע</string>
+    <string name="spam_import_blocklist_subtitle">לאָד נומערן פֿון אַ לאָקאַלער CSV אָדער TXT טעקע</string>
+    <string name="spam_export_blocklist">עקספּאָרטיר ספּאַם ליסטע</string>
+    <string name="spam_export_blocklist_subtitle">היט דײַן לאָקאַלע ספּאַם דאַטן באַזע ווי אַ CSV טעקע</string>
+    <string name="spam_manage_blocked_link">בלאָקירטע נומערן און וויילדקאַרד מוסטערן</string>
+    <string name="spam_manage_blocked_link_subtitle">פֿאַרוואַלטן פּינקטלעכע בלאָקס און וויילדקאַרד כּללים</string>
+    <string name="spam_category_label">קאַטעגאָריע</string>
+    <string name="spam_category_spam">ספּאַם</string>
+    <string name="spam_category_not_spam">נישט ספּאַם</string>
+    <string name="spam_category_telemarketer">טעלעמאַרקעטינג</string>
+    <string name="spam_category_scam">אָפּנאַר / Fraud</string>
+    <string name="spam_category_robocall">ראָבאָ רוף</string>
+    <string name="spam_category_spoofed">מסתּמא פֿאַלש</string>
+    <string name="spam_category_private">פּריוואַטער נומער</string>
+    <string name="spam_category_unknown">אומבאַקאַנטער רופֿער</string>
+    <string name="spam_category_reported">געמאָלדעט דורך באַניצער</string>
+    <string name="spam_also_block_system">צולייגן אויך צו סיסטעם בלאָק ליסטע</string>
+    <string name="spam_report_action">מעלד ווי ספּאַם</string>
+    <string name="spam_reported_toast">%s געמאָלדעט ווי ספּאַם</string>
+    <string name="spam_invalid_number_toast">אַרײַן אַ גילטיקן טעלעפֿאָן נומער</string>
+    <string name="spam_import_success">%1$d נומערן אימפּאָרטירט (%2$d איבערגעשפּרינגען)</string>
+    <string name="spam_import_empty">קיין גילטיקע נומערן געפֿונען אין דער טעקע</string>
+    <string name="spam_export_success">ספּאַם ליסטע עקספּאָרטירט</string>
+    <string name="spam_export_empty">די לאָקאַלע ספּאַם ליסטע איז ליידיק</string>
+    <string name="spam_add_confirm">צולייגן %s צו דײַן לאָקאַלער ספּאַם ליסטע?</string>
+    <string name="spam_remove_confirm">אַראָפּנעמען %s פֿון דײַן לאָקאַלער ספּאַם ליסטע?</string>
+    <string name="spam_clear_imported">ליידיק אימפּאָרטירטע בלאָק ליסטעס</string>
+    <string name="spam_clear_imported_confirm">אַראָפּנעמען אַלע נומערן צוגעלייגט דורך אימפּאָרטירטע בלאָק ליסטע טעקעס?</string>
+    <string name="spam_badge_suspected">פֿאַרדעכטיקטער ספּאַם</string>
+    <string name="spam_badge_spoofed">נישט וועריפֿיצירט / מסתּמא פֿאַלש</string>
+    <string name="spam_badge_verified">וועריפֿיצירטער רופֿער</string>
+    <string name="notif_spam_call_title">ספּאַם רוף געפֿילטערט</string>
+    <string name="notif_spam_call_text">%1$s (%2$s)</string>
 
     <string name="authentication">אָטענטיפֿיקאַציע</string>
     <string name="authentication_method">אָטענטיפֿיקאַציע מעטאָד</string>
@@ -583,6 +684,8 @@
     <string name="calling_card_override_save_failed">האָט נישט געקענט היטן דעם הינטערגרונט</string>
     <string name="calling_card_override_unknown_contact">קאָנטאַקט #%1$s</string>
     <string name="calling_card_sync_warning_message">דער אויסזען פֿון רוף פאַרשטעל ווערט נאָר געהיט אין דער אַפּ. עס ווערט נישט סינגכראַניזירט מיט Google קאָנטאַקטן אָדער אַנדערע אַדרעס ביכער, ווײַל זיי האָבן נישט קיין פֿעלד דערפֿאַר. ענדערונגען דאָ באַטרעפֿן נאָר רופן אין דער אַפּ. צו באַוועגן די איינשטעלונגען און הינטערגרונט בילדער צו אַן אַנדער גערעט, נוץ באַקאַפּ און צוריקשטעלן.</string>
+    <string name="calling_card_zoom_hint">קנייפּ צו זומען, שלעפּ צו באַוועגן</string>
+    <string name="calling_card_reset_framing">צוריקשטעל ראַם</string>
 
     <!-- Shortcuts -->
     <string name="add_to_home_screen">צולייגן צו היים פאַרשטעל</string>
@@ -743,6 +846,9 @@
     <string name="page_subtitle_warning">די אַפּ איז נאָך אין אַנטוויקלונג. עטלעכע פֿעאַטורעס קענען נישט אַרבעטן ווי דערוואַרט. ביטע ניץ מיט אויפּמערקזאַמקייט און מעלדן קיין פּראָבלעמען וואָס דו טרעפֿסט.</string>
 
     <!-- Call notifications (CallService) -->
+    <string name="notif_channel_blocked_calls_silent">בלאָקירטע רופן (שטיל)</string>
+    <string name="notif_channel_locked_screen_incoming_calls">רוף נאָטיפיקאַציע אויף אַ פֿאַרשליסן פאַרשטעל</string>
+    <string name="notif_channel_silent_in_call">שטיל בשעת דעם רוף</string>
     <string name="notif_channel_outgoing_calls">אויסגייענדיקע רופן</string>
     <string name="notif_channel_incoming_calls">איינקומענדיקע רופן</string>
     <string name="notif_channel_fullscreen_incoming_calls">איינקומענדיקע רופן (פֿול-סקרין)</string>
@@ -880,6 +986,29 @@
     <string name="busy_mode_call_rejected_sent_sms_toast">רוף אָפּגעוואָרפֿן (פֿאַרנומען מאָדע). SMS געשיקט.</string>
     <string name="edit_busy_message">רעדאַקטירן די פֿאַרנומען מאָדע מעלדונג</string>
     <string name="busy_mode_permission_required">גיב דערלויבעניש צו שיקן SMS אין די אַפּ איינשטעלונגען</string>
+    <string name="busy_mode_exceptions">אויסנאַמען</string>
+    <string name="busy_mode_exceptions_subtitle">דערלויב אויסגעוויילטע קאָנטאַקטן און נומערן צו קלינגען נאָרמאַל בשעת פֿאַרנומען מאָדע איז אָן</string>
+    <string name="busy_mode_exceptions_none">קיין אויסנאַמען</string>
+    <plurals name="busy_mode_exceptions_count">
+        <item quantity="one">%d אויסנאַם</item>
+        <item quantity="other">%d אויסנאַמען</item>
+    </plurals>
+    <string name="busy_mode_exceptions_select_contacts">קלויב געהיטע קאָנטאַקטן</string>
+    <string name="busy_mode_exceptions_select_contacts_subtitle">קלויב איין אָדער מער געהיטע קאָנטאַקטן וואָס מעגן אַרומגיין פֿאַרנומען מאָדע</string>
+    <string name="busy_mode_exceptions_add_number">צולייגן טעלעפֿאָן נומער</string>
+    <string name="busy_mode_exceptions_add_number_subtitle">אַרײַן אַ טעלעפֿאָן נומער מיט דער האַנט צו אַרומגיין פֿאַרנומען מאָדע</string>
+    <string name="busy_mode_exceptions_saved_contacts_section">געהיטע קאָנטאַקטן</string>
+    <string name="busy_mode_exceptions_manual_numbers_section">מיט דער האַנט צוגעלייגטע נומערן</string>
+    <string name="busy_mode_exceptions_empty_title">קיין אויסנאַמען פֿאַר פֿאַרנומען מאָדע</string>
+    <string name="busy_mode_exceptions_empty_description">אויסגעוויילטע קאָנטאַקטן און מיט דער האַנט צוגעלייגטע נומערן וועלן קלינגען נאָרמאַל ווען פֿאַרנומען מאָדע איז אַקטיוו. בלאָקירטע נומערן בלײַבן שטענדיק בלאָקירט.</string>
+    <string name="busy_mode_exceptions_invalid_number">אַרײַן אַ גילטיקן טעלעפֿאָן נומער</string>
+    <string name="busy_mode_exceptions_duplicate_number">דער טעלעפֿאָן נומער איז שוין אין דײַנע אויסנאַמען</string>
+    <string name="busy_mode_exceptions_contacts_permission_required">דערלויב קאָנטאַקט דערלויבעניש צו קלויבן געהיטע קאָנטאַקטן</string>
+    <string name="busy_mode_exceptions_remove_action">אַראָפּנעמען אויסנאַם</string>
+
+    <!-- Caller UI: Hide Saved Contact Phone Numbers -->
+    <string name="hide_saved_contact_numbers">באַהאַלטן טעלעפֿאָן נומערן פֿון געהיטע קאָנטאַקטן</string>
+    <string name="hide_saved_contact_numbers_subtitle">ווײַז נאָר דעם קאָנטאַקט נאָמען בשעת רופן און אין דער פֿלאָטענדיקער רוף בלאָז. אומבאַקאַנטע רופֿער ווײַזן נאָך נומערן</string>
 
     <!-- Avatar Cropping -->
     <string name="crop_avatar_title">שנײַדן און דרייען</string>
