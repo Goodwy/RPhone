@@ -299,7 +299,7 @@ fun Rill4Theme(
         else -> colorScheme
     }
 
-    // ── Sync status bar / nav bar with theme ──────────────────────────────────
+    // Sync status bar / nav bar with theme
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {
@@ -309,7 +309,7 @@ fun Rill4Theme(
             window.statusBarColor = android.graphics.Color.TRANSPARENT
             window.navigationBarColor = android.graphics.Color.TRANSPARENT
             val controller = WindowCompat.getInsetsController(window, view)
-            // Light (white) icons belong on a dark background, and vice-versa — this was
+            // Light (white) icons belong on a dark background, and vice-versa - this was
             // previously inverted, making the status bar icons blend into the background.
             controller.isAppearanceLightStatusBars = !darkTheme
             controller.isAppearanceLightNavigationBars = !darkTheme        }

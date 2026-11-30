@@ -178,7 +178,7 @@ class MainActivity : FragmentActivity() {
                 var showOnboarding by remember { mutableStateOf(!onboardingShown) }
                 val appLockEnabled = remember(settingsVer) { prefs.isAppLockEnabled() }
 
-                // ── Biometric overlay (above blur, inside Box) ─────────
+                // Biometric overlay (above blur, inside Box)
                 if (isAppLocked && appLockEnabled) {
                     val biometricType = remember(settingsVer) { prefs.getString(PreferenceManager.KEY_BIOMETRICS_TYPE, "") ?: "" }
                     if (biometricType.isNotEmpty()) {
@@ -293,7 +293,7 @@ class MainActivity : FragmentActivity() {
                         )
                     }
 
-                    // ── Biometric blur + lock ─────────────────────────────────
+                    // Biometric blur + lock
                     val isBlurSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
                     val blurRadius by animateDpAsState(
                         targetValue = if (isAppLocked) 26.dp else 0.dp,
@@ -306,7 +306,7 @@ class MainActivity : FragmentActivity() {
                         label = "scrimColor"
                     )
 
-                    // ── Ongoing Call Banner + Main nav host ───────────────────────
+                    // Ongoing Call Banner + Main nav host
                     val callSession by callViewModel.currentCallSession.collectAsStateWithLifecycle()
                     val hasOngoingCall = callSession != null &&
                             callSession?.state != Call.STATE_RINGING &&
@@ -336,7 +336,7 @@ class MainActivity : FragmentActivity() {
                     }
 
                     Box(modifier = Modifier.fillMaxSize()) {
-                        // Main content — blurred when locked
+                        // Main content (blurred when locked)
                         Column(
                             modifier = Modifier
                                 .fillMaxSize()
@@ -347,7 +347,7 @@ class MainActivity : FragmentActivity() {
                                         Modifier
                                 )
                         ) {
-                            // ── Ongoing Call Banner (above all content) ────────────
+                            // Ongoing Call Banner (above all content)
                             AnimatedVisibility(
                                 visible = showCallBanner,
                                 enter = slideInVertically { -it } + fadeIn(),
@@ -391,7 +391,7 @@ class MainActivity : FragmentActivity() {
                                 }
                             }
 
-                            // ── Full-screen intent permission banner ────────────────────────────────
+                            // Full-screen intent permission banner
                             AnimatedVisibility(
                                 visible = showFsiBanner && !showCallBanner,
                                 enter = slideInVertically { -it } + fadeIn(),
@@ -458,7 +458,7 @@ class MainActivity : FragmentActivity() {
                                 }
                             }
 
-                            // ── Main nav host + adaptive nav (bottom bar / rail) ───
+                            // Main nav host + adaptive nav (bottom bar / rail)
                             val configuration = LocalConfiguration.current
                             val isLandscape =
                                 configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
@@ -692,7 +692,7 @@ class MainActivity : FragmentActivity() {
                                                 }
                                             }
                                         }
-                                        // ── Main content fills the rest, edge-to-edge ──────────────────────
+                                        // Main content fills the rest, edge-to-edge
                                         Box(
                                             modifier = Modifier
                                                 .weight(1f)

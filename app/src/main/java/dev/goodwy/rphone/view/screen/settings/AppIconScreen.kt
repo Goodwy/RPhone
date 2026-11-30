@@ -99,7 +99,7 @@ internal fun buildIcons(context: Context) = listOf(
 )
 
 // Curated App Name presets. "default" reuses the same alias as the Default app icon in
-// combination with whatever icon is currently selected — see aliasNameFor() below, which
+// combination with whatever icon is currently selected - see aliasNameFor() below, which
 // computes a combined icon+name alias so changing one never resets the other.
 @SuppressLint("DiscouragedApi")
 internal fun buildAppNamePresets(context: Context) = listOf(
@@ -141,7 +141,7 @@ private fun plainIconAliasName(iconKey: String): String = when (iconKey) {
 
 private fun nameSuffix(nameKey: String): String? = when (nameKey) {
     "app_name"       -> "App"
-    else             -> null // "default" — no separate name alias needed
+    else             -> null // "default" - no separate name alias needed
 }
 
 /** Resolves the exact activity-alias short name for a given (icon, name) combination. */
@@ -157,7 +157,7 @@ private fun allLauncherAliasNames(): List<String> =
     ALL_ICON_KEYS.flatMap { icon -> ALL_NAME_KEYS.map { name -> aliasNameFor(icon, name) } }.distinct()
 
 /**
- * Only one launcher activity-alias may ever be enabled at a time — enabling more than one
+ * Only one launcher activity-alias may ever be enabled at a time - enabling more than one
  * would show multiple separate launcher icons for this app. This disables every possible
  * icon×name combo alias, then enables only [targetAliasName].
  */

@@ -106,7 +106,7 @@ fun isNewerVersion(latest: String, current: String): Boolean {
 
 private const val APK_FILE_NAME = "RPhone_update.apk"
 
-/** Public Downloads folder — visible in Files/Downloads app. */
+/** Public Downloads folder, visible in Files/Downloads app. */
 fun getApkDestinationFile(): File =
     File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), APK_FILE_NAME)
 
@@ -124,7 +124,7 @@ fun enqueueApkDownload(context: Context, apkUrl: String): Long? {
         val request = DownloadManager.Request(apkUrl.toUri()).apply {
             setTitle(APK_FILE_NAME)
             setDescription(appContext.getString(R.string.downloading_update))
-            // Show during download only — no "completed" notification (we launch installer directly)
+            // Show during download only - no "completed" notification (we launch installer directly)
             setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE)
             setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, APK_FILE_NAME)
             setAllowedOverMetered(true)

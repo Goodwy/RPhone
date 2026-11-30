@@ -110,7 +110,7 @@ fun BackupScreen(
     var folderUriStr by remember { mutableStateOf(prefs.getAutoBackupFolderUri()) }
     val isFolderSet = !folderUriStr.isNullOrBlank()
 
-    // ── Backup options state ──────────────────────────────────────────────────
+    // Backup options state
     var backupSettings by remember { mutableStateOf(true) }
     var backupCallBackgrounds by remember { mutableStateOf(true) }
     var backupNotes by remember { mutableStateOf(true) }
@@ -121,7 +121,7 @@ fun BackupScreen(
     val hasAnyBackupSelected = backupSettings || backupCallBackgrounds || backupNotes ||
             backupContacts || backupPrivateContacts || backupCallLogs
 
-    // ── Restore state ─────────────────────────────────────────────────────────
+    // Restore state
     var selectedRestoreFile by remember { mutableStateOf<File?>(null) }
     var restoreContents by remember { mutableStateOf<BackupManager.BackupContents?>(null) }
     var restoreSettings by remember { mutableStateOf(true) }
@@ -143,7 +143,7 @@ fun BackupScreen(
             (restoreCallLogs && restoreContents!!.hasCallLogs)
     )
 
-    // ── File Launchers ────────────────────────────────────────────────────────
+    // File Launchers
     val saveBackupLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("application/octet-stream")
     ) { uri: Uri? ->
@@ -361,7 +361,7 @@ fun BackupScreen(
                 }
             }
 
-            // ── Pill Tab Selector ─────────────────────────────────────────────
+            // Pill Tab Selector
             item {
                 RillAnimatedSection(delayMs = 60L) {
                     Row(
@@ -452,7 +452,7 @@ fun BackupScreen(
                 }
             }
 
-            // ── Tab Create Backup ──────────────────────────────────────────
+            // Tab Create Backup
             if (selectedTab == 0) {
                 item {
                     RillAnimatedSection(delayMs = 90L) {
@@ -577,7 +577,7 @@ fun BackupScreen(
                 }
             }
 
-            // ── Tab Restore Backup ─────────────────────────────────────────
+            // Tab Restore Backup
             if (selectedTab == 1) {
                 item {
                     RillAnimatedSection(delayMs = 150L) {
@@ -823,7 +823,7 @@ fun BackupScreen(
         }
     }
 
-    // ── Dialogs for States ────────────────────────────────────────────────────
+    // Dialogs for States
     when (val state = screenState) {
         is BackupScreenState.Creating -> {
             AlertDialog(

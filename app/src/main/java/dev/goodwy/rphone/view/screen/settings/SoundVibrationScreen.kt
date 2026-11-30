@@ -93,7 +93,7 @@ fun SoundVibrationScreen(navigator: DestinationsNavigator) {
     var flashOnCallMode by remember { mutableIntStateOf(prefs.getInt(PreferenceManager.KEY_FLASH_ON_CALL_MODE, 0)) }
     var showFlashDialog by remember { mutableStateOf(false) }
 
-    // ── Flash Dialog ─────────────────────────────────────────────────────────
+    // Flash Dialog
     if (showFlashDialog) {
         RillDialog(
             onDismissRequest = { showFlashDialog = false },
@@ -205,7 +205,7 @@ fun SoundVibrationScreen(navigator: DestinationsNavigator) {
         }
     }
 
-    // ── Haptics Dialog ────────────────────────────────────────────────────────
+    // Haptics Dialog
     if (showHapticsDialog) {
         fun triggerPreviewVibration(strength: String) {
             val duration = if (strength == "strong") 40L else 2L
@@ -355,7 +355,7 @@ fun SoundVibrationScreen(navigator: DestinationsNavigator) {
                             }
                         }
 
-                        // Custom intensity slider — only shown when "Custom" is selected
+                        // Custom intensity slider - only shown when "Custom" is selected
                         RillSettingsAnimatedVisibility(visible = hapticsStrength == "custom") {
                             var lastVibratedSegment by remember { mutableIntStateOf(-1) }
                             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -533,7 +533,7 @@ fun SoundVibrationScreen(navigator: DestinationsNavigator) {
                 }
             }
 
-            // ── Dialpad ─────────────────────────────────────────────
+            // Dialpad
             item {
                 RillAnimatedSection(delayMs = 0L) {
                     Column {
@@ -556,7 +556,7 @@ fun SoundVibrationScreen(navigator: DestinationsNavigator) {
                 }
             }
 
-            // ── Call ─────────────────────────────────────────────
+            // Call
             item {
                 RillAnimatedSection(delayMs = 0L) {
                     Column {
@@ -604,7 +604,7 @@ fun SoundVibrationScreen(navigator: DestinationsNavigator) {
                 }
             }
 
-            // ── Haptics Across App ───────────────────────────────────────────
+            // Haptics Across App
             item {
                 RillAnimatedSection(delayMs = 80L) {
                     Column {
@@ -650,7 +650,7 @@ fun SoundVibrationScreen(navigator: DestinationsNavigator) {
                                         .padding(horizontal = 16.dp, vertical = 8.dp),
                                     verticalArrangement = Arrangement.spacedBy(4.dp)
                                 ) {
-                                    // ── Slider: Haptic Interval ──
+                                    // Slider: Haptic Interval
                                     // 1 haptic per X cm. Range 0.5–5.0 cm.
                                     val cmLabel = stringResource(R.string.haptic_interval_value).format(scrollCmPerHaptic)
                                     Row(
@@ -693,7 +693,7 @@ fun SoundVibrationScreen(navigator: DestinationsNavigator) {
                                         modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)
                                     )
 
-                                    // ── Slider: Haptic Strength ──
+                                    // Slider: Haptic Strength
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
                                         verticalAlignment = Alignment.CenterVertically,

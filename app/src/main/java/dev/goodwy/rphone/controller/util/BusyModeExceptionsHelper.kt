@@ -26,10 +26,7 @@ object BusyModeExceptionsHelper {
 
     private val phoneNumberUtil: PhoneNumberUtil by lazy { PhoneNumberUtil.getInstance() }
 
-    /**
-     * Normalizes a manually entered phone number into a canonical dialable string
-     * (optional leading '+' followed by digits). Rejects blank or alphabetic inputs.
-     */
+    /** Normalizes a manually entered phone number into digits with an optional leading '+'. */
     fun normalizeManualNumber(raw: String): String {
         val trimmed = raw.trim()
         if (trimmed.isEmpty()) return ""
@@ -59,11 +56,7 @@ object BusyModeExceptionsHelper {
         return if (normalized.any { it.isDigit() }) normalized else ""
     }
 
-    /**
-     * Compares two phone numbers using Android's [PhoneNumberUtils.compare] on device,
-     * falling back to libphonenumber exact/NSN matching on JVM unit tests where
-     * Android framework stubs are unavailable. Deliberately avoids loose last-9-digit matching.
-     */
+    /** Compares two phone numbers using platform comparison with libphonenumber fallback. */
     fun comparePhoneNumbers(a: String?, b: String?): Boolean {
         if (a.isNullOrBlank() || b.isNullOrBlank()) return false
 
@@ -123,14 +116,7 @@ object BusyModeExceptionsHelper {
         return savedIds.filter { it.isNotBlank() && it in existingContactIds }.distinct()
     }
 
-    /**
-     * Evaluates an incoming call with strict precedence:
-     * 1. Blocked numbers always win and return [IncomingCallDecision.BLOCK].
-     * 2. If Busy Mode is disabled, return [IncomingCallDecision.ALLOW_NORMAL].
-     * 3. If the caller matches a manual exception number or a saved contact exception ID
-     *    (safely ignoring stale/deleted IDs), return [IncomingCallDecision.ALLOW_NORMAL].
-     * 4. Otherwise, return [IncomingCallDecision.REJECT_BUSY_MODE].
-     */
+    /** Evaluates an incoming call against blocklist, busy mode state, and exception lists. */
     suspend fun evaluateIncomingCall(
         incomingNumber: String,
         isBusyModeEnabled: Boolean,

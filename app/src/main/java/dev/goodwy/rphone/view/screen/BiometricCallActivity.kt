@@ -46,7 +46,7 @@ class BiometricCallActivity : FragmentActivity() {
         // Verify we should actually gate this specific call
         val callPhoneNumber = callViewModel.currentCallSession.value?.call?.details?.handle?.schemeSpecificPart
         if (!prefs.shouldGateCallWithBiometric(callPhoneNumber) || biometricType.isEmpty()) {
-            // Lock scope excludes this number — perform action directly
+            // Lock scope excludes this number; perform action directly
             val call = callViewModel.currentCallSession.value?.call
             when (action) {
                 "ANSWER" -> {

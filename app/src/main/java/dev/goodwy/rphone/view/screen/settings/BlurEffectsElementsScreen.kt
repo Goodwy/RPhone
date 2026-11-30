@@ -77,35 +77,7 @@ private fun rememberBlurElements(): List<BlurElement> {
                     iconColor = customColors.colorDarkGreen,
                     iconBgColor = customColors.colorGreen,
                     default = false
-                ),
-//    BlurElement(
-//        key = PreferenceManager.KEY_BLUR_DROPDOWN_MENU,
-//        headline = "Dropdown Menu",
-//        supporting = "Apply blur to context and overflow dropdown menus",
-//        icon = Icons.Outlined.MoreVert,
-//        iconColor = Color(0xFF9C27B0)
-//    ),
-//    BlurElement(
-//        key = PreferenceManager.KEY_BLUR_DIALPAD_CALL_BUTTON,
-//        headline = "Dialpad Call Button",
-//        supporting = "Apply blur to the call button on the dialpad",
-//        icon = Icons.Outlined.Dialpad,
-//        iconColor = color_call_button
-//    ),
-//    BlurElement(
-//        key = PreferenceManager.KEY_BLUR_CONTACTS_FAB,
-//        headline = "Contacts Add Button",
-//        supporting = "Apply blur to the add contact floating action button",
-//        icon = Icons.Outlined.PersonAdd,
-//        iconColor = Color(0xFF2196F3)
-//    ),
-//    BlurElement(
-//        key = PreferenceManager.KEY_BLUR_RECENTS_FAB,
-//        headline = "Recents Dialpad Button",
-//        supporting = "Apply blur to the dialpad button on recents screen",
-//        icon = Icons.Rounded.AccessTime,
-//        iconColor = Color(0xFFFF9800)
-//    ),
+                )
             )
         }
     }
@@ -145,7 +117,6 @@ fun BlurEffectsElementsScreen(navigator: DestinationsNavigator) {
         androidx.compose.foundation.lazy.LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-//                .padding(padding)
                 .padding(
                     top = padding.calculateTopPadding(),
                     start = 0.dp,

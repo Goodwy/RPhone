@@ -15,13 +15,13 @@ import android.telephony.TelephonyManager
 import dev.goodwy.rphone.R
 import java.util.Locale
 
-// ── WhatsApp ─────────────────────────────────────────────────────────────
+// WhatsApp
 private const val MIME_WA_VOICE_CALL          = "vnd.android.cursor.item/vnd.com.whatsapp.voip.call"
 private const val MIME_WA_VIDEO_CALL          = "vnd.android.cursor.item/vnd.com.whatsapp.video.call"
 private const val MIME_WA_BIZ_VOICE_CALL      = "vnd.android.cursor.item/vnd.com.whatsapp.w4b.voip.call"
 private const val MIME_WA_BIZ_VIDEO_CALL      = "vnd.android.cursor.item/vnd.com.whatsapp.w4b.video.call"
 
-// ── Google Meet / Duo (Tachyon) ──────────────────────────────────────────
+// Google Meet / Duo (Tachyon)
 private const val TACHYON_PKG                 = "com.google.android.apps.tachyon"
 private const val TACHYON_CALL_ACTION         = "com.google.android.apps.tachyon.action.CALL"
 private const val TACHYON_VIDEO_ACTIVITY      = "com.google.android.apps.tachyon.ContactsVideoActionActivity"
@@ -456,7 +456,7 @@ object SocialUtils {
         } catch (_: Exception) { false }
     }
 
-    // ── WhatsApp ─────────────────────────────────────────────────────────────
+    // WhatsApp
     fun startWhatsAppVoiceCall(ctx: Context, number: String): Boolean {
         val wa = when {
             ctx.isPackageInstalled("com.whatsapp") -> "com.whatsapp"
@@ -501,7 +501,7 @@ object SocialUtils {
         return true
     }
 
-    // ── Telegram ─────────────────────────────────────────────────────────────
+    // Telegram
     fun startTelegramVoiceCall(ctx: Context, number: String): Boolean {
         val pkg = ctx.getInstalledMessenger(messengerPackages["Telegram"]!!) ?: return false
         val uri = findTelegramCallDataUri(ctx, number, wantVideo = false)
@@ -532,7 +532,7 @@ object SocialUtils {
         return true
     }
 
-    // ── Google Meet ──────────────────────────────────────────────────────────
+    // Google Meet
     fun startMeetVideoCall(ctx: Context, number: String): Boolean {
         if (!ctx.isPackageInstalled(TACHYON_PKG)) return false
         if (startTachyonCallActivity(ctx, number, TACHYON_VIDEO_ACTIVITY)) return true

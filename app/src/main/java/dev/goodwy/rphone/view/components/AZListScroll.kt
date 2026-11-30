@@ -187,7 +187,7 @@ fun AZListContent(
             contentPadding = PaddingValues(bottom = bottomPadding)
         ) {
             finalGrouped.forEach { (initial, contactsForChar) ->
-                // ── Letter header ──────────────────────────────────────────
+                // Letter header
                 stickyHeader(key = "header_$initial", contentType = "letterHeader") {
                     Box(
                         modifier = Modifier
@@ -205,7 +205,7 @@ fun AZListContent(
                     }
                 }
 
-                // ── One lazy item per contact for smooth scrolling ─────────
+                // One lazy item per contact for smooth scrolling
                 val selectionMode = selectedIds.isNotEmpty()
                 itemsIndexed(
                     items = contactsForChar,

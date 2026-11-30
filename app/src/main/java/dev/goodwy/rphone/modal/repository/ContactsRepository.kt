@@ -146,7 +146,7 @@ class ContactsRepository(
             e.printStackTrace()
         }
 
-        // Enrich existing contacts (from step 1) with account info and rawContactIds
+        // Enrich existing contacts with account info and rawContactIds
         contactsMap.keys.toList().forEach { id ->
             if (id.startsWith("p")) return@forEach  // Skip private contacts
             val acc = accountMap[id]
@@ -1355,14 +1355,7 @@ class ContactsRepository(
         return@withContext idMapping
     }
 
-    /**
-     * Returns true if the system currently allows creating contacts without an account
-     * (i.e. "Local / Device only" contacts).
-     *
-     * Starting with Android 16 (API 36), ContactsProvider rejects inserts/updates with
-     * ACCOUNT_NAME = null / ACCOUNT_TYPE = null when the default account for new contacts
-     * is set to Cloud or SIM.
-     */
+    /** Returns true if local/device-only contacts can be created without an account (Android 16+ respects default account). */
     override fun canCreateLocalContacts(): Boolean {
         if (Build.VERSION.SDK_INT < 36) return true
         return try {

@@ -243,7 +243,7 @@ fun ExpressiveCallScreen(
     var showNoteWindow by remember { mutableStateOf(false) }
     var noteText by remember { mutableStateOf("") }
 
-    // ── Call-lock biometric ────────────────────────────────────────────────
+    // Call-lock biometric
     val callLockEnabled = remember {
         preferenceManager.shouldGateCallWithBiometric(phoneNumber)
     }
