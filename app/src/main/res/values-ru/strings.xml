@@ -1037,4 +1037,41 @@
     <string name="settings_swipe_actions_reset">Сбросить настройки жестов</string>
     <string name="swipe_action_none">Нет</string>
     <string name="swipe_action_copy_number">Копировать номер</string>
+
+    <!-- After-Call Screen & Auto-Redial -->
+    <string name="after_call_section_title">Экран после звонка</string>
+    <string name="after_call_enable_title">Показывать экран после звонка</string>
+    <string name="after_call_enable_subtitle">Показывать сводку с быстрыми действиями и автодозвоном после завершения вызова</string>
+    <string name="after_call_auto_close_title">Задержка автозакрытия</string>
+    <string name="after_call_auto_close_subtitle">Закрывается автоматически, если вы не взаимодействуете с экраном</string>
+    <string name="after_call_auto_close_never">Никогда (закрывать вручную)</string>
+    <string name="after_call_seconds_option">%d секунд</string>
+    <string name="after_call_auto_redial_auto_start_title">Автоматически начинать автодозвон при отсутствии ответа</string>
+    <string name="after_call_auto_redial_auto_start_subtitle">Автоматически запускать обратный отсчёт автодозвона, если исходящий вызов остался без ответа</string>
+    <string name="after_call_redial_attempts_title">Максимум попыток автодозвона</string>
+    <string name="after_call_redial_attempts_option">%d попыток</string>
+    <string name="after_call_redial_delay_title">Задержка между автодозвонами</string>
+
+    <string name="after_call_outcome_no_answer">Нет ответа</string>
+    <string name="after_call_outcome_busy">Линия занята</string>
+    <string name="after_call_outcome_declined">Вызов отклонён</string>
+    <string name="after_call_outcome_failed">Вызов не удался</string>
+    <string name="after_call_outcome_canceled">Вызов отменён</string>
+    <string name="after_call_closing_in">Закрытие через %d с</string>
+
+    <string name="after_call_auto_redial_title">Автодозвон</string>
+    <string name="after_call_auto_redial_idle_subtitle">Повторять до %1$d раз каждые %2$d с до ответа</string>
+    <string name="after_call_auto_redial_start">Начать автодозвон</string>
+    <string name="after_call_auto_redial_countdown">Автодозвон через %1$d с · Попытка %2$d из %3$d</string>
+    <string name="after_call_auto_redial_dialing">Попытка %1$d из %2$d…</string>
+    <string name="after_call_auto_redial_completed">Нет ответа после %d попыток</string>
+    <string name="after_call_auto_redial_call_now">Позвонить сейчас</string>
+    <string name="after_call_action_contact">Контакт</string>
+
+    <string name="after_call_note_placeholder">Добавьте короткую заметку к этому звонку…</string>
+    <string name="after_call_note_saved">Заметка сохранена</string>
+    <string name="after_call_block_confirm_title">Заблокировать номер?</string>
+    <string name="after_call_block_confirm_message">Заблокировать звонки и сообщения от %s?</string>
+    <string name="after_call_number_blocked_toast">Номер заблокирован</string>
+    <string name="after_call_number_unblocked_toast">Номер разблокирован</string>
 </resources>

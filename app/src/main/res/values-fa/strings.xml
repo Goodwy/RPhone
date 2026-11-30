@@ -1021,4 +1021,41 @@
     <string name="settings_swipe_actions_reset">بازنشانی اقدامات کشیدن</string>
     <string name="swipe_action_none">هیچ‌کدام</string>
     <string name="swipe_action_copy_number">کپی شماره</string>
+
+    <!-- After-Call Screen & Auto-Redial -->
+    <string name="after_call_section_title">صفحه پس از تماس</string>
+    <string name="after_call_enable_title">نمایش صفحه پس از تماس</string>
+    <string name="after_call_enable_subtitle">نمایش صفحه خلاصه با اقدامات سریع و شماره‌گیری مجدد خودکار هنگام پایان تماس</string>
+    <string name="after_call_auto_close_title">تأخیر بستن خودکار</string>
+    <string name="after_call_auto_close_subtitle">در صورت عدم تعامل با صفحه، به‌طور خودکار بسته می‌شود</string>
+    <string name="after_call_auto_close_never">هرگز (بستن دستی)</string>
+    <string name="after_call_seconds_option">%d ثانیه</string>
+    <string name="after_call_auto_redial_auto_start_title">شروع خودکار شماره‌گیری مجدد در صورت عدم پاسخ</string>
+    <string name="after_call_auto_redial_auto_start_subtitle">شروع خودکار شمارش معکوس شماره‌گیری مجدد وقتی تماس خروجی بی‌پاسخ می‌ماند</string>
+    <string name="after_call_redial_attempts_title">حداکثر تلاش‌های شماره‌گیری مجدد</string>
+    <string name="after_call_redial_attempts_option">%d تلاش</string>
+    <string name="after_call_redial_delay_title">تأخیر بین شماره‌گیری‌های مجدد</string>
+
+    <string name="after_call_outcome_no_answer">بدون پاسخ</string>
+    <string name="after_call_outcome_busy">خط مشغول</string>
+    <string name="after_call_outcome_declined">تماس رد شد</string>
+    <string name="after_call_outcome_failed">تماس ناموفق بود</string>
+    <string name="after_call_outcome_canceled">تماس لغو شد</string>
+    <string name="after_call_closing_in">بسته شدن در %ds</string>
+
+    <string name="after_call_auto_redial_title">شماره‌گیری مجدد خودکار</string>
+    <string name="after_call_auto_redial_idle_subtitle">تا %1$d بار هر %2$ds تا پاسخ تکرار شود</string>
+    <string name="after_call_auto_redial_start">شروع شماره‌گیری مجدد خودکار</string>
+    <string name="after_call_auto_redial_countdown">شماره‌گیری مجدد در %1$ds · تلاش %2$d از %3$d</string>
+    <string name="after_call_auto_redial_dialing">تلاش %1$d از %2$d…</string>
+    <string name="after_call_auto_redial_completed">بدون پاسخ پس از %d تلاش</string>
+    <string name="after_call_auto_redial_call_now">همین حالا تماس بگیر</string>
+    <string name="after_call_action_contact">مخاطب</string>
+
+    <string name="after_call_note_placeholder">یک یادداشت سریع برای این تماس اضافه کنید…</string>
+    <string name="after_call_note_saved">یادداشت ذخیره شد</string>
+    <string name="after_call_block_confirm_title">شماره مسدود شود؟</string>
+    <string name="after_call_block_confirm_message">تماس‌ها و پیام‌های %s مسدود شوند؟</string>
+    <string name="after_call_number_blocked_toast">شماره مسدود شد</string>
+    <string name="after_call_number_unblocked_toast">مسدودیت شماره برداشته شد</string>
 </resources>

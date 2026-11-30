@@ -1036,4 +1036,41 @@
     <string name="settings_swipe_actions_reset">Obnovit akce přejetí</string>
     <string name="swipe_action_none">Žádná</string>
     <string name="swipe_action_copy_number">Kopírovat číslo</string>
+
+    <!-- After-Call Screen & Auto-Redial -->
+    <string name="after_call_section_title">Obrazovka po hovoru</string>
+    <string name="after_call_enable_title">Zobrazit obrazovku po hovoru</string>
+    <string name="after_call_enable_subtitle">Zobrazit souhrnnou stránku s rychlými akcemi a automatickým opětovným vytáčením po skončení hovoru</string>
+    <string name="after_call_auto_close_title">Zpoždění automatického zavření</string>
+    <string name="after_call_auto_close_subtitle">Zavře se automaticky, pokud s obrazovkou neinteragujete</string>
+    <string name="after_call_auto_close_never">Nikdy (ruční zavření)</string>
+    <string name="after_call_seconds_option">%d sekund</string>
+    <string name="after_call_auto_redial_auto_start_title">Automaticky spustit opětovné vytáčení při nepřijetí</string>
+    <string name="after_call_auto_redial_auto_start_subtitle">Automaticky spustit odpočítávání opětovného vytáčení, když odchozí hovor zůstane bez odpovědi</string>
+    <string name="after_call_redial_attempts_title">Maximální počet pokusů o opětovné vytáčení</string>
+    <string name="after_call_redial_attempts_option">%d pokusů</string>
+    <string name="after_call_redial_delay_title">Zpoždění mezi opětovnými vytáčeními</string>
+
+    <string name="after_call_outcome_no_answer">Bez odpovědi</string>
+    <string name="after_call_outcome_busy">Linka obsazena</string>
+    <string name="after_call_outcome_declined">Hovor odmítnut</string>
+    <string name="after_call_outcome_failed">Hovor selhal</string>
+    <string name="after_call_outcome_canceled">Hovor zrušen</string>
+    <string name="after_call_closing_in">Zavírá se za %ds</string>
+
+    <string name="after_call_auto_redial_title">Automatické opětovné vytáčení</string>
+    <string name="after_call_auto_redial_idle_subtitle">Opakovat až %1$d krát každých %2$ds dokud nepřijme</string>
+    <string name="after_call_auto_redial_start">Spustit automatické opětovné vytáčení</string>
+    <string name="after_call_auto_redial_countdown">Opětovné vytáčení za %1$ds · Pokus %2$d z %3$d</string>
+    <string name="after_call_auto_redial_dialing">Pokus %1$d z %2$d…</string>
+    <string name="after_call_auto_redial_completed">Bez odpovědi po %d pokusech</string>
+    <string name="after_call_auto_redial_call_now">Zavolat nyní</string>
+    <string name="after_call_action_contact">Kontakt</string>
+
+    <string name="after_call_note_placeholder">Přidejte rychlou poznámku k tomuto hovoru…</string>
+    <string name="after_call_note_saved">Poznámka uložena</string>
+    <string name="after_call_block_confirm_title">Zablokovat číslo?</string>
+    <string name="after_call_block_confirm_message">Zablokovat hovory a zprávy od %s?</string>
+    <string name="after_call_number_blocked_toast">Číslo zablokováno</string>
+    <string name="after_call_number_unblocked_toast">Číslo odblokováno</string>
 </resources>

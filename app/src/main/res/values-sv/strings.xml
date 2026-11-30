@@ -1021,4 +1021,41 @@
     <string name="settings_swipe_actions_reset">Återställ svepåtgärder</string>
     <string name="swipe_action_none">Ingen</string>
     <string name="swipe_action_copy_number">Kopiera nummer</string>
+
+    <!-- After-Call Screen & Auto-Redial -->
+    <string name="after_call_section_title">Skärm efter samtal</string>
+    <string name="after_call_enable_title">Visa skärm efter samtal</string>
+    <string name="after_call_enable_subtitle">Visa en sammanfattningssida med snabbåtgärder och automatisk återuppringning när ett samtal slutar</string>
+    <string name="after_call_auto_close_title">Fördröjning för automatisk stängning</string>
+    <string name="after_call_auto_close_subtitle">Stängs automatiskt om du inte interagerar med skärmen</string>
+    <string name="after_call_auto_close_never">Aldrig (stäng manuellt)</string>
+    <string name="after_call_seconds_option">%d sekunder</string>
+    <string name="after_call_auto_redial_auto_start_title">Starta automatisk återuppringning vid inget svar</string>
+    <string name="after_call_auto_redial_auto_start_subtitle">Starta nedräkningen för automatisk återuppringning automatiskt när ett utgående samtal lämnas obesvarat</string>
+    <string name="after_call_redial_attempts_title">Max antal återuppringningsförsök</string>
+    <string name="after_call_redial_attempts_option">%d försök</string>
+    <string name="after_call_redial_delay_title">Fördröjning mellan återuppringningar</string>
+
+    <string name="after_call_outcome_no_answer">Inget svar</string>
+    <string name="after_call_outcome_busy">Linjen upptagen</string>
+    <string name="after_call_outcome_declined">Samtalet avvisades</string>
+    <string name="after_call_outcome_failed">Samtalet misslyckades</string>
+    <string name="after_call_outcome_canceled">Samtalet avbröts</string>
+    <string name="after_call_closing_in">Stänger om %ds</string>
+
+    <string name="after_call_auto_redial_title">Automatisk återuppringning</string>
+    <string name="after_call_auto_redial_idle_subtitle">Försök upp till %1$d gånger var %2$ds tills det svaras</string>
+    <string name="after_call_auto_redial_start">Starta automatisk återuppringning</string>
+    <string name="after_call_auto_redial_countdown">Ringer igen om %1$ds · Försök %2$d av %3$d</string>
+    <string name="after_call_auto_redial_dialing">Försök %1$d av %2$d…</string>
+    <string name="after_call_auto_redial_completed">Inget svar efter %d försök</string>
+    <string name="after_call_auto_redial_call_now">Ring nu</string>
+    <string name="after_call_action_contact">Kontakt</string>
+
+    <string name="after_call_note_placeholder">Lägg till en snabbanteckning för detta samtal…</string>
+    <string name="after_call_note_saved">Anteckning sparad</string>
+    <string name="after_call_block_confirm_title">Blockera nummer?</string>
+    <string name="after_call_block_confirm_message">Blockera samtal och meddelanden från %s?</string>
+    <string name="after_call_number_blocked_toast">Numret blockerat</string>
+    <string name="after_call_number_unblocked_toast">Numret avblockerat</string>
 </resources>

@@ -1,5 +1,6 @@
 package dev.goodwy.rphone.view.screen
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.KeyguardManager
 import android.content.Context
@@ -34,6 +35,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
@@ -133,6 +135,7 @@ import org.koin.compose.koinInject
 import java.util.Date
 import kotlin.math.ceil
 
+@SuppressLint("LocalContextGetResourceValueCall")
 @Composable
 fun AfterCallScreen(
     session: AfterCallSession,
@@ -318,11 +321,11 @@ fun AfterCallScreen(
     }
 
     val outcomeLabel = when (session.outcome) {
-        AfterCallOutcome.COMPLETED -> stringResource(R.string.after_call_outcome_ended)
+        AfterCallOutcome.COMPLETED -> stringResource(R.string.call_status_ended)
         AfterCallOutcome.NO_ANSWER -> stringResource(R.string.after_call_outcome_no_answer)
         AfterCallOutcome.BUSY -> stringResource(R.string.after_call_outcome_busy)
         AfterCallOutcome.DECLINED -> stringResource(R.string.after_call_outcome_declined)
-        AfterCallOutcome.MISSED -> stringResource(R.string.after_call_outcome_missed)
+        AfterCallOutcome.MISSED -> stringResource(R.string.notif_missed_call_title)
         AfterCallOutcome.FAILED -> stringResource(R.string.after_call_outcome_failed)
         AfterCallOutcome.CANCELED -> stringResource(R.string.after_call_outcome_canceled)
     }
@@ -405,7 +408,7 @@ fun AfterCallScreen(
                 .imePadding()
                 .padding(horizontal = 20.dp, vertical = 12.dp)
         ) {
-            // ── Top Bar: Outcome status + Close button with Auto-Close ring ─────────
+            // Top Bar: Outcome status + Close button with Auto-Close ring
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -434,7 +437,9 @@ fun AfterCallScreen(
                             text = outcomeLabel,
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.SemiBold,
-                            color = if (hasBackdrop) Color.White else outcomeAccent
+                            color = if (hasBackdrop) Color.White else outcomeAccent,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
@@ -451,8 +456,11 @@ fun AfterCallScreen(
                         val secondsLeft = ceil(remainingAutoCloseMs / 1000.0).toInt().coerceAtLeast(1)
                         Text(
                             text = stringResource(R.string.after_call_closing_in, secondsLeft),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = secondaryTextColor
+                            style = MaterialTheme.typography.labelSmall,
+                            color = secondaryTextColor,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            textAlign = TextAlign.End,
                         )
                     }
 
@@ -469,7 +477,7 @@ fun AfterCallScreen(
 
                     Box(
                         modifier = Modifier
-                            .size(44.dp)
+                            .requiredSize(44.dp)
                             .clip(CircleShape)
                             .background(
                                 if (hasBackdrop) Color.White.copy(alpha = 0.14f)
@@ -498,7 +506,7 @@ fun AfterCallScreen(
                 }
             }
 
-            // ── Scrollable Middle Section: Identity + Auto-Redial + Quick Note ──────
+            // Scrollable Middle Section: Identity + Auto-Redial + Quick Note
             Column(
                 modifier = Modifier
                     .weight(1f)
@@ -547,8 +555,8 @@ fun AfterCallScreen(
 
                 // Call summary metadata line (Direction · Duration · Time · SIM)
                 val directionLabel = when (session.direction) {
-                    AfterCallDirection.INCOMING -> stringResource(R.string.after_call_direction_incoming)
-                    AfterCallDirection.OUTGOING -> stringResource(R.string.after_call_direction_outgoing)
+                    AfterCallDirection.INCOMING -> stringResource(R.string.incoming)
+                    AfterCallDirection.OUTGOING -> stringResource(R.string.outgoing)
                 }
                 val durationPart = if (session.durationSeconds > 0L) {
                     formatDuration(session.durationSeconds)
@@ -603,7 +611,7 @@ fun AfterCallScreen(
                     }
                 }
 
-                // ── Contextual Auto-Redial Card (unanswered outgoing calls) ─────────
+                // Contextual Auto-Redial Card (unanswered outgoing calls)
                 val showAutoRedialCard = session.canManualAutoRedial || redialPhase !is AutoRedialPhase.Idle
                 if (showAutoRedialCard) {
                     Spacer(modifier = Modifier.height(24.dp))
@@ -651,7 +659,7 @@ fun AfterCallScreen(
                     )
                 }
 
-                // ── Inline Quick Call Note Card ─────────────────────────────────────
+                // Inline Quick Call Note Card
                 if (!session.isConference && session.phoneNumber.isNotBlank()) {
                     Spacer(modifier = Modifier.height(16.dp))
                     QuickCallNoteCard(
@@ -690,8 +698,23 @@ fun AfterCallScreen(
                 Spacer(modifier = Modifier.height(16.dp))
             }
 
-            // ── Bottom Thumb-Zone Action Deck (Samsung One UI–style) ───────────────
-            if (!session.isConference && session.phoneNumber.isNotBlank()) {
+            // Bottom Thumb-Zone Action Deck (Samsung One UI–style)
+            if (session.isConference || session.phoneNumber.isBlank()) {
+                // Conference / unknown number fallback: clean Close pill
+                FilledTonalButton(
+                    onClick = cancelAndDismiss,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp),
+                    shape = RoundedCornerShape(26.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.close),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
+            } else {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(28.dp),
@@ -710,12 +733,13 @@ fun AfterCallScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 8.dp, vertical = 14.dp),
-                        horizontalArrangement = Arrangement.SpaceEvenly,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         AfterCallActionButton(
+                            modifier = Modifier.weight(1f),
                             icon = Icons.Rounded.Call,
-                            label = stringResource(R.string.after_call_action_call),
+                            label = stringResource(R.string.call),
                             containerColor = color_call_button,
                             iconTint = Color.White,
                             labelColor = primaryTextColor,
@@ -729,8 +753,9 @@ fun AfterCallScreen(
                         )
 
                         AfterCallActionButton(
+                            modifier = Modifier.weight(1f),
                             icon = ImageVector.vectorResource(id = R.drawable.ic_message_filled),
-                            label = stringResource(R.string.after_call_action_message),
+                            label = stringResource(R.string.message),
                             containerColor = if (hasBackdrop) {
                                 Color.White.copy(alpha = 0.16f)
                             } else {
@@ -749,8 +774,9 @@ fun AfterCallScreen(
 
                         if (hasVideoApps) {
                             AfterCallActionButton(
+                                modifier = Modifier.weight(1f),
                                 icon = Icons.Rounded.Videocam,
-                                label = stringResource(R.string.after_call_action_video),
+                                label = stringResource(R.string.video),
                                 containerColor = if (hasBackdrop) {
                                     Color.White.copy(alpha = 0.16f)
                                 } else {
@@ -769,6 +795,7 @@ fun AfterCallScreen(
                         }
 
                         AfterCallActionButton(
+                            modifier = Modifier.weight(1f),
                             icon = if (isSavedContact && resolvedContactId != null) {
                                 Icons.Rounded.Person
                             } else {
@@ -777,7 +804,7 @@ fun AfterCallScreen(
                             label = if (isSavedContact && resolvedContactId != null) {
                                 stringResource(R.string.after_call_action_contact)
                             } else {
-                                stringResource(R.string.after_call_action_add_contact)
+                                stringResource(R.string.save)
                             },
                             containerColor = if (hasBackdrop) {
                                 Color.White.copy(alpha = 0.16f)
@@ -802,25 +829,26 @@ fun AfterCallScreen(
 
                         if (canBlockNumbers) {
                             AfterCallActionButton(
+                                modifier = Modifier.weight(1f),
                                 icon = Icons.Rounded.Block,
                                 label = if (isNumberBlocked) {
-                                    stringResource(R.string.after_call_action_unblock)
+                                    stringResource(R.string.action_unblock)
                                 } else {
-                                    stringResource(R.string.after_call_action_block)
+                                    stringResource(R.string.action_block)
                                 },
                                 containerColor = if (isNumberBlocked) {
                                     MaterialTheme.colorScheme.errorContainer
                                 } else if (hasBackdrop) {
                                     Color.White.copy(alpha = 0.16f)
                                 } else {
-                                    MaterialTheme.colorScheme.surfaceContainerHighest
+                                    MaterialTheme.colorScheme.primary
                                 },
                                 iconTint = if (isNumberBlocked) {
                                     MaterialTheme.colorScheme.onErrorContainer
                                 } else if (hasBackdrop) {
                                     Color.White
                                 } else {
-                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                    MaterialTheme.colorScheme.onPrimary
                                 },
                                 labelColor = primaryTextColor,
                                 onClick = {
@@ -833,21 +861,6 @@ fun AfterCallScreen(
                             )
                         }
                     }
-                }
-            } else {
-                // Conference / unknown number fallback: clean Close pill
-                FilledTonalButton(
-                    onClick = cancelAndDismiss,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(52.dp),
-                    shape = RoundedCornerShape(26.dp)
-                ) {
-                    Text(
-                        text = stringResource(R.string.close),
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.SemiBold
-                    )
                 }
             }
         }
@@ -894,9 +907,9 @@ fun AfterCallScreen(
                 ) {
                     Text(
                         text = if (isNumberBlocked) {
-                            stringResource(R.string.unblock)
+                            stringResource(R.string.action_unblock)
                         } else {
-                            stringResource(R.string.after_call_action_block)
+                            stringResource(R.string.action_block)
                         },
                         color = MaterialTheme.colorScheme.error
                     )
@@ -1203,7 +1216,7 @@ private fun AutoRedialCard(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = stringResource(R.string.after_call_auto_redial_retry_again),
+                                text = stringResource(R.string.try_again),
                                 fontWeight = FontWeight.SemiBold
                             )
                         }
@@ -1324,6 +1337,7 @@ private fun QuickCallNoteCard(
 
 @Composable
 private fun AfterCallActionButton(
+    modifier: Modifier = Modifier,
     icon: ImageVector,
     label: String,
     containerColor: Color,
@@ -1332,7 +1346,7 @@ private fun AfterCallActionButton(
     onClick: () -> Unit
 ) {
     Column(
-        modifier = Modifier
+        modifier = modifier
             .clip(RoundedCornerShape(16.dp))
             .clickable(onClick = onClick)
             .padding(horizontal = 6.dp, vertical = 4.dp),

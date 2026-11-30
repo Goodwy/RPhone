@@ -1046,4 +1046,41 @@
     <string name="settings_swipe_actions_reset">إعادة تعيين إجراءات السحب</string>
     <string name="swipe_action_none">لا شيء</string>
     <string name="swipe_action_copy_number">نسخ الرقم</string>
+
+    <!-- After-Call Screen & Auto-Redial -->
+    <string name="after_call_section_title">شاشة ما بعد المكالمة</string>
+    <string name="after_call_enable_title">إظهار شاشة ما بعد المكالمة</string>
+    <string name="after_call_enable_subtitle">إظهار صفحة ملخص مع إجراءات سريعة وإعادة اتصال تلقائية عند انتهاء المكالمة</string>
+    <string name="after_call_auto_close_title">تأخير الإغلاق التلقائي</string>
+    <string name="after_call_auto_close_subtitle">يُغلق تلقائيًا إذا لم تتفاعل مع الشاشة</string>
+    <string name="after_call_auto_close_never">أبدًا (إغلاق يدوي)</string>
+    <string name="after_call_seconds_option">%d ثانية</string>
+    <string name="after_call_auto_redial_auto_start_title">بدء إعادة الاتصال التلقائي عند عدم الرد</string>
+    <string name="after_call_auto_redial_auto_start_subtitle">بدء العد التنازلي لإعادة الاتصال تلقائيًا عندما تبقى مكالمة صادرة دون رد</string>
+    <string name="after_call_redial_attempts_title">الحد الأقصى لمحاولات إعادة الاتصال</string>
+    <string name="after_call_redial_attempts_option">%d محاولات</string>
+    <string name="after_call_redial_delay_title">التأخير بين محاولات إعادة الاتصال</string>
+
+    <string name="after_call_outcome_no_answer">لا يوجد رد</string>
+    <string name="after_call_outcome_busy">الخط مشغول</string>
+    <string name="after_call_outcome_declined">تم رفض المكالمة</string>
+    <string name="after_call_outcome_failed">فشلت المكالمة</string>
+    <string name="after_call_outcome_canceled">تم إلغاء المكالمة</string>
+    <string name="after_call_closing_in">يُغلق خلال %ds</string>
+
+    <string name="after_call_auto_redial_title">إعادة اتصال تلقائية</string>
+    <string name="after_call_auto_redial_idle_subtitle">إعادة المحاولة حتى %1$d مرات كل %2$ds حتى الرد</string>
+    <string name="after_call_auto_redial_start">بدء إعادة الاتصال التلقائي</string>
+    <string name="after_call_auto_redial_countdown">إعادة الاتصال خلال %1$ds · المحاولة %2$d من %3$d</string>
+    <string name="after_call_auto_redial_dialing">المحاولة %1$d من %2$d…</string>
+    <string name="after_call_auto_redial_completed">لا يوجد رد بعد %d محاولات</string>
+    <string name="after_call_auto_redial_call_now">اتصل الآن</string>
+    <string name="after_call_action_contact">جهة الاتصال</string>
+
+    <string name="after_call_note_placeholder">أضف ملاحظة سريعة لهذه المكالمة…</string>
+    <string name="after_call_note_saved">تم حفظ الملاحظة</string>
+    <string name="after_call_block_confirm_title">حظر الرقم؟</string>
+    <string name="after_call_block_confirm_message">حظر المكالمات والرسائل من %s؟</string>
+    <string name="after_call_number_blocked_toast">تم حظر الرقم</string>
+    <string name="after_call_number_unblocked_toast">تم إلغاء حظر الرقم</string>
 </resources>

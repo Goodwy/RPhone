@@ -1022,4 +1022,41 @@
     <string name="settings_swipe_actions_reset">Ripristina azioni di scorrimento</string>
     <string name="swipe_action_none">Nessuna</string>
     <string name="swipe_action_copy_number">Copia numero</string>
+
+    <!-- After-Call Screen & Auto-Redial -->
+    <string name="after_call_section_title">Schermata post-chiamata</string>
+    <string name="after_call_enable_title">Mostra schermata post-chiamata</string>
+    <string name="after_call_enable_subtitle">Mostra una pagina di riepilogo con azioni rapide e richiamata automatica al termine di una chiamata</string>
+    <string name="after_call_auto_close_title">Ritardo chiusura automatica</string>
+    <string name="after_call_auto_close_subtitle">Si chiude automaticamente se non interagisci con la schermata</string>
+    <string name="after_call_auto_close_never">Mai (chiusura manuale)</string>
+    <string name="after_call_seconds_option">%d secondi</string>
+    <string name="after_call_auto_redial_auto_start_title">Avvia automaticamente la richiamata in caso di mancata risposta</string>
+    <string name="after_call_auto_redial_auto_start_subtitle">Avvia automaticamente il conto alla rovescia per la richiamata quando una chiamata in uscita rimane senza risposta</string>
+    <string name="after_call_redial_attempts_title">Numero massimo di tentativi di richiamata</string>
+    <string name="after_call_redial_attempts_option">%d tentativi</string>
+    <string name="after_call_redial_delay_title">Ritardo tra le richiamate</string>
+
+    <string name="after_call_outcome_no_answer">Nessuna risposta</string>
+    <string name="after_call_outcome_busy">Linea occupata</string>
+    <string name="after_call_outcome_declined">Chiamata rifiutata</string>
+    <string name="after_call_outcome_failed">Chiamata non riuscita</string>
+    <string name="after_call_outcome_canceled">Chiamata annullata</string>
+    <string name="after_call_closing_in">Chiusura tra %ds</string>
+
+    <string name="after_call_auto_redial_title">Richiamata automatica</string>
+    <string name="after_call_auto_redial_idle_subtitle">Riprova fino a %1$d volte ogni %2$ds fino alla risposta</string>
+    <string name="after_call_auto_redial_start">Avvia richiamata automatica</string>
+    <string name="after_call_auto_redial_countdown">Richiamata tra %1$ds · Tentativo %2$d di %3$d</string>
+    <string name="after_call_auto_redial_dialing">Tentativo %1$d di %2$d…</string>
+    <string name="after_call_auto_redial_completed">Nessuna risposta dopo %d tentativi</string>
+    <string name="after_call_auto_redial_call_now">Chiama ora</string>
+    <string name="after_call_action_contact">Contatto</string>
+
+    <string name="after_call_note_placeholder">Aggiungi una nota rapida per questa chiamata…</string>
+    <string name="after_call_note_saved">Nota salvata</string>
+    <string name="after_call_block_confirm_title">Bloccare il numero?</string>
+    <string name="after_call_block_confirm_message">Bloccare chiamate e messaggi da %s?</string>
+    <string name="after_call_number_blocked_toast">Numero bloccato</string>
+    <string name="after_call_number_unblocked_toast">Numero sbloccato</string>
 </resources>

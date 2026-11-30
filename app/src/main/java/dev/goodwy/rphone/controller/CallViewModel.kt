@@ -32,8 +32,6 @@ class CallViewModel(
     val spamEvaluationMap: StateFlow<Map<String, SpamEvaluationResult>> = callStateManager.spamEvaluationMap
     val afterCallSession: StateFlow<AfterCallSession?> = callRepository.afterCallSession
     val autoRedialPhase: StateFlow<AutoRedialPhase> = callRepository.autoRedialPhase
-
-    val spamEvaluationMap: StateFlow<Map<String, SpamEvaluationResult>> = callStateManager.spamEvaluationMap
     
     val callerMetadata: StateFlow<CallerMetadata?> = combine(
         callRepository.currentCallSession,
