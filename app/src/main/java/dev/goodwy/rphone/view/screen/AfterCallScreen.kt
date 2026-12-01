@@ -98,6 +98,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.goodwy.rphone.MainActivity
 import dev.goodwy.rphone.R
@@ -456,7 +457,7 @@ fun AfterCallScreen(
                         val secondsLeft = ceil(remainingAutoCloseMs / 1000.0).toInt().coerceAtLeast(1)
                         Text(
                             text = stringResource(R.string.after_call_closing_in, secondsLeft),
-                            style = MaterialTheme.typography.labelSmall,
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
                             color = secondaryTextColor,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
