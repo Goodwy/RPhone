@@ -63,6 +63,7 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
@@ -974,13 +975,17 @@ private fun CallingCardCustomizeStep(
                                         Icons.Rounded.BlurOff, null,
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
+                                    val blurSteps = CallingCardStyle.MAX_BLUR_DP - 1
+                                    val blurRange = 0f..CallingCardStyle.MAX_BLUR_DP.toFloat()
+                                    val blurSliderState = remember(blurSteps, blurRange) {
+                                        SliderState(style.blurRadiusDp.toFloat(), blurSteps, blurRange)
+                                    }
+                                    blurSliderState.value = style.blurRadiusDp.toFloat()
                                     Slider(
-                                        value = style.blurRadiusDp.toFloat(),
+                                        state = blurSliderState,
                                         onValueChange = { v ->
                                             onStyleChange(style.copy(blurRadiusDp = v.roundToInt()))
                                         },
-                                        valueRange = 0f..CallingCardStyle.MAX_BLUR_DP.toFloat(),
-                                        steps = CallingCardStyle.MAX_BLUR_DP - 1,
                                         modifier = Modifier
                                             .weight(1f)
                                             .padding(horizontal = 6.dp),
@@ -1082,13 +1087,17 @@ private fun CallingCardCustomizeStep(
                                 Icons.Rounded.BlurOff, null,
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant
                             )
+                            val blurSteps = CallingCardStyle.MAX_BLUR_DP - 1
+                            val blurRange = 0f..CallingCardStyle.MAX_BLUR_DP.toFloat()
+                            val blurSliderState = remember(blurSteps, blurRange) {
+                                SliderState(style.blurRadiusDp.toFloat(), blurSteps, blurRange)
+                            }
+                            blurSliderState.value = style.blurRadiusDp.toFloat()
                             Slider(
-                                value = style.blurRadiusDp.toFloat(),
+                                state = blurSliderState,
                                 onValueChange = { v ->
                                     onStyleChange(style.copy(blurRadiusDp = v.roundToInt()))
                                 },
-                                valueRange = 0f..CallingCardStyle.MAX_BLUR_DP.toFloat(),
-                                steps = CallingCardStyle.MAX_BLUR_DP - 1,
                                 modifier = Modifier
                                     .weight(1f)
                                     .padding(horizontal = 6.dp),
@@ -1190,15 +1199,19 @@ private fun AppearanceControls(
                     ImageVector.vectorResource(id = R.drawable.ic_format_size_small), null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+                val fontSizeSteps = CallingCardStyle.MAX_FONT_SIZE_SP - CallingCardStyle.MIN_FONT_SIZE_SP - 1
+                val fontSizeRange = CallingCardStyle.MIN_FONT_SIZE_SP.toFloat()..CallingCardStyle.MAX_FONT_SIZE_SP.toFloat()
+                val fontSizeSliderState = remember(fontSizeSteps, fontSizeRange) {
+                    SliderState(style.fontSizeSp.toFloat(), fontSizeSteps, fontSizeRange)
+                }
+                fontSizeSliderState.value = style.fontSizeSp.toFloat()
                 Slider(
-                    value = style.fontSizeSp.toFloat(),
+                    state = fontSizeSliderState,
                     onValueChange = { v ->
                         onStyleChange(style.copy(fontSizeSp = v.roundToInt().coerceIn(
                             CallingCardStyle.MIN_FONT_SIZE_SP, CallingCardStyle.MAX_FONT_SIZE_SP
                         )))
                     },
-                    valueRange = CallingCardStyle.MIN_FONT_SIZE_SP.toFloat()..CallingCardStyle.MAX_FONT_SIZE_SP.toFloat(),
-                    steps = CallingCardStyle.MAX_FONT_SIZE_SP - CallingCardStyle.MIN_FONT_SIZE_SP - 1,
                     modifier = Modifier
                         .weight(1f)
                         .padding(horizontal = 6.dp),
@@ -1226,16 +1239,19 @@ private fun AppearanceControls(
                 )
                 val weightMin = style.font.minWeight
                 val weightMax = style.font.maxWeight
+                val weightSteps = ((weightMax - weightMin) / CallingCardStyle.WEIGHT_STEP - 1).coerceAtLeast(0)
+                val weightRange = weightMin.toFloat()..weightMax.toFloat()
+                val weightValue = style.fontWeight.toFloat().coerceIn(weightMin.toFloat(), weightMax.toFloat())
+                val weightSliderState = remember(weightSteps, weightRange) {
+                    SliderState(weightValue, weightSteps, weightRange)
+                }
+                weightSliderState.value = weightValue
                 Slider(
-                    value = style.fontWeight.toFloat().coerceIn(
-                        weightMin.toFloat(), weightMax.toFloat()
-                    ),
+                    state = weightSliderState,
                     onValueChange = { v ->
                         val stepped = (v / CallingCardStyle.WEIGHT_STEP).roundToInt() * CallingCardStyle.WEIGHT_STEP
                         onStyleChange(style.copy(fontWeight = stepped.coerceIn(weightMin, weightMax)))
                     },
-                    valueRange = weightMin.toFloat()..weightMax.toFloat(),
-                    steps = ((weightMax - weightMin) / CallingCardStyle.WEIGHT_STEP - 1).coerceAtLeast(0),
                     modifier = Modifier
                         .weight(1f)
                         .padding(horizontal = 6.dp),
