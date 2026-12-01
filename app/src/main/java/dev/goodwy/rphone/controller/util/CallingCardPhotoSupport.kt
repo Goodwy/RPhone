@@ -1,47 +1,76 @@
 package dev.goodwy.rphone.controller.util
 
+import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.net.Uri
-import android.os.Build
 import android.provider.MediaStore
 import androidx.core.content.FileProvider
 import java.io.File
 
-/** Helpers for calling-card camera capture and Android 14+ cloud photo picker actions. */
+/** Helpers for calling-card camera capture and direct Google Photos image picking. */
 object CallingCardPhotoSupport {
 
     private const val CAPTURE_DIRECTORY = "calling_card_captures"
     private const val STALE_CAPTURE_MS = 24L * 60L * 60L * 1000L
-    private const val CLOUD_PROVIDER_ACTION = "android.content.action.CLOUD_MEDIA_PROVIDER"
 
-    private val GOOGLE_PHOTOS_PACKAGES = setOf(
+    internal val GOOGLE_PHOTOS_PACKAGES = listOf(
         "com.google.android.apps.photos",
         "com.google.android.apps.photosgo"
     )
 
-    data class CaptureTarget(val uri: Uri, val file: File)
-
-    data class CloudPhotoStatus(
-        val cloudPickerSupported: Boolean,
-        val googlePhotosInstalled: Boolean,
-        val googlePhotosEnabled: Boolean
+    internal data class GooglePhotosPickerSpec(
+        val packageName: String,
+        val action: String,
+        val category: String? = null
     )
 
-    enum class CloudPhotoAction {
-        OPEN_PICKER,
-        OPEN_SETTINGS,
-        FALLBACK
+    data class CaptureTarget(val uri: Uri, val file: File)
+
+    internal fun googlePhotosPickerSpecs(): List<GooglePhotosPickerSpec> =
+        GOOGLE_PHOTOS_PACKAGES.flatMap { packageName ->
+            listOf(
+                GooglePhotosPickerSpec(
+                    packageName = packageName,
+                    action = Intent.ACTION_PICK
+                ),
+                GooglePhotosPickerSpec(
+                    packageName = packageName,
+                    action = Intent.ACTION_GET_CONTENT,
+                    category = Intent.CATEGORY_OPENABLE
+                )
+            )
+        }
+
+    internal fun filterResolvableGooglePhotosSpecs(
+        canResolve: (GooglePhotosPickerSpec) -> Boolean
+    ): List<GooglePhotosPickerSpec> = googlePhotosPickerSpecs().filter(canResolve)
+
+    /**
+     * Resolves candidate [Intent]s that open an installed Google Photos app's image picker,
+     * ordered by package and action preference.
+     */
+    fun resolveGooglePhotosPickerIntents(context: Context): List<Intent> {
+        val packageManager = context.packageManager
+        return filterResolvableGooglePhotosSpecs { spec ->
+            val intent = buildGooglePhotosIntent(spec)
+            runCatching { intent.resolveActivity(packageManager) != null }.getOrDefault(false)
+        }.map(::buildGooglePhotosIntent)
     }
 
-    /** Pure decision helper for cloud photo picker fallback rules. */
-    fun cloudPhotoAction(status: CloudPhotoStatus): CloudPhotoAction = when {
-        !status.cloudPickerSupported -> CloudPhotoAction.FALLBACK
-        status.googlePhotosEnabled -> CloudPhotoAction.OPEN_PICKER
-        status.googlePhotosInstalled -> CloudPhotoAction.OPEN_SETTINGS
-        else -> CloudPhotoAction.FALLBACK
+    /** Extracts a picked image [Uri] from a successful picker activity result. */
+    fun extractPickedImageUri(resultCode: Int, data: Intent?): Uri? {
+        if (resultCode != Activity.RESULT_OK || data == null) return null
+        return data.data ?: data.clipData?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.uri
     }
+
+    private fun buildGooglePhotosIntent(spec: GooglePhotosPickerSpec): Intent =
+        Intent(spec.action).apply {
+            type = "image/*"
+            spec.category?.let { addCategory(it) }
+            setPackage(spec.packageName)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
 
     fun isCameraAvailable(context: Context): Boolean {
         return try {
@@ -134,72 +163,6 @@ object CallingCardPhotoSupport {
         }
         val file = captureFile(context, uri) ?: return false
         return file.exists() && file.length() > 0L && isReadable(context, uri)
-    }
-
-    fun cloudPhotoStatus(context: Context): CloudPhotoStatus {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            return CloudPhotoStatus(
-                cloudPickerSupported = false,
-                googlePhotosInstalled = isPackageInstalled(context),
-                googlePhotosEnabled = false
-            )
-        }
-
-        var googleInstalled = isPackageInstalled(context)
-        var googleEnabled = false
-
-        try {
-            val providers = context.packageManager.queryIntentContentProviders(
-                Intent(CLOUD_PROVIDER_ACTION),
-                0
-            )
-            providers.forEach { resolved ->
-                val info = resolved.providerInfo ?: return@forEach
-                val authority = info.authority ?: return@forEach
-                val enabled = runCatching {
-                    MediaStore.isCurrentCloudMediaProviderAuthority(
-                        context.contentResolver,
-                        authority
-                    )
-                }.getOrDefault(false)
-                if (info.packageName in GOOGLE_PHOTOS_PACKAGES) {
-                    googleInstalled = true
-                    if (enabled) googleEnabled = true
-                }
-            }
-        } catch (e: Exception) {
-            // Package visibility or provider lookup failed; fall back to the
-            // installed check above.
-        }
-
-        return CloudPhotoStatus(
-            cloudPickerSupported = true,
-            googlePhotosInstalled = googleInstalled,
-            googlePhotosEnabled = googleEnabled
-        )
-    }
-
-    fun openPhotoPickerSettings(context: Context): Boolean {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) return false
-        return try {
-            context.startActivity(Intent(MediaStore.ACTION_PICK_IMAGES_SETTINGS))
-            true
-        } catch (e: Exception) {
-            false
-        }
-    }
-
-    private fun isPackageInstalled(context: Context): Boolean {
-        return GOOGLE_PHOTOS_PACKAGES.any { packageName ->
-            try {
-                context.packageManager.getPackageInfo(packageName, 0)
-                true
-            } catch (e: PackageManager.NameNotFoundException) {
-                false
-            } catch (e: Exception) {
-                false
-            }
-        }
     }
 
     private fun captureFile(context: Context, uri: Uri): File? {

@@ -1,5 +1,6 @@
 package dev.goodwy.rphone.view.screen
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.res.Configuration
 import android.net.Uri
@@ -52,7 +53,6 @@ import androidx.compose.material.icons.rounded.BlurOff
 import androidx.compose.material.icons.rounded.BlurOn
 import androidx.compose.material.icons.rounded.Wallpaper
 import androidx.compose.material.icons.rounded.RestartAlt
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalIconButton
@@ -131,6 +131,7 @@ import dev.goodwy.rphone.controller.util.WallpaperTransform
 import dev.goodwy.rphone.view.components.ColorSwatch
 import dev.goodwy.rphone.view.components.NavigationIcon
 import dev.goodwy.rphone.view.components.RillDialog
+import dev.goodwy.rphone.view.components.RillDialogAction
 import dev.goodwy.rphone.view.components.Title
 import dev.goodwy.rphone.view.components.doHapticIfNeed
 import dev.goodwy.rphone.view.theme.LocalIsDarkTheme
@@ -177,7 +178,7 @@ fun CallingCardEditorDialog(
     }
     var usingDefault by rememberSaveable { mutableStateOf(false) }
     var pendingCameraUri by rememberSaveable { mutableStateOf<String?>(null) }
-    var googlePhotosNotInstalled by remember { mutableStateOf(false) }
+    var googlePhotosNotInstalled by rememberSaveable { mutableStateOf(false) }
 
     // The inherited global background is shown for context, but it is not a
     // draft value: Done still returns only what the user picked here.
@@ -219,7 +220,10 @@ fun CallingCardEditorDialog(
 
     val googlePhotosLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.StartActivityForResult()
-    ) { result -> acceptPickedUri(result.data?.data) }
+    ) { result ->
+        val uri = CallingCardPhotoSupport.extractPickedImageUri(result.resultCode, result.data)
+        acceptPickedUri(uri)
+    }
 
     val callingCardCameraFailed = stringResource(R.string.calling_card_camera_failed)
     val cameraLauncher = rememberLauncherForActivityResult(
@@ -277,23 +281,18 @@ fun CallingCardEditorDialog(
     }
 
     fun launchGooglePhotos() {
-        val googlePhotosIntent = Intent(Intent.ACTION_PICK).apply {
-            type = "image/*"
-            setPackage("com.google.android.apps.photos")
-        }
-        if (googlePhotosIntent.resolveActivity(context.packageManager) != null) {
-            googlePhotosLauncher.launch(googlePhotosIntent)
-        } else {
-            googlePhotosNotInstalled = true
-        }
-    }
-
-    fun launchGalleryFallback() {
-        googlePhotosLauncher.launch(
-            Intent(Intent.ACTION_GET_CONTENT).apply {
-                type = "image/*"
+        val intents = CallingCardPhotoSupport.resolveGooglePhotosPickerIntents(context)
+        for (intent in intents) {
+            try {
+                googlePhotosLauncher.launch(intent)
+                return
+            } catch (_: ActivityNotFoundException) {
+                // Try the next candidate picker intent.
+            } catch (_: SecurityException) {
+                // Try the next candidate picker intent.
             }
-        )
+        }
+        googlePhotosNotInstalled = true
     }
 
     fun discardDrafts() {
@@ -404,27 +403,34 @@ fun CallingCardEditorDialog(
     }
 
     if (googlePhotosNotInstalled) {
-        AlertDialog(
+        RillDialog(
             onDismissRequest = { googlePhotosNotInstalled = false },
-            text = { Text(stringResource(R.string.calling_card_google_photos_not_installed)) },
-            confirmButton = {
-                TextButton(onClick = {
+            title = stringResource(R.string.calling_card_action_google_photos),
+            icon = Icons.Rounded.AddPhotoAlternate,
+            confirmAction = RillDialogAction(
+                label = stringResource(R.string.calling_card_google_photos_use_gallery),
+                onClick = {
                     doHapticIfNeed(context, prefs)
                     googlePhotosNotInstalled = false
-                    launchGalleryFallback() }
-                ) {
-                    Text(stringResource(R.string.calling_card_action_gallery))
+                    launchGallery()
                 }
-            },
-            dismissButton = {
-                TextButton(onClick = {
+            ),
+            dismissAction = RillDialogAction(
+                label = stringResource(R.string.not_now),
+                onClick = {
                     doHapticIfNeed(context, prefs)
-                    googlePhotosNotInstalled = false }
-                ) {
-                    Text(stringResource(R.string.not_now))
+                    googlePhotosNotInstalled = false
                 }
-            }
-        )
+            )
+        ) {
+            Text(
+                text = stringResource(R.string.calling_card_google_photos_not_installed),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
     }
 }
 
