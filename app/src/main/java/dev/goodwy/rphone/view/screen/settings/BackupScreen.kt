@@ -29,6 +29,9 @@ import androidx.compose.material.icons.rounded.AccessTimeFilled
 import androidx.compose.material.icons.rounded.Backup
 import androidx.compose.material.icons.rounded.CloudDone
 import androidx.compose.material.icons.rounded.CloudSync
+import androidx.compose.material.icons.rounded.Fingerprint
+import androidx.compose.material.icons.rounded.Key
+import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.PeopleAlt
 import androidx.compose.material.icons.rounded.QuestionMark
 import androidx.compose.material.icons.rounded.Restore
@@ -36,6 +39,7 @@ import androidx.compose.material.icons.rounded.Upload
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -63,14 +67,27 @@ import dev.goodwy.rphone.R
 import dev.goodwy.rphone.cardCornerExtraSmall
 import dev.goodwy.rphone.controller.PurchaseHelper
 import dev.goodwy.rphone.controller.util.AutoBackupManager
+import dev.goodwy.rphone.controller.util.BackupCrypto
+import dev.goodwy.rphone.controller.util.BackupEncryptionMode
+import dev.goodwy.rphone.controller.util.BackupKeystoreManager
 import dev.goodwy.rphone.controller.util.ContactUtils.getAccountIcon
+import dev.goodwy.rphone.controller.util.WrongPassphraseException
+import dev.goodwy.rphone.controller.util.findFragmentActivity
 import dev.goodwy.rphone.controller.util.getFileName
 import dev.goodwy.rphone.controller.util.getFileSize
+import dev.goodwy.rphone.controller.util.toast
 import dev.goodwy.rphone.icons.background_replace
+import dev.goodwy.rphone.view.components.BackupEncryptionModeDialog
+import dev.goodwy.rphone.view.components.EnterBackupPassphraseDialog
 import dev.goodwy.rphone.view.components.NavigationIcon
 import dev.goodwy.rphone.view.components.RillIconBox
 import dev.goodwy.rphone.view.components.RillListItem
+import dev.goodwy.rphone.view.components.RillSettingsAnimatedVisibility
+import dev.goodwy.rphone.view.components.SetBackupPassphraseDialog
+import dev.goodwy.rphone.view.components.SupportingText
 import dev.goodwy.rphone.view.components.Title
+import dev.goodwy.rphone.view.components.backupEncryptionModeIcon
+import dev.goodwy.rphone.view.components.backupEncryptionModeLabel
 import dev.goodwy.rphone.view.components.doHapticIfNeed
 import dev.goodwy.rphone.view.theme.MyColors.cardColor
 import dev.goodwy.rphone.view.theme.color_call_button
@@ -121,8 +138,22 @@ fun BackupScreen(
     val hasAnyBackupSelected = backupSettings || backupCallBackgrounds || backupNotes ||
             backupContacts || backupPrivateContacts || backupCallLogs
 
+    // Encryption options state
+    var manualEncryptionMode by remember { mutableStateOf(prefs.getManualBackupEncryptionMode()) }
+    var showEncryptionModeDialog by remember { mutableStateOf(false) }
+    var showCreatePassphraseDialog by remember { mutableStateOf(false) }
+    var pendingSavePassphrase by remember { mutableStateOf<CharArray?>(null) }
+    val isDeviceLockAvailable = remember(context) { BackupKeystoreManager.isDeviceLockAvailable(context) }
+
     // Restore state
     var selectedRestoreFile by remember { mutableStateOf<File?>(null) }
+    var restoreProbe by remember { mutableStateOf<BackupCrypto.BackupProbe?>(null) }
+    var unlockedHeader by remember { mutableStateOf<BackupCrypto.BackupHeader?>(null) }
+    var unlockedDek by remember { mutableStateOf<ByteArray?>(null) }
+    var keystoreKeyMatchesDevice by remember { mutableStateOf(true) }
+    var showUnlockPassphraseDialog by remember { mutableStateOf(false) }
+    var unlockPassphraseError by remember { mutableStateOf<String?>(null) }
+    var isUnlocking by remember { mutableStateOf(false) }
     var restoreContents by remember { mutableStateOf<BackupManager.BackupContents?>(null) }
     var restoreSettings by remember { mutableStateOf(true) }
     var restoreCallBackgrounds by remember { mutableStateOf(true) }
@@ -133,6 +164,119 @@ fun BackupScreen(
 
     var restoreOriginalName by remember { mutableStateOf<String?>(null) }
     var restoreOriginalSize by remember { mutableStateOf<Long?>(null) }
+
+    DisposableEffect(Unit) {
+        onDispose {
+            unlockedDek?.fill(0)
+            unlockedDek = null
+            pendingSavePassphrase?.fill('\u0000')
+            pendingSavePassphrase = null
+            runCatching { File(context.cacheDir, "restore_page_tmp.rphone").delete() }
+        }
+    }
+
+    fun clearUnlockedRestoreState() {
+        unlockedDek?.fill(0)
+        unlockedDek = null
+        unlockedHeader = null
+        restoreContents = null
+        unlockPassphraseError = null
+        isUnlocking = false
+        keystoreKeyMatchesDevice = true
+    }
+
+    fun applyInspectedContents(contents: BackupManager.BackupContents) {
+        restoreContents = contents
+        restoreSettings = contents.hasSettings
+        restoreCallBackgrounds = contents.hasCallBackgrounds
+        restoreNotes = contents.hasNotes
+        restoreContacts = contents.hasContacts
+        restorePrivateContacts = contents.hasPrivateContacts
+        restoreCallLogs = contents.hasCallLogs
+    }
+
+    fun launchKeystoreUnlock(file: File, header: BackupCrypto.BackupHeader.Keystore) {
+        val activity = context.findFragmentActivity()
+        if (activity == null) {
+            screenState = BackupScreenState.Error(context.getString(R.string.backup_error_read_file))
+            return
+        }
+        BackupKeystoreManager.authenticateForBackupRestore(
+            activity = activity,
+            title = context.getString(R.string.backup_keystore_prompt_title),
+            subtitle = context.getString(R.string.backup_keystore_prompt_subtitle),
+            onSuccess = {
+                isUnlocking = true
+                scope.launch(Dispatchers.IO) {
+                    var unwrappedDek: ByteArray? = null
+                    try {
+                        val dek = BackupKeystoreManager.unwrapDekWithDeviceKey(header)
+                        unwrappedDek = dek
+                        val contents = BackupManager.inspectBackup(file, header, dek)
+                        withContext(Dispatchers.Main) {
+                            unlockedDek?.fill(0)
+                            unlockedHeader = header
+                            unlockedDek = dek
+                            isUnlocking = false
+                            applyInspectedContents(contents)
+                        }
+                    } catch (e: Exception) {
+                        unwrappedDek?.fill(0)
+                        withContext(Dispatchers.Main) {
+                            isUnlocking = false
+                            screenState = BackupScreenState.Error(
+                                e.message ?: context.getString(R.string.backup_error_read_file)
+                            )
+                        }
+                    }
+                }
+            },
+            onError = { _, _ ->
+                isUnlocking = false
+            }
+        )
+    }
+
+    fun unlockPassphraseBackup(passphrase: CharArray) {
+        val file = selectedRestoreFile
+        val header = (restoreProbe as? BackupCrypto.BackupProbe.EncryptedPassphrase)?.header
+        if (file == null || header == null) {
+            passphrase.fill('\u0000')
+            return
+        }
+        isUnlocking = true
+        unlockPassphraseError = null
+        scope.launch(Dispatchers.IO) {
+            var unwrappedDek: ByteArray? = null
+            try {
+                val dek = BackupCrypto.unwrapDekWithPassphrase(header, passphrase)
+                unwrappedDek = dek
+                val contents = BackupManager.inspectBackup(file, header, dek)
+                withContext(Dispatchers.Main) {
+                    unlockedDek?.fill(0)
+                    unlockedHeader = header
+                    unlockedDek = dek
+                    isUnlocking = false
+                    showUnlockPassphraseDialog = false
+                    applyInspectedContents(contents)
+                }
+            } catch (_: WrongPassphraseException) {
+                unwrappedDek?.fill(0)
+                withContext(Dispatchers.Main) {
+                    isUnlocking = false
+                    unlockPassphraseError = context.getString(R.string.backup_passphrase_incorrect)
+                }
+            } catch (e: Exception) {
+                unwrappedDek?.fill(0)
+                withContext(Dispatchers.Main) {
+                    isUnlocking = false
+                    unlockPassphraseError = e.message ?: context.getString(R.string.backup_error_read_file)
+                }
+            } finally {
+                passphrase.fill('\u0000')
+            }
+        }
+    }
 
     val hasAnyRestoreSelected = restoreContents != null && (
             (restoreSettings && restoreContents!!.hasSettings) ||
@@ -147,34 +291,46 @@ fun BackupScreen(
     val saveBackupLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("application/octet-stream")
     ) { uri: Uri? ->
-        if (uri != null) {
-            screenState = BackupScreenState.Creating
-            scope.launch(Dispatchers.IO) {
-                try {
-                    val ok = context.contentResolver.openOutputStream(uri)?.use { output ->
-                        BackupManager.writeBackup(
-                            context = context,
-                            outputStream = output,
-                            backupSettings = backupSettings,
-                            backupCallBackgrounds = backupCallBackgrounds,
-                            backupNotes = backupNotes,
-                            backupContacts = backupContacts,
-                            backupPrivateContacts = backupPrivateContacts,
-                            backupCallLogs = backupCallLogs,
-                        )
-                    } ?: false
-                    withContext(Dispatchers.Main) {
-                        screenState = if (ok) {
-                            BackupScreenState.BackupSuccess("Backup saved successfully")
-                        } else {
-                            BackupScreenState.Error(context.getString(R.string.backup_error_save))
-                        }
-                    }
-                } catch (e: Exception) {
-                    withContext(Dispatchers.Main) {
-                        screenState = BackupScreenState.Error(e.message ?: context.getString(R.string.backup_error_save))
+        val passphraseToUse = pendingSavePassphrase
+        pendingSavePassphrase = null
+        if (uri == null) {
+            passphraseToUse?.fill('\u0000')
+            return@rememberLauncherForActivityResult
+        }
+        val encryptionConfig = when {
+            passphraseToUse != null -> BackupManager.BackupEncryptionConfig.Passphrase(passphraseToUse)
+            manualEncryptionMode == BackupEncryptionMode.KEYSTORE -> BackupManager.BackupEncryptionConfig.Keystore
+            else -> BackupManager.BackupEncryptionConfig.None
+        }
+        screenState = BackupScreenState.Creating
+        scope.launch(Dispatchers.IO) {
+            try {
+                val ok = context.contentResolver.openOutputStream(uri)?.use { output ->
+                    BackupManager.writeBackup(
+                        context = context,
+                        outputStream = output,
+                        backupSettings = backupSettings,
+                        backupCallBackgrounds = backupCallBackgrounds,
+                        backupNotes = backupNotes,
+                        backupContacts = backupContacts,
+                        backupPrivateContacts = backupPrivateContacts,
+                        backupCallLogs = backupCallLogs,
+                        encryption = encryptionConfig,
+                    )
+                } ?: false
+                withContext(Dispatchers.Main) {
+                    screenState = if (ok) {
+                        BackupScreenState.BackupSuccess("Backup saved successfully")
+                    } else {
+                        BackupScreenState.Error(context.getString(R.string.backup_error_save))
                     }
                 }
+            } catch (e: Exception) {
+                withContext(Dispatchers.Main) {
+                    screenState = BackupScreenState.Error(e.message ?: context.getString(R.string.backup_error_save))
+                }
+            } finally {
+                passphraseToUse?.fill('\u0000')
             }
         }
     }
@@ -183,6 +339,7 @@ fun BackupScreen(
         ActivityResultContracts.GetContent()
     ) { uri: Uri? ->
         if (uri != null) {
+            clearUnlockedRestoreState()
             scope.launch(Dispatchers.IO) {
                 try {
                     val originalName = context.getFileName(uri) ?: "restore_page_tmp.rphone"
@@ -192,18 +349,36 @@ fun BackupScreen(
                     context.contentResolver.openInputStream(uri)?.use { input ->
                         tmpFile.outputStream().use { output -> input.copyTo(output) }
                     }
-                    val contents = BackupManager.inspectBackup(tmpFile)
+                    val probe = BackupManager.probeBackup(tmpFile)
+                    val plainContents = if (probe is BackupCrypto.BackupProbe.Unencrypted) {
+                        BackupManager.inspectBackup(tmpFile)
+                    } else null
+                    val matchesDeviceKey = if (probe is BackupCrypto.BackupProbe.EncryptedKeystore) {
+                        BackupKeystoreManager.matchesCurrentDeviceKey(probe.header.keyFingerprint)
+                    } else true
+
                     withContext(Dispatchers.Main) {
                         selectedRestoreFile = tmpFile
                         restoreOriginalName = originalName
                         restoreOriginalSize = originalSize
-                        restoreContents = contents
-                        restoreSettings = contents.hasSettings
-                        restoreCallBackgrounds = contents.hasCallBackgrounds
-                        restoreNotes = contents.hasNotes
-                        restoreContacts = contents.hasContacts
-                        restorePrivateContacts = contents.hasPrivateContacts
-                        restoreCallLogs = contents.hasCallLogs
+                        restoreProbe = probe
+                        keystoreKeyMatchesDevice = matchesDeviceKey
+                        when (probe) {
+                            is BackupCrypto.BackupProbe.Unencrypted -> {
+                                plainContents?.let { applyInspectedContents(it) }
+                            }
+                            is BackupCrypto.BackupProbe.EncryptedPassphrase -> {
+                                showUnlockPassphraseDialog = true
+                            }
+                            is BackupCrypto.BackupProbe.EncryptedKeystore -> {
+                                if (matchesDeviceKey) {
+                                    launchKeystoreUnlock(tmpFile, probe.header)
+                                }
+                            }
+                            is BackupCrypto.BackupProbe.InvalidOrUnsupported -> {
+                                restoreContents = null
+                            }
+                        }
                     }
                 } catch (e: Exception) {
                     withContext(Dispatchers.Main) {
@@ -261,6 +436,8 @@ fun BackupScreen(
                     restoreContacts = restoreContacts,
                     restorePrivateContacts = restorePrivateContacts,
                     restoreCallLogs = restoreCallLogs,
+                    encryptedHeader = unlockedHeader,
+                    dek = unlockedDek,
                 )
                 withContext(Dispatchers.Main) {
                     screenState = if (ok) BackupScreenState.RestoreSuccess else BackupScreenState.Error(context.getString(R.string.backup_error_restore))
@@ -526,6 +703,55 @@ fun BackupScreen(
 
                 item {
                     RillAnimatedSection(delayMs = 120L) {
+                        Column {
+                            Text(
+                                text = stringResource(R.string.backup_encryption_section),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 8.dp)
+                            )
+                            RillExpressiveCard {
+                                RillListItem(
+                                    headline = stringResource(R.string.backup_encryption_title),
+                                    supporting = backupEncryptionModeLabel(manualEncryptionMode),
+                                    leadingIcon = backupEncryptionModeIcon(manualEncryptionMode),
+                                    iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkPurple,
+                                    iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorPurple,
+                                    trailingIcon = Icons.Default.ChevronRight,
+                                    onClick = {
+                                        doHapticIfNeed(context, prefs)
+                                        showEncryptionModeDialog = true
+                                    }
+                                )
+                                RillSettingsAnimatedVisibility(visible = manualEncryptionMode != BackupEncryptionMode.NONE) {
+                                    val bgColor =
+                                        if (manualEncryptionMode == BackupEncryptionMode.KEYSTORE) MaterialTheme.colorScheme.customColors.colorRed
+                                        else cardColor
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .background(bgColor, RoundedCornerShape(cardCornerExtraSmall))
+                                            .padding(horizontal = 16.dp, vertical = 12.dp)
+                                    ) {
+                                        SupportingText(
+                                            text = when (manualEncryptionMode) {
+                                                BackupEncryptionMode.PASSPHRASE -> stringResource(R.string.backup_encryption_passphrase_hint)
+                                                BackupEncryptionMode.KEYSTORE -> stringResource(R.string.backup_encryption_keystore_hint)
+                                                BackupEncryptionMode.NONE -> ""
+                                            },
+                                            color =
+                                                if (manualEncryptionMode == BackupEncryptionMode.KEYSTORE) MaterialTheme.colorScheme.customColors.colorDarkRed
+                                                else null
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                item {
+                    RillAnimatedSection(delayMs = 150L) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -554,8 +780,25 @@ fun BackupScreen(
                             Button(
                                 onClick = {
                                     doHapticIfNeed(context, prefs)
-                                    val timestamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
-                                    saveBackupLauncher.launch("RPhone_Backup_$timestamp.rphone")
+                                    when (manualEncryptionMode) {
+                                        BackupEncryptionMode.NONE -> {
+                                            val timestamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
+                                            saveBackupLauncher.launch("RPhone_Backup_$timestamp.rphone")
+                                        }
+                                        BackupEncryptionMode.PASSPHRASE -> {
+                                            showCreatePassphraseDialog = true
+                                        }
+                                        BackupEncryptionMode.KEYSTORE -> {
+                                            if (!BackupKeystoreManager.isDeviceLockAvailable(context)) {
+                                                screenState = BackupScreenState.Error(
+                                                    context.getString(R.string.backup_error_keystore_unavailable)
+                                                )
+                                            } else {
+                                                val timestamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
+                                                saveBackupLauncher.launch("RPhone_Backup_$timestamp.rphone")
+                                            }
+                                        }
+                                    }
                                 },
                                 enabled = hasAnyBackupSelected,
                                 shape = CircleShape,
@@ -568,7 +811,11 @@ fun BackupScreen(
                                     .height(52.dp),
                                 contentPadding = PaddingValues(horizontal = 16.dp)
                             ) {
-                                Icon(Icons.Default.Save, contentDescription = stringResource(R.string.backup_save_button), modifier = Modifier.size(20.dp))
+                                Icon(
+                                    imageVector = if (manualEncryptionMode == BackupEncryptionMode.NONE) Icons.Default.Save else Icons.Rounded.Lock,
+                                    contentDescription = stringResource(R.string.backup_save_button),
+                                    modifier = Modifier.size(20.dp)
+                                )
                                 Spacer(Modifier.width(8.dp))
                                 Text(stringResource(R.string.backup_save_button), fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
@@ -580,7 +827,7 @@ fun BackupScreen(
             // Tab Restore Backup
             if (selectedTab == 1) {
                 item {
-                    RillAnimatedSection(delayMs = 150L) {
+                    RillAnimatedSection(delayMs = 180L) {
                         Column {
                             Text(
                                 text = stringResource(R.string.restore_select_file_hint),
@@ -609,14 +856,32 @@ fun BackupScreen(
                                                     restoreContents!!.hasPrivateContacts ||
                                                     restoreContents!!.hasCallLogs
                                             )
+                                    val isEncryptedLocked = selectedRestoreFile != null && restoreContents == null && (
+                                            restoreProbe is BackupCrypto.BackupProbe.EncryptedPassphrase ||
+                                                    restoreProbe is BackupCrypto.BackupProbe.EncryptedKeystore
+                                            )
+                                    val isWrongDeviceKeystore =
+                                        restoreProbe is BackupCrypto.BackupProbe.EncryptedKeystore && !keystoreKeyMatchesDevice
+                                    val isInvalidFile = selectedRestoreFile != null && !isEncryptedLocked && !hasAnyRestore
+
                                     RillIconBox(
-                                        icon = if (selectedRestoreFile != null && !hasAnyRestore) Icons.Rounded.QuestionMark
-                                                else if (selectedRestoreFile != null) Icons.Rounded.CloudDone
-                                                else Icons.Rounded.Upload,
-                                        iconContainerColor = if (selectedRestoreFile != null && !hasAnyRestore) MaterialTheme.colorScheme.errorContainer
-                                                else MaterialTheme.colorScheme.onSecondaryContainer,
-                                        iconBgContainerColor = if (selectedRestoreFile != null && !hasAnyRestore) MaterialTheme.colorScheme.onErrorContainer
-                                                else MaterialTheme.colorScheme.secondaryContainer,
+                                        icon = when {
+                                            isWrongDeviceKeystore -> Icons.Rounded.Lock
+                                            isEncryptedLocked -> Icons.Rounded.Lock
+                                            isInvalidFile -> Icons.Rounded.QuestionMark
+                                            selectedRestoreFile != null -> Icons.Rounded.CloudDone
+                                            else -> Icons.Rounded.Upload
+                                        },
+                                        iconContainerColor = when {
+                                            isWrongDeviceKeystore || isInvalidFile -> MaterialTheme.colorScheme.errorContainer
+                                            isEncryptedLocked -> MaterialTheme.colorScheme.customColors.colorDarkPurple
+                                            else -> MaterialTheme.colorScheme.onSecondaryContainer
+                                        },
+                                        iconBgContainerColor = when {
+                                            isWrongDeviceKeystore || isInvalidFile -> MaterialTheme.colorScheme.onErrorContainer
+                                            isEncryptedLocked -> MaterialTheme.colorScheme.customColors.colorPurple
+                                            else -> MaterialTheme.colorScheme.secondaryContainer
+                                        },
                                         shape = CircleShape,
                                     )
                                     Spacer(Modifier.height(10.dp))
@@ -643,6 +908,29 @@ fun BackupScreen(
                                         textAlign = TextAlign.Center,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
+                                    if (isEncryptedLocked) {
+                                        Spacer(Modifier.height(6.dp))
+                                        Text(
+                                            text = when {
+                                                isWrongDeviceKeystore -> stringResource(R.string.backup_keystore_wrong_device_title)
+                                                restoreProbe is BackupCrypto.BackupProbe.EncryptedKeystore ->
+                                                    stringResource(R.string.backup_encrypted_locked_keystore)
+                                                else -> stringResource(R.string.backup_encrypted_locked_passphrase)
+                                            },
+                                            style = MaterialTheme.typography.bodySmall,
+                                            textAlign = TextAlign.Center,
+                                            color = if (isWrongDeviceKeystore) MaterialTheme.colorScheme.error
+                                            else MaterialTheme.colorScheme.primary
+                                        )
+                                    } else if (selectedRestoreFile != null && restoreProbe is BackupCrypto.BackupProbe.InvalidOrUnsupported) {
+                                        Spacer(Modifier.height(6.dp))
+                                        Text(
+                                            text = stringResource(R.string.backup_error_invalid_file),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            textAlign = TextAlign.Center,
+                                            color = MaterialTheme.colorScheme.error
+                                        )
+                                    }
                                     if (selectedRestoreFile != null) {
                                         Spacer(Modifier.height(8.dp))
                                         Text(
@@ -658,10 +946,100 @@ fun BackupScreen(
                     }
                 }
 
+                // Locked encrypted backup banner / unlock action
+                if (selectedRestoreFile != null && restoreContents == null) {
+                    val probe = restoreProbe
+                    if (probe is BackupCrypto.BackupProbe.EncryptedKeystore && !keystoreKeyMatchesDevice) {
+                        item {
+                            RillAnimatedSection(delayMs = 170L) {
+                                Surface(
+                                    shape = RoundedCornerShape(20.dp),
+                                    color = MaterialTheme.colorScheme.errorContainer,
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Row(
+                                        modifier = Modifier.padding(16.dp),
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Icon(
+                                            Icons.Default.Warning,
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.onErrorContainer,
+                                            modifier = Modifier.size(22.dp)
+                                        )
+                                        Spacer(Modifier.width(12.dp))
+                                        Column {
+                                            Text(
+                                                text = stringResource(R.string.backup_keystore_wrong_device_title),
+                                                style = MaterialTheme.typography.titleSmall,
+                                                fontWeight = FontWeight.Bold,
+                                                color = MaterialTheme.colorScheme.onErrorContainer
+                                            )
+                                            Spacer(Modifier.height(4.dp))
+                                            Text(
+                                                text = stringResource(R.string.backup_keystore_wrong_device_message),
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = MaterialTheme.colorScheme.onErrorContainer
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    } else if (probe is BackupCrypto.BackupProbe.EncryptedPassphrase ||
+                        probe is BackupCrypto.BackupProbe.EncryptedKeystore
+                    ) {
+                        item {
+                            RillAnimatedSection(delayMs = 170L) {
+                                Button(
+                                    onClick = {
+                                        doHapticIfNeed(context, prefs)
+                                        when (probe) {
+                                            is BackupCrypto.BackupProbe.EncryptedPassphrase -> {
+                                                unlockPassphraseError = null
+                                                showUnlockPassphraseDialog = true
+                                            }
+                                            is BackupCrypto.BackupProbe.EncryptedKeystore -> {
+                                                selectedRestoreFile?.let { file ->
+                                                    launchKeystoreUnlock(file, probe.header)
+                                                }
+                                            }
+                                            else -> {}
+                                        }
+                                    },
+                                    enabled = !isUnlocking,
+                                    shape = CircleShape,
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = MaterialTheme.colorScheme.primary,
+                                        contentColor = MaterialTheme.colorScheme.onPrimary
+                                    ),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(52.dp),
+                                    contentPadding = PaddingValues(horizontal = 16.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = if (probe is BackupCrypto.BackupProbe.EncryptedKeystore) Icons.Rounded.Fingerprint else Icons.Rounded.Key,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(20.dp)
+                                    )
+                                    Spacer(Modifier.width(8.dp))
+                                    Text(
+                                        text = stringResource(R.string.backup_passphrase_unlock_button),
+                                        fontWeight = FontWeight.SemiBold,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+
                 if (restoreContents != null) {
                     val contents = restoreContents!!
                     item {
-                        RillAnimatedSection(delayMs = 180L) {
+                        RillAnimatedSection(delayMs = 210L) {
                             Column {
                                 Text(
                                     text = stringResource(R.string.restore_select_items_hint),
@@ -670,12 +1048,37 @@ fun BackupScreen(
                                     modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 8.dp)
                                 )
                                 RillExpressiveCard {
-                                    if (contents.version > 0 || contents.createdAt > 0L) Column(
+                                    if (contents.version > 0 || contents.createdAt > 0L || contents.encryptionMode != BackupEncryptionMode.NONE) Column(
                                         modifier = Modifier
                                             .fillMaxWidth()
                                             .background(cardColor, RoundedCornerShape(cardCornerExtraSmall))
                                             .padding(16.dp)
                                     ) {
+                                        if (contents.encryptionMode != BackupEncryptionMode.NONE) {
+                                            Row(
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)
+                                            ) {
+                                                Icon(
+                                                    imageVector = Icons.Rounded.Lock,
+                                                    contentDescription = null,
+                                                    tint = MaterialTheme.colorScheme.primary,
+                                                    modifier = Modifier.size(14.dp)
+                                                )
+                                                Spacer(Modifier.width(6.dp))
+                                                Text(
+                                                    text = when (contents.encryptionMode) {
+                                                        BackupEncryptionMode.PASSPHRASE -> stringResource(R.string.backup_encrypted_badge_passphrase)
+                                                        BackupEncryptionMode.KEYSTORE -> stringResource(R.string.backup_encrypted_badge_keystore)
+                                                        BackupEncryptionMode.NONE -> ""
+                                                    },
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    fontWeight = FontWeight.SemiBold,
+                                                    color = MaterialTheme.colorScheme.primary
+                                                )
+                                            }
+                                            Spacer(Modifier.height(4.dp))
+                                        }
                                         // Version
                                         if (contents.version > 0) {
                                             Text(
@@ -796,7 +1199,7 @@ fun BackupScreen(
                     }
 
                     item {
-                        RillAnimatedSection(delayMs = 210L) {
+                        RillAnimatedSection(delayMs = 240L) {
                             Button(
                                 onClick = { executeRestore() },
                                 enabled = hasAnyRestoreSelected,
@@ -883,6 +1286,58 @@ fun BackupScreen(
             )
         }
         BackupScreenState.Idle -> {}
+    }
+
+    if (showEncryptionModeDialog) {
+        BackupEncryptionModeDialog(
+            selectedMode = manualEncryptionMode,
+            isDeviceLockAvailable = isDeviceLockAvailable,
+            onModeSelected = { selected ->
+                if (selected == BackupEncryptionMode.KEYSTORE && !BackupKeystoreManager.isDeviceLockAvailable(context)) {
+                    context.toast(context.getString(R.string.backup_error_keystore_unavailable))
+                } else {
+                    manualEncryptionMode = selected
+                    prefs.setManualBackupEncryptionMode(selected)
+                }
+            },
+            onDismissRequest = { showEncryptionModeDialog = false },
+        )
+    }
+
+    if (showCreatePassphraseDialog) {
+        SetBackupPassphraseDialog(
+            confirmLabel = stringResource(R.string.backup_save_button),
+            onConfirm = { chars ->
+                showCreatePassphraseDialog = false
+                pendingSavePassphrase?.fill('\u0000')
+                pendingSavePassphrase = chars
+                val timestamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
+                saveBackupLauncher.launch("RPhone_Backup_$timestamp.rphone")
+            },
+            onDismissRequest = { showCreatePassphraseDialog = false },
+        )
+    }
+
+    if (showUnlockPassphraseDialog) {
+        EnterBackupPassphraseDialog(
+            errorMessage = unlockPassphraseError,
+            isUnlocking = isUnlocking,
+            onUnlock = { chars -> unlockPassphraseBackup(chars) },
+            onDismissRequest = {
+                showUnlockPassphraseDialog = false
+                unlockPassphraseError = null
+            },
+        )
+    }
+
+    if (isUnlocking && !showUnlockPassphraseDialog) {
+        AlertDialog(
+            onDismissRequest = {},
+            confirmButton = {},
+            icon = { CircularProgressIndicator(modifier = Modifier.size(36.dp)) },
+            title = { Text(stringResource(R.string.backup_unlocking_title), fontWeight = FontWeight.Bold) },
+            text = { Text(stringResource(R.string.backup_unlocking_message)) }
+        )
     }
 }
 

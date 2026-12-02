@@ -793,14 +793,13 @@ fun <T> RillSelectionDialog(
                         if (itemIcon != null) {
                             Surface(
                                 modifier = Modifier.size(44.dp),
-                                shape = CircleShape, //RoundedCornerShape(12.dp),
-                                color = if (selected) MaterialTheme.colorScheme.primary
-                                    else MaterialTheme.colorScheme.secondaryContainer
+                                shape = CircleShape,
+                                color = MaterialTheme.colorScheme.secondaryContainer
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
                                     Icon(
                                         itemIcon(item),
-                                        null,
+                                        itemLabel(item),
                                         tint = if (selected) MaterialTheme.colorScheme.onPrimaryContainer
                                         else MaterialTheme.colorScheme.onSurface,
                                         modifier = Modifier.size(20.dp)
@@ -823,6 +822,7 @@ fun <T> RillSelectionDialog(
                             if (itemSupporting != null) {
                                 val supporting = itemSupporting(item)
                                 if (!supporting.isNullOrBlank()) {
+                                    Spacer(modifier = Modifier.height(2.dp))
                                     Text(
                                         supporting,
                                         style = MaterialTheme.typography.bodySmall,

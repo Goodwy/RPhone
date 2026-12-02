@@ -968,6 +968,47 @@
     <string name="backup_error_read_file">فشل قراءة ملف النسخة</string>
     <string name="backup_error_unknown">خطأ غير معروف أثناء الاستعادة</string>
 
+    <!-- Backup encryption -->
+    <string name="backup_encryption_section">تشفير النسخ الاحتياطي</string>
+    <string name="backup_encryption_title">التشفير</string>
+    <string name="backup_encryption_mode_none">إيقاف (بدون تشفير)</string>
+    <string name="backup_encryption_mode_none_supporting">أرشيف .rphone قياسي بدون تشفير</string>
+    <string name="backup_encryption_mode_passphrase">عبارة مرور (قابلة للنقل)</string>
+    <string name="backup_encryption_mode_passphrase_supporting">AES-256-GCM مع كلمة مرور. الاستعادة على أي جهاز.</string>
+    <string name="backup_encryption_mode_keystore">قفل الجهاز (Keystore)</string>
+    <string name="backup_encryption_mode_keystore_supporting">مفتاح مدعوم بالأجهزة يُفتح بالقياسات الحيوية أو قفل الشاشة. الاستعادة فقط على هذا الجهاز، طالما لم يتم إلغاء تثبيت التطبيق أو إعادة تثبيته أو مسح بياناته.</string>
+    <string name="backup_encryption_mode_keystore_unavailable">قم بإعداد قفل شاشة (PIN أو نمط أو كلمة مرور أو قياسات حيوية) في إعدادات Android لاستخدام تشفير قفل الجهاز.</string>
+    <string name="backup_encryption_passphrase_hint">محمي بـ AES-256-GCM. ستُدخل عبارة مرور عند الحفظ، ويمكنك استعادة هذا النسخ الاحتياطي على أي جهاز.</string>
+    <string name="backup_encryption_keystore_hint">محمي بـ Android Keystore المدعوم بالأجهزة لهذا الجهاز. لا يمكن نسخ المفتاح أو نقله. يمكن استعادة هذا النسخ الاحتياطي فقط على هذا الجهاز، وفقط طالما لم يتم إلغاء تثبيت التطبيق أو إعادة تثبيته أو مسح بياناته. تحديث التطبيق لا يؤثر على الاستعادة. يصبح النسخ الاحتياطي غير قابل للاسترداد بعد تغيير الجهاز أو إعادة ضبط المصنع أو إلغاء تثبيت التطبيق أو إعادة تثبيته أو مسح بياناته.</string>
+    <string name="backup_encryption_change_passphrase">تغيير عبارة المرور</string>
+    <string name="backup_encryption_change_passphrase_supporting">تحديث عبارة المرور المستخدمة للنسخ الاحتياطية التلقائية المجدولة</string>
+    <string name="backup_encryption_passphrase_not_set">عبارة المرور غير محددة • اضغط للتكوين</string>
+    <string name="backup_passphrase_set_title">تعيين عبارة مرور النسخ الاحتياطي</string>
+    <string name="backup_passphrase_set_supporting">يشفر نسختك الاحتياطية بـ AES-256-GCM. إذا نسيت عبارة المرور هذه، فلا يمكن استرداد النسخ الاحتياطي.</string>
+    <string name="backup_passphrase_label">عبارة المرور</string>
+    <string name="backup_passphrase_confirm_label">تأكيد عبارة المرور</string>
+    <string name="backup_passphrase_show">إظهار عبارة المرور</string>
+    <string name="backup_passphrase_hide">إخفاء عبارة المرور</string>
+    <string name="backup_passphrase_error_short">يجب أن تكون عبارة المرور 6 أحرف على الأقل</string>
+    <string name="backup_passphrase_error_mismatch">عبارات المرور غير متطابقة</string>
+    <string name="backup_passphrase_enter_title">فتح النسخ الاحتياطي المشفر</string>
+    <string name="backup_passphrase_enter_supporting">أدخل عبارة المرور المستخدمة لتشفير ملف النسخ الاحتياطي هذا.</string>
+    <string name="backup_passphrase_unlock_button">فتح</string>
+    <string name="backup_passphrase_incorrect">عبارة مرور غير صحيحة. يرجى المحاولة مرة أخرى.</string>
+    <string name="backup_keystore_prompt_title">فتح النسخ الاحتياطي المشفر</string>
+    <string name="backup_keystore_prompt_subtitle">قم بالمصادقة لفك تشفير نسخ قفل الجهاز هذا</string>
+    <string name="backup_keystore_wrong_device_title">مقفل على جهاز آخر</string>
+    <string name="backup_keystore_wrong_device_message">تم تشفير هذا النسخ الاحتياطي بمفتاح جهاز آخر أو بتثبيت سابق للتطبيق ولا يمكن فك تشفيره هنا.</string>
+    <string name="backup_encrypted_locked_passphrase">مشفر بعبارة مرور • اضغط فتح للفحص والاستعادة</string>
+    <string name="backup_encrypted_locked_keystore">مشفر بقفل الجهاز • قم بالمصادقة للفحص والاستعادة</string>
+    <string name="backup_encrypted_badge_passphrase">مشفر · عبارة مرور (AES-256-GCM)</string>
+    <string name="backup_encrypted_badge_keystore">مشفر · قفل الجهاز (Keystore)</string>
+    <string name="backup_unlocking_title">جارٍ فتح النسخ الاحتياطي…</string>
+    <string name="backup_unlocking_message">جارٍ اشتقاق مفتاح التشفير والتحقق من سلامة النسخ الاحتياطي.</string>
+    <string name="backup_error_invalid_file">هذا الملف ليس نسخة احتياطية RPhone صالحة أو مدعومة.</string>
+    <string name="backup_error_keystore_unavailable">يتطلب تشفير قفل الجهاز قفل شاشة (PIN أو نمط أو كلمة مرور أو قياسات حيوية) مهيأ على هذا الجهاز.</string>
+    <string name="backup_error_passphrase_save_failed">تعذر حفظ عبارة مرور النسخ الاحتياطي التلقائي بشكل آمن.</string>
+
     <!-- Pocket Mode -->
     <string name="pocket_mode_active">وضع الجيب نشط</string>
     <string name="pocket_mode_active_description">تم قفل لمسات الشاشة لمنع اللمس العرضي في جيبك.</string>

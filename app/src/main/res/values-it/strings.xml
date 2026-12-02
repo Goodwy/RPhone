@@ -947,6 +947,47 @@
     <string name="backup_error_read_file">Impossibile leggere il file di backup</string>
     <string name="backup_error_unknown">Errore sconosciuto durante il ripristino</string>
 
+    <!-- Backup encryption -->
+    <string name="backup_encryption_section">Crittografia dei backup</string>
+    <string name="backup_encryption_title">Crittografia</string>
+    <string name="backup_encryption_mode_none">Disattivata (non crittografato)</string>
+    <string name="backup_encryption_mode_none_supporting">Archivio .rphone standard senza crittografia</string>
+    <string name="backup_encryption_mode_passphrase">Passphrase (portatile)</string>
+    <string name="backup_encryption_mode_passphrase_supporting">AES-256-GCM con password. Ripristino su qualsiasi dispositivo.</string>
+    <string name="backup_encryption_mode_keystore">Blocco dispositivo (Keystore)</string>
+    <string name="backup_encryption_mode_keystore_supporting">Chiave supportata dall\'hardware sbloccata tramite biometria o blocco schermo. Ripristino solo su questo dispositivo, finché l\'app non viene disinstallata, reinstallata o i suoi dati cancellati.</string>
+    <string name="backup_encryption_mode_keystore_unavailable">Configura un blocco schermo (PIN, sequenza, password o biometria) nelle impostazioni Android per usare la crittografia Blocco dispositivo.</string>
+    <string name="backup_encryption_passphrase_hint">Protetto con AES-256-GCM. Inserirai una passphrase al salvataggio e potrai ripristinare questo backup su qualsiasi dispositivo.</string>
+    <string name="backup_encryption_keystore_hint">Protetto dall\'Android Keystore supportato dall\'hardware di questo dispositivo. La chiave non può essere copiata né trasferita. Questo backup può essere ripristinato solo su questo dispositivo, e solo finché l\'app non viene disinstallata, reinstallata o i suoi dati cancellati. L\'aggiornamento dell\'app non influisce sul ripristino. Il backup diventa irrecuperabile dopo il cambio di dispositivo, il ripristino delle impostazioni di fabbrica, la disinstallazione o reinstallazione dell\'app, o la cancellazione dei suoi dati.</string>
+    <string name="backup_encryption_change_passphrase">Cambia passphrase</string>
+    <string name="backup_encryption_change_passphrase_supporting">Aggiorna la passphrase usata per i backup automatici pianificati</string>
+    <string name="backup_encryption_passphrase_not_set">Passphrase non impostata • Tocca per configurare</string>
+    <string name="backup_passphrase_set_title">Imposta passphrase del backup</string>
+    <string name="backup_passphrase_set_supporting">Crittografa il tuo backup con AES-256-GCM. Se dimentichi questa passphrase, il backup non potrà essere recuperato.</string>
+    <string name="backup_passphrase_label">Passphrase</string>
+    <string name="backup_passphrase_confirm_label">Conferma passphrase</string>
+    <string name="backup_passphrase_show">Mostra passphrase</string>
+    <string name="backup_passphrase_hide">Nascondi passphrase</string>
+    <string name="backup_passphrase_error_short">La passphrase deve contenere almeno 6 caratteri</string>
+    <string name="backup_passphrase_error_mismatch">Le passphrase non corrispondono</string>
+    <string name="backup_passphrase_enter_title">Sblocca backup crittografato</string>
+    <string name="backup_passphrase_enter_supporting">Inserisci la passphrase usata per crittografare questo file di backup.</string>
+    <string name="backup_passphrase_unlock_button">Sblocca</string>
+    <string name="backup_passphrase_incorrect">Passphrase errata. Riprova.</string>
+    <string name="backup_keystore_prompt_title">Sblocca backup crittografato</string>
+    <string name="backup_keystore_prompt_subtitle">Autenticati per decrittografare questo backup Blocco dispositivo</string>
+    <string name="backup_keystore_wrong_device_title">Bloccato su un altro dispositivo</string>
+    <string name="backup_keystore_wrong_device_message">Questo backup è stato crittografato con la chiave hardware di un altro dispositivo o di una precedente installazione dell\'app e non può essere decrittografato qui.</string>
+    <string name="backup_encrypted_locked_passphrase">Crittografato con passphrase • Tocca Sblocca per ispezionare e ripristinare</string>
+    <string name="backup_encrypted_locked_keystore">Crittografato con Blocco dispositivo • Autenticati per ispezionare e ripristinare</string>
+    <string name="backup_encrypted_badge_passphrase">Crittografato · Passphrase (AES-256-GCM)</string>
+    <string name="backup_encrypted_badge_keystore">Crittografato · Blocco dispositivo (Keystore)</string>
+    <string name="backup_unlocking_title">Sblocco del backup…</string>
+    <string name="backup_unlocking_message">Derivazione della chiave di crittografia e verifica dell\'integrità del backup.</string>
+    <string name="backup_error_invalid_file">Questo file non è un backup RPhone valido o supportato.</string>
+    <string name="backup_error_keystore_unavailable">La crittografia Blocco dispositivo richiede un blocco schermo (PIN, sequenza, password o biometria) configurato su questo dispositivo.</string>
+    <string name="backup_error_passphrase_save_failed">Impossibile salvare in modo sicuro la passphrase del backup automatico.</string>
+
     <!-- Pocket Mode -->
     <string name="pocket_mode_active">Modalità tasca attiva</string>
     <string name="pocket_mode_active_description">I tocchi sullo schermo sono bloccati per evitare tocchi accidentali in tasca.</string>

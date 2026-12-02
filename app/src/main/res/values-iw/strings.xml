@@ -956,6 +956,47 @@
     <string name="backup_error_read_file">קריאת קובץ הגיבוי נכשלה</string>
     <string name="backup_error_unknown">שגיאה לא ידועה במהלך השחזור</string>
 
+    <!-- Backup encryption -->
+    <string name="backup_encryption_section">הצפנת גיבויים</string>
+    <string name="backup_encryption_title">הצפנה</string>
+    <string name="backup_encryption_mode_none">כבוי (ללא הצפנה)</string>
+    <string name="backup_encryption_mode_none_supporting">ארכיון .rphone סטנדרטי ללא הצפנה</string>
+    <string name="backup_encryption_mode_passphrase">ביטוי סיסמה (נייד)</string>
+    <string name="backup_encryption_mode_passphrase_supporting">AES-256-GCM עם סיסמה. שחזור בכל מכשיר.</string>
+    <string name="backup_encryption_mode_keystore">נעילת מכשיר (Keystore)</string>
+    <string name="backup_encryption_mode_keystore_supporting">מפתח מגובה חומרה שנפתח בביומטריה או בנעילת מסך. שחזור רק במכשיר זה, כל עוד האפליקציה לא הוסרה, הותקנה מחדש או שהנתונים שלה נמחקו.</string>
+    <string name="backup_encryption_mode_keystore_unavailable">הגדר נעילת מסך (PIN, תבנית, סיסמה או ביומטריה) בהגדרות Android כדי להשתמש בהצפנת נעילת מכשיר.</string>
+    <string name="backup_encryption_passphrase_hint">מוגן ב-AES-256-GCM. תזין ביטוי סיסמה בעת השמירה ותוכל לשחזר גיבוי זה בכל מכשיר.</string>
+    <string name="backup_encryption_keystore_hint">מוגן על ידי Android Keystore המגובה חומרה של מכשיר זה. לא ניתן להעתיק או להעביר את המפתח. גיבוי זה ניתן לשחזור רק במכשיר זה, ורק כל עוד האפליקציה לא הוסרה, הותקנה מחדש או שהנתונים שלה נמחקו. עדכון האפליקציה אינו משפיע על השחזור. הגיבוי הופך לבלתי ניתן לשחזור לאחר החלפת מכשיר, איפוס להגדרות יצרן, הסרה או התקנה מחדש של האפליקציה, או מחיקת הנתונים שלה.</string>
+    <string name="backup_encryption_change_passphrase">שנה ביטוי סיסמה</string>
+    <string name="backup_encryption_change_passphrase_supporting">עדכן את ביטוי הסיסמה המשמש לגיבויים אוטומטיים מתוזמנים</string>
+    <string name="backup_encryption_passphrase_not_set">ביטוי סיסמה לא הוגדר • הקש להגדרה</string>
+    <string name="backup_passphrase_set_title">הגדר ביטוי סיסמה לגיבוי</string>
+    <string name="backup_passphrase_set_supporting">מצפין את הגיבוי שלך ב-AES-256-GCM. אם תשכח את ביטוי הסיסמה הזה, לא ניתן יהיה לשחזר את הגיבוי.</string>
+    <string name="backup_passphrase_label">ביטוי סיסמה</string>
+    <string name="backup_passphrase_confirm_label">אשר ביטוי סיסמה</string>
+    <string name="backup_passphrase_show">הצג ביטוי סיסמה</string>
+    <string name="backup_passphrase_hide">הסתר ביטוי סיסמה</string>
+    <string name="backup_passphrase_error_short">ביטוי הסיסמה חייב להכיל לפחות 6 תווים</string>
+    <string name="backup_passphrase_error_mismatch">ביטויי הסיסמה אינם תואמים</string>
+    <string name="backup_passphrase_enter_title">פתח גיבוי מוצפן</string>
+    <string name="backup_passphrase_enter_supporting">הזן את ביטוי הסיסמה ששימש להצפנת קובץ הגיבוי הזה.</string>
+    <string name="backup_passphrase_unlock_button">פתח</string>
+    <string name="backup_passphrase_incorrect">ביטוי סיסמה שגוי. אנא נסה שוב.</string>
+    <string name="backup_keystore_prompt_title">פתח גיבוי מוצפן</string>
+    <string name="backup_keystore_prompt_subtitle">אמת את זהותך כדי לפענח גיבוי נעילת מכשיר זה</string>
+    <string name="backup_keystore_wrong_device_title">נעול למכשיר אחר</string>
+    <string name="backup_keystore_wrong_device_message">גיבוי זה הוצפן במפתח החומרה של מכשיר אחר או של התקנה קודמת של האפליקציה ולא ניתן לפענח אותו כאן.</string>
+    <string name="backup_encrypted_locked_passphrase">מוצפן בביטוי סיסמה • הקש פתח כדי לבדוק ולשחזר</string>
+    <string name="backup_encrypted_locked_keystore">מוצפן בנעילת מכשיר • אמת את זהותך כדי לבדוק ולשחזר</string>
+    <string name="backup_encrypted_badge_passphrase">מוצפן · ביטוי סיסמה (AES-256-GCM)</string>
+    <string name="backup_encrypted_badge_keystore">מוצפן · נעילת מכשיר (Keystore)</string>
+    <string name="backup_unlocking_title">פותח גיבוי…</string>
+    <string name="backup_unlocking_message">גוזר מפתח הצפנה ומאמת את שלמות הגיבוי.</string>
+    <string name="backup_error_invalid_file">קובץ זה אינו גיבוי RPhone תקין או נתמך.</string>
+    <string name="backup_error_keystore_unavailable">הצפנת נעילת מכשיר דורשת נעילת מסך (PIN, תבנית, סיסמה או ביומטריה) מוגדרת במכשיר זה.</string>
+    <string name="backup_error_passphrase_save_failed">לא ניתן היה לשמור באופן מאובטח את ביטוי הסיסמה של הגיבוי האוטומטי.</string>
+
     <!-- Pocket Mode -->
     <string name="pocket_mode_active">מצב כיס פעיל</string>
     <string name="pocket_mode_active_description">נעילות מגע במסך ננעלו כדי למנוע נגיעות מקריות בכיס.</string>

@@ -958,6 +958,47 @@
     <string name="backup_error_read_file">Nie udało się odczytać pliku kopii</string>
     <string name="backup_error_unknown">Nieznany błąd podczas przywracania</string>
 
+    <!-- Backup encryption -->
+    <string name="backup_encryption_section">Szyfrowanie kopii zapasowych</string>
+    <string name="backup_encryption_title">Szyfrowanie</string>
+    <string name="backup_encryption_mode_none">Wyłączone (nieszyfrowane)</string>
+    <string name="backup_encryption_mode_none_supporting">Standardowe archiwum .rphone bez szyfrowania</string>
+    <string name="backup_encryption_mode_passphrase">Fraza hasłowa (przenośna)</string>
+    <string name="backup_encryption_mode_passphrase_supporting">AES-256-GCM z hasłem. Przywracanie na dowolnym urządzeniu.</string>
+    <string name="backup_encryption_mode_keystore">Blokada urządzenia (Keystore)</string>
+    <string name="backup_encryption_mode_keystore_supporting">Klucz sprzętowy odblokowywany biometrią lub blokadą ekranu. Przywracanie tylko na tym urządzeniu, dopóki aplikacja nie zostanie odinstalowana, ponownie zainstalowana lub jej dane nie zostaną wyczyszczone.</string>
+    <string name="backup_encryption_mode_keystore_unavailable">Skonfiguruj blokadę ekranu (PIN, wzór, hasło lub biometrię) w ustawieniach Androida, aby użyć szyfrowania Blokada urządzenia.</string>
+    <string name="backup_encryption_passphrase_hint">Chronione przez AES-256-GCM. Podczas zapisywania podasz frazę hasłową, a kopię zapasową możesz przywrócić na dowolnym urządzeniu.</string>
+    <string name="backup_encryption_keystore_hint">Chronione przez sprzętowy Android Keystore tego urządzenia. Klucza nie można skopiować ani przenieść. Tę kopię zapasową można przywrócić tylko na tym urządzeniu i tylko dopóki aplikacja nie zostanie odinstalowana, ponownie zainstalowana lub jej dane nie zostaną wyczyszczone. Aktualizacja aplikacji nie wpływa na przywracanie. Kopia zapasowa staje się nieodwracalna po zmianie urządzenia, przywróceniu ustawień fabrycznych, odinstalowaniu lub ponownym zainstalowaniu aplikacji albo wyczyszczeniu jej danych.</string>
+    <string name="backup_encryption_change_passphrase">Zmień frazę hasłową</string>
+    <string name="backup_encryption_change_passphrase_supporting">Zaktualizuj frazę hasłową używaną do zaplanowanych automatycznych kopii zapasowych</string>
+    <string name="backup_encryption_passphrase_not_set">Fraza hasłowa nie ustawiona • Dotknij, aby skonfigurować</string>
+    <string name="backup_passphrase_set_title">Ustaw frazę hasłową kopii zapasowej</string>
+    <string name="backup_passphrase_set_supporting">Szyfruje kopię zapasową za pomocą AES-256-GCM. Jeśli zapomnisz tej frazy hasłowej, kopia zapasowa nie będzie mogła zostać odzyskana.</string>
+    <string name="backup_passphrase_label">Fraza hasłowa</string>
+    <string name="backup_passphrase_confirm_label">Potwierdź frazę hasłową</string>
+    <string name="backup_passphrase_show">Pokaż frazę hasłową</string>
+    <string name="backup_passphrase_hide">Ukryj frazę hasłową</string>
+    <string name="backup_passphrase_error_short">Fraza hasłowa musi mieć co najmniej 6 znaków</string>
+    <string name="backup_passphrase_error_mismatch">Frazy hasłowe nie są zgodne</string>
+    <string name="backup_passphrase_enter_title">Odblokuj zaszyfrowaną kopię zapasową</string>
+    <string name="backup_passphrase_enter_supporting">Wprowadź frazę hasłową użyta do zaszyfrowania tego pliku kopii zapasowej.</string>
+    <string name="backup_passphrase_unlock_button">Odblokuj</string>
+    <string name="backup_passphrase_incorrect">Nieprawidłowa fraza hasłowa. Spróbuj ponownie.</string>
+    <string name="backup_keystore_prompt_title">Odblokuj zaszyfrowaną kopię zapasową</string>
+    <string name="backup_keystore_prompt_subtitle">Uwierzytelnij się, aby odszyfrować tę kopię zapasową Blokada urządzenia</string>
+    <string name="backup_keystore_wrong_device_title">Zablokowana na innym urządzeniu</string>
+    <string name="backup_keystore_wrong_device_message">Ta kopia zapasowa została zaszyfrowana kluczem sprzętowym innego urządzenia lub poprzedniej instalacji aplikacji i nie można jej tutaj odszyfrować.</string>
+    <string name="backup_encrypted_locked_passphrase">Zaszyfrowana frazą hasłową • Dotknij Odblokuj, aby sprawdzić i przywrócić</string>
+    <string name="backup_encrypted_locked_keystore">Zaszyfrowana Blokadą urządzenia • Uwierzytelnij się, aby sprawdzić i przywrócić</string>
+    <string name="backup_encrypted_badge_passphrase">Zaszyfrowana · Fraza hasłowa (AES-256-GCM)</string>
+    <string name="backup_encrypted_badge_keystore">Zaszyfrowana · Blokada urządzenia (Keystore)</string>
+    <string name="backup_unlocking_title">Odblokowywanie kopii zapasowej…</string>
+    <string name="backup_unlocking_message">Wyprowadzanie klucza szyfrowania i weryfikacja integralności kopii zapasowej.</string>
+    <string name="backup_error_invalid_file">Ten plik nie jest prawidłową ani obsługiwaną kopią zapasową RPhone.</string>
+    <string name="backup_error_keystore_unavailable">Szyfrowanie Blokada urządzenia wymaga skonfigurowanej na tym urządzeniu blokady ekranu (PIN, wzór, hasło lub biometria).</string>
+    <string name="backup_error_passphrase_save_failed">Nie udało się bezpiecznie zapisać frazy hasłowej automatycznej kopii zapasowej.</string>
+
     <!-- Pocket Mode -->
     <string name="pocket_mode_active">Tryb kieszeniowy aktywny</string>
     <string name="pocket_mode_active_description">Dotyki ekranu są zablokowane, aby zapobiec przypadkowym dotknięciom w kieszeni.</string>

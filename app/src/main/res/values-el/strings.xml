@@ -946,6 +946,47 @@
     <string name="backup_error_read_file">Αποτυχία ανάγνωσης αρχείου αντιγράφου</string>
     <string name="backup_error_unknown">Άγνωστο σφάλμα κατά την επαναφορά</string>
 
+    <!-- Backup encryption -->
+    <string name="backup_encryption_section">Κρυπτογράφηση αντιγράφων ασφαλείας</string>
+    <string name="backup_encryption_title">Κρυπτογράφηση</string>
+    <string name="backup_encryption_mode_none">Ανενεργό (χωρίς κρυπτογράφηση)</string>
+    <string name="backup_encryption_mode_none_supporting">Τυπικό αρχείο .rphone χωρίς κρυπτογράφηση</string>
+    <string name="backup_encryption_mode_passphrase">Φράση πρόσβασης (φορητή)</string>
+    <string name="backup_encryption_mode_passphrase_supporting">AES-256-GCM με κωδικό πρόσβασης. Επαναφορά σε οποιαδήποτε συσκευή.</string>
+    <string name="backup_encryption_mode_keystore">Κλείδωμα συσκευής (Keystore)</string>
+    <string name="backup_encryption_mode_keystore_supporting">Κλειδί υλικού που ξεκλειδώνεται με βιομετρικά ή κλείδωμα οθόνης. Επαναφορά μόνο σε αυτήν τη συσκευή, όσο η εφαρμογή δεν έχει απεγκατασταθεί, επανεγκατασταθεί ή διαγραφεί τα δεδομένα της.</string>
+    <string name="backup_encryption_mode_keystore_unavailable">Ρυθμίστε κλείδωμα οθόνης (PIN, μοτίβο, κωδικό πρόσβασης ή βιομετρικά) στις ρυθμίσεις Android για να χρησιμοποιήσετε την κρυπτογράφηση Κλείδωμα συσκευής.</string>
+    <string name="backup_encryption_passphrase_hint">Προστατεύεται με AES-256-GCM. Θα εισαγάγετε φράση πρόσβασης κατά την αποθήκευση και μπορείτε να επαναφέρετε αυτό το αντίγραφο σε οποιαδήποτε συσκευή.</string>
+    <string name="backup_encryption_keystore_hint">Προστατεύεται από το Keystore υλικού Android αυτής της συσκευής. Το κλειδί δεν μπορεί να αντιγραφεί ή να μεταφερθεί. Αυτό το αντίγραφο μπορεί να επαναφερθεί μόνο σε αυτήν τη συσκευή και μόνο όσο η εφαρμογή δεν έχει απεγκατασταθεί, επανεγκατασταθεί ή διαγραφεί τα δεδομένα της. Η ενημέρωση της εφαρμογής δεν επηρεάζει την επαναφορά. Το αντίγραφο καθίσταται μη ανακτήσιμο μετά από αλλαγή συσκευής, επαναφορά εργοστασιακών ρυθμίσεων, απεγκατάσταση ή επανεγκατάσταση της εφαρμογής ή διαγραφή των δεδομένων της.</string>
+    <string name="backup_encryption_change_passphrase">Αλλαγή φράσης πρόσβασης</string>
+    <string name="backup_encryption_change_passphrase_supporting">Ενημέρωση της φράσης πρόσβασης που χρησιμοποιείται για προγραμματισμένα αυτόματα αντίγραφα</string>
+    <string name="backup_encryption_passphrase_not_set">Η φράση πρόσβασης δεν έχει οριστεί • Πατήστε για ρύθμιση</string>
+    <string name="backup_passphrase_set_title">Ορισμός φράσης πρόσβασης αντιγράφου</string>
+    <string name="backup_passphrase_set_supporting">Κρυπτογραφεί το αντίγραφό σας με AES-256-GCM. Αν ξεχάσετε αυτήν τη φράση πρόσβασης, το αντίγραφο δεν μπορεί να ανακτηθεί.</string>
+    <string name="backup_passphrase_label">Φράση πρόσβασης</string>
+    <string name="backup_passphrase_confirm_label">Επιβεβαίωση φράσης πρόσβασης</string>
+    <string name="backup_passphrase_show">Εμφάνιση φράσης πρόσβασης</string>
+    <string name="backup_passphrase_hide">Απόκρυψη φράσης πρόσβασης</string>
+    <string name="backup_passphrase_error_short">Η φράση πρόσβασης πρέπει να έχει τουλάχιστον 6 χαρακτήρες</string>
+    <string name="backup_passphrase_error_mismatch">Οι φράσεις πρόσβασης δεν ταιριάζουν</string>
+    <string name="backup_passphrase_enter_title">Ξεκλείδωμα κρυπτογραφημένου αντιγράφου</string>
+    <string name="backup_passphrase_enter_supporting">Εισαγάγετε τη φράση πρόσβασης που χρησιμοποιήθηκε για την κρυπτογράφηση αυτού του αρχείου αντιγράφου.</string>
+    <string name="backup_passphrase_unlock_button">Ξεκλείδωμα</string>
+    <string name="backup_passphrase_incorrect">Λανθασμένη φράση πρόσβασης. Δοκιμάστε ξανά.</string>
+    <string name="backup_keystore_prompt_title">Ξεκλείδωμα κρυπτογραφημένου αντιγράφου</string>
+    <string name="backup_keystore_prompt_subtitle">Επαληθεύστε την ταυτότητά σας για να αποκρυπτογραφήσετε αυτό το αντίγραφο Κλείδωμα συσκευής</string>
+    <string name="backup_keystore_wrong_device_title">Κλειδωμένο σε άλλη συσκευή</string>
+    <string name="backup_keystore_wrong_device_message">Αυτό το αντίγραφο κρυπτογραφήθηκε με κλειδί υλικού άλλης συσκευής ή προηγούμενης εγκατάστασης της εφαρμογής και δεν μπορεί να αποκρυπτογραφηθεί εδώ.</string>
+    <string name="backup_encrypted_locked_passphrase">Κρυπτογραφημένο με φράση πρόσβασης • Πατήστε Ξεκλείδωμα για έλεγχο και επαναφορά</string>
+    <string name="backup_encrypted_locked_keystore">Κρυπτογραφημένο με Κλείδωμα συσκευής • Επαληθεύστε την ταυτότητά σας για έλεγχο και επαναφορά</string>
+    <string name="backup_encrypted_badge_passphrase">Κρυπτογραφημένο · Φράση πρόσβασης (AES-256-GCM)</string>
+    <string name="backup_encrypted_badge_keystore">Κρυπτογραφημένο · Κλείδωμα συσκευής (Keystore)</string>
+    <string name="backup_unlocking_title">Ξεκλείδωμα αντιγράφου…</string>
+    <string name="backup_unlocking_message">Παραγωγή κλειδιού κρυπτογράφησης και επαλήθευση ακεραιότητας αντιγράφου.</string>
+    <string name="backup_error_invalid_file">Αυτό το αρχείο δεν είναι έγκυρο ή υποστηριζόμενο αντίγραφο ασφαλείας RPhone.</string>
+    <string name="backup_error_keystore_unavailable">Η κρυπτογράφηση Κλείδωμα συσκευής απαιτεί ρυθμισμένο κλείδωμα οθόνης (PIN, μοτίβο, κωδικό πρόσβασης ή βιομετρικά) σε αυτήν τη συσκευή.</string>
+    <string name="backup_error_passphrase_save_failed">Δεν ήταν δυνατή η ασφαλής αποθήκευση της φράσης πρόσβασης αυτόματου αντιγράφου.</string>
+
     <!-- Pocket Mode -->
     <string name="pocket_mode_active">Λειτουργία τσέπης ενεργή</string>
     <string name="pocket_mode_active_description">Οι αφές της οθόνης είναι κλειδωμένες για την αποφυγή τυχαίων αφών στην τσέπη σας.</string>

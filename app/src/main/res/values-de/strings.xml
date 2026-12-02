@@ -946,6 +946,47 @@
     <string name="backup_error_read_file">Backup-Datei konnte nicht gelesen werden</string>
     <string name="backup_error_unknown">Unbekannter Fehler bei der Wiederherstellung</string>
 
+    <!-- Backup encryption -->
+    <string name="backup_encryption_section">Backup-Verschlüsselung</string>
+    <string name="backup_encryption_title">Verschlüsselung</string>
+    <string name="backup_encryption_mode_none">Aus (unverschlüsselt)</string>
+    <string name="backup_encryption_mode_none_supporting">Standard-.rphone-Archiv ohne Verschlüsselung</string>
+    <string name="backup_encryption_mode_passphrase">Passphrase (portabel)</string>
+    <string name="backup_encryption_mode_passphrase_supporting">AES-256-GCM mit Passwort. Wiederherstellung auf jedem Gerät.</string>
+    <string name="backup_encryption_mode_keystore">Gerätesperre (Keystore)</string>
+    <string name="backup_encryption_mode_keystore_supporting">Hardwaregestützter Schlüssel, entsperrt durch Biometrie oder Bildschirmsperre. Wiederherstellung nur auf diesem Gerät, solange die App nicht deinstalliert, neu installiert oder ihre Daten gelöscht wurden.</string>
+    <string name="backup_encryption_mode_keystore_unavailable">Richten Sie in den Android-Einstellungen eine Bildschirmsperre (PIN, Muster, Passwort oder Biometrie) ein, um die Gerätesperre-Verschlüsselung zu verwenden.</string>
+    <string name="backup_encryption_passphrase_hint">Geschützt mit AES-256-GCM. Sie geben beim Speichern eine Passphrase ein und können dieses Backup auf jedem Gerät wiederherstellen.</string>
+    <string name="backup_encryption_keystore_hint">Geschützt mit dem hardwaregestützten Android Keystore dieses Geräts. Der Schlüssel kann nicht kopiert oder übertragen werden. Dieses Backup kann nur auf diesem Gerät wiederhergestellt werden, und nur solange die App nicht deinstalliert, neu installiert oder ihre Daten gelöscht wurden. Ein App-Update beeinträchtigt die Wiederherstellung nicht. Das Backup wird nach einem Gerätewechsel, Zurücksetzen auf Werkseinstellungen, Deinstallieren oder Neuinstallieren der App oder Löschen ihrer Daten unwiederbringlich.</string>
+    <string name="backup_encryption_change_passphrase">Passphrase ändern</string>
+    <string name="backup_encryption_change_passphrase_supporting">Die für geplante automatische Backups verwendete Passphrase aktualisieren</string>
+    <string name="backup_encryption_passphrase_not_set">Passphrase nicht festgelegt • Tippen zum Konfigurieren</string>
+    <string name="backup_passphrase_set_title">Backup-Passphrase festlegen</string>
+    <string name="backup_passphrase_set_supporting">Verschlüsselt Ihr Backup mit AES-256-GCM. Wenn Sie diese Passphrase vergessen, kann das Backup nicht wiederhergestellt werden.</string>
+    <string name="backup_passphrase_label">Passphrase</string>
+    <string name="backup_passphrase_confirm_label">Passphrase bestätigen</string>
+    <string name="backup_passphrase_show">Passphrase anzeigen</string>
+    <string name="backup_passphrase_hide">Passphrase ausblenden</string>
+    <string name="backup_passphrase_error_short">Die Passphrase muss mindestens 6 Zeichen lang sein</string>
+    <string name="backup_passphrase_error_mismatch">Die Passphrasen stimmen nicht überein</string>
+    <string name="backup_passphrase_enter_title">Verschlüsseltes Backup entsperren</string>
+    <string name="backup_passphrase_enter_supporting">Geben Sie die Passphrase ein, mit der diese Backup-Datei verschlüsselt wurde.</string>
+    <string name="backup_passphrase_unlock_button">Entsperren</string>
+    <string name="backup_passphrase_incorrect">Falsche Passphrase. Bitte versuchen Sie es erneut.</string>
+    <string name="backup_keystore_prompt_title">Verschlüsseltes Backup entsperren</string>
+    <string name="backup_keystore_prompt_subtitle">Authentifizieren Sie sich, um dieses Gerätesperre-Backup zu entschlüsseln</string>
+    <string name="backup_keystore_wrong_device_title">An ein anderes Gerät gebunden</string>
+    <string name="backup_keystore_wrong_device_message">Dieses Backup wurde mit dem Hardwareschlüssel eines anderen Geräts oder einer früheren App-Installation verschlüsselt und kann hier nicht entschlüsselt werden.</string>
+    <string name="backup_encrypted_locked_passphrase">Mit Passphrase verschlüsselt • Tippen Sie auf Entsperren, um es zu prüfen und wiederherzustellen</string>
+    <string name="backup_encrypted_locked_keystore">Mit Gerätesperre verschlüsselt • Authentifizieren Sie sich, um es zu prüfen und wiederherzustellen</string>
+    <string name="backup_encrypted_badge_passphrase">Verschlüsselt · Passphrase (AES-256-GCM)</string>
+    <string name="backup_encrypted_badge_keystore">Verschlüsselt · Gerätesperre (Keystore)</string>
+    <string name="backup_unlocking_title">Backup wird entsperrt…</string>
+    <string name="backup_unlocking_message">Verschlüsselungsschlüssel wird abgeleitet und Backup-Integrität wird überprüft.</string>
+    <string name="backup_error_invalid_file">Diese Datei ist kein gültiges oder unterstütztes RPhone-Backup.</string>
+    <string name="backup_error_keystore_unavailable">Die Gerätesperre-Verschlüsselung erfordert eine auf diesem Gerät konfigurierte Bildschirmsperre (PIN, Muster, Passwort oder Biometrie).</string>
+    <string name="backup_error_passphrase_save_failed">Die Auto-Backup-Passphrase konnte nicht sicher gespeichert werden.</string>
+
     <!-- Pocket Mode -->
     <string name="pocket_mode_active">Taschenmodus aktiv</string>
     <string name="pocket_mode_active_description">Die Bildschirmberührung ist gesperrt, um versehentliche Berührungen in der Tasche zu verhindern.</string>

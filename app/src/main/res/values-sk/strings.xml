@@ -959,6 +959,47 @@
     <string name="backup_error_read_file">Nepodarilo sa prečítať súbor zálohy</string>
     <string name="backup_error_unknown">Neznáma chyba počas obnovovania</string>
 
+    <!-- Backup encryption -->
+    <string name="backup_encryption_section">Šifrovanie záloh</string>
+    <string name="backup_encryption_title">Šifrovanie</string>
+    <string name="backup_encryption_mode_none">Vypnuté (nešifrované)</string>
+    <string name="backup_encryption_mode_none_supporting">Štandardný archív .rphone bez šifrovania</string>
+    <string name="backup_encryption_mode_passphrase">Prístupová fráza (prenosná)</string>
+    <string name="backup_encryption_mode_passphrase_supporting">AES-256-GCM s heslom. Obnovenie na akomkoľvek zariadení.</string>
+    <string name="backup_encryption_mode_keystore">Zámok zariadenia (Keystore)</string>
+    <string name="backup_encryption_mode_keystore_supporting">Hardvérovo podporovaný kľúč odomykaný biometriou alebo zámkom obrazovky. Obnovenie iba na tomto zariadení, kým aplikácia nie je odinštalovaná, preinštalovaná alebo nie sú vymazané jej údaje.</string>
+    <string name="backup_encryption_mode_keystore_unavailable">Nastavte zámok obrazovky (PIN, vzor, heslo alebo biometriu) v nastaveniach Androidu, aby ste mohli používať šifrovanie Zámok zariadenia.</string>
+    <string name="backup_encryption_passphrase_hint">Chránené pomocou AES-256-GCM. Pri ukladaní zadáte prístupovú frázu a zálohu môžete obnoviť na akomkoľvek zariadení.</string>
+    <string name="backup_encryption_keystore_hint">Chránené hardvérovo podporovaným Android Keystore tohto zariadenia. Kľúč nemožno skopírovať ani preniesť. Túto zálohu možno obnoviť iba na tomto zariadení, a to iba kým aplikácia nie je odinštalovaná, preinštalovaná alebo nie sú vymazané jej údaje. Aktualizácia aplikácie obnovenie neovplyvní. Záloha sa stane neobnoviteľnou po zmene zariadenia, obnovení továrenského nastavenia, odinštalovaní alebo preinštalovaní aplikácie či vymazaní jej údajov.</string>
+    <string name="backup_encryption_change_passphrase">Zmeniť prístupovú frázu</string>
+    <string name="backup_encryption_change_passphrase_supporting">Aktualizovať prístupovú frázu používanú na plánované automatické zálohy</string>
+    <string name="backup_encryption_passphrase_not_set">Prístupová fráza nie je nastavená • Klepnutím nakonfigurujete</string>
+    <string name="backup_passphrase_set_title">Nastaviť prístupovú frázu zálohy</string>
+    <string name="backup_passphrase_set_supporting">Zašifruje vašu zálohu pomocou AES-256-GCM. Ak túto prístupovú frázu zabudnete, zálohu nebude možné obnoviť.</string>
+    <string name="backup_passphrase_label">Prístupová fráza</string>
+    <string name="backup_passphrase_confirm_label">Potvrdiť prístupovú frázu</string>
+    <string name="backup_passphrase_show">Zobraziť prístupovú frázu</string>
+    <string name="backup_passphrase_hide">Skryť prístupovú frázu</string>
+    <string name="backup_passphrase_error_short">Prístupová fráza musí mať aspoň 6 znakov</string>
+    <string name="backup_passphrase_error_mismatch">Prístupové frázy sa nezhodujú</string>
+    <string name="backup_passphrase_enter_title">Odomknúť šifrovanú zálohu</string>
+    <string name="backup_passphrase_enter_supporting">Zadajte prístupovú frázu použitú na zašifrovanie tohto súboru zálohy.</string>
+    <string name="backup_passphrase_unlock_button">Odomknúť</string>
+    <string name="backup_passphrase_incorrect">Nesprávna prístupová fráza. Skúste to prosím znova.</string>
+    <string name="backup_keystore_prompt_title">Odomknúť šifrovanú zálohu</string>
+    <string name="backup_keystore_prompt_subtitle">Overte svoju totožnosť na dešifrovanie tejto zálohy Zámok zariadenia</string>
+    <string name="backup_keystore_wrong_device_title">Uzamknuté na inom zariadení</string>
+    <string name="backup_keystore_wrong_device_message">Táto záloha bola zašifrovaná hardvérovým kľúčom iného zariadenia alebo predchádzajúcej inštalácie aplikácie a nemožno ju tu dešifrovať.</string>
+    <string name="backup_encrypted_locked_passphrase">Šifrované prístupovou frázou • Klepnite na Odomknúť na kontrolu a obnovenie</string>
+    <string name="backup_encrypted_locked_keystore">Šifrované Zámkom zariadenia • Overte svoju totožnosť na kontrolu a obnovenie</string>
+    <string name="backup_encrypted_badge_passphrase">Šifrované · Prístupová fráza (AES-256-GCM)</string>
+    <string name="backup_encrypted_badge_keystore">Šifrované · Zámok zariadenia (Keystore)</string>
+    <string name="backup_unlocking_title">Odomykanie zálohy…</string>
+    <string name="backup_unlocking_message">Odvodzovanie šifrovacieho kľúča a overovanie integrity zálohy.</string>
+    <string name="backup_error_invalid_file">Tento súbor nie je platná ani podporovaná záloha RPhone.</string>
+    <string name="backup_error_keystore_unavailable">Šifrovanie Zámok zariadenia vyžaduje zámok obrazovky (PIN, vzor, heslo alebo biometriu) nastavený na tomto zariadení.</string>
+    <string name="backup_error_passphrase_save_failed">Prístupovú frázu automatickej zálohy sa nepodarilo bezpečne uložiť.</string>
+
     <!-- Pocket Mode -->
     <string name="pocket_mode_active">Vreckový režim aktívny</string>
     <string name="pocket_mode_active_description">Dotyky na obrazovke sú uzamknuté, aby sa zabránilo náhodným dotykom vo vrecku.</string>

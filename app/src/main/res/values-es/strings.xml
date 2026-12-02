@@ -949,6 +949,47 @@
     <string name="backup_error_read_file">No se pudo leer el archivo de copia</string>
     <string name="backup_error_unknown">Error desconocido durante la restauración</string>
 
+    <!-- Backup encryption -->
+    <string name="backup_encryption_section">Cifrado de copias de seguridad</string>
+    <string name="backup_encryption_title">Cifrado</string>
+    <string name="backup_encryption_mode_none">Desactivado (sin cifrar)</string>
+    <string name="backup_encryption_mode_none_supporting">Archivo .rphone estándar sin cifrado</string>
+    <string name="backup_encryption_mode_passphrase">Frase de contraseña (portátil)</string>
+    <string name="backup_encryption_mode_passphrase_supporting">AES-256-GCM con contraseña. Restauración en cualquier dispositivo.</string>
+    <string name="backup_encryption_mode_keystore">Bloqueo del dispositivo (Keystore)</string>
+    <string name="backup_encryption_mode_keystore_supporting">Clave respaldada por hardware desbloqueada mediante biometría o bloqueo de pantalla. Restauración solo en este dispositivo, mientras la aplicación no se haya desinstalado, reinstalado o borrado sus datos.</string>
+    <string name="backup_encryption_mode_keystore_unavailable">Configura un bloqueo de pantalla (PIN, patrón, contraseña o biometría) en los ajustes de Android para usar el cifrado Bloqueo del dispositivo.</string>
+    <string name="backup_encryption_passphrase_hint">Protegido con AES-256-GCM. Introducirás una frase de contraseña al guardar y podrás restaurar esta copia en cualquier dispositivo.</string>
+    <string name="backup_encryption_keystore_hint">Protegido con el Keystore de hardware de Android de este dispositivo. La clave no se puede copiar ni transferir. Esta copia solo se puede restaurar en este dispositivo, y solo mientras la aplicación no se haya desinstalado, reinstalado o borrado sus datos. Actualizar la aplicación no afecta a la restauración. La copia deja de ser recuperable tras cambiar de dispositivo, restablecer los valores de fábrica, desinstalar o reinstalar la aplicación, o borrar sus datos.</string>
+    <string name="backup_encryption_change_passphrase">Cambiar frase de contraseña</string>
+    <string name="backup_encryption_change_passphrase_supporting">Actualizar la frase de contraseña usada para las copias automáticas programadas</string>
+    <string name="backup_encryption_passphrase_not_set">Frase de contraseña no establecida • Toca para configurar</string>
+    <string name="backup_passphrase_set_title">Establecer frase de contraseña de la copia</string>
+    <string name="backup_passphrase_set_supporting">Cifra tu copia de seguridad con AES-256-GCM. Si olvidas esta frase de contraseña, la copia no se podrá recuperar.</string>
+    <string name="backup_passphrase_label">Frase de contraseña</string>
+    <string name="backup_passphrase_confirm_label">Confirmar frase de contraseña</string>
+    <string name="backup_passphrase_show">Mostrar frase de contraseña</string>
+    <string name="backup_passphrase_hide">Ocultar frase de contraseña</string>
+    <string name="backup_passphrase_error_short">La frase de contraseña debe tener al menos 6 caracteres</string>
+    <string name="backup_passphrase_error_mismatch">Las frases de contraseña no coinciden</string>
+    <string name="backup_passphrase_enter_title">Desbloquear copia de seguridad cifrada</string>
+    <string name="backup_passphrase_enter_supporting">Introduce la frase de contraseña usada para cifrar este archivo de copia de seguridad.</string>
+    <string name="backup_passphrase_unlock_button">Desbloquear</string>
+    <string name="backup_passphrase_incorrect">Frase de contraseña incorrecta. Inténtalo de nuevo.</string>
+    <string name="backup_keystore_prompt_title">Desbloquear copia de seguridad cifrada</string>
+    <string name="backup_keystore_prompt_subtitle">Autentícate para descifrar esta copia de Bloqueo del dispositivo</string>
+    <string name="backup_keystore_wrong_device_title">Bloqueada en otro dispositivo</string>
+    <string name="backup_keystore_wrong_device_message">Esta copia se cifró con la clave de hardware de otro dispositivo o de una instalación anterior de la aplicación y no se puede descifrar aquí.</string>
+    <string name="backup_encrypted_locked_passphrase">Cifrada con frase de contraseña • Toca Desbloquear para inspeccionar y restaurar</string>
+    <string name="backup_encrypted_locked_keystore">Cifrada con Bloqueo del dispositivo • Autentícate para inspeccionar y restaurar</string>
+    <string name="backup_encrypted_badge_passphrase">Cifrada · Frase de contraseña (AES-256-GCM)</string>
+    <string name="backup_encrypted_badge_keystore">Cifrada · Bloqueo del dispositivo (Keystore)</string>
+    <string name="backup_unlocking_title">Desbloqueando copia de seguridad…</string>
+    <string name="backup_unlocking_message">Derivando la clave de cifrado y verificando la integridad de la copia.</string>
+    <string name="backup_error_invalid_file">Este archivo no es una copia de seguridad RPhone válida o compatible.</string>
+    <string name="backup_error_keystore_unavailable">El cifrado Bloqueo del dispositivo requiere un bloqueo de pantalla (PIN, patrón, contraseña o biometría) configurado en este dispositivo.</string>
+    <string name="backup_error_passphrase_save_failed">No se pudo guardar de forma segura la frase de contraseña de la copia automática.</string>
+
     <!-- Pocket Mode -->
     <string name="pocket_mode_active">Modo bolsillo activo</string>
     <string name="pocket_mode_active_description">Los toques en la pantalla están bloqueados para evitar toques accidentales en el bolsillo.</string>

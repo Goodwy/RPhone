@@ -32,11 +32,13 @@ import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.rounded.Checklist
 import androidx.compose.material.icons.rounded.Clear
 import androidx.compose.material.icons.rounded.CloudSync
+import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -68,22 +70,31 @@ import dev.goodwy.rphone.R
 import dev.goodwy.rphone.cardCornerExtraSmall
 import dev.goodwy.rphone.cardSpacedBy
 import dev.goodwy.rphone.controller.PurchaseHelper
+import dev.goodwy.rphone.controller.util.BackupEncryptionMode
+import dev.goodwy.rphone.controller.util.BackupKeystoreManager
+import dev.goodwy.rphone.controller.util.toast
 import dev.goodwy.rphone.icons.cycle
 import dev.goodwy.rphone.icons.home_storage_gear
+import dev.goodwy.rphone.view.components.BackupEncryptionModeDialog
 import dev.goodwy.rphone.view.components.HeadlineText
 import dev.goodwy.rphone.view.components.NavigationIcon
 import dev.goodwy.rphone.view.components.RillDialog
 import dev.goodwy.rphone.view.components.RillIconBox
 import dev.goodwy.rphone.view.components.RillSettingsAnimatedVisibility
+import dev.goodwy.rphone.view.components.SetBackupPassphraseDialog
 import dev.goodwy.rphone.view.components.SupportProjectItem
 import dev.goodwy.rphone.view.components.SupportingText
 import dev.goodwy.rphone.view.components.Title
+import dev.goodwy.rphone.view.components.backupEncryptionModeIcon
+import dev.goodwy.rphone.view.components.backupEncryptionModeLabel
 import dev.goodwy.rphone.view.components.doHapticIfNeed
 import dev.goodwy.rphone.view.components.shake
 import dev.goodwy.rphone.view.theme.MyColors.cardColor
 import dev.goodwy.rphone.view.theme.customColors
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.koin.compose.koinInject
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -148,6 +159,14 @@ fun AutoBackupScreen(
 
     var autoDeleteCountEnabled by remember { mutableStateOf(prefs.isAutoDeleteBackupsCountEnabled()) }
     var autoDeleteCountValueText by remember { mutableStateOf(prefs.getAutoDeleteBackupsCountValue().toString()) }
+
+    // Auto backup encryption state
+    var autoEncryptionMode by remember { mutableStateOf(prefs.getAutoBackupEncryptionMode()) }
+    var hasAutoPassphrase by remember { mutableStateOf(BackupKeystoreManager.hasAutoBackupPassphrase(context)) }
+    var showEncryptionModeDialog by remember { mutableStateOf(false) }
+    var showAutoPassphraseDialog by remember { mutableStateOf(false) }
+    var pendingSelectPassphraseMode by remember { mutableStateOf(false) }
+    val isDeviceLockAvailable = remember(context) { BackupKeystoreManager.isDeviceLockAvailable(context) }
 
     // Folder picker launcher
     val folderPickerLauncher = rememberLauncherForActivityResult(
@@ -377,7 +396,14 @@ fun AutoBackupScreen(
                                             enabled = lowerFeaturesEnabled,
                                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                                             shape = RoundedCornerShape(50),
-                                            label = { Text(stringResource(R.string.auto_backup_interval_value_label), style = MaterialTheme.typography.labelSmall) }
+                                            label = {
+                                                Text(
+                                                    stringResource(R.string.auto_backup_interval_value_label),
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    maxLines = 1,
+                                                    overflow = TextOverflow.Ellipsis
+                                                )
+                                            }
                                         )
 
                                         // Minutes, Hours, Days
@@ -444,6 +470,73 @@ fun AutoBackupScreen(
 
                     Spacer(Modifier.height(20.dp))
 
+                    // Auto Backup Encryption
+                    RillAnimatedSection(delayMs = 90L) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .alpha(lowerFeaturesAlpha),
+                        ) {
+                            SettingsSectionLabel(stringResource(R.string.backup_encryption_section))
+                            RillExpressiveCard {
+                                val missingAutoPass = autoEncryptionMode == BackupEncryptionMode.PASSPHRASE && !hasAutoPassphrase
+                                RillListItem(
+                                    headline = stringResource(R.string.backup_encryption_title),
+                                    supporting = if (missingAutoPass) {
+                                        stringResource(R.string.backup_encryption_passphrase_not_set)
+                                    } else {
+                                        backupEncryptionModeLabel(autoEncryptionMode)
+                                    },
+                                    supportingColor = if (missingAutoPass) MaterialTheme.colorScheme.error else null,
+                                    leadingIcon = backupEncryptionModeIcon(autoEncryptionMode),
+                                    iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkPurple,
+                                    iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorPurple,
+                                    trailingIcon = Icons.Default.ChevronRight,
+                                    onClick = {
+                                        if (lowerFeaturesEnabled) {
+                                            doHapticIfNeed(context, prefs)
+                                            showEncryptionModeDialog = true
+                                        }
+                                    }
+                                )
+
+                                RillSettingsAnimatedVisibility(visible = autoEncryptionMode == BackupEncryptionMode.PASSPHRASE) {
+                                    RillListItem(
+                                        headline = stringResource(R.string.backup_encryption_change_passphrase),
+                                        supporting = stringResource(R.string.backup_encryption_change_passphrase_supporting),
+                                        leadingIcon = Icons.Rounded.Key,
+                                        iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkBlue,
+                                        iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorBlue,
+                                        trailingIcon = Icons.Default.ChevronRight,
+                                        onClick = {
+                                            if (lowerFeaturesEnabled) {
+                                                doHapticIfNeed(context, prefs)
+                                                pendingSelectPassphraseMode = true
+                                                showAutoPassphraseDialog = true
+                                            }
+                                        }
+                                    )
+                                }
+
+                                RillSettingsAnimatedVisibility(visible = autoEncryptionMode == BackupEncryptionMode.KEYSTORE) {
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .background(MaterialTheme.colorScheme.customColors.colorRed, RoundedCornerShape(cardCornerExtraSmall))
+                                            .padding(horizontal = 16.dp, vertical = 12.dp)
+                                    ) {
+                                        SupportingText(
+                                            text = stringResource(R.string.backup_encryption_keystore_hint),
+                                            color = MaterialTheme.colorScheme.customColors.colorDarkRed
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    Spacer(Modifier.height(20.dp))
+
                     // Auto Delete Backups
                     RillAnimatedSection(delayMs = 120L) {
                         Column(
@@ -499,7 +592,14 @@ fun AutoBackupScreen(
                                                         enabled = lowerFeaturesEnabled,
                                                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                                                         shape = RoundedCornerShape(50),
-                                                        label = { Text(stringResource(R.string.auto_backup_delete_amount_label), style = MaterialTheme.typography.labelSmall) }
+                                                        label = {
+                                                            Text(
+                                                                stringResource(R.string.auto_backup_delete_amount_label),
+                                                                style = MaterialTheme.typography.labelSmall,
+                                                                maxLines = 1,
+                                                                overflow = TextOverflow.Ellipsis
+                                                            )
+                                                        }
                                                     )
                                                     Row(
                                                         modifier = Modifier.weight(0.6f).padding(top = 8.dp),
@@ -604,7 +704,14 @@ fun AutoBackupScreen(
                                                         enabled = lowerFeaturesEnabled,
                                                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                                                         shape = RoundedCornerShape(50),
-                                                        label = { Text(stringResource(R.string.auto_backup_delete_count_label), style = MaterialTheme.typography.labelSmall) }
+                                                        label = {
+                                                            Text(
+                                                                stringResource(R.string.auto_backup_delete_count_label),
+                                                                style = MaterialTheme.typography.labelSmall,
+                                                                maxLines = 1,
+                                                                overflow = TextOverflow.Ellipsis
+                                                            )
+                                                        }
                                                     )
                                                 }
                                             }
@@ -653,6 +760,86 @@ fun AutoBackupScreen(
                 }
             }
         }
+    }
+
+    // Dialog: Auto-Backup Encryption Mode
+    if (showEncryptionModeDialog) {
+        BackupEncryptionModeDialog(
+            selectedMode = autoEncryptionMode,
+            isDeviceLockAvailable = isDeviceLockAvailable,
+            onModeSelected = { selected ->
+                when (selected) {
+                    BackupEncryptionMode.NONE -> {
+                        BackupKeystoreManager.clearAutoBackupPassphrase(context)
+                        hasAutoPassphrase = false
+                        autoEncryptionMode = BackupEncryptionMode.NONE
+                        prefs.setAutoBackupEncryptionMode(BackupEncryptionMode.NONE)
+                    }
+                    BackupEncryptionMode.PASSPHRASE -> {
+                        if (hasAutoPassphrase) {
+                            autoEncryptionMode = BackupEncryptionMode.PASSPHRASE
+                            prefs.setAutoBackupEncryptionMode(BackupEncryptionMode.PASSPHRASE)
+                        } else {
+                            pendingSelectPassphraseMode = true
+                            showAutoPassphraseDialog = true
+                        }
+                    }
+                    BackupEncryptionMode.KEYSTORE -> {
+                        if (!BackupKeystoreManager.isDeviceLockAvailable(context)) {
+                            context.toast(context.getString(R.string.backup_error_keystore_unavailable))
+                        } else {
+                            scope.launch(Dispatchers.IO) {
+                                val ok = runCatching {
+                                    BackupKeystoreManager.getOrCreateBackupPublicKey(context)
+                                    BackupKeystoreManager.clearAutoBackupPassphrase(context)
+                                }.isSuccess
+                                withContext(Dispatchers.Main) {
+                                    if (ok) {
+                                        hasAutoPassphrase = false
+                                        autoEncryptionMode = BackupEncryptionMode.KEYSTORE
+                                        prefs.setAutoBackupEncryptionMode(BackupEncryptionMode.KEYSTORE)
+                                    } else {
+                                        context.toast(context.getString(R.string.backup_error_keystore_unavailable))
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            onDismissRequest = { showEncryptionModeDialog = false },
+        )
+    }
+
+    if (showAutoPassphraseDialog) {
+        SetBackupPassphraseDialog(
+            onConfirm = { chars ->
+                showAutoPassphraseDialog = false
+                scope.launch(Dispatchers.IO) {
+                    val saved = try {
+                        BackupKeystoreManager.saveAutoBackupPassphrase(context, chars)
+                    } finally {
+                        chars.fill('\u0000')
+                    }
+                    withContext(Dispatchers.Main) {
+                        if (saved) {
+                            hasAutoPassphrase = true
+                            if (pendingSelectPassphraseMode) {
+                                autoEncryptionMode = BackupEncryptionMode.PASSPHRASE
+                                prefs.setAutoBackupEncryptionMode(BackupEncryptionMode.PASSPHRASE)
+                            }
+                        } else {
+                            context.toast(context.getString(R.string.backup_error_passphrase_save_failed))
+                        }
+                        pendingSelectPassphraseMode = false
+                    }
+                }
+            },
+            onDismissRequest = {
+                showAutoPassphraseDialog = false
+                pendingSelectPassphraseMode = false
+            },
+        )
     }
 
     // Dialog: What to Backup

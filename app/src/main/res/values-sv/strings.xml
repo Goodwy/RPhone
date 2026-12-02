@@ -946,6 +946,47 @@
     <string name="backup_error_read_file">Kunde inte läsa säkerhetskopiefilen</string>
     <string name="backup_error_unknown">Okänt fel vid återställning</string>
 
+    <!-- Backup encryption -->
+    <string name="backup_encryption_section">Kryptering av säkerhetskopior</string>
+    <string name="backup_encryption_title">Kryptering</string>
+    <string name="backup_encryption_mode_none">Av (okrypterad)</string>
+    <string name="backup_encryption_mode_none_supporting">Standard .rphone-arkiv utan kryptering</string>
+    <string name="backup_encryption_mode_passphrase">Lösenfras (portabel)</string>
+    <string name="backup_encryption_mode_passphrase_supporting">AES-256-GCM med lösenord. Återställning på valfri enhet.</string>
+    <string name="backup_encryption_mode_keystore">Enhetslås (Keystore)</string>
+    <string name="backup_encryption_mode_keystore_supporting">Hårdvarubackad nyckel som låses upp med biometri eller skärmlås. Återställning endast på denna enhet, så länge appen inte avinstalleras, ominstalleras eller dess data rensas.</string>
+    <string name="backup_encryption_mode_keystore_unavailable">Ställ in ett skärmlås (PIN, mönster, lösenord eller biometri) i Android-inställningarna för att använda Enhetslås-kryptering.</string>
+    <string name="backup_encryption_passphrase_hint">Skyddad med AES-256-GCM. Du anger en lösenfras när du sparar och kan återställa säkerhetskopian på valfri enhet.</string>
+    <string name="backup_encryption_keystore_hint">Skyddad med denna enhets hårdvarubackade Android Keystore. Nyckeln kan inte kopieras eller överföras. Denna säkerhetskopia kan endast återställas på denna enhet, och endast så länge appen inte avinstalleras, ominstalleras eller dess data rensas. Uppdatering av appen påverkar inte återställningen. Säkerhetskopian blir oåterkallelig efter byte av enhet, fabriksåterställning, avinstallation eller ominstallation av appen, eller rensning av appens data.</string>
+    <string name="backup_encryption_change_passphrase">Ändra lösenfras</string>
+    <string name="backup_encryption_change_passphrase_supporting">Uppdatera lösenfrasen som används för schemalagda automatiska säkerhetskopior</string>
+    <string name="backup_encryption_passphrase_not_set">Lösenfras ej angiven • Tryck för att konfigurera</string>
+    <string name="backup_passphrase_set_title">Ange lösenfras för säkerhetskopia</string>
+    <string name="backup_passphrase_set_supporting">Krypterar din säkerhetskopia med AES-256-GCM. Om du glömmer denna lösenfras kan säkerhetskopian inte återställas.</string>
+    <string name="backup_passphrase_label">Lösenfras</string>
+    <string name="backup_passphrase_confirm_label">Bekräfta lösenfras</string>
+    <string name="backup_passphrase_show">Visa lösenfras</string>
+    <string name="backup_passphrase_hide">Dölj lösenfras</string>
+    <string name="backup_passphrase_error_short">Lösenfrasen måste vara minst 6 tecken</string>
+    <string name="backup_passphrase_error_mismatch">Lösenfraserna matchar inte</string>
+    <string name="backup_passphrase_enter_title">Lås upp krypterad säkerhetskopia</string>
+    <string name="backup_passphrase_enter_supporting">Ange lösenfrasen som användes för att kryptera denna säkerhetskopiefil.</string>
+    <string name="backup_passphrase_unlock_button">Lås upp</string>
+    <string name="backup_passphrase_incorrect">Felaktig lösenfras. Försök igen.</string>
+    <string name="backup_keystore_prompt_title">Lås upp krypterad säkerhetskopia</string>
+    <string name="backup_keystore_prompt_subtitle">Autentisera för att dekryptera denna Enhetslås-säkerhetskopia</string>
+    <string name="backup_keystore_wrong_device_title">Låst till en annan enhet</string>
+    <string name="backup_keystore_wrong_device_message">Denna säkerhetskopia krypterades med en annan enhets hårdvarunyckel eller en tidigare appinstallation och kan inte dekrypteras här.</string>
+    <string name="backup_encrypted_locked_passphrase">Krypterad med lösenfras • Tryck på Lås upp för att granska och återställa</string>
+    <string name="backup_encrypted_locked_keystore">Krypterad med Enhetslås • Autentisera för att granska och återställa</string>
+    <string name="backup_encrypted_badge_passphrase">Krypterad · Lösenfras (AES-256-GCM)</string>
+    <string name="backup_encrypted_badge_keystore">Krypterad · Enhetslås (Keystore)</string>
+    <string name="backup_unlocking_title">Låser upp säkerhetskopia…</string>
+    <string name="backup_unlocking_message">Härleder krypteringsnyckel och verifierar säkerhetskopians integritet.</string>
+    <string name="backup_error_invalid_file">Denna fil är inte en giltig eller supporterad RPhone-säkerhetskopia.</string>
+    <string name="backup_error_keystore_unavailable">Enhetslås-kryptering kräver ett skärmlås (PIN, mönster, lösenord eller biometri) konfigurerat på denna enhet.</string>
+    <string name="backup_error_passphrase_save_failed">Kunde inte spara lösenfrasen för automatisk säkerhetskopiering på ett säkert sätt.</string>
+
     <!-- Pocket Mode -->
     <string name="pocket_mode_active">Fickläge aktivt</string>
     <string name="pocket_mode_active_description">Skärmberöringar är låsta för att förhindra oavsiktliga beröringar i fickan.</string>

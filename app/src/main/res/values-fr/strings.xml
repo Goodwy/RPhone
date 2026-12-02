@@ -946,6 +946,47 @@
     <string name="backup_error_read_file">Échec de la lecture du fichier de sauvegarde</string>
     <string name="backup_error_unknown">Erreur inconnue lors de la restauration</string>
 
+    <!-- Backup encryption -->
+    <string name="backup_encryption_section">Chiffrement des sauvegardes</string>
+    <string name="backup_encryption_title">Chiffrement</string>
+    <string name="backup_encryption_mode_none">Désactivé (non chiffré)</string>
+    <string name="backup_encryption_mode_none_supporting">Archive .rphone standard sans chiffrement</string>
+    <string name="backup_encryption_mode_passphrase">Phrase secrète (portable)</string>
+    <string name="backup_encryption_mode_passphrase_supporting">AES-256-GCM avec mot de passe. Restauration sur n\'importe quel appareil.</string>
+    <string name="backup_encryption_mode_keystore">Verrouillage de l\'appareil (Keystore)</string>
+    <string name="backup_encryption_mode_keystore_supporting">Clé matérielle déverrouillée par biométrie ou verrouillage d\'écran. Restauration uniquement sur cet appareil, tant que l\'application n\'est pas désinstallée, réinstallée ou que ses données ne sont pas effacées.</string>
+    <string name="backup_encryption_mode_keystore_unavailable">Configurez un verrouillage d\'écran (PIN, schéma, mot de passe ou biométrie) dans les paramètres Android pour utiliser le chiffrement par verrouillage de l\'appareil.</string>
+    <string name="backup_encryption_passphrase_hint">Protégé par AES-256-GCM. Vous saisirez une phrase secrète lors de l\'enregistrement et pourrez restaurer cette sauvegarde sur n\'importe quel appareil.</string>
+    <string name="backup_encryption_keystore_hint">Protégé par le Keystore Android matériel de cet appareil. La clé ne peut pas être copiée ni transférée. Cette sauvegarde ne peut être restaurée que sur cet appareil, et uniquement tant que l\'application n\'est pas désinstallée, réinstallée ou que ses données ne sont pas effacées. La mise à jour de l\'application n\'affecte pas la restauration. La sauvegarde devient irrécupérable après un changement d\'appareil, une réinitialisation d\'usine, une désinstallation ou réinstallation de l\'application, ou l\'effacement de ses données.</string>
+    <string name="backup_encryption_change_passphrase">Modifier la phrase secrète</string>
+    <string name="backup_encryption_change_passphrase_supporting">Mettre à jour la phrase secrète utilisée pour les sauvegardes automatiques planifiées</string>
+    <string name="backup_encryption_passphrase_not_set">Phrase secrète non définie • Appuyez pour configurer</string>
+    <string name="backup_passphrase_set_title">Définir la phrase secrète de sauvegarde</string>
+    <string name="backup_passphrase_set_supporting">Chiffre votre sauvegarde avec AES-256-GCM. Si vous oubliez cette phrase secrète, la sauvegarde ne pourra pas être récupérée.</string>
+    <string name="backup_passphrase_label">Phrase secrète</string>
+    <string name="backup_passphrase_confirm_label">Confirmer la phrase secrète</string>
+    <string name="backup_passphrase_show">Afficher la phrase secrète</string>
+    <string name="backup_passphrase_hide">Masquer la phrase secrète</string>
+    <string name="backup_passphrase_error_short">La phrase secrète doit contenir au moins 6 caractères</string>
+    <string name="backup_passphrase_error_mismatch">Les phrases secrètes ne correspondent pas</string>
+    <string name="backup_passphrase_enter_title">Déverrouiller la sauvegarde chiffrée</string>
+    <string name="backup_passphrase_enter_supporting">Saisissez la phrase secrète utilisée pour chiffrer ce fichier de sauvegarde.</string>
+    <string name="backup_passphrase_unlock_button">Déverrouiller</string>
+    <string name="backup_passphrase_incorrect">Phrase secrète incorrecte. Veuillez réessayer.</string>
+    <string name="backup_keystore_prompt_title">Déverrouiller la sauvegarde chiffrée</string>
+    <string name="backup_keystore_prompt_subtitle">Authentifiez-vous pour déchiffrer cette sauvegarde Verrouillage de l\'appareil</string>
+    <string name="backup_keystore_wrong_device_title">Verrouillée sur un autre appareil</string>
+    <string name="backup_keystore_wrong_device_message">Cette sauvegarde a été chiffrée avec la clé matérielle d\'un autre appareil ou d\'une installation précédente de l\'application et ne peut pas être déchiffrée ici.</string>
+    <string name="backup_encrypted_locked_passphrase">Chiffrée avec une phrase secrète • Appuyez sur Déverrouiller pour inspecter et restaurer</string>
+    <string name="backup_encrypted_locked_keystore">Chiffrée avec Verrouillage de l\'appareil • Authentifiez-vous pour inspecter et restaurer</string>
+    <string name="backup_encrypted_badge_passphrase">Chiffrée · Phrase secrète (AES-256-GCM)</string>
+    <string name="backup_encrypted_badge_keystore">Chiffrée · Verrouillage de l\'appareil (Keystore)</string>
+    <string name="backup_unlocking_title">Déverrouillage de la sauvegarde…</string>
+    <string name="backup_unlocking_message">Dérivation de la clé de chiffrement et vérification de l\'intégrité de la sauvegarde.</string>
+    <string name="backup_error_invalid_file">Ce fichier n\'est pas une sauvegarde RPhone valide ou prise en charge.</string>
+    <string name="backup_error_keystore_unavailable">Le chiffrement par verrouillage de l\'appareil nécessite un verrouillage d\'écran (PIN, schéma, mot de passe ou biométrie) configuré sur cet appareil.</string>
+    <string name="backup_error_passphrase_save_failed">Impossible d\'enregistrer en toute sécurité la phrase secrète de sauvegarde automatique.</string>
+
     <!-- Pocket Mode -->
     <string name="pocket_mode_active">Mode poche actif</string>
     <string name="pocket_mode_active_description">Les touches de l\'écran sont verrouillées pour éviter les touches accidentelles dans votre poche.</string>

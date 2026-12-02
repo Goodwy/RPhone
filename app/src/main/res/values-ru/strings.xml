@@ -960,6 +960,47 @@
     <string name="backup_error_read_file">Не удалось прочитать файл копии</string>
     <string name="backup_error_unknown">Неизвестная ошибка при восстановлении</string>
 
+    <!-- Backup encryption -->
+    <string name="backup_encryption_section">Шифрование резервных копий</string>
+    <string name="backup_encryption_title">Шифрование</string>
+    <string name="backup_encryption_mode_none">Выкл. (без шифрования)</string>
+    <string name="backup_encryption_mode_none_supporting">Стандартный архив .rphone без шифрования</string>
+    <string name="backup_encryption_mode_passphrase">Парольная фраза (переносимая)</string>
+    <string name="backup_encryption_mode_passphrase_supporting">AES-256-GCM с паролем. Восстановление на любом устройстве.</string>
+    <string name="backup_encryption_mode_keystore">Блокировка устройства (Keystore)</string>
+    <string name="backup_encryption_mode_keystore_supporting">Аппаратный ключ, разблокируемый биометрией или блокировкой экрана. Восстановление только на этом устройстве, пока приложение не удалено, не переустановлено и данные не очищены.</string>
+    <string name="backup_encryption_mode_keystore_unavailable">Настройте блокировку экрана (PIN, графический ключ, пароль или биометрию) в настройках Android, чтобы использовать шифрование «Блокировка устройства».</string>
+    <string name="backup_encryption_passphrase_hint">Защищено AES-256-GCM. При сохранении вы введёте парольную фразу, а восстановить резервную копию можно на любом устройстве.</string>
+    <string name="backup_encryption_keystore_hint">Защищено аппаратным хранилищем ключей (Android Keystore) этого устройства. Ключ нельзя скопировать или перенести. Восстановить такую резервную копию можно только на этом устройстве и только пока приложение не удалено, не переустановлено и его данные не очищены. Обновление приложения не влияет на возможность восстановления. При смене устройства, сбросе настроек, удалении/переустановке приложения или очистке его данных резервная копия станет недоступной.</string>
+    <string name="backup_encryption_change_passphrase">Изменить парольную фразу</string>
+    <string name="backup_encryption_change_passphrase_supporting">Обновить парольную фразу, используемую для автоматических резервных копий по расписанию</string>
+    <string name="backup_encryption_passphrase_not_set">Парольная фраза не задана • Нажмите, чтобы настроить</string>
+    <string name="backup_passphrase_set_title">Задать парольную фразу резервной копии</string>
+    <string name="backup_passphrase_set_supporting">Шифрует вашу резервную копию с помощью AES-256-GCM. Если вы забудете эту парольную фразу, восстановить резервную копию будет невозможно.</string>
+    <string name="backup_passphrase_label">Парольная фраза</string>
+    <string name="backup_passphrase_confirm_label">Подтвердите парольную фразу</string>
+    <string name="backup_passphrase_show">Показать парольную фразу</string>
+    <string name="backup_passphrase_hide">Скрыть парольную фразу</string>
+    <string name="backup_passphrase_error_short">Парольная фраза должна содержать не менее 6 символов</string>
+    <string name="backup_passphrase_error_mismatch">Парольные фразы не совпадают</string>
+    <string name="backup_passphrase_enter_title">Разблокировать зашифрованную резервную копию</string>
+    <string name="backup_passphrase_enter_supporting">Введите парольную фразу, использованную для шифрования этого файла резервной копии.</string>
+    <string name="backup_passphrase_unlock_button">Разблокировать</string>
+    <string name="backup_passphrase_incorrect">Неверная парольная фраза. Попробуйте ещё раз.</string>
+    <string name="backup_keystore_prompt_title">Разблокировать зашифрованную резервную копию</string>
+    <string name="backup_keystore_prompt_subtitle">Пройдите аутентификацию, чтобы расшифровать эту резервную копию «Блокировка устройства»</string>
+    <string name="backup_keystore_wrong_device_title">Привязано к другому устройству</string>
+    <string name="backup_keystore_wrong_device_message">Эта резервная копия была зашифрована с помощью аппаратного ключа другого устройства или при предыдущей установке приложения, и её невозможно расшифровать здесь</string>
+    <string name="backup_encrypted_locked_passphrase">Зашифровано парольной фразой • Нажмите «Разблокировать», чтобы просмотреть и восстановить</string>
+    <string name="backup_encrypted_locked_keystore">Зашифровано блокировкой устройства • Пройдите аутентификацию, чтобы просмотреть и восстановить</string>
+    <string name="backup_encrypted_badge_passphrase">Зашифровано · Парольная фраза (AES-256-GCM)</string>
+    <string name="backup_encrypted_badge_keystore">Зашифровано · Блокировка устройства (Keystore)</string>
+    <string name="backup_unlocking_title">Разблокировка резервной копии…</string>
+    <string name="backup_unlocking_message">Вывод ключа шифрования и проверка целостности резервной копии.</string>
+    <string name="backup_error_invalid_file">Этот файл не является допустимой или поддерживаемой резервной копией RPhone.</string>
+    <string name="backup_error_keystore_unavailable">Шифрование «Блокировка устройства» требует настроенной на этом устройстве блокировки экрана (PIN, графический ключ, пароль или биометрия).</string>
+    <string name="backup_error_passphrase_save_failed">Не удалось безопасно сохранить парольную фразу для автоматических резервных копий.</string>
+
     <!-- Pocket Mode -->
     <string name="pocket_mode_active">Карманный режим включен</string>
     <string name="pocket_mode_active_description">Функция сенсорного управления заблокирована, чтобы предотвратить случайные нажатия в кармане.</string>

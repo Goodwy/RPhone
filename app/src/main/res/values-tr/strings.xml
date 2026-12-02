@@ -946,6 +946,47 @@
     <string name="backup_error_read_file">Yedek dosyası okunamadı</string>
     <string name="backup_error_unknown">Geri yükleme sırasında bilinmeyen hata</string>
 
+    <!-- Backup encryption -->
+    <string name="backup_encryption_section">Yedekleme şifrelemesi</string>
+    <string name="backup_encryption_title">Şifreleme</string>
+    <string name="backup_encryption_mode_none">Kapalı (şifresiz)</string>
+    <string name="backup_encryption_mode_none_supporting">Şifrelemesiz standart .rphone arşivi</string>
+    <string name="backup_encryption_mode_passphrase">Parola ifadesi (taşınabilir)</string>
+    <string name="backup_encryption_mode_passphrase_supporting">Parola ile AES-256-GCM. Her cihazda geri yükleme.</string>
+    <string name="backup_encryption_mode_keystore">Cihaz kilidi (Keystore)</string>
+    <string name="backup_encryption_mode_keystore_supporting">Biyometri veya ekran kilidi ile açılan donanım destekli anahtar. Yalnızca bu cihazda, uygulama kaldırılmadığı, yeniden yüklenmediği veya verileri temizlenmediği sürece geri yükleme.</string>
+    <string name="backup_encryption_mode_keystore_unavailable">Cihaz kilidi şifrelemesini kullanmak için Android ayarlarında bir ekran kilidi (PIN, desen, parola veya biyometri) ayarlayın.</string>
+    <string name="backup_encryption_passphrase_hint">AES-256-GCM ile korunur. Kaydederken bir parola ifadesi gireceksiniz ve bu yedeği her cihazda geri yükleyebilirsiniz.</string>
+    <string name="backup_encryption_keystore_hint">Bu cihazın donanım destekli Android Keystore\'u ile korunur. Anahtar kopyalanamaz veya aktarılamaz. Bu yedek yalnızca bu cihazda ve yalnızca uygulama kaldırılmadığı, yeniden yüklenmediği veya verileri temizlenmediği sürece geri yüklenebilir. Uygulamayı güncellemek geri yüklemeyi etkilemez. Yedek, cihaz değiştirildikten, fabrika ayarlarına dönüldükten, uygulama kaldırıldıktan veya yeniden yüklendikten ya da uygulama verileri temizlendikten sonra kurtarılamaz hale gelir.</string>
+    <string name="backup_encryption_change_passphrase">Parola ifadesini değiştir</string>
+    <string name="backup_encryption_change_passphrase_supporting">Zamanlanmış otomatik yedeklemeler için kullanılan parola ifadesini güncelle</string>
+    <string name="backup_encryption_passphrase_not_set">Parola ifadesi ayarlanmadı • Yapılandırmak için dokunun</string>
+    <string name="backup_passphrase_set_title">Yedek parola ifadesini ayarla</string>
+    <string name="backup_passphrase_set_supporting">Yedeğinizi AES-256-GCM ile şifreler. Bu parola ifadesini unutursanız yedek kurtarılamaz.</string>
+    <string name="backup_passphrase_label">Parola ifadesi</string>
+    <string name="backup_passphrase_confirm_label">Parola ifadesini onayla</string>
+    <string name="backup_passphrase_show">Parola ifadesini göster</string>
+    <string name="backup_passphrase_hide">Parola ifadesini gizle</string>
+    <string name="backup_passphrase_error_short">Parola ifadesi en az 6 karakter olmalıdır</string>
+    <string name="backup_passphrase_error_mismatch">Parola ifadeleri eşleşmiyor</string>
+    <string name="backup_passphrase_enter_title">Şifreli yedeğin kilidini aç</string>
+    <string name="backup_passphrase_enter_supporting">Bu yedek dosyasını şifrelemek için kullanılan parola ifadesini girin.</string>
+    <string name="backup_passphrase_unlock_button">Kilidi aç</string>
+    <string name="backup_passphrase_incorrect">Yanlış parola ifadesi. Lütfen tekrar deneyin.</string>
+    <string name="backup_keystore_prompt_title">Şifreli yedeğin kilidini aç</string>
+    <string name="backup_keystore_prompt_subtitle">Bu Cihaz kilidi yedeğinin şifresini çözmek için kimlik doğrulayın</string>
+    <string name="backup_keystore_wrong_device_title">Başka bir cihaza kilitli</string>
+    <string name="backup_keystore_wrong_device_message">Bu yedek başka bir cihazın donanım anahtarı veya önceki bir uygulama yüklemesiyle şifrelenmiş ve burada şifresi çözülemez.</string>
+    <string name="backup_encrypted_locked_passphrase">Parola ifadesiyle şifrelenmiş • İncelemek ve geri yüklemek için Kilidi aç\'a dokunun</string>
+    <string name="backup_encrypted_locked_keystore">Cihaz kilidiyle şifrelenmiş • İncelemek ve geri yüklemek için kimlik doğrulayın</string>
+    <string name="backup_encrypted_badge_passphrase">Şifreli · Parola ifadesi (AES-256-GCM)</string>
+    <string name="backup_encrypted_badge_keystore">Şifreli · Cihaz kilidi (Keystore)</string>
+    <string name="backup_unlocking_title">Yedeğin kilidi açılıyor…</string>
+    <string name="backup_unlocking_message">Şifreleme anahtarı türetiliyor ve yedek bütünlüğü doğrulanıyor.</string>
+    <string name="backup_error_invalid_file">Bu dosya geçerli veya desteklenen bir RPhone yedeği değil.</string>
+    <string name="backup_error_keystore_unavailable">Cihaz kilidi şifrelemesi, bu cihazda yapılandırılmış bir ekran kilidi (PIN, desen, parola veya biyometri) gerektirir.</string>
+    <string name="backup_error_passphrase_save_failed">Otomatik yedekleme parola ifadesi güvenli şekilde kaydedilemedi.</string>
+
     <!-- Pocket Mode -->
     <string name="pocket_mode_active">Cep modu etkin</string>
     <string name="pocket_mode_active_description">Cebinizde yanlışlıkla dokunmayı önlemek için ekran dokunuşları kilitlendi.</string>

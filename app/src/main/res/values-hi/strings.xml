@@ -946,6 +946,47 @@
     <string name="backup_error_read_file">बैकअप फ़ाइल पढ़ने में विफल</string>
     <string name="backup_error_unknown">पुनर्स्थापना के दौरान अज्ञात त्रुटि</string>
 
+    <!-- Backup encryption -->
+    <string name="backup_encryption_section">बैकअप एन्क्रिप्शन</string>
+    <string name="backup_encryption_title">एन्क्रिप्शन</string>
+    <string name="backup_encryption_mode_none">बंद (बिना एन्क्रिप्शन)</string>
+    <string name="backup_encryption_mode_none_supporting">बिना एन्क्रिप्शन के मानक .rphone आर्काइव</string>
+    <string name="backup_encryption_mode_passphrase">पासफ़्रेज़ (पोर्टेबल)</string>
+    <string name="backup_encryption_mode_passphrase_supporting">पासवर्ड के साथ AES-256-GCM। किसी भी डिवाइस पर पुनर्स्थापना।</string>
+    <string name="backup_encryption_mode_keystore">डिवाइस लॉक (Keystore)</string>
+    <string name="backup_encryption_mode_keystore_supporting">बायोमेट्रिक्स या स्क्रीन लॉक से खुलने वाली हार्डवेयर-समर्थित कुंजी। केवल इस डिवाइस पर पुनर्स्थापना, जब तक ऐप अनइंस्टॉल, पुनः इंस्टॉल या उसका डेटा साफ़ न किया गया हो।</string>
+    <string name="backup_encryption_mode_keystore_unavailable">डिवाइस लॉक एन्क्रिप्शन का उपयोग करने के लिए Android सेटिंग्स में स्क्रीन लॉक (PIN, पैटर्न, पासवर्ड या बायोमेट्रिक्स) सेट करें।</string>
+    <string name="backup_encryption_passphrase_hint">AES-256-GCM से सुरक्षित। सहेजते समय आप एक पासफ़्रेज़ दर्ज करेंगे और इस बैकअप को किसी भी डिवाइस पर पुनर्स्थापित कर सकते हैं।</string>
+    <string name="backup_encryption_keystore_hint">इस डिवाइस के हार्डवेयर-समर्थित Android Keystore से सुरक्षित। कुंजी को कॉपी या स्थानांतरित नहीं किया जा सकता। यह बैकअप केवल इस डिवाइस पर और केवल तब तक पुनर्स्थापित किया जा सकता है जब तक ऐप अनइंस्टॉल, पुनः इंस्टॉल या उसका डेटा साफ़ न किया गया हो। ऐप अपडेट करने से पुनर्स्थापना प्रभावित नहीं होती। डिवाइस बदलने, फ़ैक्टरी रीसेट, ऐप अनइंस्टॉल/पुनः इंस्टॉल करने या ऐप का डेटा साफ़ करने के बाद बैकअप पुनर्प्राप्ति योग्य नहीं रहता।</string>
+    <string name="backup_encryption_change_passphrase">पासफ़्रेज़ बदलें</string>
+    <string name="backup_encryption_change_passphrase_supporting">अनुसूचित स्वचालित बैकअप के लिए उपयोग किया जाने वाला पासफ़्रेज़ अपडेट करें</string>
+    <string name="backup_encryption_passphrase_not_set">पासफ़्रेज़ सेट नहीं है • कॉन्फ़िगर करने के लिए टैप करें</string>
+    <string name="backup_passphrase_set_title">बैकअप पासफ़्रेज़ सेट करें</string>
+    <string name="backup_passphrase_set_supporting">आपके बैकअप को AES-256-GCM से एन्क्रिप्ट करता है। यदि आप यह पासफ़्रेज़ भूल जाते हैं, तो बैकअप पुनर्प्राप्त नहीं किया जा सकता।</string>
+    <string name="backup_passphrase_label">पासफ़्रेज़</string>
+    <string name="backup_passphrase_confirm_label">पासफ़्रेज़ की पुष्टि करें</string>
+    <string name="backup_passphrase_show">पासफ़्रेज़ दिखाएँ</string>
+    <string name="backup_passphrase_hide">पासफ़्रेज़ छुपाएँ</string>
+    <string name="backup_passphrase_error_short">पासफ़्रेज़ कम से कम 6 अक्षरों का होना चाहिए</string>
+    <string name="backup_passphrase_error_mismatch">पासफ़्रेज़ मेल नहीं खाते</string>
+    <string name="backup_passphrase_enter_title">एन्क्रिप्टेड बैकअप अनलॉक करें</string>
+    <string name="backup_passphrase_enter_supporting">इस बैकअप फ़ाइल को एन्क्रिप्ट करने के लिए उपयोग किया गया पासफ़्रेज़ दर्ज करें।</string>
+    <string name="backup_passphrase_unlock_button">अनलॉक करें</string>
+    <string name="backup_passphrase_incorrect">गलत पासफ़्रेज़। कृपया पुनः प्रयास करें।</string>
+    <string name="backup_keystore_prompt_title">एन्क्रिप्टेड बैकअप अनलॉक करें</string>
+    <string name="backup_keystore_prompt_subtitle">इस डिवाइस लॉक बैकअप को डिक्रिप्ट करने के लिए प्रमाणित करें</string>
+    <string name="backup_keystore_wrong_device_title">दूसरे डिवाइस से लॉक है</string>
+    <string name="backup_keystore_wrong_device_message">यह बैकअप किसी अन्य डिवाइस की हार्डवेयर कुंजी या पिछले ऐप इंस्टॉलेशन से एन्क्रिप्ट किया गया था और यहाँ डिक्रिप्ट नहीं किया जा सकता।</string>
+    <string name="backup_encrypted_locked_passphrase">पासफ़्रेज़ से एन्क्रिप्टेड • निरीक्षण और पुनर्स्थापित करने के लिए अनलॉक पर टैप करें</string>
+    <string name="backup_encrypted_locked_keystore">डिवाइस लॉक से एन्क्रिप्टेड • निरीक्षण और पुनर्स्थापित करने के लिए प्रमाणित करें</string>
+    <string name="backup_encrypted_badge_passphrase">एन्क्रिप्टेड · पासफ़्रेज़ (AES-256-GCM)</string>
+    <string name="backup_encrypted_badge_keystore">एन्क्रिप्टेड · डिवाइस लॉक (Keystore)</string>
+    <string name="backup_unlocking_title">बैकअप अनलॉक हो रहा है…</string>
+    <string name="backup_unlocking_message">एन्क्रिप्शन कुंजी प्राप्त की जा रही है और बैकअप अखंडता सत्यापित की जा रही है।</string>
+    <string name="backup_error_invalid_file">यह फ़ाइल मान्य या समर्थित RPhone बैकअप नहीं है।</string>
+    <string name="backup_error_keystore_unavailable">डिवाइस लॉक एन्क्रिप्शन के लिए इस डिवाइस पर कॉन्फ़िगर किया गया स्क्रीन लॉक (PIN, पैटर्न, पासवर्ड या बायोमेट्रिक्स) आवश्यक है।</string>
+    <string name="backup_error_passphrase_save_failed">स्वचालित बैकअप पासफ़्रेज़ सुरक्षित रूप से सहेजा नहीं जा सका।</string>
+
     <!-- Pocket Mode -->
     <string name="pocket_mode_active">पॉकेट मोड सक्रिय</string>
     <string name="pocket_mode_active_description">जेब में गलती से टच होने से बचाने के लिए स्क्रीन टच लॉक कर दिए गए हैं।</string>

@@ -946,6 +946,47 @@
     <string name="backup_error_read_file">خواندن فایل پشتیبان ناموفق بود</string>
     <string name="backup_error_unknown">خطای ناشناخته در حین بازیابی</string>
 
+    <!-- Backup encryption -->
+    <string name="backup_encryption_section">رمزگذاری پشتیبان‌ها</string>
+    <string name="backup_encryption_title">رمزگذاری</string>
+    <string name="backup_encryption_mode_none">خاموش (بدون رمزگذاری)</string>
+    <string name="backup_encryption_mode_none_supporting">آرشیو استاندارد .rphone بدون رمزگذاری</string>
+    <string name="backup_encryption_mode_passphrase">عبارت عبور (قابل حمل)</string>
+    <string name="backup_encryption_mode_passphrase_supporting">AES-256-GCM با گذرواژه. بازیابی روی هر دستگاهی.</string>
+    <string name="backup_encryption_mode_keystore">قفل دستگاه (Keystore)</string>
+    <string name="backup_encryption_mode_keystore_supporting">کلید مبتنی بر سخت‌افزار که با بیومتریک یا قفل صفحه باز می‌شود. بازیابی فقط روی این دستگاه، تا زمانی که برنامه حذف، دوباره نصب یا داده‌هایش پاک نشده باشد.</string>
+    <string name="backup_encryption_mode_keystore_unavailable">برای استفاده از رمزگذاری قفل دستگاه، در تنظیمات Android یک قفل صفحه (PIN، الگو، گذرواژه یا بیومتریک) تنظیم کنید.</string>
+    <string name="backup_encryption_passphrase_hint">محمی با AES-256-GCM. هنگام ذخیره یک عبارت عبور وارد می‌کنید و می‌توانید این پشتیبان را روی هر دستگاهی بازیابی کنید.</string>
+    <string name="backup_encryption_keystore_hint">محمی با Android Keystore مبتنی بر سخت‌افزار این دستگاه. کلید را نمی‌توان کپی یا منتقل کرد. این پشتیبان فقط روی این دستگاه و فقط تا زمانی که برنامه حذف، دوباره نصب یا داده‌هایش پاک نشده باشد قابل بازیابی است. به‌روزرسانی برنامه بر بازیابی تأثیری ندارد. پشتیبان پس از تغییر دستگاه، بازنشانی تنظیمات کارخانه، حذف یا نصب مجدد برنامه، یا پاک کردن داده‌های آن غیرقابل بازیابی می‌شود.</string>
+    <string name="backup_encryption_change_passphrase">تغییر عبارت عبور</string>
+    <string name="backup_encryption_change_passphrase_supporting">به‌روزرسانی عبارت عبور استفاده‌شده برای پشتیبان‌گیری‌های خودکار زمان‌بندی‌شده</string>
+    <string name="backup_encryption_passphrase_not_set">عبارت عبور تنظیم نشده • برای پیکربندی ضربه بزنید</string>
+    <string name="backup_passphrase_set_title">تنظیم عبارت عبور پشتیبان</string>
+    <string name="backup_passphrase_set_supporting">پشتیبان شما را با AES-256-GCM رمزگذاری می‌کند. اگر این عبارت عبور را فراموش کنید، پشتیبان قابل بازیابی نخواهد بود.</string>
+    <string name="backup_passphrase_label">عبارت عبور</string>
+    <string name="backup_passphrase_confirm_label">تأیید عبارت عبور</string>
+    <string name="backup_passphrase_show">نمایش عبارت عبور</string>
+    <string name="backup_passphrase_hide">پنهان کردن عبارت عبور</string>
+    <string name="backup_passphrase_error_short">عبارت عبور باید حداقل ۶ کاراکتر باشد</string>
+    <string name="backup_passphrase_error_mismatch">عبارت‌های عبور مطابقت ندارند</string>
+    <string name="backup_passphrase_enter_title">باز کردن پشتیبان رمزگذاری‌شده</string>
+    <string name="backup_passphrase_enter_supporting">عبارت عبوری را که برای رمزگذاری این فایل پشتیبان استفاده شده وارد کنید.</string>
+    <string name="backup_passphrase_unlock_button">باز کردن</string>
+    <string name="backup_passphrase_incorrect">عبارت عبور نادرست است. لطفاً دوباره تلاش کنید.</string>
+    <string name="backup_keystore_prompt_title">باز کردن پشتیبان رمزگذاری‌شده</string>
+    <string name="backup_keystore_prompt_subtitle">برای رمزگشایی این پشتیبان قفل دستگاه، احراز هویت کنید</string>
+    <string name="backup_keystore_wrong_device_title">قفل‌شده به دستگاه دیگر</string>
+    <string name="backup_keystore_wrong_device_message">این پشتیبان با کلید سخت‌افزاری دستگاه دیگر یا نصب قبلی برنامه رمزگذاری شده و در اینجا قابل رمزگشایی نیست.</string>
+    <string name="backup_encrypted_locked_passphrase">رمزگذاری‌شده با عبارت عبور • برای بررسی و بازیابی روی باز کردن ضربه بزنید</string>
+    <string name="backup_encrypted_locked_keystore">رمزگذاری‌شده با قفل دستگاه • برای بررسی و بازیابی احراز هویت کنید</string>
+    <string name="backup_encrypted_badge_passphrase">رمزگذاری‌شده · عبارت عبور (AES-256-GCM)</string>
+    <string name="backup_encrypted_badge_keystore">رمزگذاری‌شده · قفل دستگاه (Keystore)</string>
+    <string name="backup_unlocking_title">در حال باز کردن پشتیبان…</string>
+    <string name="backup_unlocking_message">کلید رمزگذاری استخراج و یکپارچگی پشتیبان بررسی می‌شود.</string>
+    <string name="backup_error_invalid_file">این فایل یک پشتیبان RPhone معتبر یا پشتیبانی‌شده نیست.</string>
+    <string name="backup_error_keystore_unavailable">رمزگذاری قفل دستگاه به یک قفل صفحه (PIN، الگو، گذرواژه یا بیومتریک) پیکربندی‌شده روی این دستگاه نیاز دارد.</string>
+    <string name="backup_error_passphrase_save_failed">ذخیره امن عبارت عبور پشتیبان‌گیری خودکار ممکن نشد.</string>
+
     <!-- Pocket Mode -->
     <string name="pocket_mode_active">حالت جیب فعال است</string>
     <string name="pocket_mode_active_description">لمس‌های صفحه برای جلوگیری از لمس تصادفی در جیب شما قفل شده‌اند.</string>

@@ -952,6 +952,47 @@
     <string name="backup_error_read_file">האָט נישט געקענט לייענען באַקאַפּ טעקע</string>
     <string name="backup_error_unknown">אומבאַקאַנטער פֿעלער בשעת צוריקשטעלן</string>
 
+    <!-- Backup encryption -->
+    <string name="backup_encryption_section">באַקאַפּ ענקריפּציע</string>
+    <string name="backup_encryption_title">ענקריפּציע</string>
+    <string name="backup_encryption_mode_none">אויס (אָן ענקריפּציע)</string>
+    <string name="backup_encryption_mode_none_supporting">סטאנדאַרד .rphone אַרכיוו אָן ענקריפּציע</string>
+    <string name="backup_encryption_mode_passphrase">פּאַסוואָרט פֿראַזע (פּאָרטאַבל)</string>
+    <string name="backup_encryption_mode_passphrase_supporting">AES-256-GCM מיט פּאַסוואָרט. צוריקשטעלן אויף יעדן גערעט.</string>
+    <string name="backup_encryption_mode_keystore">גערעט שליסל (Keystore)</string>
+    <string name="backup_encryption_mode_keystore_supporting">האַרדווער-געשטיצטער שליסל וואָס ווערט געעפֿנט דורך ביאָמעטריע אָדער פאַרשטעל שליסל. צוריקשטעלן נאָר אויף דעם גערעט, אַזוי לאַנג ווי די אַפּ איז נישט אַראָפּגענומען, צוריקאינסטאַלירט אָדער אירע דאַטן זענען נישט אויסגעמעקט.</string>
+    <string name="backup_encryption_mode_keystore_unavailable">שטעל איין אַ פאַרשטעל שליסל (PIN, מוסטער, פּאַסוואָרט אָדער ביאָמעטריע) אין Android איינשטעלונגען צו נוצן גערעט שליסל ענקריפּציע.</string>
+    <string name="backup_encryption_passphrase_hint">באַשיצט מיט AES-256-GCM. דו וועסט אַרײַנגעבן אַ פּאַסוואָרט פֿראַזע בײַם היטן און קענסט צוריקשטעלן דעם באַקאַפּ אויף יעדן גערעט.</string>
+    <string name="backup_encryption_keystore_hint">באַשיצט מיטן האַרדווער-געשטיצטן Android Keystore פֿון דעם גערעט. דער שליסל קען נישט ווערן קאָפּירט אָדער איבערגעפֿירט. דער באַקאַפּ קען נאָר ווערן צוריקגעשטעלט אויף דעם גערעט, און נאָר אַזוי לאַנג ווי די אַפּ איז נישט אַראָפּגענומען, צוריקאינסטאַלירט אָדער אירע דאַטן זענען נישט אויסגעמעקט. דערהויכן די אַפּ באַטרעפֿט נישט די צוריקשטעלונג. דער באַקאַפּ ווערט אומאָפּרופּלעך נאָך טשענטשן דעם גערעט, פֿאַבריק צוריקשטעלונג, אַראָפּנעמען אָדער צוריקאינסטאַלירן די אַפּ, אָדער אויסמעקן אירע דאַטן.</string>
+    <string name="backup_encryption_change_passphrase">ענדער פּאַסוואָרט פֿראַזע</string>
+    <string name="backup_encryption_change_passphrase_supporting">דערהויך די פּאַסוואָרט פֿראַזע וואָס ווערט גענוצט פֿאַר פּלאַנירטע אויטאָ באַקאַפּס</string>
+    <string name="backup_encryption_passphrase_not_set">פּאַסוואָרט פֿראַזע נישט איינגעשטעלט • קלאַפּ צו קאָנפֿיגורירן</string>
+    <string name="backup_passphrase_set_title">שטעל איין באַקאַפּ פּאַסוואָרט פֿראַזע</string>
+    <string name="backup_passphrase_set_supporting">ענקריפּטירט דײַן באַקאַפּ מיט AES-256-GCM. אויב דו פֿאַרגעסט די פּאַסוואָרט פֿראַזע, קען דער באַקאַפּ נישט ווערן צוריקגעשטעלט.</string>
+    <string name="backup_passphrase_label">פּאַסוואָרט פֿראַזע</string>
+    <string name="backup_passphrase_confirm_label">באַשטעטיק פּאַסוואָרט פֿראַזע</string>
+    <string name="backup_passphrase_show">ווײַז פּאַסוואָרט פֿראַזע</string>
+    <string name="backup_passphrase_hide">באַהאַלט פּאַסוואָרט פֿראַזע</string>
+    <string name="backup_passphrase_error_short">פּאַסוואָרט פֿראַזע מוז זײַן לפּחות 6 כאַראַקטערן</string>
+    <string name="backup_passphrase_error_mismatch">פּאַסוואָרט פֿראַזעס שטימען נישט</string>
+    <string name="backup_passphrase_enter_title">עפֿען ענקריפּטירטן באַקאַפּ</string>
+    <string name="backup_passphrase_enter_supporting">אַרײַן די פּאַסוואָרט פֿראַזע וואָס איז גענוצט געוואָרן צו ענקריפּטירן די באַקאַפּ טעקע.</string>
+    <string name="backup_passphrase_unlock_button">עפֿען</string>
+    <string name="backup_passphrase_incorrect">פֿאַלשע פּאַסוואָרט פֿראַזע. ביטע פּרוביר נאָכאַמאָל.</string>
+    <string name="backup_keystore_prompt_title">עפֿען ענקריפּטירטן באַקאַפּ</string>
+    <string name="backup_keystore_prompt_subtitle">באַשטעטיק דײַן אידענטיטעט צו דענקריפּטירן דעם גערעט שליסל באַקאַפּ</string>
+    <string name="backup_keystore_wrong_device_title">פֿאַרשליסן צו אַן אַנדער גערעט</string>
+    <string name="backup_keystore_wrong_device_message">דער באַקאַפּ איז ענקריפּטירט געוואָרן מיטן האַרדווער שליסל פֿון אַן אַנדער גערעט אָדער אַ פֿריִערדיקער אַפּ אינסטאַלירונג און קען נישט ווערן דענקריפּטירט דאָ.</string>
+    <string name="backup_encrypted_locked_passphrase">ענקריפּטירט מיט פּאַסוואָרט פֿראַזע • קלאַפּ עפֿען צו דורכקוקן און צוריקשטעלן</string>
+    <string name="backup_encrypted_locked_keystore">ענקריפּטירט מיט גערעט שליסל • באַשטעטיק דײַן אידענטיטעט צו דורכקוקן און צוריקשטעלן</string>
+    <string name="backup_encrypted_badge_passphrase">ענקריפּטירט · פּאַסוואָרט פֿראַזע (AES-256-GCM)</string>
+    <string name="backup_encrypted_badge_keystore">ענקריפּטירט · גערעט שליסל (Keystore)</string>
+    <string name="backup_unlocking_title">עפֿנט באַקאַפּ…</string>
+    <string name="backup_unlocking_message">אָפּלייט ענקריפּציע שליסל און באַשטעטיקט באַקאַפּ אָרעווניקייט.</string>
+    <string name="backup_error_invalid_file">די טעקע איז נישט קיין גילטיקער אָדער געשטיצטער RPhone באַקאַפּ.</string>
+    <string name="backup_error_keystore_unavailable">גערעט שליסל ענקריפּציע פֿאָדערט אַ פאַרשטעל שליסל (PIN, מוסטער, פּאַסוואָרט אָדער ביאָמעטריע) קאָנפֿיגורירט אויף דעם גערעט.</string>
+    <string name="backup_error_passphrase_save_failed">האָט נישט געקענט זיכער היטן די אויטאָ באַקאַפּ פּאַסוואָרט פֿראַזע.</string>
+
     <!-- Pocket Mode -->
     <string name="pocket_mode_active">קעשענע מאָדע אַקטיוו</string>
     <string name="pocket_mode_active_description">פאַרשטעל באַרירונגען זענען פֿאַרשליסן צו פֿאַרהיטן צופאַליקע באַרירונגען אין דער קעשענע.</string>
