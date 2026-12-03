@@ -761,6 +761,8 @@
         <item quantity="one">%d संपर्क को पसंदीदा से हटाएँ?</item>
         <item quantity="other">%d संपर्कों को पसंदीदा से हटाएँ?</item>
     </plurals>
+    <string name="view_only">केवल देखें</string>
+    <string name="no_contact_details">कोई संपर्क विवरण नहीं</string>
 
     <!-- Permission -->
     <string name="allow">अनुमति दें</string>

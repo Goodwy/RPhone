@@ -765,6 +765,8 @@
         <item quantity="two">להסיר שני אנשי קשר מהמועדפים?</item>
         <item quantity="other">להסיר %d אנשי קשר מהמועדפים?</item>
     </plurals>
+    <string name="view_only">תצוגה בלבד</string>
+    <string name="no_contact_details">אין פרטי קשר</string>
 
     <!-- Permission -->
     <string name="allow">אפשר</string>

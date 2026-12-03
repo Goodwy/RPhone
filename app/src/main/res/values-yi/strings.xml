@@ -767,6 +767,8 @@
         <item quantity="many">אַראָפּנעמען %d קאָנטאַקטן פֿון פֿאַוואָריטן?</item>
         <item quantity="other">אַראָפּנעמען %d קאָנטאַקטן פֿון פֿאַוואָריטן?</item>
     </plurals>
+    <string name="view_only">בלויז צו זען</string>
+    <string name="no_contact_details">קיין קאָנטאַקט דעטאַילס</string>
 
     <!-- Permission -->
     <string name="allow">דערלויבן</string>

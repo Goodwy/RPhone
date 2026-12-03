@@ -761,6 +761,8 @@
         <item quantity="one">Αφαίρεση %d επαφής από τα αγαπημένα;</item>
         <item quantity="other">Αφαίρεση %d επαφών από τα αγαπημένα;</item>
     </plurals>
+    <string name="view_only">Μόνο προβολή</string>
+    <string name="no_contact_details">Δεν υπάρχουν στοιχεία επικοινωνίας</string>
 
     <!-- Permission -->
     <string name="allow">Να επιτρέπεται</string>

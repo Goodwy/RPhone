@@ -34,7 +34,8 @@ data class Contact(
     val rawContactIds: List<String> = emptyList(),
     val hasMultipleSources: Boolean = false,
     /** Every account owning a raw contact in this Android aggregate. */
-    val sourceAccountKeys: Set<String> = emptySet()
+    val sourceAccountKeys: Set<String> = emptySet(),
+    val isReadOnly: Boolean = false,
 ) {
     val displayName: String
         get() = getDisplayName(this)
@@ -57,6 +58,8 @@ data class Contact(
             sourceAccountKeys.isNotEmpty() -> sourceAccountKeys
             else -> setOf(accountSourceKey(accountType, accountName))
         }
+    val isMovable: Boolean
+        get() = !hasMultipleSources && !isReadOnly
 }
 
 @Immutable

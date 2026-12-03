@@ -10,6 +10,7 @@ import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.media.RingtoneManager
 import android.net.Uri
+import android.os.Build
 import android.provider.ContactsContract
 import android.view.Surface
 import androidx.compose.animation.animateContentSize
@@ -105,6 +106,7 @@ import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.util.lerp
+import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.ContextCompat
 import androidx.navigation.NavController
 import dev.goodwy.rphone.R
@@ -283,6 +285,7 @@ fun ContactDetailsScreen(
         }
         isFullLoading = false
     }
+    val isReadOnly = remember(contact) { contact?.isReadOnly == true }
 
     val unknownLabel = stringResource(R.string.label_unknown)
     val displayPhone = phoneNumber
@@ -417,7 +420,7 @@ fun ContactDetailsScreen(
             val normalizedPhoneNumber = phoneNumber?.replace(" ", "")
 
             (contact != null && (log.contactId == contact!!.id ||
-                contact!!.phoneNumbers.any { n -> normalizedLogNumber == n.replace(" ", "") }))
+                    contact!!.phoneNumbers.any { n -> normalizedLogNumber == n.replace(" ", "") }))
                     || (phoneNumber != null && normalizedLogNumber == normalizedPhoneNumber)
         }
     }
@@ -429,16 +432,16 @@ fun ContactDetailsScreen(
     val screenAlpha by animateFloatAsState(
         targetValue = if (screenVisible && !isClosing) 1f else 0f,
         animationSpec = if (isClosing) tween(380, easing = FastOutLinearInEasing)
-                        else tween(500, easing = LinearOutSlowInEasing),
+        else tween(500, easing = LinearOutSlowInEasing),
         label = "screenAlpha"
     )
     val screenOffsetY by animateDpAsState(
         targetValue = if (screenVisible && !isClosing) 0.dp else if (isClosing) 80.dp else 56.dp,
         animationSpec = if (isClosing) tween(400, easing = FastOutLinearInEasing)
-                        else spring(
-                            stiffness = Spring.StiffnessLow,
-                            dampingRatio = Spring.DampingRatioMediumBouncy
-                        ),
+        else spring(
+            stiffness = Spring.StiffnessLow,
+            dampingRatio = Spring.DampingRatioMediumBouncy
+        ),
         label = "screenOffsetY"
     )
     LaunchedEffect(Unit) { screenVisible = true }
@@ -585,6 +588,34 @@ fun ContactDetailsScreen(
                 )
             },
             onDismiss = { showShortcutActionPicker = false }
+        )
+    }
+
+    if (showMoveDialog) {
+        val textToast = stringResource(R.string.contact_moved_successfully)
+        MoveSingleContactDialog(
+            contact = contact!!,
+            availableAccounts = availableAccountsForMoving,
+            currentAccountKey = if (contact!!.isPrivate) PRIVATE_SOURCE_KEY
+            else if (contact!!.accountName == null && contact!!.accountType == null) LOCAL_SOURCE_KEY
+            else accountSourceKey(contact!!.accountType, contact!!.accountName),
+            contactsViewModel = contactsViewModel,
+            onDismiss = {
+                doHapticIfNeed(context, prefs)
+                showMoveDialog = false
+            },
+            onSuccess = { selectedAccount, isPrivate, newContactId ->
+                doHapticIfNeed(context, prefs)
+                context.toast(textToast)
+                // Updating local data
+                contact = contact!!.copy(
+                    id = newContactId,
+                    accountName = selectedAccount?.name,
+                    accountType = selectedAccount?.type,
+                    isPrivate = isPrivate
+                )
+                contactAccount = selectedAccount
+            }
         )
     }
 
@@ -786,8 +817,14 @@ fun ContactDetailsScreen(
         label = "titleAlpha"
     )
 
-    val rotation =
-        (context.getSystemService(Context.WINDOW_SERVICE) as android.view.WindowManager).defaultDisplay.rotation
+    @Suppress("DEPRECATION")
+    val rotation = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        @Suppress("UNNECESSARY_SAFE_CALL", "USELESS_ELVIS")
+        (context.display?.rotation ?: Surface.ROTATION_0)
+    } else {
+        (context.getSystemService(Context.WINDOW_SERVICE) as? android.view.WindowManager)
+            ?.defaultDisplay?.rotation ?: Surface.ROTATION_0
+    }
     val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
     val isRotation90 = rotation == if (isLtr) Surface.ROTATION_90 else Surface.ROTATION_270
 
@@ -902,23 +939,25 @@ fun ContactDetailsScreen(
                                     if (isFavorite) Icons.Default.Star else Icons.Default.StarOutline,
                                     stringResource(if (isFavorite) R.string.remove_from_favorites else R.string.add_to_favorites))
                             }
-                            Spacer(modifier = Modifier.size(8.dp))
-                            IconButton(
-                                onClick = {
-                                    doHapticIfNeed(context, prefs)
-                                    if (contactSources.size > 1) {
-                                        showSourcesDialog = true
-                                    } else {
-                                        navController.navigate(ContactEditScreenDestination(contactId = contact!!.id).route) {
-                                            launchSingleTop = true
-                                            restoreState = true
+                            if (!isReadOnly) {
+                                Spacer(modifier = Modifier.size(8.dp))
+                                IconButton(
+                                    onClick = {
+                                        doHapticIfNeed(context, prefs)
+                                        if (contactSources.size > 1) {
+                                            showSourcesDialog = true
+                                        } else {
+                                            navController.navigate(ContactEditScreenDestination(contactId = contact!!.id).route) {
+                                                launchSingleTop = true
+                                                restoreState = true
+                                            }
                                         }
-                                    }
-                                },
-                                colors = IconButtonDefaults.iconButtonColors(
-                                    containerColor = MaterialTheme.colorScheme.surface.copy(0.68f)
-                                )
-                            ) { Icon(Icons.Outlined.Edit, stringResource(R.string.edit)) }
+                                    },
+                                    colors = IconButtonDefaults.iconButtonColors(
+                                        containerColor = MaterialTheme.colorScheme.surface.copy(0.68f)
+                                    )
+                                ) { Icon(Icons.Outlined.Edit, stringResource(R.string.edit_contact)) }
+                            }
                         } else if (phoneNumber != null && phoneNumber != unknownLabel) {
                             IconButton(
                                 onClick = {
@@ -1139,8 +1178,8 @@ fun ContactDetailsScreen(
                                                         headline = phoneDetail.number.forceLtr(),
                                                         supporting = label,
                                                         leadingIcon = if (numberBlocked) Icons.Rounded.Block
-                                                                else if (isDefault) ImageVector.vectorResource(id = R.drawable.ic_phone_star)
-                                                                else Icons.Rounded.Phone,
+                                                        else if (isDefault) ImageVector.vectorResource(id = R.drawable.ic_phone_star)
+                                                        else Icons.Rounded.Phone,
                                                         iconContainerColor =
                                                             if (numberBlocked) MaterialTheme.colorScheme.customColors.colorDarkRed
                                                             else if (isDefault) MaterialTheme.colorScheme.onSecondaryContainer else null,
@@ -1159,7 +1198,8 @@ fun ContactDetailsScreen(
                                                                 ),
                                                                 onClick = {
                                                                     doHapticIfNeed(context, prefs)
-                                                                    initiateMessage(phoneDetail.number) }
+                                                                    initiateMessage(phoneDetail.number)
+                                                                }
                                                             ),
                                                         onClick = { initiateCall(phoneDetail.number) },
                                                         onLongClick = { showOverflowMenu = true }
@@ -1262,20 +1302,27 @@ fun ContactDetailsScreen(
                                             }
 
                                             if (contact!!.phoneDetails.isEmpty() && contact!!.emails.isEmpty()) {
-                                                RillListItem(
-                                                    headline = stringResource(R.string.add_phone),
-                                                    leadingIcon = Icons.Rounded.Add,
-                                                    onClick = {
-                                                        if (contactSources.size > 1) {
-                                                            showSourcesDialog = true
-                                                        } else {
-                                                            navController.navigate(ContactEditScreenDestination(contactId = contact!!.id).route) {
-                                                                launchSingleTop = true
-                                                                restoreState = true
+                                                if (isReadOnly) {
+                                                    RillListItem(
+                                                        headline = stringResource(R.string.no_contact_details),
+                                                        onClick = { }
+                                                    )
+                                                } else {
+                                                    RillListItem(
+                                                        headline = stringResource(R.string.add_phone),
+                                                        leadingIcon = Icons.Rounded.Add,
+                                                        onClick = {
+                                                            if (contactSources.size > 1) {
+                                                                showSourcesDialog = true
+                                                            } else {
+                                                                navController.navigate(ContactEditScreenDestination(contactId = contact!!.id).route) {
+                                                                    launchSingleTop = true
+                                                                    restoreState = true
+                                                                }
                                                             }
                                                         }
-                                                    }
-                                                )
+                                                    )
+                                                }
                                             }
                                         } else if (phoneNumber != null && phoneNumber != unknownLabel) {
                                             Box {
@@ -1336,7 +1383,7 @@ fun ContactDetailsScreen(
                                 }
 
                                 // Call Notes section (between Contact Info and Recent Activity)
-                                item {
+                                if (!isReadOnly) item {
                                     var refreshTrigger by remember { mutableIntStateOf(0) }
 
                                     // Get a list of all the contact's phone numbers
@@ -1380,15 +1427,20 @@ fun ContactDetailsScreen(
                                                     .background(
                                                         color = cardColor,
                                                         shape = MaterialTheme.shapes.extraLarge.copy(
-                                                            topStart = CornerSize(cardCornerExtraSmall),
+                                                            topStart = CornerSize(
+                                                                cardCornerExtraSmall
+                                                            ),
                                                             topEnd = CornerSize(cardCornerExtraSmall)
                                                         )
                                                     )
                                                     .combinedClickable(
                                                         onClick = {
                                                             doHapticIfNeed(context, prefs)
-                                                            if (contact != null && contact!!.phoneNumbers.size > 1) showAddCallNotePicker = true
-                                                            else if (displayPhone != unknownLabel) initiateAddCallNote(displayPhone)
+                                                            if (contact != null && contact!!.phoneNumbers.size > 1) showAddCallNotePicker =
+                                                                true
+                                                            else if (displayPhone != unknownLabel) initiateAddCallNote(
+                                                                displayPhone
+                                                            )
                                                         }
                                                     )
                                                     .padding(vertical = 16.dp, horizontal = 24.dp)
@@ -1560,7 +1612,7 @@ fun ContactDetailsScreen(
                                                 }
                                                 if (contactLogs.size > 3) {
                                                     val finalContactId = if (contact?.id != null) contact!!.id
-                                                                else if (contactId != "null") contactId else null
+                                                    else if (contactId != "null") contactId else null
                                                     val finalPhoneNumber = phoneNumber
                                                         ?: contact?.phoneNumbers?.firstOrNull()
                                                         ?: contactLogs.firstOrNull()?.number
@@ -1593,7 +1645,7 @@ fun ContactDetailsScreen(
                                 // Contact Settings
                                 item {
                                     RillExpressiveCard(title = stringResource(R.string.contacts_settings)) {
-                                        if (contact != null) {
+                                        if (contact != null && !isReadOnly) {
                                             val customRingtoneLabel = stringResource(R.string.ringtone_custom)
                                             val currentRingtone = contact!!.customRingtone?.let { uriStr ->
                                                 runCatching { RingtoneManager.getRingtone(context,
@@ -1685,7 +1737,7 @@ fun ContactDetailsScreen(
                                                 }
                                             )
                                         }
-                                        if (contact != null && contactSources.size < 2) {
+                                        if (contact != null && contactSources.size < 2 && !isReadOnly) {
                                             RillListItem(
                                                 headline = stringResource(R.string.move_contact),
                                                 supporting = stringResource(R.string.move_to_another_account),
@@ -1695,23 +1747,33 @@ fun ContactDetailsScreen(
                                         }
                                         val contactNumbers = if (contact != null) contact!!.phoneNumbers else listOf(displayPhone)
                                         val contactBlocked = contactNumbers.isNotEmpty() && contactNumbers.all { isNumberBlocked(it) }
-                                        RillListItem(
-                                            headline = if (contactBlocked) stringResource(R.string.contact_unblock) else stringResource(R.string.contact_block),
-                                            supporting = if (contactBlocked) stringResource(R.string.contact_unblock_supporting) else stringResource(R.string.contact_block_supporting),
-                                            leadingIcon = if (contactBlocked) Icons.Rounded.LockOpen else Icons.Rounded.Block,
-                                            iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkRed,
-                                            iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorRed,
-                                            onClick = {
-                                                contactNumbers.forEach { number ->
+                                        if (contactNumbers.isNotEmpty()) {
+                                            RillListItem(
+                                                headline =
                                                     if (contactBlocked) {
-                                                        BlockedNumbersManager.unblock(context, number)
+                                                        if (contact != null) stringResource(R.string.contact_unblock)
+                                                        else stringResource(R.string.action_unblock_number)
                                                     } else {
-                                                        BlockedNumbersManager.block(context, number)
+                                                        if (contact != null) stringResource(R.string.contact_block)
+                                                        else stringResource(R.string.action_block_number)
+                                                    },
+                                                supporting = if (contactBlocked) stringResource(R.string.contact_unblock_supporting)
+                                                    else stringResource(R.string.contact_block_supporting),
+                                                leadingIcon = if (contactBlocked) Icons.Rounded.LockOpen else Icons.Rounded.Block,
+                                                iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkRed,
+                                                iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorRed,
+                                                onClick = {
+                                                    contactNumbers.forEach { number ->
+                                                        if (contactBlocked) {
+                                                            BlockedNumbersManager.unblock(context, number)
+                                                        } else {
+                                                            BlockedNumbersManager.block(context, number)
+                                                        }
                                                     }
+                                                    blockedVersion++
                                                 }
-                                                blockedVersion++
-                                            }
-                                        )
+                                            )
+                                        }
                                         if (contact != null) {
                                             RillListItem(
                                                 headline = stringResource(R.string.delete),
@@ -1719,34 +1781,6 @@ fun ContactDetailsScreen(
                                                 iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkRed,
                                                 iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorRed,
                                                 onClick = { showDeleteDialog = true }
-                                            )
-                                        }
-
-                                        if (showMoveDialog) {
-                                            val textToast = stringResource(R.string.contact_moved_successfully)
-                                            MoveSingleContactDialog(
-                                                contact = contact!!,
-                                                availableAccounts = availableAccountsForMoving,
-                                                currentAccountKey = if (contact!!.isPrivate) PRIVATE_SOURCE_KEY
-                                                                else if (contact!!.accountName == null && contact!!.accountType == null) LOCAL_SOURCE_KEY
-                                                                else accountSourceKey(contact!!.accountType, contact!!.accountName),
-                                                contactsViewModel = contactsViewModel,
-                                                onDismiss = {
-                                                    doHapticIfNeed(context, prefs)
-                                                    showMoveDialog = false
-                                                },
-                                                onSuccess = { selectedAccount, isPrivate, newContactId ->
-                                                    doHapticIfNeed(context, prefs)
-                                                    context.toast(textToast)
-                                                    // Updating local data
-                                                    contact = contact!!.copy(
-                                                        id = newContactId,
-                                                        accountName = selectedAccount?.name,
-                                                        accountType = selectedAccount?.type,
-                                                        isPrivate = isPrivate
-                                                    )
-                                                    contactAccount = selectedAccount
-                                                }
                                             )
                                         }
                                     }
@@ -1757,6 +1791,7 @@ fun ContactDetailsScreen(
                                     item {
                                         RillExpressiveCard(title = stringResource(R.string.contact_sources)) {
                                             contactSources.forEachIndexed { index, source ->
+                                                val readOnly = if (source.isReadOnly) " • " + stringResource(R.string.view_only) else ""
                                                 val account = ContactUtils.getAccount(source.accountName, source.accountType)
                                                 SourceItem(
                                                     modifier = Modifier.combinedClickable(
@@ -1766,7 +1801,7 @@ fun ContactDetailsScreen(
                                                         }
                                                     ),
                                                     leadingIcon = ContactUtils.getAccountIcon(account, contact!!.isPrivate),
-                                                    headline = ContactUtils.getAccountName(account),
+                                                    headline = ContactUtils.getAccountName(account) + readOnly,
                                                     supporting = ContactUtils.getFriendlyAccountName(account),
                                                 )
                                             }
@@ -1775,10 +1810,11 @@ fun ContactDetailsScreen(
                                 } else if (contact != null) {
                                     item {
                                         RillExpressiveCard(title = stringResource(R.string.contact_sources)) {
+                                            val readOnly = if (isReadOnly) " • " + stringResource(R.string.view_only) else ""
                                             SourceItem(
                                                 modifier = Modifier,
                                                 leadingIcon = ContactUtils.getAccountIcon(contactAccount, contact!!.isPrivate),
-                                                headline = if (contactAccount != null) ContactUtils.getAccountName(contactAccount!!)
+                                                headline = if (contactAccount != null) ContactUtils.getAccountName(contactAccount!!) + readOnly
                                                         else ContactUtils.getFriendlyAccountName(null, contact!!.isPrivate),
                                                 supporting = if (contactAccount != null) ContactUtils.getFriendlyAccountName(contactAccount) else null,
                                             )
@@ -1986,8 +2022,8 @@ fun ContactDetailsScreen(
                                                     headline = phoneDetail.number.forceLtr(),
                                                     supporting = label,
                                                     leadingIcon = if (numberBlocked) Icons.Rounded.Block
-                                                            else if (isDefault) ImageVector.vectorResource(id = R.drawable.ic_phone_star)
-                                                            else Icons.Rounded.Phone,
+                                                    else if (isDefault) ImageVector.vectorResource(id = R.drawable.ic_phone_star)
+                                                    else Icons.Rounded.Phone,
                                                     iconContainerColor =
                                                         if (numberBlocked) MaterialTheme.colorScheme.customColors.colorDarkRed
                                                         else if (isDefault) MaterialTheme.colorScheme.onSecondaryContainer else null,
@@ -2006,7 +2042,10 @@ fun ContactDetailsScreen(
                                                             ),
                                                             onClick = {
                                                                 doHapticIfNeed(context, prefs)
-                                                                openWhatsAppChat(context, phoneDetail.number)
+                                                                openWhatsAppChat(
+                                                                    context,
+                                                                    phoneDetail.number
+                                                                )
                                                             }),
                                                     trailingIcon = messageImageVector,
                                                     modifierTrailingIcon = Modifier
@@ -2140,20 +2179,27 @@ fun ContactDetailsScreen(
                                         }
 
                                         if (contact!!.phoneDetails.isEmpty() && contact!!.emails.isEmpty()) {
-                                            RillListItem(
-                                                headline = stringResource(R.string.add_phone),
-                                                leadingIcon = Icons.Rounded.Add,
-                                                onClick = {
-                                                    if (contactSources.size > 1) {
-                                                        showSourcesDialog = true
-                                                    } else {
-                                                        navController.navigate(ContactEditScreenDestination(contactId = contact!!.id).route) {
-                                                            launchSingleTop = true
-                                                            restoreState = true
+                                            if (isReadOnly) {
+                                                RillListItem(
+                                                    headline = stringResource(R.string.no_contact_details),
+                                                    onClick = { }
+                                                )
+                                            } else {
+                                                RillListItem(
+                                                    headline = stringResource(R.string.add_phone),
+                                                    leadingIcon = Icons.Rounded.Add,
+                                                    onClick = {
+                                                        if (contactSources.size > 1) {
+                                                            showSourcesDialog = true
+                                                        } else {
+                                                            navController.navigate(ContactEditScreenDestination(contactId = contact!!.id).route) {
+                                                                launchSingleTop = true
+                                                                restoreState = true
+                                                            }
                                                         }
                                                     }
-                                                }
-                                            )
+                                                )
+                                            }
                                         }
                                     } else if (phoneNumber != null && phoneNumber != unknownLabel) {
                                         Box {
@@ -2214,7 +2260,7 @@ fun ContactDetailsScreen(
                             }
 
                             // Call Notes section (between Contact Info and Recent Activity)
-                            item {
+                            if (!isReadOnly) item {
                                 var refreshTrigger by remember { mutableIntStateOf(0) }
 
                                 // Get a list of all the contact's phone numbers
@@ -2244,7 +2290,6 @@ fun ContactDetailsScreen(
 
                                 RillExpressiveCard(
                                     title = stringResource(R.string.call_notes),
-//                        icon = Icons.AutoMirrored.Outlined.StickyNote2,
                                     trailingIcon = Icons.AutoMirrored.Outlined.HelpOutline,
                                     onTrailingIconClick = {
                                         doHapticIfNeed(context, prefs)
@@ -2266,8 +2311,11 @@ fun ContactDetailsScreen(
                                                 .combinedClickable(
                                                     onClick = {
                                                         doHapticIfNeed(context, prefs)
-                                                        if (contact != null && contact!!.phoneNumbers.size > 1) showAddCallNotePicker = true
-                                                        else if (displayPhone != unknownLabel) initiateAddCallNote(displayPhone)
+                                                        if (contact != null && contact!!.phoneNumbers.size > 1) showAddCallNotePicker =
+                                                            true
+                                                        else if (displayPhone != unknownLabel) initiateAddCallNote(
+                                                            displayPhone
+                                                        )
                                                     }
                                                 )
                                                 .padding(vertical = 16.dp, horizontal = 24.dp)
@@ -2471,7 +2519,7 @@ fun ContactDetailsScreen(
                             // Contact Settings
                             item {
                                 RillExpressiveCard(title = stringResource(R.string.contacts_settings)) {
-                                    if (contact != null) {
+                                    if (contact != null && !isReadOnly) {
                                         val customRingtoneLabel = stringResource(R.string.ringtone_custom)
                                         val currentRingtone = contact!!.customRingtone?.let { uriStr ->
                                             runCatching { RingtoneManager.getRingtone(context,
@@ -2564,7 +2612,7 @@ fun ContactDetailsScreen(
                                             }
                                         )
                                     }
-                                    if (contact != null && contactSources.size < 2) {
+                                    if (contact != null && contactSources.size < 2 && !isReadOnly) {
                                         RillListItem(
                                             headline = stringResource(R.string.move_contact),
                                             supporting = stringResource(R.string.move_to_another_account),
@@ -2574,28 +2622,33 @@ fun ContactDetailsScreen(
                                     }
                                     val contactNumbers = if (contact != null) contact!!.phoneNumbers else listOf(displayPhone)
                                     val contactBlocked = contactNumbers.isNotEmpty() && contactNumbers.all { isNumberBlocked(it) }
-                                    RillListItem(
-                                        headline =
-                                            if (contactBlocked) {
-                                                if (contact != null) stringResource(R.string.contact_unblock) else stringResource(R.string.action_unblock_number)
-                                            } else {
-                                                if (contact != null) stringResource(R.string.contact_block) else stringResource(R.string.action_block_number)
-                                            },
-                                        supporting = if (contactBlocked) stringResource(R.string.contact_unblock_supporting) else stringResource(R.string.contact_block_supporting),
-                                        leadingIcon = if (contactBlocked) Icons.Rounded.LockOpen else Icons.Rounded.Block,
-                                        iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkRed,
-                                        iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorRed,
-                                        onClick = {
-                                            contactNumbers.forEach { number ->
+                                    if (contactNumbers.isNotEmpty()) {
+                                        RillListItem(
+                                            headline =
                                                 if (contactBlocked) {
-                                                    BlockedNumbersManager.unblock(context, number)
+                                                    if (contact != null) stringResource(R.string.contact_unblock)
+                                                    else stringResource(R.string.action_unblock_number)
                                                 } else {
-                                                    BlockedNumbersManager.block(context, number)
+                                                    if (contact != null) stringResource(R.string.contact_block)
+                                                    else stringResource(R.string.action_block_number)
+                                                },
+                                            supporting = if (contactBlocked) stringResource(R.string.contact_unblock_supporting)
+                                                else stringResource(R.string.contact_block_supporting),
+                                            leadingIcon = if (contactBlocked) Icons.Rounded.LockOpen else Icons.Rounded.Block,
+                                            iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkRed,
+                                            iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorRed,
+                                            onClick = {
+                                                contactNumbers.forEach { number ->
+                                                    if (contactBlocked) {
+                                                        BlockedNumbersManager.unblock(context, number)
+                                                    } else {
+                                                        BlockedNumbersManager.block(context, number)
+                                                    }
                                                 }
+                                                blockedVersion++
                                             }
-                                            blockedVersion++
-                                        }
-                                    )
+                                        )
+                                    }
                                     if (contact != null) {
                                         RillListItem(
                                             headline = stringResource(R.string.delete),
@@ -2603,34 +2656,6 @@ fun ContactDetailsScreen(
                                             iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkRed,
                                             iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorRed,
                                             onClick = { showDeleteDialog = true }
-                                        )
-                                    }
-
-                                    if (showMoveDialog) {
-                                        val textToast = stringResource(R.string.contact_moved_successfully)
-                                        MoveSingleContactDialog(
-                                            contact = contact!!,
-                                            availableAccounts = availableAccountsForMoving,
-                                            currentAccountKey = if (contact!!.isPrivate) PRIVATE_SOURCE_KEY
-                                                            else if (contact!!.accountName == null && contact!!.accountType == null) LOCAL_SOURCE_KEY
-                                                            else accountSourceKey(contact!!.accountType, contact!!.accountName),
-                                            contactsViewModel = contactsViewModel,
-                                            onDismiss = {
-                                                doHapticIfNeed(context, prefs)
-                                                showMoveDialog = false
-                                            },
-                                            onSuccess = { selectedAccount, isPrivate, newContactId ->
-                                                doHapticIfNeed(context, prefs)
-                                                context.toast(textToast)
-                                                // Updating local data
-                                                contact = contact!!.copy(
-                                                    id = newContactId,
-                                                    accountName = selectedAccount?.name,
-                                                    accountType = selectedAccount?.type,
-                                                    isPrivate = isPrivate
-                                                )
-                                                contactAccount = selectedAccount
-                                            }
                                         )
                                     }
                                 }
@@ -2641,6 +2666,7 @@ fun ContactDetailsScreen(
                                 item {
                                     RillExpressiveCard(title = stringResource(R.string.contact_sources)) {
                                         contactSources.forEachIndexed { index, source ->
+                                            val readOnly = if (source.isReadOnly) " • " + stringResource(R.string.view_only) else ""
                                             val account = ContactUtils.getAccount(source.accountName, source.accountType)
                                             SourceItem(
                                                 modifier = Modifier.combinedClickable(
@@ -2650,7 +2676,7 @@ fun ContactDetailsScreen(
                                                     },
                                                 ),
                                                 leadingIcon = ContactUtils.getAccountIcon(account, contact!!.isPrivate),
-                                                headline = ContactUtils.getAccountName(account),
+                                                headline = ContactUtils.getAccountName(account) + readOnly,
                                                 supporting = ContactUtils.getFriendlyAccountName(account),
                                             )
                                         }
@@ -2659,11 +2685,12 @@ fun ContactDetailsScreen(
                             } else if (contact != null) {
                                 item {
                                     RillExpressiveCard(title = stringResource(R.string.contact_sources)) {
+                                        val readOnly = if (isReadOnly) " • " + stringResource(R.string.view_only) else ""
                                         SourceItem(
                                             modifier = Modifier,
                                             leadingIcon = ContactUtils.getAccountIcon(contactAccount, contact!!.isPrivate),
-                                            headline = if (contactAccount != null) ContactUtils.getAccountName(contactAccount!!)
-                                            else ContactUtils.getFriendlyAccountName(null, contact!!.isPrivate),
+                                            headline = if (contactAccount != null) ContactUtils.getAccountName(contactAccount!!) + readOnly
+                                                    else ContactUtils.getFriendlyAccountName(null, contact!!.isPrivate),
                                             supporting = if (contactAccount != null) ContactUtils.getFriendlyAccountName(contactAccount) else null,
                                         )
                                     }
@@ -3042,7 +3069,8 @@ fun SourcesDialog(
     sources: List<ContactsRepository.ContactSource>,
     navigator: DestinationsNavigator,
     navigateBack: () -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    showClose: Boolean = true
 ) {
     val contactsViewModel: ContactsViewModel = koinActivityViewModel()
     var sourceData by remember { mutableStateOf<Map<String, Contact>>(emptyMap()) }
@@ -3064,15 +3092,23 @@ fun SourcesDialog(
         isLoading = false
     }
 
+    val properties =
+        if (showClose) DialogProperties(usePlatformDefaultWidth = false)
+        else DialogProperties(
+            dismissOnBackPress = false,
+            dismissOnClickOutside = false,
+            usePlatformDefaultWidth = false,
+        )
     RillDialog(
         onDismissRequest = onDismiss,
         title = stringResource(R.string.contact_sources),
         icon = Icons.Rounded.PeopleAlt,
         confirmButton = {
-            TextButton(onClick = onDismiss) {
+            if (showClose) TextButton(onClick = onDismiss) {
                 Text(stringResource(R.string.close))
             }
-        }
+        },
+        properties = properties
     ) {
         if (isLoading) {
             Box(
@@ -3095,8 +3131,9 @@ fun SourcesDialog(
                     stringResource(R.string.unmerging_contacts_description),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     style = MaterialTheme.typography.bodyMedium,
+                    lineHeight = MaterialTheme.typography.bodySmall.lineHeight,
                     modifier = Modifier
-                        .padding(horizontal = 12.dp)
+                        .padding(horizontal = 4.dp)
                         .padding(bottom = 16.dp)
                 )
 
@@ -3108,20 +3145,24 @@ fun SourcesDialog(
                         Card(
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(cardCornerExtraSmall),
-                            colors = CardDefaults.cardColors(containerColor = cardColor)
+                            colors = CardDefaults.cardColors(
+                                containerColor = if (source.isReadOnly) cardColor.copy(0.6f) else cardColor
+                            )
                         ) {
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .clickable {
-                                        onDismiss()
-                                        navigator.navigate(
-                                            ContactEditScreenDestination(
-                                                contactId = contact.id,
-                                                rawContactId = source.rawContactId,
-                                                isEditingSource = true
+                                        if (!source.isReadOnly) {
+                                            onDismiss()
+                                            navigator.navigate(
+                                                ContactEditScreenDestination(
+                                                    contactId = contact.id,
+                                                    rawContactId = source.rawContactId,
+                                                    isEditingSource = true
+                                                )
                                             )
-                                        )
+                                        }
                                     }
                                     .padding(horizontal = 16.dp, vertical = 8.dp),
                                 verticalAlignment = Alignment.CenterVertically
@@ -3156,10 +3197,20 @@ fun SourcesDialog(
                                             .padding(start = 14.dp),
                                         verticalArrangement = Arrangement.spacedBy(2.dp)
                                     ) {
+                                        val readOnly = if (source.isReadOnly) " • " + stringResource(R.string.view_only) else ""
                                         if (contactData.displayName.isNotBlank()) {
                                             Text(
                                                 modifier = Modifier.padding(start = 2.dp),
-                                                text = contactData.displayName,
+                                                text = contactData.displayName + readOnly,
+                                                style = MaterialTheme.typography.bodyMedium,
+                                                fontWeight = FontWeight.SemiBold,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
+                                            )
+                                        } else {
+                                            Text(
+                                                modifier = Modifier.padding(start = 2.dp),
+                                                text = readOnly,
                                                 style = MaterialTheme.typography.bodyMedium,
                                                 fontWeight = FontWeight.SemiBold,
                                                 maxLines = 1,
@@ -3202,7 +3253,7 @@ fun SourcesDialog(
                                             }
                                             Spacer(Modifier.width(6.dp))
                                             Text(
-                                                text = ContactUtils.getAccountName(account), // + "(${ContactUtils.getFriendlyAccountName(account)})",
+                                                text = ContactUtils.getAccountName(account),
                                                 style = MaterialTheme.typography.bodySmall,
                                                 maxLines = 1,
                                                 overflow = TextOverflow.Ellipsis,

@@ -774,6 +774,8 @@
         <item quantity="many">إزالة %d جهة اتصال من المفضلة؟</item>
         <item quantity="other">إزالة %d جهات اتصال من المفضلة؟</item>
     </plurals>
+    <string name="view_only">عرض فقط</string>
+    <string name="no_contact_details">لا توجد تفاصيل الاتصال</string>
 
     <!-- Permission -->
     <string name="allow">السماح</string>

@@ -18,6 +18,7 @@ import dev.goodwy.rphone.modal.data.accountSourceKey
 import dev.goodwy.rphone.modal.db.TrashedContactDao
 import dev.goodwy.rphone.modal.db.TrashedContactEntity
 import dev.goodwy.rphone.modal.repository.ContactsRepository
+import dev.goodwy.rphone.modal.repository.ContactsRepository.Companion.isReadOnlyAccountType
 import dev.goodwy.rphone.private_only
 import dev.goodwy.rphone.view.screen.settings.NumberChangeExample
 import dev.goodwy.rphone.view.screen.settings.StandardizeStats
@@ -328,6 +329,8 @@ class ContactsViewModel(
             return null
         }
 
+        if (isReadOnlyAccountType(lastUsedType)) return null
+
         if (!lastUsedName.isNullOrBlank() && !lastUsedType.isNullOrBlank()) {
             val lastUsed = ContactUtils.getAccount(lastUsedName, lastUsedType)
             if (lastUsed != null && _availableAccountsForMoving.value.contains(lastUsed)) {
@@ -629,9 +632,11 @@ class ContactsViewModel(
                     accountName = raw.accountName?.takeIf { it.isNotBlank() },
                     accountType = raw.accountType?.takeIf { it.isNotBlank() },
                     isPrimary = false, // Will be updated later
-                    rawContactId = raw.rawContactId
+                    rawContactId = raw.rawContactId,
+                    isReadOnly = raw.isReadOnly
                 )
             }
+            .sortedBy { it.isReadOnly }
             .mapIndexed { index, source ->
                 source.copy(isPrimary = index == 0)
             }

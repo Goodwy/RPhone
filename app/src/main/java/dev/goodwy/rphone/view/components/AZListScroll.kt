@@ -519,7 +519,7 @@ fun ContactListItem(
                         navigator.navigate(ContactDetailsScreenDestination(contactId = contact.id))
                     }
                 )
-                DropdownMenuItem(
+                if (contact.isMovable) DropdownMenuItem(
                     contentPadding = PaddingValues(start = 20.dp, end = 26.dp),
                     text = { Text(stringResource(R.string.edit_contact)) },
                     leadingIcon = { Icon(Icons.Rounded.Edit, null) },

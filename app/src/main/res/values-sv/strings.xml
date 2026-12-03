@@ -761,6 +761,8 @@
         <item quantity="one">Ta bort %d kontakt från favoriter?</item>
         <item quantity="other">Ta bort %d kontakter från favoriter?</item>
     </plurals>
+    <string name="view_only">Endast visning</string>
+    <string name="no_contact_details">Inga kontaktuppgifter</string>
 
     <!-- Permission -->
     <string name="allow">Tillåt</string>

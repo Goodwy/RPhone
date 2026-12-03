@@ -768,6 +768,8 @@
         <item quantity="many">Odebrat %d kontaktu z oblíbených?</item>
         <item quantity="other">Odebrat %d kontaktů z oblíbených?</item>
     </plurals>
+    <string name="view_only">Pouze pro čtení</string>
+    <string name="no_contact_details">Žádné kontaktní údaje</string>
 
     <!-- Permission -->
     <string name="allow">Povolit</string>

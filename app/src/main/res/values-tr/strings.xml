@@ -761,6 +761,8 @@
         <item quantity="one">%d kişi favorilerden kaldırılsın mı?</item>
         <item quantity="other">%d kişi favorilerden kaldırılsın mı?</item>
     </plurals>
+    <string name="view_only">Yalnızca görüntüle</string>
+    <string name="no_contact_details">İletişim bilgisi yok</string>
 
     <!-- Permission -->
     <string name="allow">İzin Ver</string>

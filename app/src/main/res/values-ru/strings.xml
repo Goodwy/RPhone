@@ -769,6 +769,8 @@
         <item quantity="many">Удалить %d контактов из избранного?</item>
         <item quantity="other">Удалить %d контактов из избранного?</item>
     </plurals>
+    <string name="view_only">Только просмотр</string>
+    <string name="no_contact_details">Нет сведений о контакте</string>
 
     <!-- Permission -->
     <string name="allow">Разрешить</string>

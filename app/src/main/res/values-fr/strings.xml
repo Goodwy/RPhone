@@ -761,6 +761,8 @@
         <item quantity="one">Retirer %d contact des favoris ?</item>
         <item quantity="other">Retirer %d contacts des favoris ?</item>
     </plurals>
+    <string name="view_only">Lecture seule</string>
+    <string name="no_contact_details">Aucun détail de contact</string>
 
     <!-- Permission -->
     <string name="allow">Autoriser</string>

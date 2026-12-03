@@ -177,7 +177,7 @@ fun ContactScreen(navController: NavController, navigator: DestinationsNavigator
                         }
                     }
                     val shareText = stringResource(R.string.share)
-                    val showMove = selectedContacts.none { it.hasMultipleSources } // You cannot move merged contacts
+                    val showMove = selectedContacts.all { it.isMovable }
                     BatchActionBar(
                         selectedCount = selectedIds.size,
                         onClear = { selectedIds = emptySet() },

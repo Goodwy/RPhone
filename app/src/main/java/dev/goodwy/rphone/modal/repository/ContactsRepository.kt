@@ -158,7 +158,8 @@ class ContactsRepository(
                 accountType = acc?.second,
                 rawContactIds = rawIds,
                 hasMultipleSources = sourceKeys.size > 1,
-                sourceAccountKeys = sourceKeys
+                sourceAccountKeys = sourceKeys,
+                isReadOnly = isReadOnlyAccountType(acc?.second)
             )
         }
 
@@ -231,7 +232,8 @@ class ContactsRepository(
                             accountType = accInfo?.second,
                             rawContactIds = rawContactsMap[id] ?: emptyList(),
                             hasMultipleSources = (sourceAccountKeysMap[id]?.size ?: 0) > 1,
-                            sourceAccountKeys = sourceAccountKeysMap[id]?.toSet() ?: emptySet()
+                            sourceAccountKeys = sourceAccountKeysMap[id]?.toSet() ?: emptySet(),
+                            isReadOnly = isReadOnlyAccountType(accInfo?.second)
                         )
                     }
 
@@ -402,7 +404,8 @@ class ContactsRepository(
                             accountType = acc?.second,
                             rawContactIds = rawContactsMap[id] ?: emptyList(),
                             hasMultipleSources = (sourceAccountKeysMap[id]?.size ?: 0) > 1,
-                            sourceAccountKeys = sourceAccountKeysMap[id]?.toSet() ?: emptySet()
+                            sourceAccountKeys = sourceAccountKeysMap[id]?.toSet() ?: emptySet(),
+                            isReadOnly = isReadOnlyAccountType(acc?.second)
                         )
                     }
 
@@ -532,6 +535,8 @@ class ContactsRepository(
         var firstAccountName: String? = null
         var firstAccountType: String? = null
         val sourceKeys = mutableSetOf<String>()
+        var isReadOnly = true
+        var hasAnyRaw = false
         try {
             contentResolver.query(
                 ContactsContract.RawContacts.CONTENT_URI,
@@ -555,6 +560,8 @@ class ContactsRepository(
                         isFirst = false
                     }
                     sourceKeys.add(accountSourceKey(type, name))
+                    hasAnyRaw = true
+                    if (!isReadOnlyAccountType(type)) isReadOnly = false
                 }
             }
         } catch (e: SecurityException) {
@@ -704,7 +711,10 @@ class ContactsRepository(
             e.printStackTrace()
         }
 
-        return@withContext contact?.copy(sourceAccountKeys = sourceKeys)
+        return@withContext contact?.copy(
+            hasMultipleSources = sourceKeys.size > 1,
+            sourceAccountKeys = sourceKeys,
+            isReadOnly = hasAnyRaw && isReadOnly)
     }
 
     override suspend fun toggleFavorite(contactId: String, isFavorite: Boolean) = withContext(Dispatchers.IO) {
@@ -869,6 +879,11 @@ class ContactsRepository(
                 "ContactsRepository",
                 "Refusing to create Local contact: default account for new contacts is not Local."
             )
+            return@withContext
+        }
+
+        if (contact.id.isNotBlank() && contact.id != "0" && !isContactEditable(contact.id)) {
+            android.util.Log.w("ContactsRepository", "Refusing to save read-only contact ${contact.id}")
             return@withContext
         }
 
@@ -1127,17 +1142,17 @@ class ContactsRepository(
                 // Add phone numbers
                 if (dedupPhoneDetails.isNotEmpty()) {
                     dedupPhoneDetails.forEach { phoneDetail ->
-                    ops.add(
-                        ContentProviderOperation.newInsert(ContactsContract.Data.CONTENT_URI)
-                            .withValue(ContactsContract.Data.RAW_CONTACT_ID, rawContactId)
-                            .withValue(ContactsContract.Data.MIMETYPE, CommonDataKinds.Phone.CONTENT_ITEM_TYPE)
-                            .withValue(CommonDataKinds.Phone.NUMBER, phoneDetail.number)
-                            .withValue(CommonDataKinds.Phone.TYPE, phoneDetail.type)
-                            .withValue(CommonDataKinds.Phone.LABEL, phoneDetail.label)
-                            .withValue(CommonDataKinds.Phone.IS_PRIMARY, if (phoneDetail.isPrimary) 1 else 0)
-                            .build()
-                    )
-                }
+                        ops.add(
+                            ContentProviderOperation.newInsert(ContactsContract.Data.CONTENT_URI)
+                                .withValue(ContactsContract.Data.RAW_CONTACT_ID, rawContactId)
+                                .withValue(ContactsContract.Data.MIMETYPE, CommonDataKinds.Phone.CONTENT_ITEM_TYPE)
+                                .withValue(CommonDataKinds.Phone.NUMBER, phoneDetail.number)
+                                .withValue(CommonDataKinds.Phone.TYPE, phoneDetail.type)
+                                .withValue(CommonDataKinds.Phone.LABEL, phoneDetail.label)
+                                .withValue(CommonDataKinds.Phone.IS_PRIMARY, if (phoneDetail.isPrimary) 1 else 0)
+                                .build()
+                        )
+                    }
                 } else {
                     // Private users don't have phoneDetails
                     dedupPhoneNumbers.forEach { number ->
@@ -1374,7 +1389,9 @@ class ContactsRepository(
         val sources = LinkedHashSet<Account>()
         // Accounts
         try {
-            sources.addAll(AccountManager.get(context).accounts.toList())
+            AccountManager.get(context).accounts
+                .filter { !isReadOnlyAccountType(it.type) }
+                .forEach { sources.add(it) }
         } catch (e: SecurityException) {
             e.printStackTrace()
         }
@@ -1526,18 +1543,8 @@ class ContactsRepository(
 
     override suspend fun findDuplicates(): List<List<Contact>> = withContext(Dispatchers.IO) {
         val allContacts = getContacts()
-        val availableAccounts = getAvailableAccountsForMoving()
-        val validAccountKeys = availableAccounts
-            .filter {
-                it.name != private_only && it.type != private_only &&
-                        it.name != device_only && it.type != device_only &&
-                        !it.name.contains("sim", ignoreCase = true) &&
-                        !it.type.contains("sim", ignoreCase = true)
-            }
-            .map { accountSourceKey(it.type, it.name) }
-            .toSet()
         val allContactsFiltered = allContacts.filter { contact ->
-            !contact.isPrivate && contact.effectiveSourceKeys.any { it in validAccountKeys }
+            !contact.isPrivate && contact.rawContactIds.isNotEmpty()
         }
         val duplicates = mutableListOf<List<Contact>>()
 
@@ -1627,7 +1634,8 @@ class ContactsRepository(
                 rawContactIds.forEach { rawId ->
                     // Retrieving data for a specific RawContact
                     val rawContact = getRawContactData(rawId)
-                    if (rawContact != null) {
+                    if (rawContact == null || rawContact.isReadOnly) return@forEach
+                    else {
                         val formattedPhoneNumbers = rawContact.phoneNumbers.map { it.replace(" ", "") }
                         val formattedPhoneDetails = rawContact.phoneDetails.map {
                             it.copy(number = it.number.replace(" ", ""))
@@ -2248,14 +2256,16 @@ class ContactsRepository(
         val accountName: String?,
         val accountType: String?,
         val isPrimary: Boolean = false,
-        val rawContactId: String
+        val rawContactId: String,
+        val isReadOnly: Boolean
     )
 
     data class RawContactInfo(
         val rawContactId: String,
         val accountName: String?,
         val accountType: String?,
-        val contactId: String
+        val contactId: String,
+        val isReadOnly: Boolean
     )
 
     override suspend fun getRawContactsForContact(contactId: String): List<RawContactInfo> = withContext(Dispatchers.IO) {
@@ -2296,7 +2306,8 @@ class ContactsRepository(
                             rawContactId = rawId,
                             accountName = accountName,
                             accountType = accountType,
-                            contactId = contactId
+                            contactId = contactId,
+                            isReadOnly = isReadOnlyAccountType(accountType)
                         )
                     )
                 }
@@ -2386,6 +2397,9 @@ class ContactsRepository(
     }
 
     override suspend fun getRawContactData(rawContactId: String): Contact? = withContext(Dispatchers.IO) {
+        val (accName, accType) = getAccountInfoByRawId(rawContactId)
+        val rawIsReadOnly = isReadOnlyAccountType(accType)
+
         val projection = arrayOf(
             ContactsContract.Data.CONTACT_ID,
             ContactsContract.Data.DISPLAY_NAME_PRIMARY,
@@ -2437,17 +2451,6 @@ class ContactsRepository(
                     val data1 = cursor.getString(data1Idx) ?: continue
                     val isStarred = cursor.getInt(starredIdx) == 1
 
-                    val accountName: String?
-                    val accountType: String?
-                    if (contact == null) {
-                        val (accName, accType) = getAccountInfoByRawId(rawContactId)
-                        accountName = accName
-                        accountType = accType
-                    } else {
-                        accountName = contact.accountName
-                        accountType = contact.accountType
-                    }
-
                     if (mimeType == CommonDataKinds.Photo.CONTENT_ITEM_TYPE) {
                         photoUri = cursor.getString(photoIdx)
                         continue
@@ -2457,8 +2460,9 @@ class ContactsRepository(
                         id = id ?: "",
                         photoUri = null,
                         isFavorite = isStarred,
-                        accountName = accountName,
-                        accountType = accountType
+                        accountName = accName,
+                        accountType = accType,
+                        isReadOnly = rawIsReadOnly
                     )
 
                     contact = when (mimeType) {
@@ -2604,6 +2608,12 @@ class ContactsRepository(
     }
 
     override suspend fun updateRawContact(rawContactId: String, contact: Contact) = withContext(Dispatchers.IO) {
+        val (_, accType) = getAccountInfoByRawId(rawContactId)
+        if (isReadOnlyAccountType(accType)) {
+            android.util.Log.w("ContactsRepository", "Refusing to update read-only raw contact $rawContactId")
+            return@withContext
+        }
+
         val ops = ArrayList<ContentProviderOperation>()
 
         // 1. StructuredName
@@ -3014,5 +3024,74 @@ class ContactsRepository(
 
     override suspend fun getPrivateContacts(): List<Contact> = withContext(Dispatchers.IO) {
         privateContactDao.getAll().map { it.toContact() }
+    }
+
+    suspend fun isContactEditable(contactId: String): Boolean = withContext(Dispatchers.IO) {
+        if (contactId.isBlank() || contactId.startsWith("p")) return@withContext true
+        try {
+            contentResolver.query(
+                ContactsContract.RawContacts.CONTENT_URI,
+                arrayOf(
+                    ContactsContract.RawContacts.ACCOUNT_TYPE,
+                    ContactsContract.RawContacts.DELETED
+                ),
+                "${ContactsContract.RawContacts.CONTACT_ID} = ?",
+                arrayOf(contactId),
+                null
+            )?.use { cursor ->
+                val typeIdx = cursor.getColumnIndex(ContactsContract.RawContacts.ACCOUNT_TYPE)
+                val deletedIdx = cursor.getColumnIndex(ContactsContract.RawContacts.DELETED)
+                var hasAny = false
+                while (cursor.moveToNext()) {
+                    val isDeleted = if (deletedIdx != -1) cursor.getInt(deletedIdx) != 0 else false
+                    if (isDeleted) continue
+                    hasAny = true
+                    val type = if (typeIdx != -1) cursor.getString(typeIdx) else null
+                    if (!isReadOnlyAccountType(type)) {
+                        return@withContext true
+                    }
+                }
+                if (!hasAny) {
+                    android.util.Log.w("ContactsRepository", "isContactEditable: no raw contacts for $contactId")
+                    return@withContext true
+                }
+                return@withContext false
+            }
+        } catch (_: SecurityException) {
+            return@withContext true
+        }
+        return@withContext true
+    }
+
+    companion object {
+        // Account types whose raw contacts must be treated as read-only
+        private val READ_ONLY_ACCOUNT_TYPES = setOf(
+            "com.whatsapp",
+            "com.whatsapp.w4b",
+            "org.telegram.messenger",
+            "org.telegram.plus",
+            "org.telegram.messenger.web",
+            "org.thoughtcrime.securesms",          // Signal
+            "com.viber.voip",
+            "com.google.android.apps.tachyon",     // Duo/Meet
+            "com.facebook.katana",
+            "com.facebook.orca",
+            "com.instagram.android",
+            "com.linkedin.android",
+            "com.skype.raider",
+            "com.tencent.mm",                      // WeChat
+            "jp.naver.line.android",
+            "com.imo.android.imoim",
+            "com.twitter.android",
+            "us.zoom.videomeetings",
+            "com.microsoft.teams",
+            "com.truecaller"
+        )
+
+        fun isReadOnlyAccountType(accountType: String?): Boolean {
+            if (accountType.isNullOrBlank()) return false
+            return accountType in READ_ONLY_ACCOUNT_TYPES ||
+                    READ_ONLY_ACCOUNT_TYPES.any { accountType.startsWith(it, ignoreCase = true) }
+        }
     }
 }

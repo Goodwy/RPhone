@@ -778,6 +778,8 @@
         <item quantity="many">Remove %d contacts from Favorites?</item>
         <item quantity="other">Remove %d contacts from Favorites?</item>
     </plurals>
+    <string name="view_only">View-only</string>
+    <string name="no_contact_details">No contact details</string>
 
     <!-- Permission -->
     <string name="allow">Allow</string>

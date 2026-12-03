@@ -764,6 +764,8 @@
         <item quantity="many">¿Eliminar %d contactos de favoritos?</item>
         <item quantity="other">¿Eliminar %d contactos de favoritos?</item>
     </plurals>
+    <string name="view_only">Solo lectura</string>
+    <string name="no_contact_details">Sin detalles de contacto</string>
 
     <!-- Permission -->
     <string name="allow">Permitir</string>

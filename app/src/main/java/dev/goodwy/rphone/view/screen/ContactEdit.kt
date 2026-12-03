@@ -64,11 +64,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -81,7 +81,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import coil.compose.AsyncImage
 import dev.goodwy.rphone.R
 import dev.goodwy.rphone.controller.ContactsViewModel
 import dev.goodwy.rphone.controller.util.ContactUtils
@@ -119,10 +118,12 @@ import dev.goodwy.rphone.cardCornerExtraSmall
 import dev.goodwy.rphone.cardSpacedBy
 import dev.goodwy.rphone.controller.util.formatContactEventDate
 import dev.goodwy.rphone.controller.util.stringToUtcMillis
+import dev.goodwy.rphone.controller.util.toast
 import dev.goodwy.rphone.controller.util.utcMillisToString
 import dev.goodwy.rphone.modal.data.LOCAL_SOURCE_KEY
 import dev.goodwy.rphone.modal.data.PRIVATE_SOURCE_KEY
 import dev.goodwy.rphone.modal.data.accountSourceKey
+import dev.goodwy.rphone.modal.repository.ContactsRepository
 import dev.goodwy.rphone.view.components.TitleLight
 import dev.goodwy.rphone.view.components.doHapticIfNeed
 import dev.goodwy.rphone.view.theme.rillCornerDp
@@ -183,6 +184,24 @@ fun ContactEditScreen(
         rawContactData
     } else {
         fullContact
+    }
+
+    val isMovable = remember(existingContact) {
+        existingContact?.isMovable == true
+    }
+
+    var contactSources by remember {
+        mutableStateOf<List<ContactsRepository.ContactSource>>(emptyList())
+    }
+    var showSourcesDialog by remember { mutableStateOf(false) }
+
+    LaunchedEffect(existingContact) {
+        val c = existingContact
+        if (c != null && !c.isPrivate && c.hasMultipleSources) {
+            contactSources = contactsVM.getContactSources(c.id)
+        } else {
+            contactSources = emptyList()
+        }
     }
 
     var namePrefix by remember(existingContact) { mutableStateOf(existingContact?.namePrefix ?: "") }
@@ -486,9 +505,38 @@ fun ContactEditScreen(
         }
     }
 
+    val viewOnly = stringResource(R.string.view_only)
+    LaunchedEffect(existingContact, isMovable, contactSources) {
+        val c = existingContact ?: return@LaunchedEffect
+        if (isMovable) return@LaunchedEffect
+
+        if (c.hasMultipleSources) {
+            if (contactSources.isNotEmpty()) {
+                showSourcesDialog = true
+            }
+        } else {
+            context.toast(viewOnly)
+            closeScreen(isSaved = false)
+        }
+    }
+
+    if (showSourcesDialog && existingContact != null) {
+        SourcesDialog(
+            contact = existingContact,
+            sources = contactSources,
+            navigator = navigator,
+            navigateBack = { closeScreen(isSaved = false) },
+            onDismiss = {
+                doHapticIfNeed(context, prefs)
+                showSourcesDialog = false
+            },
+            showClose = false
+        )
+    }
+
     // Status for the exit confirmation dialog
     var showExitDialog by remember { mutableStateOf(false) }
-    BackHandler {
+    BackHandler(enabled = !showSourcesDialog) {
         if (hasChanges()) {
             showExitDialog = true
         } else {
@@ -862,268 +910,317 @@ fun ContactEditScreen(
         )
     }
 
-    val rotation =
-        (context.getSystemService(Context.WINDOW_SERVICE) as android.view.WindowManager).defaultDisplay.rotation
+    @Suppress("DEPRECATION")
+    val rotation = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        @Suppress("UNNECESSARY_SAFE_CALL", "USELESS_ELVIS")
+        (context.display?.rotation ?: Surface.ROTATION_0)
+    } else {
+        (context.getSystemService(Context.WINDOW_SERVICE) as? android.view.WindowManager)
+            ?.defaultDisplay?.rotation ?: Surface.ROTATION_0
+    }
     val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
     val isRotation90 = rotation == if (isLtr) Surface.ROTATION_90 else Surface.ROTATION_270
-    Scaffold(
-        snackbarHost = { SnackbarHost(snackbarHostState) },
-        contentWindowInsets = WindowInsets(0),
-        topBar = {
-            TopAppBar(
-                windowInsets = WindowInsets.systemBars.only(
-                    if (isRotation90) WindowInsetsSides.Top + WindowInsetsSides.Horizontal
-                    else WindowInsetsSides.Top
-                ),
-                title = { TitleLight(
-                    if (contactId == null || contactId == "0") stringResource(R.string.create_contact)
-                    else stringResource(R.string.edit_contact))
-                },
-                navigationIcon = {
-                    NavigationIcon(onClick = {
-                        if (hasChanges()) {
-                            showExitDialog = true
-                        } else {
-                            closeScreen(isSaved = false)
-                        }
-                    })
-                },
-                actions = {
-                    Spacer(modifier = Modifier.size(8.dp))
-                    if (existingContact != null) {
-                        val interactionSource = remember { MutableInteractionSource() }
-                        val isPressed by interactionSource.collectIsPressedAsState()
-                        val cornerRadius by animateDpAsState(
-                            if (isPressed) 8.dp else 40.dp,
-                            spring(stiffness = Spring.StiffnessMediumLow),
-                            label = "ButtonShapeAnimation"
-                        )
-                        IconButton(
-                            onClick = {
-                                doHapticIfNeed(context, prefs)
-                                isFavorite = !isFavorite
-                            },
-                            interactionSource = interactionSource,
-                            modifier = Modifier.width(32.dp),
-                            shape = RoundedCornerShape(cornerRadius),
-                            colors = if (isFavorite) IconButtonDefaults.iconButtonColors(
-                                contentColor = MaterialTheme.colorScheme.primary,
-                                containerColor = MaterialTheme.colorScheme.primaryContainer
-                            ) else IconButtonDefaults.iconButtonColors()
-                        ) {
-                            Icon(
-                                if (isFavorite) Icons.Default.Star else Icons.Default.StarOutline,
-                                stringResource(R.string.favorites)
-                            )
-                        }
-                        Spacer(modifier = Modifier.size(8.dp))
-                    }
-                    Button(
-                        onClick = {
-                            doHapticIfNeed(context, prefs)
-                            scope.launch { saveAndExit() }
-                        },
-                        enabled = (namePrefix.isNotBlank() || givenName.isNotBlank() || middleName.isNotBlank() ||
-                                familyName.isNotBlank() || nameSuffix.isNotBlank() || nickname.isNotBlank() ||
-                                company.isNotBlank() || jobTitle.isNotBlank()) &&
-                                (phoneNumbers.any { it.isNotBlank() } || emails.map {it.value}.any { it.isNotBlank() }),
-                        modifier = Modifier.then(if (contactId == null) Modifier.padding(end = 12.dp) else Modifier),
-                        shape = RoundedCornerShape(24.dp),
-                        elevation = ButtonDefaults.buttonElevation(0.dp)
-                    ) {
-//                        Icon(Icons.Default.Check, null)
-//                        Spacer(Modifier.width(8.dp))
-                        Text(stringResource(R.string.save))
-                    }
-                    if (contactId != null) {
-                        var showSelectionMenuOuter by remember { mutableStateOf(false) }
-//                        val headline = getDisplayName(currentContactForPreview)
-                        // Delete confirmation dialog
-                        if (showDeleteConfirm) {
-                            var trashEnabled by remember { mutableStateOf(prefs.isContactsTrashEnabled()) }
-                            RillDialog(
-                                onDismissRequest = { showDeleteConfirm = false },
-                                title = if (trashEnabled) stringResource(R.string.trash_contact) else stringResource(R.string.delete_contact),
-                                icon = ImageVector.vectorResource(id = R.drawable.ic_delete),
-                                iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkRed,
-                                iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorRed,
-                                confirmButton = {
-                                    TextButton(onClick = {
-                                        doHapticIfNeed(context, prefs)
-                                        showDeleteConfirm = false
-                                        contactsVM.deleteContact(contactId)
-                                        closeScreen(isSaved = true)
-                                    }) {
-                                        Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error)
-                                    }
-                                },
-                                dismissButton = {
-                                    TextButton(onClick = {
-                                        doHapticIfNeed(context, prefs)
-                                        showDeleteConfirm = false }
-                                    ) {
-                                        Text(stringResource(R.string.cancel))
-                                    }
-                                }
-                            ) {
-                                Text(
-                                    if (trashEnabled) stringResource(R.string.trash_contact_subtitle) else stringResource(R.string.delete_contact_subtitle),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    textAlign = TextAlign.Center,
-                                    modifier = Modifier.fillMaxWidth()
-                                )
+
+    val blurRadius by animateDpAsState(
+        if (showSourcesDialog) 16.dp else 0.dp, tween(220), label = "bgBlur"
+    )
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .then(
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
+                    Modifier.blur(blurRadius)
+                else
+                    Modifier
+            )
+    ) {
+        Scaffold(
+            snackbarHost = { SnackbarHost(snackbarHostState) },
+            contentWindowInsets = WindowInsets(0),
+            topBar = {
+                TopAppBar(
+                    windowInsets = WindowInsets.systemBars.only(
+                        if (isRotation90) WindowInsetsSides.Top + WindowInsetsSides.Horizontal
+                        else WindowInsetsSides.Top
+                    ),
+                    title = { TitleLight(
+                        if (contactId == null || contactId == "0") stringResource(R.string.create_contact)
+                        else stringResource(R.string.edit_contact))
+                    },
+                    navigationIcon = {
+                        NavigationIcon(onClick = {
+                            if (hasChanges()) {
+                                showExitDialog = true
+                            } else {
+                                closeScreen(isSaved = false)
                             }
-                        }
-                        Box {
-                            IconButton(onClick = {
-                                doHapticIfNeed(context, prefs)
-                                showSelectionMenuOuter = true }
+                        })
+                    },
+                    actions = {
+                        Spacer(modifier = Modifier.size(8.dp))
+                        if (existingContact != null) {
+                            val interactionSource = remember { MutableInteractionSource() }
+                            val isPressed by interactionSource.collectIsPressedAsState()
+                            val cornerRadius by animateDpAsState(
+                                if (isPressed) 8.dp else 40.dp,
+                                spring(stiffness = Spring.StiffnessMediumLow),
+                                label = "ButtonShapeAnimation"
+                            )
+                            IconButton(
+                                onClick = {
+                                    doHapticIfNeed(context, prefs)
+                                    isFavorite = !isFavorite
+                                },
+                                interactionSource = interactionSource,
+                                modifier = Modifier.width(32.dp),
+                                shape = RoundedCornerShape(cornerRadius),
+                                colors = if (isFavorite) IconButtonDefaults.iconButtonColors(
+                                    contentColor = MaterialTheme.colorScheme.primary,
+                                    containerColor = MaterialTheme.colorScheme.primaryContainer
+                                ) else IconButtonDefaults.iconButtonColors()
                             ) {
                                 Icon(
-                                    Icons.Default.MoreVert,
-                                    null,
-                                    tint = MaterialTheme.colorScheme.onPrimaryContainer
+                                    if (isFavorite) Icons.Default.Star else Icons.Default.StarOutline,
+                                    stringResource(R.string.favorites)
                                 )
                             }
-                            DropdownMenu(
-                                shape = MaterialTheme.shapes.large,
-                                expanded = showSelectionMenuOuter,
-                                onDismissRequest = { showSelectionMenuOuter = false }
-                            ) {
-                                DropdownMenuItem(
-                                    contentPadding = PaddingValues(start = 20.dp, end = 24.dp),
-                                    text = { Text(stringResource(R.string.open)) },
-                                    leadingIcon = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, stringResource(R.string.open)) },
-                                    onClick = {
-                                        doHapticIfNeed(context, prefs)
-                                        showSelectionMenuOuter = false
-                                        val intent = Intent(Intent.ACTION_EDIT).apply {
-                                            data = ContentUris.withAppendedId(ContactsContract.Contacts.CONTENT_URI, contactId.toLong())
-                                        }
-                                        context.startActivity(intent)
-                                    }
-                                )
-                                DropdownMenuItem(
-                                    contentPadding = PaddingValues(start = 20.dp, end = 24.dp),
-                                    text = { Text(stringResource(R.string.delete)) },
-                                    leadingIcon = {
-                                        Icon(
-                                            ImageVector.vectorResource(id = R.drawable.ic_delete),
-                                            stringResource(R.string.delete),
-                                            tint = MaterialTheme.colorScheme.error
-                                        )
-                                    },
-                                    onClick = {
-                                        doHapticIfNeed(context, prefs)
-                                        showSelectionMenuOuter = false
-                                        showDeleteConfirm = true
-                                    }
-                                )
-                            }
+                            Spacer(modifier = Modifier.size(8.dp))
                         }
-                    }
-                    Spacer(modifier = Modifier.size(2.dp))
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface,
-                    scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer
-                )
-            )
-        }
-    ) { innerPadding ->
-        Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center
-        ) {
-            if (isLoadingContact && existingContact == null) {
-                CircularProgressIndicator()
-            } else {
-                val configuration = LocalConfiguration.current
-                val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
-                if (isLandscape) {
-                    Row(
-                        modifier = Modifier.fillMaxSize(),
-                        verticalAlignment = Alignment.Top
-                    ) {
-                        // Left column - avatar
-                        Box(
-                            modifier = Modifier
-                                .weight(1f)
-                                .then(
-                                    if (isRotation90) Modifier.navigationBarsPadding()
-                                    else Modifier
-                                )
-                                .padding(
-                                    top = innerPadding.calculateTopPadding(),
-                                    bottom = 24.dp
-                                )
-                                .fillMaxSize(),
-                            contentAlignment = Alignment.Center
+                        if (isMovable) Button(
+                            onClick = {
+                                doHapticIfNeed(context, prefs)
+                                scope.launch { saveAndExit() }
+                            },
+                            enabled = (namePrefix.isNotBlank() || givenName.isNotBlank() || middleName.isNotBlank() ||
+                                    familyName.isNotBlank() || nameSuffix.isNotBlank() || nickname.isNotBlank() ||
+                                    company.isNotBlank() || jobTitle.isNotBlank()) &&
+                                    (phoneNumbers.any { it.isNotBlank() } || emails.map {it.value}.any { it.isNotBlank() }),
+                            modifier = Modifier.then(if (contactId == null) Modifier.padding(end = 12.dp) else Modifier),
+                            shape = RoundedCornerShape(24.dp),
+                            elevation = ButtonDefaults.buttonElevation(0.dp)
                         ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .padding(start = 24.dp, top = 16.dp)
-                                    .background(
-                                        color = MaterialTheme.colorScheme.surfaceContainerLowest,
-                                        shape = RoundedCornerShape(cornerLargeIncreasedDp)
-                                    )
-                                    .padding(vertical = 24.dp),
-                                horizontalArrangement = Arrangement.Center,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Box(contentAlignment = Alignment.BottomEnd) {
-                                    val displayPhotoUri = tempPhotoUri ?: photoUri
-                                    RillAvatar(
-                                        name = getDisplayName(currentContactForPreview),
-                                        photoUri = displayPhotoUri,
-                                        modifier = Modifier.size(120.dp),
-                                        shape = CircleShape
-                                    )
-
-                                    if (displayPhotoUri != null) {
-                                        SmallFloatingActionButton(
-                                            onClick = {
-                                                doHapticIfNeed(context, prefs)
-                                                photoUri = null
-                                                tempPhotoUri = null
-                                            },
-                                            containerColor = MaterialTheme.colorScheme.customColors.colorRed,
-                                            contentColor = MaterialTheme.colorScheme.customColors.colorDarkRed,
-                                            shape = CircleShape,
-                                            elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp),
-                                            modifier = Modifier
-                                                .size(40.dp)
-                                                .align(Alignment.BottomStart)
-                                                .offset(x = (-8).dp, y = 0.dp)
-                                                .border(
-                                                    border = BorderStroke(
-                                                        3.dp,
-                                                        MaterialTheme.colorScheme.surfaceContainerLowest
-                                                    ),
-                                                    shape = CircleShape
-                                                )
+                            Text(stringResource(R.string.save))
+                        }
+                        if (contactId != null) {
+                            var showSelectionMenuOuter by remember { mutableStateOf(false) }
+//                        val headline = getDisplayName(currentContactForPreview)
+                            // Delete confirmation dialog
+                            if (showDeleteConfirm) {
+                                var trashEnabled by remember { mutableStateOf(prefs.isContactsTrashEnabled()) }
+                                RillDialog(
+                                    onDismissRequest = { showDeleteConfirm = false },
+                                    title = if (trashEnabled) stringResource(R.string.trash_contact) else stringResource(R.string.delete_contact),
+                                    icon = ImageVector.vectorResource(id = R.drawable.ic_delete),
+                                    iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkRed,
+                                    iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorRed,
+                                    confirmButton = {
+                                        TextButton(onClick = {
+                                            doHapticIfNeed(context, prefs)
+                                            showDeleteConfirm = false
+                                            contactsVM.deleteContact(contactId)
+                                            closeScreen(isSaved = true)
+                                        }) {
+                                            Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error)
+                                        }
+                                    },
+                                    dismissButton = {
+                                        TextButton(onClick = {
+                                            doHapticIfNeed(context, prefs)
+                                            showDeleteConfirm = false }
                                         ) {
+                                            Text(stringResource(R.string.cancel))
+                                        }
+                                    }
+                                ) {
+                                    Text(
+                                        if (trashEnabled) stringResource(R.string.trash_contact_subtitle) else stringResource(R.string.delete_contact_subtitle),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        textAlign = TextAlign.Center,
+                                        modifier = Modifier.fillMaxWidth()
+                                    )
+                                }
+                            }
+                            Box {
+                                IconButton(onClick = {
+                                    doHapticIfNeed(context, prefs)
+                                    showSelectionMenuOuter = true }
+                                ) {
+                                    Icon(
+                                        Icons.Default.MoreVert,
+                                        null,
+                                        tint = MaterialTheme.colorScheme.onPrimaryContainer
+                                    )
+                                }
+                                DropdownMenu(
+                                    shape = MaterialTheme.shapes.large,
+                                    expanded = showSelectionMenuOuter,
+                                    onDismissRequest = { showSelectionMenuOuter = false }
+                                ) {
+                                    DropdownMenuItem(
+                                        contentPadding = PaddingValues(start = 20.dp, end = 24.dp),
+                                        text = { Text(stringResource(R.string.open)) },
+                                        leadingIcon = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, stringResource(R.string.open)) },
+                                        onClick = {
+                                            doHapticIfNeed(context, prefs)
+                                            showSelectionMenuOuter = false
+                                            val intent = Intent(Intent.ACTION_EDIT).apply {
+                                                data = ContentUris.withAppendedId(ContactsContract.Contacts.CONTENT_URI, contactId.toLong())
+                                            }
+                                            context.startActivity(intent)
+                                        }
+                                    )
+                                    DropdownMenuItem(
+                                        contentPadding = PaddingValues(start = 20.dp, end = 24.dp),
+                                        text = { Text(stringResource(R.string.delete)) },
+                                        leadingIcon = {
                                             Icon(
                                                 ImageVector.vectorResource(id = R.drawable.ic_delete),
                                                 stringResource(R.string.delete),
-                                                modifier = Modifier.size(20.dp)
+                                                tint = MaterialTheme.colorScheme.error
                                             )
+                                        },
+                                        onClick = {
+                                            doHapticIfNeed(context, prefs)
+                                            showSelectionMenuOuter = false
+                                            showDeleteConfirm = true
+                                        }
+                                    )
+                                }
+                            }
+                        }
+                        Spacer(modifier = Modifier.size(2.dp))
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surface,
+                        scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer
+                    )
+                )
+            }
+        ) { innerPadding ->
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                if (isLoadingContact && existingContact == null) {
+                    CircularProgressIndicator()
+                } else {
+                    val configuration = LocalConfiguration.current
+                    val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+                    if (isLandscape) {
+                        Row(
+                            modifier = Modifier.fillMaxSize(),
+                            verticalAlignment = Alignment.Top
+                        ) {
+                            // Left column - avatar
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .then(
+                                        if (isRotation90) Modifier.navigationBarsPadding()
+                                        else Modifier
+                                    )
+                                    .padding(
+                                        top = innerPadding.calculateTopPadding(),
+                                        bottom = 24.dp
+                                    )
+                                    .fillMaxSize(),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .padding(start = 24.dp, top = 16.dp)
+                                        .background(
+                                            color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                                            shape = RoundedCornerShape(cornerLargeIncreasedDp)
+                                        )
+                                        .padding(vertical = 24.dp),
+                                    horizontalArrangement = Arrangement.Center,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Box(contentAlignment = Alignment.BottomEnd) {
+                                        val displayPhotoUri = tempPhotoUri ?: photoUri
+                                        RillAvatar(
+                                            name = getDisplayName(currentContactForPreview),
+                                            photoUri = displayPhotoUri,
+                                            modifier = Modifier.size(120.dp),
+                                            shape = CircleShape
+                                        )
+
+                                        if (displayPhotoUri != null) {
+                                            SmallFloatingActionButton(
+                                                onClick = {
+                                                    doHapticIfNeed(context, prefs)
+                                                    photoUri = null
+                                                    tempPhotoUri = null
+                                                },
+                                                containerColor = MaterialTheme.colorScheme.customColors.colorRed,
+                                                contentColor = MaterialTheme.colorScheme.customColors.colorDarkRed,
+                                                shape = CircleShape,
+                                                elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp),
+                                                modifier = Modifier
+                                                    .size(40.dp)
+                                                    .align(Alignment.BottomStart)
+                                                    .offset(x = (-8).dp, y = 0.dp)
+                                                    .border(
+                                                        border = BorderStroke(
+                                                            3.dp,
+                                                            MaterialTheme.colorScheme.surfaceContainerLowest
+                                                        ),
+                                                        shape = CircleShape
+                                                    )
+                                            ) {
+                                                Icon(
+                                                    ImageVector.vectorResource(id = R.drawable.ic_delete),
+                                                    stringResource(R.string.delete),
+                                                    modifier = Modifier.size(20.dp)
+                                                )
+                                            }
+
+                                            SmallFloatingActionButton(
+                                                onClick = {
+                                                    doHapticIfNeed(context, prefs)
+                                                    cropTargetUriString = displayPhotoUri
+                                                },
+                                                containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                                                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                                                shape = CircleShape,
+                                                elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp),
+                                                modifier = Modifier
+                                                    .size(40.dp)
+                                                    .align(Alignment.TopEnd)
+                                                    .offset(x = 8.dp, y = 0.dp)
+                                                    .border(
+                                                        border = BorderStroke(
+                                                            3.dp,
+                                                            MaterialTheme.colorScheme.surfaceContainerLowest
+                                                        ),
+                                                        shape = CircleShape
+                                                    )
+                                            ) {
+                                                Icon(
+                                                    ImageVector.vectorResource(id = R.drawable.ic_page_info),
+                                                    stringResource(R.string.action_crop),
+                                                    modifier = Modifier.size(20.dp)
+                                                )
+                                            }
                                         }
 
                                         SmallFloatingActionButton(
                                             onClick = {
                                                 doHapticIfNeed(context, prefs)
-                                                cropTargetUriString = displayPhotoUri
+                                                photoPickerLauncher.launch(
+                                                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                                                )
                                             },
-                                            containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                                            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                                            containerColor = MaterialTheme.colorScheme.primaryContainer,
+                                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                                             shape = CircleShape,
                                             elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp),
                                             modifier = Modifier
                                                 .size(40.dp)
-                                                .align(Alignment.TopEnd)
+                                                .align(Alignment.BottomEnd)
                                                 .offset(x = 8.dp, y = 0.dp)
                                                 .border(
                                                     border = BorderStroke(
@@ -1134,106 +1231,101 @@ fun ContactEditScreen(
                                                 )
                                         ) {
                                             Icon(
-                                                ImageVector.vectorResource(id = R.drawable.ic_page_info),
-                                                stringResource(R.string.action_crop),
+                                                if (displayPhotoUri != null) Icons.Outlined.Edit else Icons.Rounded.Add,
+                                                if (displayPhotoUri != null) stringResource(R.string.edit) else stringResource(R.string.add_photo),
                                                 modifier = Modifier.size(20.dp)
                                             )
                                         }
                                     }
-
-                                    SmallFloatingActionButton(
-                                        onClick = {
-                                            doHapticIfNeed(context, prefs)
-                                            photoPickerLauncher.launch(
-                                                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-                                            )
-                                        },
-                                        containerColor = MaterialTheme.colorScheme.primaryContainer,
-                                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                                        shape = CircleShape,
-                                        elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp),
-                                        modifier = Modifier
-                                            .size(40.dp)
-                                            .align(Alignment.BottomEnd)
-                                            .offset(x = 8.dp, y = 0.dp)
-                                            .border(
-                                                border = BorderStroke(
-                                                    3.dp,
-                                                    MaterialTheme.colorScheme.surfaceContainerLowest
-                                                ),
-                                                shape = CircleShape
-                                            )
-                                    ) {
-                                        Icon(
-                                            if (displayPhotoUri != null) Icons.Outlined.Edit else Icons.Rounded.Add,
-                                            if (displayPhotoUri != null) stringResource(R.string.edit) else stringResource(R.string.add_photo),
-                                            modifier = Modifier.size(20.dp)
-                                        )
-                                    }
-                                }
-                                Spacer(Modifier.width(32.dp))
-                                Box(contentAlignment = Alignment.BottomEnd) {
-                                    // A pending delete removes the background on save, so stop
-                                    // showing either the temporary or the stored one right away.
-                                    val displayBackground =
-                                        if (tempBackgroundDeleted) null else (tempCallBackground ?: callBackground)
-                                    val previewCardStyle = if (tempCallingCardStyleCleared) {
-                                        CallingCardStyle.ThemeDefault
-                                    } else {
-                                        tempCallingCardStyle ?: callingCardStyle ?: CallingCardStyle.ThemeDefault
-                                    }
-                                    if (displayBackground != null) {
-                                        CallingCardWallpaperImage(
-                                            model = displayBackground,
-                                            contentDescription = stringResource(R.string.contact_call_background_preview),
-                                            scale = previewCardStyle.bgScale,
-                                            offsetX = previewCardStyle.bgOffsetX,
-                                            offsetY = previewCardStyle.bgOffsetY,
-                                            blurDp = previewCardStyle.blurRadiusDp,
-                                            modifier = Modifier
-                                                .size(width = 82.dp, height = 160.dp)
-                                                .clip(RoundedCornerShape(RillShapeDefaults.BaseMedium))
-                                        )
-                                    } else {
-                                        Box(
-                                            modifier = Modifier
-                                                .size(width = 82.dp, height = 160.dp)
-                                                .clip(RoundedCornerShape(RillShapeDefaults.BaseMedium))
-                                                .background(MaterialTheme.colorScheme.surfaceContainerHighest),
-                                            contentAlignment = Alignment.Center
-                                        ) {
-                                            Icon(
-                                                imageVector = Icons.Rounded.Wallpaper,
-                                                contentDescription = null,
-                                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                modifier = Modifier.size(40.dp)
-                                            )
+                                    Spacer(Modifier.width(32.dp))
+                                    Box(contentAlignment = Alignment.BottomEnd) {
+                                        // A pending delete removes the background on save, so stop
+                                        // showing either the temporary or the stored one right away.
+                                        val displayBackground =
+                                            if (tempBackgroundDeleted) null else (tempCallBackground ?: callBackground)
+                                        val previewCardStyle = if (tempCallingCardStyleCleared) {
+                                            CallingCardStyle.ThemeDefault
+                                        } else {
+                                            tempCallingCardStyle ?: callingCardStyle ?: CallingCardStyle.ThemeDefault
                                         }
-                                    }
+                                        if (displayBackground != null) {
+                                            CallingCardWallpaperImage(
+                                                model = displayBackground,
+                                                contentDescription = stringResource(R.string.contact_call_background_preview),
+                                                scale = previewCardStyle.bgScale,
+                                                offsetX = previewCardStyle.bgOffsetX,
+                                                offsetY = previewCardStyle.bgOffsetY,
+                                                blurDp = previewCardStyle.blurRadiusDp,
+                                                modifier = Modifier
+                                                    .size(width = 82.dp, height = 160.dp)
+                                                    .clip(RoundedCornerShape(RillShapeDefaults.BaseMedium))
+                                            )
+                                        } else {
+                                            Box(
+                                                modifier = Modifier
+                                                    .size(width = 82.dp, height = 160.dp)
+                                                    .clip(RoundedCornerShape(RillShapeDefaults.BaseMedium))
+                                                    .background(MaterialTheme.colorScheme.surfaceContainerHighest),
+                                                contentAlignment = Alignment.Center
+                                            ) {
+                                                Icon(
+                                                    imageVector = Icons.Rounded.Wallpaper,
+                                                    contentDescription = null,
+                                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                    modifier = Modifier.size(40.dp)
+                                                )
+                                            }
+                                        }
 
-                                    if (displayBackground != null) {
+                                        if (displayBackground != null) {
+                                            SmallFloatingActionButton(
+                                                onClick = {
+                                                    doHapticIfNeed(context, prefs)
+                                                    // If this is a temporary background (not yet saved)
+                                                    if (tempCallBackground != null) {
+                                                        tempCallBackground = null
+                                                        selectedBackgroundUri = null
+                                                        tempBackgroundDeleted = true
+                                                    } else if (callBackground != null) {
+                                                        // If this is a saved background, mark it for deletion when saving
+                                                        tempBackgroundDeleted = true
+                                                        callBackground = null
+                                                    }
+                                                },
+                                                containerColor = MaterialTheme.colorScheme.customColors.colorRed,
+                                                contentColor = MaterialTheme.colorScheme.customColors.colorDarkRed,
+                                                shape = CircleShape,
+                                                elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp),
+                                                modifier = Modifier
+                                                    .size(40.dp)
+                                                    .align(Alignment.BottomStart)
+                                                    .offset(x = (-16).dp, y = 12.dp)
+                                                    .border(
+                                                        border = BorderStroke(
+                                                            3.dp,
+                                                            MaterialTheme.colorScheme.surfaceContainerLowest
+                                                        ),
+                                                        shape = CircleShape
+                                                    )
+                                            ) {
+                                                Icon(
+                                                    ImageVector.vectorResource(id = R.drawable.ic_delete),
+                                                    stringResource(R.string.contact_call_background_remove),
+                                                    modifier = Modifier.size(20.dp)
+                                                )
+                                            }
+                                        }
+
                                         SmallFloatingActionButton(
-                                            onClick = {
-                                                doHapticIfNeed(context, prefs)
-                                                // If this is a temporary background (not yet saved)
-                                                if (tempCallBackground != null) {
-                                                    tempCallBackground = null
-                                                    selectedBackgroundUri = null
-                                                    tempBackgroundDeleted = true
-                                                } else if (callBackground != null) {
-                                                    // If this is a saved background, mark it for deletion when saving
-                                                    tempBackgroundDeleted = true
-                                                    callBackground = null
-                                                }
-                                            },
-                                            containerColor = MaterialTheme.colorScheme.customColors.colorRed,
-                                            contentColor = MaterialTheme.colorScheme.customColors.colorDarkRed,
+                                            onClick = { doHapticIfNeed(context, prefs); onBackgroundClick() },
+                                            containerColor = MaterialTheme.colorScheme.primaryContainer,
+                                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                                             shape = CircleShape,
                                             elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp),
                                             modifier = Modifier
                                                 .size(40.dp)
-                                                .align(Alignment.BottomStart)
-                                                .offset(x = (-16).dp, y = 12.dp)
+                                                .align(Alignment.BottomEnd)
+                                                .offset(x = 16.dp, y = 12.dp)
                                                 .border(
                                                     border = BorderStroke(
                                                         3.dp,
@@ -1243,53 +1335,834 @@ fun ContactEditScreen(
                                                 )
                                         ) {
                                             Icon(
-                                                ImageVector.vectorResource(id = R.drawable.ic_delete),
-                                                stringResource(R.string.contact_call_background_remove),
+                                                if (displayBackground != null) Icons.Outlined.Edit else Icons.Rounded.Add,
+                                                if (displayBackground != null) stringResource(R.string.contact_call_background_change)
+                                                else stringResource(R.string.contact_call_background_set),
                                                 modifier = Modifier.size(20.dp)
                                             )
                                         }
                                     }
+                                }
+                            }
 
-                                    SmallFloatingActionButton(
-                                        onClick = { doHapticIfNeed(context, prefs); onBackgroundClick() },
-                                        containerColor = MaterialTheme.colorScheme.primaryContainer,
-                                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                                        shape = CircleShape,
-                                        elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp),
+                            // Right column contains all other content
+                            LazyColumn(
+                                state = listState,
+                                modifier = Modifier
+                                    .weight(1.7f)
+                                    .padding(top = innerPadding.calculateTopPadding())
+                                    .fillMaxSize()
+                                    .imePadding(),
+                                contentPadding = PaddingValues(vertical = 16.dp),
+                                verticalArrangement = Arrangement.spacedBy(32.dp)
+                            ) {
+                                item {
+                                    var appeared by remember { mutableStateOf(false) }
+                                    LaunchedEffect(Unit) { appeared = true }
+                                    val rowScale by animateFloatAsState(
+                                        targetValue = if (appeared) 1f else 0.5f,
+                                        animationSpec = spring(stiffness = Spring.StiffnessMedium),
+                                        label = "rowScale"
+                                    )
+                                    val rowAlpha by animateFloatAsState(
+                                        targetValue = if (appeared) 1f else 0f,
+                                        animationSpec = tween(150),
+                                        label = "rowAlpha"
+                                    )
+                                    Column(
                                         modifier = Modifier
-                                            .size(40.dp)
-                                            .align(Alignment.BottomEnd)
-                                            .offset(x = 16.dp, y = 12.dp)
-                                            .border(
-                                                border = BorderStroke(
-                                                    3.dp,
-                                                    MaterialTheme.colorScheme.surfaceContainerLowest
-                                                ),
-                                                shape = CircleShape
+                                            .animateContentSize(
+                                                animationSpec = spring(
+                                                    stiffness = Spring.StiffnessMediumLow,
+                                                    dampingRatio = Spring.DampingRatioMediumBouncy
+                                                )
                                             )
+                                            .scale(rowScale)
+                                            .alpha(rowAlpha),
+                                        verticalArrangement = Arrangement.spacedBy(8.dp)
                                     ) {
-                                        Icon(
-                                            if (displayBackground != null) Icons.Outlined.Edit else Icons.Rounded.Add,
-                                            if (displayBackground != null) stringResource(R.string.contact_call_background_change)
-                                            else stringResource(R.string.contact_call_background_set),
-                                            modifier = Modifier.size(20.dp)
+                                        AnimatedVisibility(
+                                            visible = showNamePrefix,
+                                            enter = expandVertically() + fadeIn(),
+                                            exit = shrinkVertically() + fadeOut()
+                                        ) {
+                                            Row(
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                modifier = Modifier.fillMaxWidth()
+                                            ) {
+                                                TextField(
+                                                    value = namePrefix,
+                                                    onValueChange = { namePrefix = it },
+                                                    label = { Text(stringResource(R.string.prefix), modifier = Modifier.padding(vertical = 2.dp)) },
+                                                    modifier = Modifier
+                                                        .weight(1f)
+                                                        .fillMaxWidth()
+                                                        .padding(start = paddingHorizontal),
+                                                    shape = RoundedCornerShape(cornerLargeDp),
+                                                    colors = TextFieldDefaults.colors(
+                                                        focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                                        unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                                        focusedIndicatorColor = Color.Transparent,
+                                                        unfocusedIndicatorColor = Color.Transparent
+                                                    )
+                                                )
+                                                IconButton(
+                                                    modifier = Modifier.padding(top = 8.dp),
+                                                    onClick = {
+                                                        doHapticIfNeed(context, prefs)
+                                                        namePrefix = ""
+                                                        showNamePrefix = false
+                                                    }
+                                                ) {
+                                                    Icon(
+                                                        Icons.Rounded.RemoveCircleOutline,
+                                                        null,
+                                                        tint = MaterialTheme.colorScheme.error
+                                                    )
+                                                }
+                                            }
+                                        }
+                                        TextField(
+                                            value = givenName,
+                                            onValueChange = { givenName = it },
+                                            label = { Text(stringResource(R.string.first_name), modifier = Modifier.padding(vertical = 2.dp)) },
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .padding(horizontal = paddingHorizontal),
+                                            shape = RoundedCornerShape(cornerLargeDp),
+                                            colors = TextFieldDefaults.colors(
+                                                focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                                focusedIndicatorColor = Color.Transparent,
+                                                unfocusedIndicatorColor = Color.Transparent
+                                            )
+                                        )
+                                        AnimatedVisibility(
+                                            visible = showMiddleName,
+                                            enter = expandVertically() + fadeIn(),
+                                            exit = shrinkVertically() + fadeOut()
+                                        ) {
+                                            Row(
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                modifier = Modifier.fillMaxWidth()
+                                            ) {
+                                                TextField(
+                                                    value = middleName,
+                                                    onValueChange = { middleName = it },
+                                                    label = { Text(stringResource(R.string.middle_name), modifier = Modifier.padding(vertical = 2.dp)) },
+                                                    modifier = Modifier
+                                                        .weight(1f)
+                                                        .fillMaxWidth()
+                                                        .padding(start = paddingHorizontal),
+                                                    shape = RoundedCornerShape(cornerLargeDp),
+                                                    colors = TextFieldDefaults.colors(
+                                                        focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                                        unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                                        focusedIndicatorColor = Color.Transparent,
+                                                        unfocusedIndicatorColor = Color.Transparent
+                                                    )
+                                                )
+                                                IconButton(
+                                                    modifier = Modifier.padding(top = 8.dp),
+                                                    onClick = {
+                                                        doHapticIfNeed(context, prefs)
+                                                        middleName = ""
+                                                        showMiddleName = false
+                                                    }
+                                                ) {
+                                                    Icon(
+                                                        Icons.Rounded.RemoveCircleOutline,
+                                                        null,
+                                                        tint = MaterialTheme.colorScheme.error
+                                                    )
+                                                }
+                                            }
+                                        }
+                                        TextField(
+                                            value = familyName,
+                                            onValueChange = { familyName = it },
+                                            label = { Text(stringResource(R.string.last_name), modifier = Modifier.padding(vertical = 2.dp)) },
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .padding(horizontal = paddingHorizontal),
+                                            shape = RoundedCornerShape(cornerLargeDp),
+                                            colors = TextFieldDefaults.colors(
+                                                focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                                focusedIndicatorColor = Color.Transparent,
+                                                unfocusedIndicatorColor = Color.Transparent
+                                            )
+                                        )
+                                        AnimatedVisibility(
+                                            visible = showNameSuffix,
+                                            enter = expandVertically() + fadeIn(),
+                                            exit = shrinkVertically() + fadeOut()
+                                        ) {
+                                            Row(
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                modifier = Modifier.fillMaxWidth()
+                                            ) {
+                                                TextField(
+                                                    value = nameSuffix,
+                                                    onValueChange = { nameSuffix = it },
+                                                    label = { Text(stringResource(R.string.suffix), modifier = Modifier.padding(vertical = 2.dp)) },
+                                                    modifier = Modifier
+                                                        .weight(1f)
+                                                        .fillMaxWidth()
+                                                        .padding(start = paddingHorizontal),
+                                                    shape = RoundedCornerShape(cornerLargeDp),
+                                                    colors = TextFieldDefaults.colors(
+                                                        focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                                        unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                                        focusedIndicatorColor = Color.Transparent,
+                                                        unfocusedIndicatorColor = Color.Transparent
+                                                    )
+                                                )
+                                                IconButton(
+                                                    modifier = Modifier.padding(top = 8.dp),
+                                                    onClick = {
+                                                        doHapticIfNeed(context, prefs)
+                                                        nameSuffix = ""
+                                                        showNameSuffix = false
+                                                    }
+                                                ) {
+                                                    Icon(
+                                                        Icons.Rounded.RemoveCircleOutline,
+                                                        null,
+                                                        tint = MaterialTheme.colorScheme.error
+                                                    )
+                                                }
+                                            }
+                                        }
+                                        AnimatedVisibility(
+                                            visible = showNickname,
+                                            enter = expandVertically() + fadeIn(),
+                                            exit = shrinkVertically() + fadeOut()
+                                        ) {
+                                            Row(
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                modifier = Modifier.fillMaxWidth()
+                                            ) {
+                                                TextField(
+                                                    value = nickname,
+                                                    onValueChange = { nickname = it },
+                                                    label = { Text(stringResource(R.string.nickname), modifier = Modifier.padding(vertical = 2.dp)) },
+                                                    modifier = Modifier
+                                                        .weight(1f)
+                                                        .fillMaxWidth()
+                                                        .padding(start = paddingHorizontal),
+                                                    shape = RoundedCornerShape(cornerLargeDp),
+                                                    colors = TextFieldDefaults.colors(
+                                                        focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                                        unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                                        focusedIndicatorColor = Color.Transparent,
+                                                        unfocusedIndicatorColor = Color.Transparent
+                                                    )
+                                                )
+                                                IconButton(
+                                                    modifier = Modifier.padding(top = 8.dp),
+                                                    onClick = {
+                                                        doHapticIfNeed(context, prefs)
+                                                        nickname = ""
+                                                        showNickname = false
+                                                    }
+                                                ) {
+                                                    Icon(
+                                                        Icons.Rounded.RemoveCircleOutline,
+                                                        null,
+                                                        tint = MaterialTheme.colorScheme.error
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+
+                                // Organization
+                                item {
+                                    var appeared by remember { mutableStateOf(false) }
+                                    LaunchedEffect(Unit) { appeared = true }
+                                    val rowScale by animateFloatAsState(
+                                        targetValue = if (appeared) 1f else 0.5f,
+                                        animationSpec = spring(stiffness = Spring.StiffnessMedium),
+                                        label = "rowScale"
+                                    )
+                                    val rowAlpha by animateFloatAsState(
+                                        targetValue = if (appeared) 1f else 0f,
+                                        animationSpec = tween(150),
+                                        label = "rowAlpha"
+                                    )
+                                    Column(
+                                        modifier = Modifier
+                                            .animateContentSize(
+                                                animationSpec = spring(
+                                                    stiffness = Spring.StiffnessMediumLow,
+                                                    dampingRatio = Spring.DampingRatioMediumBouncy
+                                                )
+                                            )
+                                            .scale(rowScale)
+                                            .alpha(rowAlpha),
+                                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        TextField(
+                                            value = company,
+                                            onValueChange = { company = it },
+                                            label = { Text(stringResource(R.string.company), modifier = Modifier.padding(vertical = 2.dp)) },
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .padding(horizontal = paddingHorizontal),
+                                            shape = RoundedCornerShape(cornerLargeDp),
+                                            colors = TextFieldDefaults.colors(
+                                                focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                                focusedIndicatorColor = Color.Transparent,
+                                                unfocusedIndicatorColor = Color.Transparent
+                                            )
+                                        )
+                                        AnimatedVisibility(
+                                            visible = showJobTitle,
+                                            enter = expandVertically() + fadeIn(),
+                                            exit = shrinkVertically() + fadeOut()
+                                        ) {
+                                            Row(
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                modifier = Modifier.fillMaxWidth()
+                                            ) {
+                                                TextField(
+                                                    value = jobTitle,
+                                                    onValueChange = { jobTitle = it },
+                                                    label = { Text(stringResource(R.string.job_title), modifier = Modifier.padding(vertical = 2.dp)) },
+                                                    modifier = Modifier
+                                                        .weight(1f)
+                                                        .fillMaxWidth()
+                                                        .padding(start = paddingHorizontal),
+                                                    shape = RoundedCornerShape(cornerLargeDp),
+                                                    colors = TextFieldDefaults.colors(
+                                                        focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                                        unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                                        focusedIndicatorColor = Color.Transparent,
+                                                        unfocusedIndicatorColor = Color.Transparent
+                                                    )
+                                                )
+                                                IconButton(
+                                                    modifier = Modifier.padding(top = 8.dp),
+                                                    onClick = {
+                                                        doHapticIfNeed(context, prefs)
+                                                        jobTitle = ""
+                                                        showJobTitle = false
+                                                    }
+                                                ) {
+                                                    Icon(
+                                                        Icons.Rounded.RemoveCircleOutline,
+                                                        null,
+                                                        tint = MaterialTheme.colorScheme.error
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+
+                                item {
+                                    Column(
+                                        modifier = Modifier.animateContentSize(
+                                            animationSpec = spring(
+                                                stiffness = Spring.StiffnessMediumLow,
+                                                dampingRatio = Spring.DampingRatioMediumBouncy
+                                            )
+                                        ),
+                                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        phoneDetails.forEachIndexed { index, phoneDetail ->
+                                            EditPhoneField(
+                                                value = phoneDetail.number,
+                                                onValueChange = {
+                                                    if (index < phoneDetails.size && index < phoneNumbers.size) {
+                                                        phoneDetails[index] = ContactPhoneDetail(phoneDetail.type, phoneDetail.label, it)
+                                                        phoneNumbers[index] = it
+                                                    }
+                                                },
+                                                label = getPhoneTypeText(context, phoneDetail.type, phoneDetail.label),
+                                                onDelete = if (phoneDetails.size > 1) {
+                                                    {
+                                                        if (index < phoneDetails.size && index < phoneNumbers.size) {
+                                                            phoneDetails.removeAt(index)
+                                                            phoneNumbers.removeAt(index)
+                                                        }
+                                                    }
+                                                } else null,
+                                                onLabelChange = { newLabel, newType ->
+                                                    val newTypeValue = newType ?: Phone.TYPE_CUSTOM
+                                                    phoneDetails[index] = ContactPhoneDetail(
+                                                        type = newTypeValue,
+                                                        label = if (newType == null) newLabel else null,
+                                                        number = phoneDetail.number
+                                                    )
+                                                    phoneNumbers[index] = phoneDetail.number
+                                                },
+                                                cornerDp = cornerLargeDp,
+                                            )
+                                        }
+                                        AddButton(
+                                            text = stringResource(R.string.add_phone),
+                                            onClick = {
+                                                doHapticIfNeed(context, prefs)
+                                                phoneDetails.add(blankPhoneDetail)
+                                                phoneNumbers.add("")
+                                            }
                                         )
                                     }
                                 }
+
+
+                                item {
+                                    Column(
+                                        modifier = Modifier.animateContentSize(
+                                            animationSpec = spring(
+                                                stiffness = Spring.StiffnessMediumLow,
+                                                dampingRatio = Spring.DampingRatioMediumBouncy
+                                            )
+                                        ),
+                                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        emails.forEachIndexed { index, email ->
+                                            EditEmailField(
+                                                value = email.value,
+                                                onValueChange = { emails[index] = ContactEmail(email.type, email.label, it) },
+                                                label = getEmailTypeText(context, email.type, email.label),
+                                                onDelete = if (emails.size > 1) { { if (index < emails.size) { emails.removeAt(index) } } } else null,
+                                                onLabelChange = { newLabel, newType ->
+                                                    val newTypeValue = newType ?: Email.TYPE_CUSTOM
+                                                    emails[index] = ContactEmail(
+                                                        type = newTypeValue,
+                                                        label = if (newType == null) newLabel else null,
+                                                        value = email.value
+                                                    )
+                                                },
+                                                cornerDp = cornerLargeDp,
+                                            )
+                                        }
+                                        AddButton(
+                                            text = stringResource(R.string.add_email),
+                                            onClick = {
+                                                doHapticIfNeed(context, prefs)
+                                                emails.add(blankEmail)
+                                            }
+                                        )
+                                    }
+                                }
+
+
+                                item {
+                                    Column(
+                                        modifier = Modifier.animateContentSize(
+                                            animationSpec = spring(
+                                                stiffness = Spring.StiffnessMediumLow,
+                                                dampingRatio = Spring.DampingRatioMediumBouncy
+                                            )
+                                        ),verticalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        events.forEachIndexed { index, event ->
+                                            EditEventField(
+                                                value = event.date,
+                                                onValueChange = { events[index] = ContactEvent(event.type, event.label, it) },
+                                                label = getEventTypeText(context, event.type, event.label),
+                                                onDelete = if (events.size > 1) { { if (index < events.size) { events.removeAt(index) } } } else null,
+                                                onLabelChange = { newLabel, newType ->
+                                                    val newTypeValue = newType ?: Event.TYPE_CUSTOM
+                                                    events[index] = ContactEvent(
+                                                        type = newTypeValue,
+                                                        label = if (newType == null) newLabel else null,
+                                                        date = event.date
+                                                    )
+                                                },
+                                                cornerDp = cornerLargeDp
+                                            )
+                                        }
+                                        AddButton(
+                                            text = stringResource(R.string.add_event),
+                                            onClick = {
+                                                doHapticIfNeed(context, prefs)
+                                                events.add(blankEvent)
+                                            }
+                                        )
+                                    }
+                                }
+
+
+                                item {
+                                    Column(
+                                        modifier = Modifier.animateContentSize(
+                                            animationSpec = spring(
+                                                stiffness = Spring.StiffnessMediumLow,
+                                                dampingRatio = Spring.DampingRatioMediumBouncy
+                                            )
+                                        ),verticalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        addresses.forEachIndexed { index, address ->
+                                            EditAddressField(
+                                                value = address.formattedAddress,
+                                                onValueChange = { addresses[index] = ContactAddress(address.type, address.label, it) },
+                                                label = getAddressTypeText(context, address.type, address.label),
+                                                onDelete = if (addresses.size > 1) { { if (index < addresses.size) { addresses.removeAt(index) } } } else null,
+                                                onLabelChange = { newLabel, newType ->
+                                                    val newTypeValue = newType ?: StructuredPostal.TYPE_CUSTOM
+                                                    addresses[index] = ContactAddress(
+                                                        type = newTypeValue,
+                                                        label = if (newType == null) newLabel else null,
+                                                        formattedAddress = address.formattedAddress
+                                                    )
+                                                },
+                                                cornerDp = cornerLargeDp,
+                                            )
+                                        }
+                                        AddButton(
+                                            text = stringResource(R.string.add_address),
+                                            onClick = {
+                                                doHapticIfNeed(context, prefs)
+                                                addresses.add(blankAddress)
+                                            }
+                                        )
+                                    }
+                                }
+
+                                // Notes
+                                item {
+                                    var appeared by remember { mutableStateOf(false) }
+                                    LaunchedEffect(Unit) { appeared = true }
+                                    val rowScale by animateFloatAsState(
+                                        targetValue = if (appeared) 1f else 0.5f,
+                                        animationSpec = spring(stiffness = Spring.StiffnessMedium),
+                                        label = "rowScale"
+                                    )
+                                    val rowAlpha by animateFloatAsState(
+                                        targetValue = if (appeared) 1f else 0f,
+                                        animationSpec = tween(150),
+                                        label = "rowAlpha"
+                                    )
+                                    TextField(
+                                        value = notes ?: "",
+                                        onValueChange = { notes = it },
+                                        label = { Text(stringResource(R.string.notes_contact), modifier = Modifier.padding(vertical = 2.dp)) },
+                                        modifier = Modifier
+                                            .animateContentSize(
+                                                animationSpec = spring(
+                                                    stiffness = Spring.StiffnessMediumLow,
+                                                    dampingRatio = Spring.DampingRatioMediumBouncy
+                                                )
+                                            )
+                                            .scale(rowScale)
+                                            .alpha(rowAlpha)
+                                            .fillMaxWidth()
+                                            .padding(horizontal = paddingHorizontal),
+                                        shape = RoundedCornerShape(cornerLargeDp),
+                                        colors = TextFieldDefaults.colors(
+                                            focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                            focusedIndicatorColor = Color.Transparent,
+                                            unfocusedIndicatorColor = Color.Transparent
+                                        )
+                                    )
+                                }
+
+                                item {
+                                    val interactionSource = remember { MutableInteractionSource() }
+                                    val isPressed by interactionSource.collectIsPressedAsState()
+
+                                    val cornerRadius by animateDpAsState(
+                                        targetValue = if (isPressed) 12.dp else 50.dp,
+                                        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+                                        label = "ButtonShape"
+                                    )
+                                    Button(
+                                        onClick = { doHapticIfNeed(context, prefs); showFieldsDialog = true },
+                                        interactionSource = interactionSource,
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(horizontal = paddingHorizontal),
+                                        shape = RoundedCornerShape(cornerRadius),
+                                        colors = ButtonDefaults.buttonColors(
+                                            containerColor = MaterialTheme.colorScheme.primaryContainer,
+                                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                                        ),
+                                        contentPadding = PaddingValues(16.dp)
+                                    ) {
+                                        Icon(Icons.Rounded.PostAdd, null)
+                                        Spacer(modifier = Modifier.width(8.dp))
+                                        Text(stringResource(R.string.add_field))
+                                    }
+                                }
+
+                                item {
+                                    Surface(
+                                        modifier = Modifier.padding(horizontal = paddingHorizontal),
+                                        onClick = { doHapticIfNeed(context, prefs); showPicker = true },
+                                        shape = RoundedCornerShape(16.dp),
+                                        color = MaterialTheme.colorScheme.surfaceContainerHigh
+                                    ) {
+                                        Row(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .padding(16.dp),
+                                            verticalAlignment = Alignment.CenterVertically
+                                        ) {
+                                            Icon(
+                                                imageVector = ContactUtils.getAccountIcon(selectedAccount, isPrivate),
+                                                contentDescription = null,
+                                                tint = MaterialTheme.colorScheme.primary
+                                            )
+                                            Spacer(Modifier.width(16.dp))
+                                            Column(modifier = Modifier.weight(1f)) {
+                                                Text(
+                                                    text = stringResource(R.string.save_to_account),
+                                                    style = MaterialTheme.typography.labelMedium,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                )
+                                                Text(
+                                                    text = if (selectedAccount != null) ContactUtils.getAccountName(selectedAccount!!)
+                                                    else ContactUtils.getFriendlyAccountName(null, isPrivate),
+                                                    style = MaterialTheme.typography.bodyLarge,
+                                                    fontWeight = FontWeight.Bold
+                                                )
+                                            }
+                                            Icon(Icons.Default.ArrowDropDown, null)
+                                        }
+                                    }
+                                }
+
+                                item { Spacer(modifier = Modifier.height(100.dp)) }
                             }
                         }
-
-                        // Right column contains all other content
+                    } else {
+                        // Portrait
                         LazyColumn(
                             state = listState,
                             modifier = Modifier
-                                .weight(1.7f)
                                 .padding(top = innerPadding.calculateTopPadding())
                                 .fillMaxSize()
                                 .imePadding(),
                             contentPadding = PaddingValues(vertical = 16.dp),
                             verticalArrangement = Arrangement.spacedBy(32.dp)
                         ) {
+                            item {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = paddingHorizontal)
+                                        .background(
+                                            color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                                            shape = RoundedCornerShape(cornerLargeIncreasedDp)
+                                        )
+                                        .padding(vertical = 24.dp),
+                                    horizontalArrangement = Arrangement.Center,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Box(contentAlignment = Alignment.BottomEnd) {
+                                        val displayPhotoUri = tempPhotoUri ?: photoUri
+                                        RillAvatar(
+                                            name = getDisplayName(currentContactForPreview),
+                                            photoUri = displayPhotoUri,
+                                            modifier = Modifier.size(120.dp),
+                                            shape = CircleShape
+                                        )
+
+                                        if (displayPhotoUri != null) {
+                                            SmallFloatingActionButton(
+                                                onClick = {
+                                                    doHapticIfNeed(context, prefs)
+                                                    photoUri = null
+                                                    tempPhotoUri = null
+                                                },
+                                                containerColor = MaterialTheme.colorScheme.customColors.colorRed,
+                                                contentColor = MaterialTheme.colorScheme.customColors.colorDarkRed,
+                                                shape = CircleShape,
+                                                elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp),
+                                                modifier = Modifier
+                                                    .size(40.dp)
+                                                    .align(Alignment.BottomStart)
+                                                    .offset(x = (-8).dp, y = 0.dp)
+                                                    .border(
+                                                        border = BorderStroke(
+                                                            3.dp,
+                                                            MaterialTheme.colorScheme.surfaceContainerLowest
+                                                        ),
+                                                        shape = CircleShape
+                                                    )
+                                            ) {
+                                                Icon(
+                                                    ImageVector.vectorResource(id = R.drawable.ic_delete),
+                                                    stringResource(R.string.delete),
+                                                    modifier = Modifier.size(20.dp)
+                                                )
+                                            }
+
+                                            SmallFloatingActionButton(
+                                                onClick = {
+                                                    doHapticIfNeed(context, prefs)
+                                                    cropTargetUriString = displayPhotoUri
+                                                },
+                                                containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                                                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                                                shape = CircleShape,
+                                                elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp),
+                                                modifier = Modifier
+                                                    .size(40.dp)
+                                                    .align(Alignment.TopEnd)
+                                                    .offset(x = 8.dp, y = 0.dp)
+                                                    .border(
+                                                        border = BorderStroke(
+                                                            3.dp,
+                                                            MaterialTheme.colorScheme.surfaceContainerLowest
+                                                        ),
+                                                        shape = CircleShape
+                                                    )
+                                            ) {
+                                                Icon(
+                                                    ImageVector.vectorResource(id = R.drawable.ic_page_info),
+                                                    stringResource(R.string.action_crop),
+                                                    modifier = Modifier.size(20.dp)
+                                                )
+                                            }
+                                        }
+
+                                        SmallFloatingActionButton(
+                                            onClick = {
+                                                doHapticIfNeed(context, prefs)
+                                                photoPickerLauncher.launch(
+                                                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                                                )
+                                            },
+                                            containerColor = MaterialTheme.colorScheme.primaryContainer,
+                                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                                            shape = CircleShape,
+                                            elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp),
+                                            modifier = Modifier
+                                                .size(40.dp)
+                                                .align(Alignment.BottomEnd)
+                                                .offset(x = 8.dp, y = 0.dp)
+                                                .border(
+                                                    border = BorderStroke(
+                                                        3.dp,
+                                                        MaterialTheme.colorScheme.surfaceContainerLowest
+                                                    ),
+                                                    shape = CircleShape
+                                                )
+                                        ) {
+                                            Icon(
+                                                if (displayPhotoUri != null) Icons.Outlined.Edit else Icons.Rounded.Add,
+                                                if (displayPhotoUri != null) stringResource(R.string.edit) else stringResource(R.string.add_photo),
+                                                modifier = Modifier.size(20.dp)
+                                            )
+                                        }
+                                    }
+                                    Spacer(Modifier.width(32.dp))
+                                    Box(contentAlignment = Alignment.BottomEnd) {
+                                        // A pending delete removes the background on save, so stop
+                                        // showing either the temporary or the stored one right away.
+                                        val displayBackground =
+                                            if (tempBackgroundDeleted) null else (tempCallBackground ?: callBackground)
+                                        val previewCardStyle = if (tempCallingCardStyleCleared) {
+                                            CallingCardStyle.ThemeDefault
+                                        } else {
+                                            tempCallingCardStyle ?: callingCardStyle ?: CallingCardStyle.ThemeDefault
+                                        }
+                                        if (displayBackground != null) {
+                                            CallingCardWallpaperImage(
+                                                model = displayBackground,
+                                                contentDescription = stringResource(R.string.contact_call_background_preview),
+                                                scale = previewCardStyle.bgScale,
+                                                offsetX = previewCardStyle.bgOffsetX,
+                                                offsetY = previewCardStyle.bgOffsetY,
+                                                blurDp = previewCardStyle.blurRadiusDp,
+                                                modifier = Modifier
+                                                    .size(width = 82.dp, height = 160.dp)
+                                                    .clip(RoundedCornerShape(RillShapeDefaults.BaseMedium))
+                                            )
+                                        } else {
+                                            Box(
+                                                modifier = Modifier
+                                                    .size(width = 82.dp, height = 160.dp)
+                                                    .clip(RoundedCornerShape(RillShapeDefaults.BaseMedium))
+                                                    .background(MaterialTheme.colorScheme.surfaceContainerHighest),
+                                                contentAlignment = Alignment.Center
+                                            ) {
+                                                Icon(
+                                                    imageVector = Icons.Rounded.Wallpaper,
+                                                    contentDescription = null,
+                                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                    modifier = Modifier.size(40.dp)
+                                                )
+                                            }
+                                        }
+
+                                        if (displayBackground != null) {
+                                            SmallFloatingActionButton(
+                                                onClick = {
+                                                    doHapticIfNeed(context, prefs)
+                                                    // If this is a temporary background (not yet saved)
+                                                    if (tempCallBackground != null) {
+                                                        tempCallBackground = null
+                                                        selectedBackgroundUri = null
+                                                        tempBackgroundDeleted = true
+                                                    } else if (callBackground != null) {
+                                                        // If this is a saved background, mark it for deletion when saving
+                                                        tempBackgroundDeleted = true
+                                                        callBackground = null
+                                                    }
+                                                },
+                                                containerColor = MaterialTheme.colorScheme.customColors.colorRed,
+                                                contentColor = MaterialTheme.colorScheme.customColors.colorDarkRed,
+                                                shape = CircleShape,
+                                                elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp),
+                                                modifier = Modifier
+                                                    .size(40.dp)
+                                                    .align(Alignment.BottomStart)
+                                                    .offset(x = (-16).dp, y = 12.dp)
+                                                    .border(
+                                                        border = BorderStroke(
+                                                            3.dp,
+                                                            MaterialTheme.colorScheme.surfaceContainerLowest
+                                                        ),
+                                                        shape = CircleShape
+                                                    )
+                                            ) {
+                                                Icon(
+                                                    ImageVector.vectorResource(id = R.drawable.ic_delete),
+                                                    stringResource(R.string.contact_call_background_remove),
+                                                    modifier = Modifier.size(20.dp)
+                                                )
+                                            }
+                                        }
+
+                                        SmallFloatingActionButton(
+                                            onClick = { doHapticIfNeed(context, prefs); onBackgroundClick() },
+                                            containerColor = MaterialTheme.colorScheme.primaryContainer,
+                                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                                            shape = CircleShape,
+                                            elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp),
+                                            modifier = Modifier
+                                                .size(40.dp)
+                                                .align(Alignment.BottomEnd)
+                                                .offset(x = 16.dp, y = 12.dp)
+                                                .border(
+                                                    border = BorderStroke(
+                                                        3.dp,
+                                                        MaterialTheme.colorScheme.surfaceContainerLowest
+                                                    ),
+                                                    shape = CircleShape
+                                                )
+                                        ) {
+                                            Icon(
+                                                if (displayBackground != null) Icons.Outlined.Edit else Icons.Rounded.Add,
+                                                if (displayBackground != null) stringResource(R.string.contact_call_background_change)
+                                                else stringResource(R.string.contact_call_background_set),
+                                                modifier = Modifier.size(20.dp)
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+
                             item {
                                 var appeared by remember { mutableStateOf(false) }
                                 LaunchedEffect(Unit) { appeared = true }
@@ -1597,6 +2470,7 @@ fun ContactEditScreen(
                                 }
                             }
 
+
                             item {
                                 Column(
                                     modifier = Modifier.animateContentSize(
@@ -1678,10 +2552,7 @@ fun ContactEditScreen(
                                     }
                                     AddButton(
                                         text = stringResource(R.string.add_email),
-                                        onClick = {
-                                            doHapticIfNeed(context, prefs)
-                                            emails.add(blankEmail)
-                                        }
+                                        onClick = { doHapticIfNeed(context, prefs); emails.add(blankEmail) }
                                     )
                                 }
                             }
@@ -1715,10 +2586,7 @@ fun ContactEditScreen(
                                     }
                                     AddButton(
                                         text = stringResource(R.string.add_event),
-                                        onClick = {
-                                            doHapticIfNeed(context, prefs)
-                                            events.add(blankEvent)
-                                        }
+                                        onClick = { doHapticIfNeed(context, prefs); events.add(blankEvent) }
                                     )
                                 }
                             }
@@ -1752,10 +2620,7 @@ fun ContactEditScreen(
                                     }
                                     AddButton(
                                         text = stringResource(R.string.add_address),
-                                        onClick = {
-                                            doHapticIfNeed(context, prefs)
-                                            addresses.add(blankAddress)
-                                        }
+                                        onClick = { doHapticIfNeed(context, prefs); addresses.add(blankAddress) }
                                     )
                                 }
                             }
@@ -1828,6 +2693,7 @@ fun ContactEditScreen(
                             }
 
                             item {
+                                val isNewContact = contactId == null || contactId == "0" || contactId == "null"
                                 Surface(
                                     modifier = Modifier.padding(horizontal = paddingHorizontal),
                                     onClick = { doHapticIfNeed(context, prefs); showPicker = true },
@@ -1859,7 +2725,7 @@ fun ContactEditScreen(
                                                 fontWeight = FontWeight.Bold
                                             )
                                         }
-                                        Icon(Icons.Default.ArrowDropDown, null)
+                                        if (isNewContact) Icon(Icons.Default.ArrowDropDown, null)
                                     }
                                 }
                             }
@@ -1867,851 +2733,52 @@ fun ContactEditScreen(
                             item { Spacer(modifier = Modifier.height(100.dp)) }
                         }
                     }
-                } else {
-                    // Portrait
-                    LazyColumn(
-                        state = listState,
+
+                    ScrollToTopButton(
                         modifier = Modifier
-                            .padding(top = innerPadding.calculateTopPadding())
-                            .fillMaxSize()
-                            .imePadding(),
-                        contentPadding = PaddingValues(vertical = 16.dp),
-                        verticalArrangement = Arrangement.spacedBy(32.dp)
-                    ) {
-                        item {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = paddingHorizontal)
-                                    .background(
-                                        color = MaterialTheme.colorScheme.surfaceContainerLowest,
-                                        shape = RoundedCornerShape(cornerLargeIncreasedDp)
-                                    )
-                                    .padding(vertical = 24.dp),
-                                horizontalArrangement = Arrangement.Center,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Box(contentAlignment = Alignment.BottomEnd) {
-                                    val displayPhotoUri = tempPhotoUri ?: photoUri
-                                    RillAvatar(
-                                        name = getDisplayName(currentContactForPreview),
-                                        photoUri = displayPhotoUri,
-                                        modifier = Modifier.size(120.dp),
-                                        shape = CircleShape
-                                    )
-
-                                    if (displayPhotoUri != null) {
-                                        SmallFloatingActionButton(
-                                            onClick = {
-                                                doHapticIfNeed(context, prefs)
-                                                photoUri = null
-                                                tempPhotoUri = null
-                                            },
-                                            containerColor = MaterialTheme.colorScheme.customColors.colorRed,
-                                            contentColor = MaterialTheme.colorScheme.customColors.colorDarkRed,
-                                            shape = CircleShape,
-                                            elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp),
-                                            modifier = Modifier
-                                                .size(40.dp)
-                                                .align(Alignment.BottomStart)
-                                                .offset(x = (-8).dp, y = 0.dp)
-                                                .border(
-                                                    border = BorderStroke(
-                                                        3.dp,
-                                                        MaterialTheme.colorScheme.surfaceContainerLowest
-                                                    ),
-                                                    shape = CircleShape
-                                                )
-                                        ) {
-                                            Icon(
-                                                ImageVector.vectorResource(id = R.drawable.ic_delete),
-                                                stringResource(R.string.delete),
-                                                modifier = Modifier.size(20.dp)
-                                            )
-                                        }
-
-                                        SmallFloatingActionButton(
-                                            onClick = {
-                                                doHapticIfNeed(context, prefs)
-                                                cropTargetUriString = displayPhotoUri
-                                            },
-                                            containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                                            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                                            shape = CircleShape,
-                                            elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp),
-                                            modifier = Modifier
-                                                .size(40.dp)
-                                                .align(Alignment.TopEnd)
-                                                .offset(x = 8.dp, y = 0.dp)
-                                                .border(
-                                                    border = BorderStroke(
-                                                        3.dp,
-                                                        MaterialTheme.colorScheme.surfaceContainerLowest
-                                                    ),
-                                                    shape = CircleShape
-                                                )
-                                        ) {
-                                            Icon(
-                                                ImageVector.vectorResource(id = R.drawable.ic_page_info),
-                                                stringResource(R.string.action_crop),
-                                                modifier = Modifier.size(20.dp)
-                                            )
-                                        }
-                                    }
-
-                                    SmallFloatingActionButton(
-                                        onClick = {
-                                            doHapticIfNeed(context, prefs)
-                                            photoPickerLauncher.launch(
-                                                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-                                            )
-                                        },
-                                        containerColor = MaterialTheme.colorScheme.primaryContainer,
-                                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                                        shape = CircleShape,
-                                        elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp),
-                                        modifier = Modifier
-                                            .size(40.dp)
-                                            .align(Alignment.BottomEnd)
-                                            .offset(x = 8.dp, y = 0.dp)
-                                            .border(
-                                                border = BorderStroke(
-                                                    3.dp,
-                                                    MaterialTheme.colorScheme.surfaceContainerLowest
-                                                ),
-                                                shape = CircleShape
-                                            )
-                                    ) {
-                                        Icon(
-                                            if (displayPhotoUri != null) Icons.Outlined.Edit else Icons.Rounded.Add,
-                                            if (displayPhotoUri != null) stringResource(R.string.edit) else stringResource(R.string.add_photo),
-                                            modifier = Modifier.size(20.dp)
-                                        )
-                                    }
-                                }
-                                Spacer(Modifier.width(32.dp))
-                                Box(contentAlignment = Alignment.BottomEnd) {
-                                    // A pending delete removes the background on save, so stop
-                                    // showing either the temporary or the stored one right away.
-                                    val displayBackground =
-                                        if (tempBackgroundDeleted) null else (tempCallBackground ?: callBackground)
-                                    val previewCardStyle = if (tempCallingCardStyleCleared) {
-                                        CallingCardStyle.ThemeDefault
-                                    } else {
-                                        tempCallingCardStyle ?: callingCardStyle ?: CallingCardStyle.ThemeDefault
-                                    }
-                                    if (displayBackground != null) {
-                                        CallingCardWallpaperImage(
-                                            model = displayBackground,
-                                            contentDescription = stringResource(R.string.contact_call_background_preview),
-                                            scale = previewCardStyle.bgScale,
-                                            offsetX = previewCardStyle.bgOffsetX,
-                                            offsetY = previewCardStyle.bgOffsetY,
-                                            blurDp = previewCardStyle.blurRadiusDp,
-                                            modifier = Modifier
-                                                .size(width = 82.dp, height = 160.dp)
-                                                .clip(RoundedCornerShape(RillShapeDefaults.BaseMedium))
-                                        )
-                                    } else {
-                                        Box(
-                                            modifier = Modifier
-                                                .size(width = 82.dp, height = 160.dp)
-                                                .clip(RoundedCornerShape(RillShapeDefaults.BaseMedium))
-                                                .background(MaterialTheme.colorScheme.surfaceContainerHighest),
-                                            contentAlignment = Alignment.Center
-                                        ) {
-                                            Icon(
-                                                imageVector = Icons.Rounded.Wallpaper,
-                                                contentDescription = null,
-                                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                modifier = Modifier.size(40.dp)
-                                            )
-                                        }
-                                    }
-
-                                    if (displayBackground != null) {
-                                        SmallFloatingActionButton(
-                                            onClick = {
-                                                doHapticIfNeed(context, prefs)
-                                                // If this is a temporary background (not yet saved)
-                                                if (tempCallBackground != null) {
-                                                    tempCallBackground = null
-                                                    selectedBackgroundUri = null
-                                                    tempBackgroundDeleted = true
-                                                } else if (callBackground != null) {
-                                                    // If this is a saved background, mark it for deletion when saving
-                                                    tempBackgroundDeleted = true
-                                                    callBackground = null
-                                                }
-                                            },
-                                            containerColor = MaterialTheme.colorScheme.customColors.colorRed,
-                                            contentColor = MaterialTheme.colorScheme.customColors.colorDarkRed,
-                                            shape = CircleShape,
-                                            elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp),
-                                            modifier = Modifier
-                                                .size(40.dp)
-                                                .align(Alignment.BottomStart)
-                                                .offset(x = (-16).dp, y = 12.dp)
-                                                .border(
-                                                    border = BorderStroke(
-                                                        3.dp,
-                                                        MaterialTheme.colorScheme.surfaceContainerLowest
-                                                    ),
-                                                    shape = CircleShape
-                                                )
-                                        ) {
-                                            Icon(
-                                                ImageVector.vectorResource(id = R.drawable.ic_delete),
-                                                stringResource(R.string.contact_call_background_remove),
-                                                modifier = Modifier.size(20.dp)
-                                            )
-                                        }
-                                    }
-
-                                    SmallFloatingActionButton(
-                                        onClick = { doHapticIfNeed(context, prefs); onBackgroundClick() },
-                                        containerColor = MaterialTheme.colorScheme.primaryContainer,
-                                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                                        shape = CircleShape,
-                                        elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp),
-                                        modifier = Modifier
-                                            .size(40.dp)
-                                            .align(Alignment.BottomEnd)
-                                            .offset(x = 16.dp, y = 12.dp)
-                                            .border(
-                                                border = BorderStroke(
-                                                    3.dp,
-                                                    MaterialTheme.colorScheme.surfaceContainerLowest
-                                                ),
-                                                shape = CircleShape
-                                            )
-                                    ) {
-                                        Icon(
-                                            if (displayBackground != null) Icons.Outlined.Edit else Icons.Rounded.Add,
-                                            if (displayBackground != null) stringResource(R.string.contact_call_background_change)
-                                            else stringResource(R.string.contact_call_background_set),
-                                            modifier = Modifier.size(20.dp)
-                                        )
-                                    }
-                                }
-                            }
-                        }
-
-                        item {
-                            var appeared by remember { mutableStateOf(false) }
-                            LaunchedEffect(Unit) { appeared = true }
-                            val rowScale by animateFloatAsState(
-                                targetValue = if (appeared) 1f else 0.5f,
-                                animationSpec = spring(stiffness = Spring.StiffnessMedium),
-                                label = "rowScale"
-                            )
-                            val rowAlpha by animateFloatAsState(
-                                targetValue = if (appeared) 1f else 0f,
-                                animationSpec = tween(150),
-                                label = "rowAlpha"
-                            )
-                            Column(
-                                modifier = Modifier
-                                    .animateContentSize(
-                                        animationSpec = spring(
-                                            stiffness = Spring.StiffnessMediumLow,
-                                            dampingRatio = Spring.DampingRatioMediumBouncy
-                                        )
-                                    )
-                                    .scale(rowScale)
-                                    .alpha(rowAlpha),
-                                verticalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                AnimatedVisibility(
-                                    visible = showNamePrefix,
-                                    enter = expandVertically() + fadeIn(),
-                                    exit = shrinkVertically() + fadeOut()
-                                ) {
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        modifier = Modifier.fillMaxWidth()
-                                    ) {
-                                        TextField(
-                                            value = namePrefix,
-                                            onValueChange = { namePrefix = it },
-                                            label = { Text(stringResource(R.string.prefix), modifier = Modifier.padding(vertical = 2.dp)) },
-                                            modifier = Modifier
-                                                .weight(1f)
-                                                .fillMaxWidth()
-                                                .padding(start = paddingHorizontal),
-                                            shape = RoundedCornerShape(cornerLargeDp),
-                                            colors = TextFieldDefaults.colors(
-                                                focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                                                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                                                focusedIndicatorColor = Color.Transparent,
-                                                unfocusedIndicatorColor = Color.Transparent
-                                            )
-                                        )
-                                        IconButton(
-                                            modifier = Modifier.padding(top = 8.dp),
-                                            onClick = {
-                                                doHapticIfNeed(context, prefs)
-                                                namePrefix = ""
-                                                showNamePrefix = false
-                                            }
-                                        ) {
-                                            Icon(
-                                                Icons.Rounded.RemoveCircleOutline,
-                                                null,
-                                                tint = MaterialTheme.colorScheme.error
-                                            )
-                                        }
-                                    }
-                                }
-                                TextField(
-                                    value = givenName,
-                                    onValueChange = { givenName = it },
-                                    label = { Text(stringResource(R.string.first_name), modifier = Modifier.padding(vertical = 2.dp)) },
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(horizontal = paddingHorizontal),
-                                    shape = RoundedCornerShape(cornerLargeDp),
-                                    colors = TextFieldDefaults.colors(
-                                        focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                                        unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                                        focusedIndicatorColor = Color.Transparent,
-                                        unfocusedIndicatorColor = Color.Transparent
-                                    )
-                                )
-                                AnimatedVisibility(
-                                    visible = showMiddleName,
-                                    enter = expandVertically() + fadeIn(),
-                                    exit = shrinkVertically() + fadeOut()
-                                ) {
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        modifier = Modifier.fillMaxWidth()
-                                    ) {
-                                        TextField(
-                                            value = middleName,
-                                            onValueChange = { middleName = it },
-                                            label = { Text(stringResource(R.string.middle_name), modifier = Modifier.padding(vertical = 2.dp)) },
-                                            modifier = Modifier
-                                                .weight(1f)
-                                                .fillMaxWidth()
-                                                .padding(start = paddingHorizontal),
-                                            shape = RoundedCornerShape(cornerLargeDp),
-                                            colors = TextFieldDefaults.colors(
-                                                focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                                                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                                                focusedIndicatorColor = Color.Transparent,
-                                                unfocusedIndicatorColor = Color.Transparent
-                                            )
-                                        )
-                                        IconButton(
-                                            modifier = Modifier.padding(top = 8.dp),
-                                            onClick = {
-                                                doHapticIfNeed(context, prefs)
-                                                middleName = ""
-                                                showMiddleName = false
-                                            }
-                                        ) {
-                                            Icon(
-                                                Icons.Rounded.RemoveCircleOutline,
-                                                null,
-                                                tint = MaterialTheme.colorScheme.error
-                                            )
-                                        }
-                                    }
-                                }
-                                TextField(
-                                    value = familyName,
-                                    onValueChange = { familyName = it },
-                                    label = { Text(stringResource(R.string.last_name), modifier = Modifier.padding(vertical = 2.dp)) },
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(horizontal = paddingHorizontal),
-                                    shape = RoundedCornerShape(cornerLargeDp),
-                                    colors = TextFieldDefaults.colors(
-                                        focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                                        unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                                        focusedIndicatorColor = Color.Transparent,
-                                        unfocusedIndicatorColor = Color.Transparent
-                                    )
-                                )
-                                AnimatedVisibility(
-                                    visible = showNameSuffix,
-                                    enter = expandVertically() + fadeIn(),
-                                    exit = shrinkVertically() + fadeOut()
-                                ) {
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        modifier = Modifier.fillMaxWidth()
-                                    ) {
-                                        TextField(
-                                            value = nameSuffix,
-                                            onValueChange = { nameSuffix = it },
-                                            label = { Text(stringResource(R.string.suffix), modifier = Modifier.padding(vertical = 2.dp)) },
-                                            modifier = Modifier
-                                                .weight(1f)
-                                                .fillMaxWidth()
-                                                .padding(start = paddingHorizontal),
-                                            shape = RoundedCornerShape(cornerLargeDp),
-                                            colors = TextFieldDefaults.colors(
-                                                focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                                                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                                                focusedIndicatorColor = Color.Transparent,
-                                                unfocusedIndicatorColor = Color.Transparent
-                                            )
-                                        )
-                                        IconButton(
-                                            modifier = Modifier.padding(top = 8.dp),
-                                            onClick = {
-                                                doHapticIfNeed(context, prefs)
-                                                nameSuffix = ""
-                                                showNameSuffix = false
-                                            }
-                                        ) {
-                                            Icon(
-                                                Icons.Rounded.RemoveCircleOutline,
-                                                null,
-                                                tint = MaterialTheme.colorScheme.error
-                                            )
-                                        }
-                                    }
-                                }
-                                AnimatedVisibility(
-                                    visible = showNickname,
-                                    enter = expandVertically() + fadeIn(),
-                                    exit = shrinkVertically() + fadeOut()
-                                ) {
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        modifier = Modifier.fillMaxWidth()
-                                    ) {
-                                        TextField(
-                                            value = nickname,
-                                            onValueChange = { nickname = it },
-                                            label = { Text(stringResource(R.string.nickname), modifier = Modifier.padding(vertical = 2.dp)) },
-                                            modifier = Modifier
-                                                .weight(1f)
-                                                .fillMaxWidth()
-                                                .padding(start = paddingHorizontal),
-                                            shape = RoundedCornerShape(cornerLargeDp),
-                                            colors = TextFieldDefaults.colors(
-                                                focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                                                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                                                focusedIndicatorColor = Color.Transparent,
-                                                unfocusedIndicatorColor = Color.Transparent
-                                            )
-                                        )
-                                        IconButton(
-                                            modifier = Modifier.padding(top = 8.dp),
-                                            onClick = {
-                                                doHapticIfNeed(context, prefs)
-                                                nickname = ""
-                                                showNickname = false
-                                            }
-                                        ) {
-                                            Icon(
-                                                Icons.Rounded.RemoveCircleOutline,
-                                                null,
-                                                tint = MaterialTheme.colorScheme.error
-                                            )
-                                        }
-                                    }
-                                }
-                            }
-                        }
-
-                        // Organization
-                        item {
-                            var appeared by remember { mutableStateOf(false) }
-                            LaunchedEffect(Unit) { appeared = true }
-                            val rowScale by animateFloatAsState(
-                                targetValue = if (appeared) 1f else 0.5f,
-                                animationSpec = spring(stiffness = Spring.StiffnessMedium),
-                                label = "rowScale"
-                            )
-                            val rowAlpha by animateFloatAsState(
-                                targetValue = if (appeared) 1f else 0f,
-                                animationSpec = tween(150),
-                                label = "rowAlpha"
-                            )
-                            Column(
-                                modifier = Modifier
-                                    .animateContentSize(
-                                        animationSpec = spring(
-                                            stiffness = Spring.StiffnessMediumLow,
-                                            dampingRatio = Spring.DampingRatioMediumBouncy
-                                        )
-                                    )
-                                    .scale(rowScale)
-                                    .alpha(rowAlpha),
-                                verticalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                TextField(
-                                    value = company,
-                                    onValueChange = { company = it },
-                                    label = { Text(stringResource(R.string.company), modifier = Modifier.padding(vertical = 2.dp)) },
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(horizontal = paddingHorizontal),
-                                    shape = RoundedCornerShape(cornerLargeDp),
-                                    colors = TextFieldDefaults.colors(
-                                        focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                                        unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                                        focusedIndicatorColor = Color.Transparent,
-                                        unfocusedIndicatorColor = Color.Transparent
-                                    )
-                                )
-                                AnimatedVisibility(
-                                    visible = showJobTitle,
-                                    enter = expandVertically() + fadeIn(),
-                                    exit = shrinkVertically() + fadeOut()
-                                ) {
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        modifier = Modifier.fillMaxWidth()
-                                    ) {
-                                        TextField(
-                                            value = jobTitle,
-                                            onValueChange = { jobTitle = it },
-                                            label = { Text(stringResource(R.string.job_title), modifier = Modifier.padding(vertical = 2.dp)) },
-                                            modifier = Modifier
-                                                .weight(1f)
-                                                .fillMaxWidth()
-                                                .padding(start = paddingHorizontal),
-                                            shape = RoundedCornerShape(cornerLargeDp),
-                                            colors = TextFieldDefaults.colors(
-                                                focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                                                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                                                focusedIndicatorColor = Color.Transparent,
-                                                unfocusedIndicatorColor = Color.Transparent
-                                            )
-                                        )
-                                        IconButton(
-                                            modifier = Modifier.padding(top = 8.dp),
-                                            onClick = {
-                                                doHapticIfNeed(context, prefs)
-                                                jobTitle = ""
-                                                showJobTitle = false
-                                            }
-                                        ) {
-                                            Icon(
-                                                Icons.Rounded.RemoveCircleOutline,
-                                                null,
-                                                tint = MaterialTheme.colorScheme.error
-                                            )
-                                        }
-                                    }
-                                }
-                            }
-                        }
-
-
-                        item {
-                            Column(
-                                modifier = Modifier.animateContentSize(
-                                    animationSpec = spring(
-                                        stiffness = Spring.StiffnessMediumLow,
-                                        dampingRatio = Spring.DampingRatioMediumBouncy
-                                    )
-                                ),
-                                verticalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                phoneDetails.forEachIndexed { index, phoneDetail ->
-                                    EditPhoneField(
-                                        value = phoneDetail.number,
-                                        onValueChange = {
-                                            if (index < phoneDetails.size && index < phoneNumbers.size) {
-                                                phoneDetails[index] = ContactPhoneDetail(phoneDetail.type, phoneDetail.label, it)
-                                                phoneNumbers[index] = it
-                                            }
-                                        },
-                                        label = getPhoneTypeText(context, phoneDetail.type, phoneDetail.label),
-                                        onDelete = if (phoneDetails.size > 1) {
-                                            {
-                                                if (index < phoneDetails.size && index < phoneNumbers.size) {
-                                                    phoneDetails.removeAt(index)
-                                                    phoneNumbers.removeAt(index)
-                                                }
-                                            }
-                                        } else null,
-                                        onLabelChange = { newLabel, newType ->
-                                            val newTypeValue = newType ?: Phone.TYPE_CUSTOM
-                                            phoneDetails[index] = ContactPhoneDetail(
-                                                type = newTypeValue,
-                                                label = if (newType == null) newLabel else null,
-                                                number = phoneDetail.number
-                                            )
-                                            phoneNumbers[index] = phoneDetail.number
-                                        },
-                                        cornerDp = cornerLargeDp,
-                                    )
-                                }
-                                AddButton(
-                                    text = stringResource(R.string.add_phone),
-                                    onClick = {
-                                        doHapticIfNeed(context, prefs)
-                                        phoneDetails.add(blankPhoneDetail)
-                                        phoneNumbers.add("")
-                                    }
-                                )
-                            }
-                        }
-
-
-                        item {
-                            Column(
-                                modifier = Modifier.animateContentSize(
-                                    animationSpec = spring(
-                                        stiffness = Spring.StiffnessMediumLow,
-                                        dampingRatio = Spring.DampingRatioMediumBouncy
-                                    )
-                                ),
-                                verticalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                emails.forEachIndexed { index, email ->
-                                    EditEmailField(
-                                        value = email.value,
-                                        onValueChange = { emails[index] = ContactEmail(email.type, email.label, it) },
-                                        label = getEmailTypeText(context, email.type, email.label),
-                                        onDelete = if (emails.size > 1) { { if (index < emails.size) { emails.removeAt(index) } } } else null,
-                                        onLabelChange = { newLabel, newType ->
-                                            val newTypeValue = newType ?: Email.TYPE_CUSTOM
-                                            emails[index] = ContactEmail(
-                                                type = newTypeValue,
-                                                label = if (newType == null) newLabel else null,
-                                                value = email.value
-                                            )
-                                        },
-                                        cornerDp = cornerLargeDp,
-                                    )
-                                }
-                                AddButton(
-                                    text = stringResource(R.string.add_email),
-                                    onClick = { doHapticIfNeed(context, prefs); emails.add(blankEmail) }
-                                )
-                            }
-                        }
-
-
-                        item {
-                            Column(
-                                modifier = Modifier.animateContentSize(
-                                    animationSpec = spring(
-                                        stiffness = Spring.StiffnessMediumLow,
-                                        dampingRatio = Spring.DampingRatioMediumBouncy
-                                    )
-                                ),verticalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                events.forEachIndexed { index, event ->
-                                    EditEventField(
-                                        value = event.date,
-                                        onValueChange = { events[index] = ContactEvent(event.type, event.label, it) },
-                                        label = getEventTypeText(context, event.type, event.label),
-                                        onDelete = if (events.size > 1) { { if (index < events.size) { events.removeAt(index) } } } else null,
-                                        onLabelChange = { newLabel, newType ->
-                                            val newTypeValue = newType ?: Event.TYPE_CUSTOM
-                                            events[index] = ContactEvent(
-                                                type = newTypeValue,
-                                                label = if (newType == null) newLabel else null,
-                                                date = event.date
-                                            )
-                                        },
-                                        cornerDp = cornerLargeDp
-                                    )
-                                }
-                                AddButton(
-                                    text = stringResource(R.string.add_event),
-                                    onClick = { doHapticIfNeed(context, prefs); events.add(blankEvent) }
-                                )
-                            }
-                        }
-
-
-                        item {
-                            Column(
-                                modifier = Modifier.animateContentSize(
-                                    animationSpec = spring(
-                                        stiffness = Spring.StiffnessMediumLow,
-                                        dampingRatio = Spring.DampingRatioMediumBouncy
-                                    )
-                                ),verticalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                addresses.forEachIndexed { index, address ->
-                                    EditAddressField(
-                                        value = address.formattedAddress,
-                                        onValueChange = { addresses[index] = ContactAddress(address.type, address.label, it) },
-                                        label = getAddressTypeText(context, address.type, address.label),
-                                        onDelete = if (addresses.size > 1) { { if (index < addresses.size) { addresses.removeAt(index) } } } else null,
-                                        onLabelChange = { newLabel, newType ->
-                                            val newTypeValue = newType ?: StructuredPostal.TYPE_CUSTOM
-                                            addresses[index] = ContactAddress(
-                                                type = newTypeValue,
-                                                label = if (newType == null) newLabel else null,
-                                                formattedAddress = address.formattedAddress
-                                            )
-                                        },
-                                        cornerDp = cornerLargeDp,
-                                    )
-                                }
-                                AddButton(
-                                    text = stringResource(R.string.add_address),
-                                    onClick = { doHapticIfNeed(context, prefs); addresses.add(blankAddress) }
-                                )
-                            }
-                        }
-
-                        // Notes
-                        item {
-                            var appeared by remember { mutableStateOf(false) }
-                            LaunchedEffect(Unit) { appeared = true }
-                            val rowScale by animateFloatAsState(
-                                targetValue = if (appeared) 1f else 0.5f,
-                                animationSpec = spring(stiffness = Spring.StiffnessMedium),
-                                label = "rowScale"
-                            )
-                            val rowAlpha by animateFloatAsState(
-                                targetValue = if (appeared) 1f else 0f,
-                                animationSpec = tween(150),
-                                label = "rowAlpha"
-                            )
-                            TextField(
-                                value = notes ?: "",
-                                onValueChange = { notes = it },
-                                label = { Text(stringResource(R.string.notes_contact), modifier = Modifier.padding(vertical = 2.dp)) },
-                                modifier = Modifier
-                                    .animateContentSize(
-                                        animationSpec = spring(
-                                            stiffness = Spring.StiffnessMediumLow,
-                                            dampingRatio = Spring.DampingRatioMediumBouncy
-                                        )
-                                    )
-                                    .scale(rowScale)
-                                    .alpha(rowAlpha)
-                                    .fillMaxWidth()
-                                    .padding(horizontal = paddingHorizontal),
-                                shape = RoundedCornerShape(cornerLargeDp),
-                                colors = TextFieldDefaults.colors(
-                                    focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                                    unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                                    focusedIndicatorColor = Color.Transparent,
-                                    unfocusedIndicatorColor = Color.Transparent
-                                )
-                            )
-                        }
-
-                        item {
-                            val interactionSource = remember { MutableInteractionSource() }
-                            val isPressed by interactionSource.collectIsPressedAsState()
-
-                            val cornerRadius by animateDpAsState(
-                                targetValue = if (isPressed) 12.dp else 50.dp,
-                                animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
-                                label = "ButtonShape"
-                            )
-                            Button(
-                                onClick = { doHapticIfNeed(context, prefs); showFieldsDialog = true },
-                                interactionSource = interactionSource,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = paddingHorizontal),
-                                shape = RoundedCornerShape(cornerRadius),
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                                ),
-                                contentPadding = PaddingValues(16.dp)
-                            ) {
-                                Icon(Icons.Rounded.PostAdd, null)
-                                Spacer(modifier = Modifier.width(8.dp))
-                                Text(stringResource(R.string.add_field))
-                            }
-                        }
-
-                        item {
-                            val isNewContact = contactId == null || contactId == "0" || contactId == "null"
-                            Surface(
-                                modifier = Modifier.padding(horizontal = paddingHorizontal),
-                                onClick = { doHapticIfNeed(context, prefs); showPicker = true },
-                                shape = RoundedCornerShape(16.dp),
-                                color = MaterialTheme.colorScheme.surfaceContainerHigh
-                            ) {
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(16.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Icon(
-                                        imageVector = ContactUtils.getAccountIcon(selectedAccount, isPrivate),
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.primary
-                                    )
-                                    Spacer(Modifier.width(16.dp))
-                                    Column(modifier = Modifier.weight(1f)) {
-                                        Text(
-                                            text = stringResource(R.string.save_to_account),
-                                            style = MaterialTheme.typography.labelMedium,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                                        )
-                                        Text(
-                                            text = if (selectedAccount != null) ContactUtils.getAccountName(selectedAccount!!)
-                                            else ContactUtils.getFriendlyAccountName(null, isPrivate),
-                                            style = MaterialTheme.typography.bodyLarge,
-                                            fontWeight = FontWeight.Bold
-                                        )
-                                    }
-                                    if (isNewContact) Icon(Icons.Default.ArrowDropDown, null)
-                                }
-                            }
-                        }
-
-                        item { Spacer(modifier = Modifier.height(100.dp)) }
-                    }
+                            .navigationBarsPadding()
+                            .padding(bottom = 24.dp, end = 24.dp),
+                        visible = showButton,
+                        onClick = { doHapticIfNeed(context, prefs); scope.launch { listState.animateScrollToItem(0) } }
+                    )
                 }
 
-                ScrollToTopButton(
+                AnimatedVisibility(
                     modifier = Modifier
-                        .navigationBarsPadding()
-                        .padding(bottom = 24.dp, end = 24.dp),
-                    visible = showButton,
-                    onClick = { doHapticIfNeed(context, prefs); scope.launch { listState.animateScrollToItem(0) } }
-                )
-            }
-
-            AnimatedVisibility(
-                modifier = Modifier
-                    .align(Alignment.BottomCenter),
-                visible = showSnackbarLocalContact,
-                enter = slideInVertically { it } + fadeIn(),
-                exit = slideOutVertically { it } + fadeOut()
-            ) {
-                Snackbar(
-                    modifier = Modifier
-                        .navigationBarsPadding()
-                        .padding(24.dp),
-                    shape = MaterialTheme.shapes.large,
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                        .align(Alignment.BottomCenter),
+                    visible = showSnackbarLocalContact,
+                    enter = slideInVertically { it } + fadeIn(),
+                    exit = slideOutVertically { it } + fadeOut()
                 ) {
-                    Column(
-                        horizontalAlignment = Alignment.End
+                    Snackbar(
+                        modifier = Modifier
+                            .navigationBarsPadding()
+                            .padding(24.dp),
+                        shape = MaterialTheme.shapes.large,
+                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
                     ) {
-                        Text(
-                            stringResource(R.string.save_local_blocked_by_system),
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        TextButton(
-                            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
-                            colors = ButtonDefaults.textButtonColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
-                            onClick = {
-                                doHapticIfNeed(context, prefs)
-                                showSnackbarLocalContact = false
-                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                                    val intent = Intent(ContactsContract.Settings.ACTION_SET_DEFAULT_ACCOUNT)
-                                    context.startActivity(intent)
-                                }
-                            }
+                        Column(
+                            horizontalAlignment = Alignment.End
                         ) {
-                            Text(stringResource(R.string.system_settings))
+                            Text(
+                                stringResource(R.string.save_local_blocked_by_system),
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            TextButton(
+                                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
+                                colors = ButtonDefaults.textButtonColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+                                onClick = {
+                                    doHapticIfNeed(context, prefs)
+                                    showSnackbarLocalContact = false
+                                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                                        val intent = Intent(ContactsContract.Settings.ACTION_SET_DEFAULT_ACCOUNT)
+                                        context.startActivity(intent)
+                                    }
+                                }
+                            ) {
+                                Text(stringResource(R.string.system_settings))
+                            }
                         }
                     }
                 }

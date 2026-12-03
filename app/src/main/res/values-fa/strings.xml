@@ -761,6 +761,8 @@
         <item quantity="one">حذف %d مخاطب از محبوب‌ها؟</item>
         <item quantity="other">حذف %d مخاطب از محبوب‌ها؟</item>
     </plurals>
+    <string name="view_only">فقط مشاهده</string>
+    <string name="no_contact_details">بدون جزئیات تماس</string>
 
     <!-- Permission -->
     <string name="allow">اجازه</string>

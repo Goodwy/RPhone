@@ -767,6 +767,8 @@
         <item quantity="many">Usunąć %d kontaktów z ulubionych?</item>
         <item quantity="other">Usunąć %d kontaktu z ulubionych?</item>
     </plurals>
+    <string name="view_only">Tylko do odczytu</string>
+    <string name="no_contact_details">Brak danych kontaktowych</string>
 
     <!-- Permission -->
     <string name="allow">Zezwól</string>

@@ -839,7 +839,7 @@ fun CallLogFullContent(
                                                     vertical = 5.dp
                                                 ),
                                                 text = if (isEditingFavorites) stringResource(R.string.done)
-                                                else stringResource(R.string.edit),
+                                                        else stringResource(R.string.edit),
                                                 style = MaterialTheme.typography.labelMedium,
                                                 fontWeight = FontWeight.SemiBold,
                                                 maxLines = 1,
