@@ -259,20 +259,12 @@ object AppFontHelper {
         if (fontKeyOrPath.isNullOrEmpty() || fontKeyOrPath == AppFontConstants.FONT_ID_SYSTEM) {
             return "System (Default)"
         }
-        return when (fontKeyOrPath) {
-            AppFontConstants.FONT_ID_INTER -> "Playwrite USA Modern"
-            AppFontConstants.FONT_ID_LORA -> "Comfortaa"
-            AppFontConstants.FONT_ID_PLAYFAIR -> "Patrick Hand"
-            AppFontConstants.FONT_ID_MONO -> "Gochi Hand"
-            AppFontConstants.FONT_ID_CAVEAT -> "Advent Pro"
-            else -> {
-                val file = File(fontKeyOrPath)
-                if (file.exists()) {
-                    "Custom (${file.name})"
-                } else {
-                    "System (Default)"
-                }
-            }
+        BuiltInAppFonts.firstOrNull { it.id == fontKeyOrPath }?.let { return it.name }
+        val file = File(fontKeyOrPath)
+        return if (file.exists()) {
+            "Custom (${file.name})"
+        } else {
+            "System (Default)"
         }
     }
 }

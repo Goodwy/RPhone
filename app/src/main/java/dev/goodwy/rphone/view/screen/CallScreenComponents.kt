@@ -1886,14 +1886,16 @@ fun InCallKeypad(
 ) {
     val prefs = koinInject<PreferenceManager>()
     val settingsState by prefs.settingsChanged.collectAsStateWithLifecycle()
-    val toneGenerator = remember { ToneGenerator(AudioManager.STREAM_DTMF, 80) }
+    val toneGenerator = remember {
+        runCatching { ToneGenerator(AudioManager.STREAM_DTMF, 80) }.getOrNull()
+    }
     val dialpadStyle by remember(settingsState) {
         mutableIntStateOf(prefs.getInt(PreferenceManager.KEY_DIALPAD_STYLE, 3))
     }
 
     DisposableEffect(Unit) {
         onDispose {
-            toneGenerator.release()
+            runCatching { toneGenerator?.release() }
         }
     }
 
@@ -1948,7 +1950,7 @@ fun InCallKeypad(
                             key = key,
                             style = dialpadStyle,
                             onClick = {
-                                if (prefs.getBoolean(PreferenceManager.KEY_DTMF_TONE, true)) {
+                                if (prefs.getBoolean(PreferenceManager.KEY_DTMF_TONE, false)) {
                                     val toneType = when (key) {
                                         '1' -> ToneGenerator.TONE_DTMF_1
                                         '2' -> ToneGenerator.TONE_DTMF_2
@@ -1965,7 +1967,7 @@ fun InCallKeypad(
                                         else -> -1
                                     }
                                     if (toneType != -1) {
-                                        toneGenerator.startTone(toneType, 120)
+                                        runCatching { toneGenerator?.startTone(toneType, 120) }
                                     }
                                 }
                                 call.playDtmfTone(key)

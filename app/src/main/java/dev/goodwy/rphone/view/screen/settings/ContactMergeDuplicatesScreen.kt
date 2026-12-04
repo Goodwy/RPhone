@@ -184,9 +184,9 @@ fun DuplicateGroupCard(
     onMerge: (Contact, List<Contact>) -> Unit
 ) {
     val scope = rememberCoroutineScope()
-    var isUnmerging by remember { mutableStateOf(false) }
+    var isMerging by remember { mutableStateOf(false) }
     val scale by animateFloatAsState(
-        targetValue = if (isUnmerging) 0.8f else 1f,
+        targetValue = if (isMerging) 0.8f else 1f,
         animationSpec = spring(
             stiffness = Spring.StiffnessMedium,
             dampingRatio = Spring.DampingRatioMediumBouncy
@@ -194,7 +194,7 @@ fun DuplicateGroupCard(
         label = "cardScale"
     )
     val alpha by animateFloatAsState(
-        targetValue = if (isUnmerging) 0f else 1f,
+        targetValue = if (isMerging) 0f else 1f,
         animationSpec = tween(200),
         label = "cardAlpha"
     )
@@ -225,7 +225,7 @@ fun DuplicateGroupCard(
                 // Target contact - first in the group
 //                onMerge(group.first(), group.drop(1))
 
-                isUnmerging = true
+                isMerging = true
                 scope.launch {
                     delay(300.milliseconds)
                     onMerge(group.first(), group.drop(1))
@@ -242,16 +242,16 @@ fun DuplicateGroupCard(
                 containerColor = MaterialTheme.colorScheme.primaryContainer,
                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer
             ),
-            enabled = !isUnmerging
+            enabled = !isMerging
         ) {
-            if (isUnmerging) {
+            if (isMerging) {
                 CircularProgressIndicator(
                     modifier = Modifier.size(20.dp),
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                     strokeWidth = 2.dp
                 )
                 Spacer(Modifier.width(8.dp))
-                Text("Unmerging...")
+                Text("Merging...")
             } else {
                 Icon(Icons.AutoMirrored.Rounded.CallMerge, null)
                 Spacer(Modifier.width(8.dp))

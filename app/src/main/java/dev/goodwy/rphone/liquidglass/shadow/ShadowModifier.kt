@@ -19,7 +19,9 @@ import androidx.compose.ui.platform.InspectorInfo
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntSize
 import dev.goodwy.rphone.liquidglass.ShapeProvider
+import kotlin.math.abs
 import kotlin.math.ceil
+import kotlin.math.max
 
 internal class ShadowElement(
     val shapeProvider: ShapeProvider,
@@ -83,9 +85,11 @@ internal class ShadowNode(
             val offsetX = shadow.offset.x.toPx()
             val offsetY = shadow.offset.y.toPx()
             val shadowSize = IntSize(
-                ceil(size.width + radius * 4f + offsetX).toInt(),
-                ceil(size.height + radius * 4f + offsetY).toInt()
+                ceil(size.width + radius * 4f + abs(offsetX)).toInt().coerceAtLeast(1),
+                ceil(size.height + radius * 4f + abs(offsetY)).toInt().coerceAtLeast(1)
             )
+            val padLeft = radius * 2f + max(0f, -offsetX)
+            val padTop = radius * 2f + max(0f, -offsetY)
             val outline = shapeProvider.shape.createOutline(size, layoutDirection, density)
 
             configurePaint(shadow)
@@ -93,7 +97,7 @@ internal class ShadowNode(
             shadowLayer.alpha = shadow.alpha
             shadowLayer.blendMode = shadow.blendMode
             shadowLayer.record(shadowSize) {
-                translate(radius * 2f + offsetX, radius * 2f + offsetY) {
+                translate(padLeft + offsetX, padTop + offsetY) {
                     val canvas = drawContext.canvas
                     canvas.drawOutline(outline, paint)
                     canvas.translate(-offsetX, -offsetY)
@@ -102,7 +106,7 @@ internal class ShadowNode(
                 }
             }
 
-            translate(-radius * 2f, -radius * 2f) {
+            translate(-padLeft, -padTop) {
                 drawLayer(shadowLayer)
             }
         }

@@ -322,12 +322,12 @@ fun RillAnimatedSection(
     Box(
         modifier = modifier.then(
             if (scrollAnimEnabled) {
-                modifier.graphicsLayer {
+                Modifier.graphicsLayer {
                     alpha = progress
                     translationY = (1f - progress) * 18.dp.toPx()
                 }
             } else {
-                modifier
+                Modifier
             }
         )
     ) {
@@ -1163,7 +1163,7 @@ fun RillListItem(
                             if (onAvatarClick != null)
                                 Modifier.combinedClickable(onClick = {
                                     doHapticIfNeed(context, prefs)
-                                    onAvatarClick
+                                    onAvatarClick()
                                 })
                             else Modifier
                         )

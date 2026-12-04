@@ -118,8 +118,10 @@ class FloatingNotesService : Service() {
                                 withContext(Dispatchers.IO) {
                                     NoteManager.writeNote(applicationContext, name, number, text)
                                 }
-                                removeOverlay()
-                                stopSelf()
+                                withContext(Dispatchers.Main) {
+                                    removeOverlay()
+                                    stopSelf()
+                                }
                             }
                         }
                     )

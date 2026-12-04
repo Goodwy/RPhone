@@ -140,8 +140,7 @@ object AutoBackupManager {
                 }
 
                 if (outputStream == null) {
-                    val localDir = File(context.getExternalFilesDir(null) ?: context.filesDir, "backups")
-                    if (!localDir.exists()) localDir.mkdirs()
+                    val localDir = BackupManager.getBackupDir(context)
                     val targetFile = File(localDir, fileName)
                     createdLocalFile = targetFile
                     outputStream = targetFile.outputStream()
@@ -192,7 +191,9 @@ object AutoBackupManager {
         val countEnabled = prefs.isAutoDeleteBackupsCountEnabled()
         val maxCount = prefs.getAutoDeleteBackupsCountValue()
 
-        if (!timeEnabled && !countEnabled) return
+        val shouldDeleteByTime = timeEnabled && timeValue > 0
+        val shouldDeleteByCount = countEnabled && maxCount > 0
+        if (!shouldDeleteByTime && !shouldDeleteByCount) return
 
         val now = System.currentTimeMillis()
         val timeThresholdMs = now - when (timeUnit.lowercase(Locale.ROOT)) {
@@ -212,13 +213,13 @@ object AutoBackupManager {
                         name.endsWith(".rphone", ignoreCase = true)
                     }
 
-                    if (timeEnabled) {
+                    if (shouldDeleteByTime) {
                         files.filter { it.lastModified() in 1 until timeThresholdMs }.forEach {
                             it.delete()
                         }
                     }
 
-                    if (countEnabled) {
+                    if (shouldDeleteByCount) {
                         val remaining = dir.listFiles().filter {
                             it.name.orEmpty().endsWith(".rphone", ignoreCase = true)
                         }.sortedByDescending { it.lastModified() }
@@ -233,32 +234,34 @@ object AutoBackupManager {
             }
         }
 
-        // Clean local app backup dir
-        try {
-            val localDir = File(context.getExternalFilesDir(null) ?: context.filesDir, "backups")
-            if (localDir.exists() && localDir.isDirectory) {
-                val files = localDir.listFiles { file ->
-                    file.isFile && file.name.endsWith(".rphone", ignoreCase = true)
-                } ?: emptyArray()
-
-                if (timeEnabled) {
-                    files.filter { it.lastModified() in 1 until timeThresholdMs }.forEach {
-                        it.delete()
-                    }
-                }
-
-                if (countEnabled) {
-                    val remaining = localDir.listFiles { file ->
+        // Clean local app backup dir (and legacy lowercase dir if present)
+        val baseDir = context.getExternalFilesDir(null) ?: context.filesDir
+        listOf(File(baseDir, "Backups"), File(baseDir, "backups")).distinctBy { it.absolutePath }.forEach { localDir ->
+            try {
+                if (localDir.exists() && localDir.isDirectory) {
+                    val files = localDir.listFiles { file ->
                         file.isFile && file.name.endsWith(".rphone", ignoreCase = true)
-                    }?.sortedByDescending { it.lastModified() } ?: emptyList()
+                    } ?: emptyArray()
 
-                    if (remaining.size > maxCount) {
-                        remaining.drop(maxCount).forEach { it.delete() }
+                    if (shouldDeleteByTime) {
+                        files.filter { it.lastModified() in 1 until timeThresholdMs }.forEach {
+                            it.delete()
+                        }
+                    }
+
+                    if (shouldDeleteByCount) {
+                        val remaining = localDir.listFiles { file ->
+                            file.isFile && file.name.endsWith(".rphone", ignoreCase = true)
+                        }?.sortedByDescending { it.lastModified() } ?: emptyList()
+
+                        if (remaining.size > maxCount) {
+                            remaining.drop(maxCount).forEach { it.delete() }
+                        }
                     }
                 }
+            } catch (e: Exception) {
+                e.printStackTrace()
             }
-        } catch (e: Exception) {
-            e.printStackTrace()
         }
     }
 }

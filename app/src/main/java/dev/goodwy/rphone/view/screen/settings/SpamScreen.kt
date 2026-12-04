@@ -201,18 +201,22 @@ fun SpamScreen(navigator: DestinationsNavigator) {
 
     val exportSuccessMsg = stringResource(R.string.spam_export_success)
     val exportEmptyMsg = stringResource(R.string.spam_export_empty)
+    val exportErrorMsg = stringResource(R.string.backup_error_title)
     val exportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("text/csv")
     ) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
         scope.launch {
             val csv = spamRepository.exportBlocklistCsv()
-            withContext(Dispatchers.IO) {
+            val exported = withContext(Dispatchers.IO) {
                 runCatching {
-                    context.contentResolver.openOutputStream(uri)?.bufferedWriter()?.use { it.write(csv) }
-                }
+                    context.contentResolver.openOutputStream(uri)?.bufferedWriter()?.use {
+                        it.write(csv)
+                        true
+                    } ?: false
+                }.getOrDefault(false)
             }
-            context.toast(exportSuccessMsg)
+            context.toast(if (exported) exportSuccessMsg else exportErrorMsg)
         }
     }
 

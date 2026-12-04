@@ -1006,12 +1006,14 @@ fun RillDropdownMenuItem(
     val settingsVer2 by prefs2.settingsChanged.collectAsStateWithLifecycle()
     val liquidGlass2 = remember(settingsVer2) { prefs2.getBoolean(PreferenceManager.KEY_LIQUID_GLASS, false) }
     val lgDropdown   = remember(settingsVer2) { prefs2.getBoolean(PreferenceManager.KEY_LG_DROPDOWN_MENU, true) }
+    val globalBackdrop = LocalLiquidGlassBackdrop.current
+    val useLgDropdown = liquidGlass2 && lgDropdown && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && globalBackdrop != null
 
     // Text color: white only when liquid glass dropdown is fully active
     val textColor  = when {
-        isDestructive          -> MaterialTheme.colorScheme.error
-        liquidGlass2 && lgDropdown -> Color.White
-        else                   -> MaterialTheme.colorScheme.onSurface
+        isDestructive -> MaterialTheme.colorScheme.error
+        useLgDropdown -> Color.White
+        else          -> MaterialTheme.colorScheme.onSurface
     }
     val tintColor  = if (isDestructive) MaterialTheme.colorScheme.error else iconTint
     val interactionSource = remember { MutableInteractionSource() }

@@ -55,10 +55,7 @@ import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import dev.goodwy.rphone.controller.util.BlockedNumbersManager
 import dev.goodwy.rphone.controller.util.forceLtr
 import dev.goodwy.rphone.controller.util.hasDualSim
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import org.koin.compose.viewmodel.koinActivityViewModel
 import org.koin.compose.koinInject
 
@@ -94,11 +91,13 @@ fun CallLogFullScreen(
         derivedStateOf { listState.firstVisibleItemIndex > 2 }
     }
     val prefs = koinInject<PreferenceManager>()
-    val simPref = remember { prefs.getInt("default_sim", 0) }
-    val includeDayOfWeek = remember { prefs.getBoolean(PreferenceManager.KEY_INCLUDE_DAY_OF_WEEK, true) }
+    val settingsState by prefs.settingsChanged.collectAsStateWithLifecycle()
+    val simPref = remember(settingsState) { prefs.getInt("default_sim", 0) }
+    val includeDayOfWeek = remember(settingsState) { prefs.getBoolean(PreferenceManager.KEY_INCLUDE_DAY_OF_WEEK, true) }
 
     var showSimPicker by remember { mutableStateOf(false) }
     var showNumberPicker by remember { mutableStateOf(false) }
+    var showVideoPicker by remember { mutableStateOf(false) }
     var showMessagePicker by remember { mutableStateOf(false) }
     var pendingNumber by remember { mutableStateOf<String?>(null) }
 
@@ -115,35 +114,6 @@ fun CallLogFullScreen(
         label = "logScreenScale"
     )
     LaunchedEffect(Unit) { screenVisible = true }
-
-    val filteredByContact = remember { MutableStateFlow<List<CallLogEntry>>(emptyList()) }
-
-    // Subscribe to changes in allLogs and filter them in the background
-    LaunchedEffect(allLogs, contactId, phoneNumber, numbersList) {
-        val result = withContext(Dispatchers.IO) {
-            if (contactId == null && phoneNumber == null && numbersList == null) {
-                allLogs
-            } else {
-                allLogs.filter { log ->
-                    val logNumber = log.number.replace(" ", "")
-
-                    // By contact ID
-                    val matchesContactId = contactId != null && contactId != "null" && log.contactId == contactId
-
-                    // By exact number match
-                    val matchesPhoneNumber = phoneNumber != null && logNumber == phoneNumber.replace(" ", "")
-
-                    // By list numbers (exact match)
-                    val matchesNumbersList = numbersList != null && numbersList.any {
-                        logNumber == it.replace(" ", "")
-                    }
-
-                    matchesContactId || matchesPhoneNumber || matchesNumbersList
-                }
-            }
-        }
-        filteredByContact.value = result
-    }
 
     val filteredLogsByContact = remember(allLogs, contactId, phoneNumber, numbersList) {
         if (contactId == null && phoneNumber == null && numbersList == null) {
@@ -284,7 +254,14 @@ fun CallLogFullScreen(
             .alpha(screenAlpha)
             .scale(screenScale)) {
             val filteredNumbersList = filteredLogsByContact.distinctBy { it.number }
-            val hasMultipleNumbers = filteredNumbersList.size > 1 || (numbersList != null && numbersList.size > 1)
+            val resolvedNumbers = remember(numbersList, filteredNumbersList, phoneNumber) {
+                (numbersList?.toList()?.takeIf { it.isNotEmpty() }
+                    ?: filteredNumbersList.map { it.number }.ifEmpty { listOfNotNull(phoneNumber) })
+                    .filter { it.isNotBlank() }
+                    .distinct()
+            }
+            val primaryNumber = phoneNumber?.takeIf { it.isNotBlank() } ?: resolvedNumbers.firstOrNull()
+            val hasMultipleNumbers = resolvedNumbers.size > 1
             Box(
                 modifier = Modifier
                     .padding(
@@ -351,7 +328,7 @@ fun CallLogFullScreen(
             }
 
             // Bottom bar
-            val hideBottomBar = contactId == null && phoneNumber == null
+            val hideBottomBar = (contactId == null && phoneNumber == null && numbersList.isNullOrEmpty()) || resolvedNumbers.isEmpty()
             if (!hideBottomBar) {
                 val initiateCall = { number: String ->
                     placeCallWithSimPreference(context, number, simPref) {
@@ -391,12 +368,12 @@ fun CallLogFullScreen(
                         )
                         Surface(
                             onClick = {
-                                if (phoneNumber != null) {
+                                if (primaryNumber != null) {
                                     doHapticIfNeed(context, prefs)
                                     if (hasMultipleNumbers) {
                                         showNumberPicker = true
                                     } else {
-                                        initiateCall(phoneNumber)
+                                        initiateCall(primaryNumber)
                                     }
                                 }
                             },
@@ -428,9 +405,13 @@ fun CallLogFullScreen(
                         )
                         Surface(
                             onClick = {
-                                if (phoneNumber != null) {
+                                if (primaryNumber != null) {
                                     doHapticIfNeed(context, prefs)
-                                    if (!hasMultipleNumbers) videoLauncher.startVideoCall(phoneNumber)
+                                    if (hasMultipleNumbers) {
+                                        showVideoPicker = true
+                                    } else {
+                                        videoLauncher.startVideoCall(primaryNumber)
+                                    }
                                 }
                             },
                             modifier = Modifier
@@ -459,12 +440,12 @@ fun CallLogFullScreen(
                         )
                         Surface(
                             onClick = {
-                                if (phoneNumber != null) {
+                                if (primaryNumber != null) {
                                     doHapticIfNeed(context, prefs)
                                     if (hasMultipleNumbers) {
                                         showMessagePicker = true
                                     } else {
-                                        initiateMessage(phoneNumber)
+                                        initiateMessage(primaryNumber)
                                     }
                                 }
                             },
@@ -488,8 +469,7 @@ fun CallLogFullScreen(
 
                     if (showNumberPicker) {
                         NumberPickerDialog(
-                            numbers = numbersList?.toList()
-                                ?: filteredNumbersList.map { it.number },
+                            numbers = resolvedNumbers,
                             onDismissRequest = { showNumberPicker = false },
                             onNumberSelected = {
                                 showNumberPicker = false
@@ -497,10 +477,19 @@ fun CallLogFullScreen(
                             }
                         )
                     }
+                    if (showVideoPicker) {
+                        NumberPickerDialog(
+                            numbers = resolvedNumbers,
+                            onDismissRequest = { showVideoPicker = false },
+                            onNumberSelected = {
+                                showVideoPicker = false
+                                videoLauncher.startVideoCall(it)
+                            }
+                        )
+                    }
                     if (showMessagePicker) {
                         NumberPickerDialog(
-                            numbers = numbersList?.toList()
-                                ?: filteredNumbersList.map { it.number },
+                            numbers = resolvedNumbers,
                             onDismissRequest = { showMessagePicker = false },
                             onNumberSelected = {
                                 showMessagePicker = false

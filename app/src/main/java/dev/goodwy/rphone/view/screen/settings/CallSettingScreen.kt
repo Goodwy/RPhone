@@ -406,12 +406,14 @@ fun CallSettingScreen(navigator: DestinationsNavigator) {
                                 checked = floatingCall,
                                 onCheckedChange = { newValue ->
                                     if (newValue && !Settings.canDrawOverlays(context)) {
-                                        context.startActivity(
-                                            Intent(
-                                                Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                                                "package:${context.packageName}".toUri()
-                                            ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                                        )
+                                        try {
+                                            context.startActivity(
+                                                Intent(
+                                                    Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                                                    "package:${context.packageName}".toUri()
+                                                ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                            )
+                                        } catch (_: Exception) {}
                                     } else {
                                         floatingCall = newValue
                                         prefs.setBoolean(PreferenceManager.KEY_FLOATING_CALL, newValue)
@@ -594,11 +596,10 @@ fun getSimSelectionList(askFirstResId: Int): List<Pair<String, Int>> {
         context, Manifest.permission.READ_PHONE_STATE
     ) == PackageManager.PERMISSION_GRANTED
 
-    if (!hasReadPhoneState) {
-        return remember { finalList }
-    }
-
-    return remember {
+    return remember(askFirstLabel, hasReadPhoneState) {
+        if (!hasReadPhoneState) {
+            return@remember finalList
+        }
         val telecomManager = context.getSystemService(Context.TELECOM_SERVICE) as? TelecomManager
         if (telecomManager != null) {
             try {

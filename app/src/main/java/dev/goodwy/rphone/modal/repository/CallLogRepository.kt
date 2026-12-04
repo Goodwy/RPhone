@@ -288,6 +288,7 @@ class CallLogRepository(
                 if (lastEntry != null && lastEntry.number == number && sameDay) {
                     val currentSubLogs = if (lastEntry.subLogs.isEmpty()) listOf(lastEntry) else lastEntry.subLogs
                     tempLogs[tempLogs.size - 1] = lastEntry.copy(
+                        duration = lastEntry.duration + duration,
                         types = lastEntry.types + type,
                         ids = lastEntry.ids + callId,
                         subLogs = currentSubLogs + singleEntry

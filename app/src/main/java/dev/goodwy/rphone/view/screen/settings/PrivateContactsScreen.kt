@@ -181,7 +181,7 @@ fun PrivateContactsScreen(
                     )
                 }
 
-                items(privateContacts) { contact ->
+                items(privateContacts, key = { it.id }) { contact ->
                     val textToast = stringResource(R.string.contact_moved_successfully)
                     PrivateContactCard(
                         contact = contact,

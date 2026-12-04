@@ -47,8 +47,17 @@ object NoteManager {
             val expectedName = getFileName(contactName, phoneNumber)
             if (existingFile.name != expectedName) {
                 val newFile = File(existingFile.parent, expectedName)
-                existingFile.renameTo(newFile)
-                newFile
+                if (existingFile.renameTo(newFile)) {
+                    newFile
+                } else {
+                    try {
+                        existingFile.copyTo(newFile, overwrite = true)
+                        existingFile.delete()
+                        newFile
+                    } catch (_: Exception) {
+                        existingFile
+                    }
+                }
             } else {
                 existingFile
             }
@@ -81,6 +90,7 @@ object NoteManager {
     }
 
     fun writeNote(context: Context, contactName: String, phoneNumber: String, content: String) {
+        if (phoneNumber.filter { it.isDigit() || it == '+' }.isEmpty()) return
         if (content.isBlank()) {
             deleteNote(context, phoneNumber)
             return

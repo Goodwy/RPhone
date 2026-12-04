@@ -144,6 +144,7 @@ import dev.goodwy.rphone.controller.util.areNumbersEqual
 import dev.goodwy.rphone.controller.util.forceLtr
 import dev.goodwy.rphone.controller.util.formatContactEventDate
 import dev.goodwy.rphone.controller.util.hasDualSim
+import dev.goodwy.rphone.controller.util.stringToUtcMillis
 import dev.goodwy.rphone.modal.data.ContactEmail
 import dev.goodwy.rphone.modal.data.LOCAL_SOURCE_KEY
 import dev.goodwy.rphone.modal.data.PRIVATE_SOURCE_KEY
@@ -154,6 +155,7 @@ import dev.goodwy.rphone.view.theme.color_primary
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.Calendar
+import java.util.TimeZone
 import kotlin.math.pow
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -1514,21 +1516,16 @@ fun ContactDetailsScreen(
                                                     supporting = label,
                                                     leadingIcon = if (isBirthday) Icons.Outlined.Cake else Icons.Outlined.Event,
                                                     onClick = {
-                                                        val dateParts = event.date.split("-")
-                                                        if (dateParts.size == 3) {
-//                                            val year = dateParts[0].toInt()
-                                                            val month = dateParts[1].toInt()
-                                                            val day = dateParts[2].toInt()
-
-                                                            val currentYear =
-                                                                Calendar.getInstance().get(Calendar.YEAR)
+                                                        val eventMillis = stringToUtcMillis(event.date)
+                                                        if (eventMillis != null) {
+                                                            val utcCal = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+                                                                timeInMillis = eventMillis
+                                                            }
+                                                            val currentYear = Calendar.getInstance().get(Calendar.YEAR)
                                                             val calendar = Calendar.getInstance().apply {
                                                                 set(Calendar.YEAR, currentYear)
-                                                                set(
-                                                                    Calendar.MONTH,
-                                                                    month - 1
-                                                                ) // Month in Calendar: 0 = January
-                                                                set(Calendar.DAY_OF_MONTH, day)
+                                                                set(Calendar.MONTH, utcCal.get(Calendar.MONTH))
+                                                                set(Calendar.DAY_OF_MONTH, utcCal.get(Calendar.DAY_OF_MONTH))
                                                                 set(Calendar.HOUR_OF_DAY, 12)
                                                                 set(Calendar.MINUTE, 0)
                                                                 set(Calendar.SECOND, 0)
@@ -1536,12 +1533,14 @@ fun ContactDetailsScreen(
                                                             }
                                                             val uri =
                                                                 "content://com.android.calendar/time/${calendar.timeInMillis}".toUri()
-                                                            context.startActivity(
-                                                                Intent(
-                                                                    Intent.ACTION_VIEW,
-                                                                    uri
+                                                            try {
+                                                                context.startActivity(
+                                                                    Intent(
+                                                                        Intent.ACTION_VIEW,
+                                                                        uri
+                                                                    )
                                                                 )
-                                                            )
+                                                            } catch (_: Exception) {}
                                                         }
                                                     },
                                                     onLongClick = {
@@ -1574,20 +1573,26 @@ fun ContactDetailsScreen(
                                                             ),
                                                             onClick = {
                                                                 doHapticIfNeed(context, prefs)
-                                                                context.startActivity(
-                                                                    Intent(
-                                                                        Intent.ACTION_VIEW,
-                                                                        "google.navigation:q=$address".toUri()
+                                                                val encodedAddress = Uri.encode(address.formattedAddress)
+                                                                try {
+                                                                    context.startActivity(
+                                                                        Intent(
+                                                                            Intent.ACTION_VIEW,
+                                                                            "google.navigation:q=$encodedAddress".toUri()
+                                                                        )
                                                                     )
-                                                                )
+                                                                } catch (_: Exception) {}
                                                             }),
                                                     onClick = {
-                                                        context.startActivity(
-                                                            Intent(
-                                                                Intent.ACTION_VIEW,
-                                                                "geo:0,0?q=$address".toUri()
+                                                        val encodedAddress = Uri.encode(address.formattedAddress)
+                                                        try {
+                                                            context.startActivity(
+                                                                Intent(
+                                                                    Intent.ACTION_VIEW,
+                                                                    "geo:0,0?q=$encodedAddress".toUri()
+                                                                )
                                                             )
-                                                        )
+                                                        } catch (_: Exception) {}
                                                     },
                                                     onLongClick = { context.copyToClipboard(address.formattedAddress) }
                                                 )
@@ -2390,21 +2395,16 @@ fun ContactDetailsScreen(
                                                 supporting = label,
                                                 leadingIcon = if (isBirthday) Icons.Outlined.Cake else Icons.Outlined.Event,
                                                 onClick = {
-                                                    val dateParts = event.date.split("-")
-                                                    if (dateParts.size == 3) {
-//                                            val year = dateParts[0].toInt()
-                                                        val month = dateParts[1].toInt()
-                                                        val day = dateParts[2].toInt()
-
-                                                        val currentYear =
-                                                            Calendar.getInstance().get(Calendar.YEAR)
+                                                    val eventMillis = stringToUtcMillis(event.date)
+                                                    if (eventMillis != null) {
+                                                        val utcCal = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+                                                            timeInMillis = eventMillis
+                                                        }
+                                                        val currentYear = Calendar.getInstance().get(Calendar.YEAR)
                                                         val calendar = Calendar.getInstance().apply {
                                                             set(Calendar.YEAR, currentYear)
-                                                            set(
-                                                                Calendar.MONTH,
-                                                                month - 1
-                                                            ) // Month in Calendar: 0 = January
-                                                            set(Calendar.DAY_OF_MONTH, day)
+                                                            set(Calendar.MONTH, utcCal.get(Calendar.MONTH))
+                                                            set(Calendar.DAY_OF_MONTH, utcCal.get(Calendar.DAY_OF_MONTH))
                                                             set(Calendar.HOUR_OF_DAY, 12)
                                                             set(Calendar.MINUTE, 0)
                                                             set(Calendar.SECOND, 0)
@@ -2412,12 +2412,14 @@ fun ContactDetailsScreen(
                                                         }
                                                         val uri =
                                                             "content://com.android.calendar/time/${calendar.timeInMillis}".toUri()
-                                                        context.startActivity(
-                                                            Intent(
-                                                                Intent.ACTION_VIEW,
-                                                                uri
+                                                        try {
+                                                            context.startActivity(
+                                                                Intent(
+                                                                    Intent.ACTION_VIEW,
+                                                                    uri
+                                                                )
                                                             )
-                                                        )
+                                                        } catch (_: Exception) {}
                                                     }
                                                 },
                                                 onLongClick = {
@@ -2450,21 +2452,27 @@ fun ContactDetailsScreen(
                                                         ),
                                                         onClick = {
                                                             doHapticIfNeed(context, prefs)
-                                                            context.startActivity(
-                                                                Intent(
-                                                                    Intent.ACTION_VIEW,
-                                                                    "google.navigation:q=$address".toUri()
+                                                            val encodedAddress = Uri.encode(address.formattedAddress)
+                                                            try {
+                                                                context.startActivity(
+                                                                    Intent(
+                                                                        Intent.ACTION_VIEW,
+                                                                        "google.navigation:q=$encodedAddress".toUri()
+                                                                    )
                                                                 )
-                                                            )
+                                                            } catch (_: Exception) {}
                                                         }
                                                     ),
                                                 onClick = {
-                                                    context.startActivity(
-                                                        Intent(
-                                                            Intent.ACTION_VIEW,
-                                                            "geo:0,0?q=$address".toUri()
+                                                    val encodedAddress = Uri.encode(address.formattedAddress)
+                                                    try {
+                                                        context.startActivity(
+                                                            Intent(
+                                                                Intent.ACTION_VIEW,
+                                                                "geo:0,0?q=$encodedAddress".toUri()
+                                                            )
                                                         )
-                                                    )
+                                                    } catch (_: Exception) {}
                                                 },
                                                 onLongClick = { context.copyToClipboard(address.formattedAddress) }
                                             )

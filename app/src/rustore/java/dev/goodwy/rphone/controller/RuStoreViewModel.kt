@@ -369,7 +369,7 @@ class RuStoreViewModel(
         if (cachedProductIds.isNotEmpty()) {
             loadProducts(cachedProductIds)
         } else {
-            checkPurchases()
+            checkPaymentAvailability()
         }
     }
 
@@ -381,7 +381,11 @@ class RuStoreViewModel(
         purchaseCache.clear()
         _iapPurchased.value = emptySet()
         _subPurchased.value = emptySet()
-        loadProducts(cachedProductIds)
+        if (cachedProductIds.isNotEmpty()) {
+            loadProducts(cachedProductIds)
+        } else {
+            checkPaymentAvailability()
+        }
     }
 }
 

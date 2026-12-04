@@ -14,9 +14,6 @@ import dev.goodwy.rphone.R
 class RecentCallsWidgetProvider : AppWidgetProvider() {
 
     companion object {
-        const val ACTION_DIAL = "dev.goodwy.rphone.widget.ACTION_DIAL"
-        const val EXTRA_PHONE_NUMBER = "extra_phone_number"
-
         fun refresh(context: Context) {
             val manager = AppWidgetManager.getInstance(context)
             val ids = manager.getAppWidgetIds(
@@ -36,20 +33,6 @@ class RecentCallsWidgetProvider : AppWidgetProvider() {
     ) {
         for (widgetId in appWidgetIds) {
             updateWidget(context, appWidgetManager, widgetId)
-        }
-    }
-
-    override fun onReceive(context: Context, intent: Intent) {
-        super.onReceive(context, intent)
-        if (intent.action == ACTION_DIAL) {
-            val number = intent.getStringExtra(EXTRA_PHONE_NUMBER) ?: return
-            val callUri = Uri.fromParts("tel", number, null)
-            val dialIntent = Intent(Intent.ACTION_DIAL, callUri).apply {
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK
-            }
-            try {
-                context.startActivity(dialIntent)
-            } catch (_: Exception) {}
         }
     }
 
@@ -79,16 +62,14 @@ class RecentCallsWidgetProvider : AppWidgetProvider() {
         }
         views.setRemoteAdapter(R.id.widget_call_list, serviceIntent)
 
-        // Template PendingIntent for row taps - MUST use a unique data URI so Android
-        // doesn't cache-collide with the open-app intent above
-        val dialTemplatePi = PendingIntent.getBroadcast(
+        // Template PendingIntent launches MainActivity directly with ACTION_DIAL
+        // so tapping a row complies with Android 12+ Background Activity Launch restrictions.
+        val dialTemplatePi = PendingIntent.getActivity(
             context,
             widgetId * 10 + 1,
-            Intent(context, RecentCallsWidgetProvider::class.java).apply {
-                action = ACTION_DIAL
+            Intent(Intent.ACTION_DIAL).apply {
                 setPackage(context.packageName)
-                // Unique URI per widget so PendingIntent extras are not shared
-                data = Uri.fromParts("dial", widgetId.toString(), null)
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
             },
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE
         )

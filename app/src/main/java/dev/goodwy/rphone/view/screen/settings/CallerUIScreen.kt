@@ -538,6 +538,10 @@ fun CallerUIScreen(navigator: DestinationsNavigator) {
                                                 interactionSource = null,
                                             ) {
                                                 hangupWidth = 0.5f
+                                                prefs.setFloat(
+                                                    PreferenceManager.KEY_HANGUP_WIDTH,
+                                                    0.5f
+                                                )
                                             }
                                         )
                                         Text(
