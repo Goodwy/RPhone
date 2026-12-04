@@ -15,7 +15,6 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -114,10 +113,8 @@ fun UpdatesScreen(navigator: DestinationsNavigator) {
 
     var checkState by remember { mutableStateOf<CheckState>(CheckState.Idle) }
     var downloadState by remember { mutableStateOf<DownloadState>(DownloadState.Idle) }
-    var installedNotes by remember { mutableStateOf<String?>(null) }
-    var installedNotesLoaded by remember { mutableStateOf(false) }
+    var installedRelease by remember { mutableStateOf<ReleaseInfo?>(null) }
     var pullToRefreshActive by remember { mutableStateOf(false) }
-    var showCompareSheet by remember { mutableStateOf(false) }
 
     val settingsVersion by prefs.settingsChanged.collectAsState()
     var autoUpdateEnabled by remember(settingsVersion) {
@@ -146,8 +143,7 @@ fun UpdatesScreen(navigator: DestinationsNavigator) {
         runCheck()
     }
     LaunchedEffect(Unit) {
-        installedNotes = fetchReleaseForVersion(GITHUB_API_RELEASES_LIST, APP_VERSION)?.releaseNotes
-        installedNotesLoaded = true
+        installedRelease = fetchReleaseForVersion(GITHUB_API_RELEASES_LIST, APP_VERSION)
     }
 
     // Download confirmation + progress flow
@@ -200,7 +196,15 @@ fun UpdatesScreen(navigator: DestinationsNavigator) {
                     delay(300.milliseconds)
                     val query = DownloadManager.Query().setFilterById(ds.downloadId)
                     val cursor = dm.query(query)
-                    if (!cursor.moveToFirst()) { cursor.close(); break }
+                    if (cursor == null) {
+                        downloadState = DownloadState.Failed
+                        break
+                    }
+                    if (!cursor.moveToFirst()) {
+                        cursor.close()
+                        downloadState = DownloadState.Idle
+                        break
+                    }
                     val status = cursor.getInt(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS))
                     val downloaded = cursor.getLong(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR))
                     val total = cursor.getLong(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES))
@@ -283,17 +287,6 @@ fun UpdatesScreen(navigator: DestinationsNavigator) {
         else -> {}
     }
 
-    if (showCompareSheet) {
-        val latestForCompare = (checkState as? CheckState.Done)?.latest
-        CompareReleaseNotesSheet(
-            installedVersion = APP_VERSION,
-            installedNotes = installedNotes,
-            latestVersion = latestForCompare?.tagName,
-            latestNotes = latestForCompare?.releaseNotes,
-            onDismiss = { showCompareSheet = false }
-        )
-    }
-
     val rotation =
         (context.getSystemService(Context.WINDOW_SERVICE) as android.view.WindowManager).defaultDisplay.rotation
     val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
@@ -366,7 +359,7 @@ fun UpdatesScreen(navigator: DestinationsNavigator) {
                             // Release Notes Section
                             if (checkState != CheckState.Failed) ExpressiveReleaseNotesCard(
                                 checkState = checkState,
-                                installedNotes = installedNotes
+                                installedRelease = installedRelease
                             )
 
                             // Action Buttons
@@ -716,7 +709,7 @@ private fun ExpressiveActionArea(
 @Composable
 private fun ExpressiveReleaseNotesCard(
     checkState: CheckState,
-    installedNotes: String?
+    installedRelease: ReleaseInfo?
 ) {
     Surface(
         shape = RoundedCornerShape(cardCornerExtraSmall),
@@ -880,7 +873,8 @@ private fun ExpressiveReleaseNotesCard(
                                 }
 
                                 // Right Pane: Date Badge
-                                if (installedNotes != null && state.latest?.publishedAt != null) {
+                                val installedPublishedAt = installedRelease?.publishedAt
+                                if (installedPublishedAt != null) {
                                     Surface(
                                         shape = RoundedCornerShape(50),
                                         color = MaterialTheme.colorScheme.surfaceContainerHighest
@@ -900,9 +894,7 @@ private fun ExpressiveReleaseNotesCard(
                                                 modifier = Modifier.size(12.dp)
                                             )
                                             Text(
-                                                text = state.latest.publishedAt.substringBefore(
-                                                    "T"
-                                                ),
+                                                text = installedPublishedAt.substringBefore("T"),
                                                 style = MaterialTheme.typography.labelSmall,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                                 fontWeight = FontWeight.Medium
@@ -920,7 +912,7 @@ private fun ExpressiveReleaseNotesCard(
                             ) {
                                 Box(modifier = Modifier.padding(14.dp)) {
                                     SelectionContainer {
-                                        ReleaseNotesText(installedNotes)
+                                        ReleaseNotesText(installedRelease?.releaseNotes)
                                     }
                                 }
                             }
@@ -1504,169 +1496,4 @@ private fun DownloadingDialog(
         },
         confirmButton = {}
     )
-}
-
-// Compare release notes bottom sheet
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun CompareReleaseNotesSheet(
-    installedVersion: String,
-    installedNotes: String?,
-    latestVersion: String?,
-    latestNotes: String?,
-    onDismiss: () -> Unit
-) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    val scope = rememberCoroutineScope()
-    var selectedTab by remember { mutableIntStateOf(0) } // 0 = Installed, 1 = Latest
-
-    fun closeWithAnimation() {
-        scope.launch {
-            sheetState.hide()
-            onDismiss()
-        }
-    }
-
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState,
-        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        containerColor = MaterialTheme.colorScheme.surfaceContainer
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp)
-                .padding(bottom = 32.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    "Compare Release Notes",
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold
-                )
-
-                IconButton(
-                    onClick = { closeWithAnimation() },
-                    modifier = Modifier.size(36.dp)
-                ) {
-                    Icon(
-                        Icons.Default.Close,
-                        contentDescription = "Close",
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
-
-            val hasLatest = latestVersion != null
-            if (hasLatest) {
-                ExpressiveSegmentedTab(
-                    options = listOf("Installed · v$installedVersion", "Latest · v$latestVersion"),
-                    selectedIndex = selectedTab,
-                    onSelect = { selectedTab = it }
-                )
-            } else {
-                Text(
-                    "Showing release notes for your installed version.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-
-            AnimatedContent(
-                targetState = if (hasLatest) selectedTab else 0,
-                transitionSpec = {
-                    if (targetState > initialState) {
-                        (slideInVertically { it / 4 } + fadeIn(tween(200))) togetherWith
-                            (slideOutVertically { -it / 4 } + fadeOut(tween(150)))
-                    } else {
-                        (slideInVertically { -it / 4 } + fadeIn(tween(200))) togetherWith
-                            (slideOutVertically { it / 4 } + fadeOut(tween(150)))
-                    }
-                },
-                label = "compareContent"
-            ) { tab ->
-                Surface(
-                    shape = RoundedCornerShape(20.dp),
-                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .heightIn(min = 160.dp, max = 380.dp)
-                            .padding(18.dp)
-                            .verticalScroll(rememberScrollState())
-                    ) {
-                        SelectionContainer {
-                            ReleaseNotesText(if (tab == 0) installedNotes else latestNotes)
-                        }
-                    }
-                }
-            }
-
-            Button(
-                onClick = { closeWithAnimation() },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(50.dp),
-                shape = RoundedCornerShape(16.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
-            ) {
-                Text("Close", fontWeight = FontWeight.Bold)
-            }
-        }
-    }
-}
-
-@Composable
-private fun ExpressiveSegmentedTab(
-    options: List<String>,
-    selectedIndex: Int,
-    onSelect: (Int) -> Unit
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f))
-            .padding(4.dp)
-    ) {
-        options.forEachIndexed { index, label ->
-            val selected = index == selectedIndex
-            val bg by animateColorAsState(
-                targetValue = if (selected) MaterialTheme.colorScheme.primary else Color.Transparent,
-                animationSpec = tween(220),
-                label = "tabBg"
-            )
-            val fg by animateColorAsState(
-                targetValue = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
-                animationSpec = tween(220),
-                label = "tabFg"
-            )
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(bg)
-                    .clickable { onSelect(index) }
-                    .padding(vertical = 10.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    label,
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                    color = fg,
-                    textAlign = TextAlign.Center,
-                    maxLines = 1
-                )
-            }
-        }
-    }
 }

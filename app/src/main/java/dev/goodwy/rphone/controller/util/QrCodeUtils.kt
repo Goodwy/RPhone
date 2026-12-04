@@ -139,8 +139,12 @@ object QrCodeUtils {
     fun shareVCardFile(context: Context, contact: Contact) {
         try {
             val vCardStr = generateVCard(contact)
-            val sanitizedName = contact.displayName.ifBlank { "Contact" }.replace("\\s+".toRegex(), "_")
-            val fileName = "${sanitizedName}.vcf"
+            val sanitizedName = contact.displayName
+                .ifBlank { "Contact" }
+                .replace(Regex("[/\\\\:*?\"<>|\\s]+"), "_")
+                .trim('_')
+                .ifBlank { "Contact" }
+            val fileName = "$sanitizedName.vcf"
             val vcfFile = File(context.cacheDir, fileName)
             vcfFile.writeText(vCardStr, Charsets.UTF_8)
 

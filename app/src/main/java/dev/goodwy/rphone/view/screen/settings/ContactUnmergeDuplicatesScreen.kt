@@ -73,27 +73,21 @@ fun ContactUnmergeDuplicatesScreen(
     val settingsState by prefs.settingsChanged.collectAsStateWithLifecycle()
     val displayOrder = remember(settingsState) { prefs.getInt(PreferenceManager.KEY_CONTACT_DISPLAY_ORDER, 0) }
     val viewModel: ContactsViewModel = koinActivityViewModel()
+    val allContacts by viewModel.allContacts.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
 
     var mergedContacts by remember { mutableStateOf<List<MergedContactDisplay>>(emptyList()) }
     var isLoading by remember { mutableStateOf(true) }
 
-    fun loadMergedContacts() {
+    fun loadMergedContacts(contacts: List<Contact> = allContacts) {
         scope.launch {
-            val allContacts = viewModel.allContacts.value
-            mergedContacts = findMergedContactsWithData(allContacts, viewModel)
+            mergedContacts = findMergedContactsWithData(contacts, viewModel)
             isLoading = false
         }
     }
 
-    LaunchedEffect(Unit) {
-        loadMergedContacts()
-    }
-
-    LaunchedEffect(viewModel.allContacts) {
-        if (!isLoading) {
-            loadMergedContacts()
-        }
+    LaunchedEffect(allContacts) {
+        loadMergedContacts(allContacts)
     }
 
     val listState = rememberLazyListState()
@@ -178,7 +172,7 @@ fun ContactUnmergeDuplicatesScreen(
                 } else {
                     item {
                         Text(
-                            stringResource(R.string.merging_contacts_description),
+                            stringResource(R.string.unmerging_contacts_description),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(start = 8.dp, end = 8.dp, bottom = 16.dp)

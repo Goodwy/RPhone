@@ -3,6 +3,7 @@ package dev.goodwy.rphone.widget
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.provider.CallLog
 import android.text.format.DateUtils
 import android.widget.RemoteViews
@@ -91,7 +92,7 @@ class RecentCallsFactory(
     private fun loadData() {
         items.clear()
         val live = fetchFromContentResolver()
-        if (live.isNotEmpty()) {
+        if (live != null) {
             items.addAll(live)
             saveCache(context, live)
         } else {
@@ -99,7 +100,7 @@ class RecentCallsFactory(
         }
     }
 
-    private fun fetchFromContentResolver(): List<WidgetCallEntry> {
+    private fun fetchFromContentResolver(): List<WidgetCallEntry>? {
         val result = mutableListOf<WidgetCallEntry>()
         return try {
             val projection = arrayOf(
@@ -108,33 +109,34 @@ class RecentCallsFactory(
                 CallLog.Calls.TYPE,
                 CallLog.Calls.DATE
             )
-            context.contentResolver.query(
+            val cursor = context.contentResolver.query(
                 CallLog.Calls.CONTENT_URI,
                 projection,
                 null,
                 null,
                 "${CallLog.Calls.DATE} DESC"
-            )?.use { cursor ->
-                val numIdx = cursor.getColumnIndexOrThrow(CallLog.Calls.NUMBER)
-                val nameIdx = cursor.getColumnIndexOrThrow(CallLog.Calls.CACHED_NAME)
-                val typeIdx = cursor.getColumnIndexOrThrow(CallLog.Calls.TYPE)
-                val dateIdx = cursor.getColumnIndexOrThrow(CallLog.Calls.DATE)
+            ) ?: return null
+            cursor.use { c ->
+                val numIdx = c.getColumnIndexOrThrow(CallLog.Calls.NUMBER)
+                val nameIdx = c.getColumnIndexOrThrow(CallLog.Calls.CACHED_NAME)
+                val typeIdx = c.getColumnIndexOrThrow(CallLog.Calls.TYPE)
+                val dateIdx = c.getColumnIndexOrThrow(CallLog.Calls.DATE)
 
                 val seen = mutableSetOf<String>()
                 var scanned = 0
-                while (cursor.moveToNext() && result.size < MAX_ITEMS) {
+                while (c.moveToNext() && result.size < MAX_ITEMS) {
                     if (++scanned > 300) break
-                    val number = cursor.getString(numIdx)?.trim() ?: continue
+                    val number = c.getString(numIdx)?.trim() ?: continue
                     if (number.isBlank()) continue
                     if (!seen.add(number)) continue
-                    val rawName = cursor.getString(nameIdx)
+                    val rawName = c.getString(nameIdx)
                     val name = if (!rawName.isNullOrBlank()) rawName else number
-                    result.add(WidgetCallEntry(number, name, cursor.getInt(typeIdx), cursor.getLong(dateIdx)))
+                    result.add(WidgetCallEntry(number, name, c.getInt(typeIdx), c.getLong(dateIdx)))
                 }
             }
             result
         } catch (_: Exception) {
-            emptyList()
+            null
         }
     }
 
@@ -159,11 +161,11 @@ class RecentCallsFactory(
         }
         views.setImageViewResource(R.id.iv_call_type, iconRes)
 
-        // Fill-in intent carries the phone number into the template PendingIntent.
+        // Fill-in intent carries the tel: URI into the activity template PendingIntent.
         // Must set on the btn_dial view - the root view of a list item cannot
         // receive setOnClickFillInIntent reliably on all launchers.
         val fillIn = Intent().apply {
-            putExtra(RecentCallsWidgetProvider.EXTRA_PHONE_NUMBER, entry.number)
+            data = Uri.fromParts("tel", entry.number, null)
         }
         views.setOnClickFillInIntent(R.id.btn_dial, fillIn)
 

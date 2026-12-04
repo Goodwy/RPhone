@@ -203,14 +203,17 @@ class ContactsViewModel(
 
     fun fetchContactsFull() {
         if (!isFullContactsLoaded) {
-            isFullContactsLoaded = true
             viewModelScope.launch {
-                if (_allContacts.value.isEmpty()) {
+                if (_allContactsFull.value.isEmpty()) {
                     _isLoadingFull.value = true
                 }
-                val fullContacts = contactsRepo.getContactsFull()
-                _allContactsFull.value = fullContacts
-                _isLoading.value = false
+                try {
+                    val fullContacts = contactsRepo.getContactsFull()
+                    _allContactsFull.value = fullContacts
+                    isFullContactsLoaded = true
+                } finally {
+                    _isLoadingFull.value = false
+                }
             }
         }
     }
@@ -303,8 +306,8 @@ class ContactsViewModel(
 
     fun canCreateLocalContacts(): Boolean = contactsRepo.canCreateLocalContacts()
 
-    suspend fun saveContact(contact: Contact) {
-        contactsRepo.saveContact(contact)
+    suspend fun saveContact(contact: Contact): String? {
+        val savedId = contactsRepo.saveContact(contact)
 
         if (contact.isPrivate) {
             preferenceManager.setString(PreferenceManager.KEY_LAST_USED_ACCOUNT_NAME, contact.accountName ?: private_only)
@@ -315,6 +318,7 @@ class ContactsViewModel(
         }
 
         fetchContacts()
+        return savedId
     }
 
     fun getLastUsedAccount(): Account? {
@@ -447,20 +451,28 @@ class ContactsViewModel(
 
     fun deleteContact(contactId: String) {
         viewModelScope.launch {
-            if (preferenceManager.isContactsTrashEnabled()) {
-                trashContact(contactId)
-            }
-            contactsRepo.deleteContact(contactId)
-
-            val currentOrder = preferenceManager.getFavoritesOrder().toMutableList()
-            if (currentOrder.contains(contactId)) {
-                currentOrder.remove(contactId)
-                preferenceManager.setFavoritesOrder(currentOrder)
-            }
-
-            fetchContacts()
-            fetchTrashedContacts()
+            deleteContactAndWait(contactId, clearBackground = true)
         }
+    }
+
+    suspend fun deleteContactAndWait(contactId: String, clearBackground: Boolean = true) {
+        if (preferenceManager.isContactsTrashEnabled()) {
+            trashContact(contactId)
+        }
+        if (clearBackground) {
+            contactsRepo.deleteContact(contactId)
+        } else {
+            contactsRepo.deleteContactKeepBackground(contactId)
+        }
+
+        val currentOrder = preferenceManager.getFavoritesOrder().toMutableList()
+        if (currentOrder.contains(contactId)) {
+            currentOrder.remove(contactId)
+            preferenceManager.setFavoritesOrder(currentOrder)
+        }
+
+        fetchContacts()
+        fetchTrashedContacts()
     }
 
     fun deleteContacts(contactIds: List<String>) {

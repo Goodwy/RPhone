@@ -87,10 +87,11 @@ fun DonateScreen(navigator: DestinationsNavigator) {
     }
 
     // Resets `isLoading` if the user has returned from the RuStore login screen
-    DisposableEffect(Unit) {
+    val currentIsLoading by rememberUpdatedState(isLoading)
+    DisposableEffect(activity) {
         val listener = androidx.lifecycle.LifecycleEventObserver { _, event ->
             if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) {
-                if (isLoading) {
+                if (currentIsLoading) {
                     purchaseHelper.clearErrors()
                 }
             }
@@ -330,17 +331,17 @@ fun DonateScreen(navigator: DestinationsNavigator) {
                     Button(
                         onClick = {
                             doHapticIfNeed(context, prefs)
-                            if (isBillingReady) {
+                            if (isBillingReady && activity != null) {
                                 val selectedDonate = donates[currentDonate]
                                 if (selectedDonate.isSubscription) {
                                     purchaseHelper.purchaseSubscription(
                                         selectedDonate.productId,
-                                        context as Activity
+                                        activity
                                     )
                                 } else {
                                     purchaseHelper.purchaseDonation(
                                         selectedDonate.productId,
-                                        context as Activity
+                                        activity
                                     )
                                 }
                             } else {

@@ -148,10 +148,8 @@ fun FavoritesScreen(navController: NavController, navigator: DestinationsNavigat
         val favMap   = favorites.associateBy { it.id }
         val ordered  = savedIds.mapNotNull { favMap[it] }
         val newList  = ordered + favorites.filter { it.id !in savedIds.toSet() }
-        val toRemove = orderedFavorites.filter { o -> newList.none { it.id == o.id } }
-        toRemove.forEach { orderedFavorites.remove(it) }
-        newList.filter { n -> orderedFavorites.none { it.id == n.id } }
-            .forEach { orderedFavorites.add(it) }
+        orderedFavorites.clear()
+        orderedFavorites.addAll(newList)
     }
 
     val dragNestedScroll = remember {
@@ -171,7 +169,7 @@ fun FavoritesScreen(navController: NavController, navigator: DestinationsNavigat
 
     var showSimPicker by remember { mutableStateOf(false) }
     var pendingCallNumber by remember { mutableStateOf<String?>(null) }
-    val simPref = remember { prefs.getInt(PreferenceManager.KEY_DEFAULT_SIM, prefs.getDefaultSimIndexDefault()) }
+    val simPref = remember(settingsVersion) { prefs.getInt(PreferenceManager.KEY_DEFAULT_SIM, prefs.getDefaultSimIndexDefault()) }
 
     var selectedIds by remember { mutableStateOf(setOf<String>()) }
 
@@ -519,6 +517,12 @@ fun FavoriteContactCard(
         label = "cardBg"
     )
 
+    val currentOnClick by rememberUpdatedState(onClick)
+    val currentOnSelectToggle by rememberUpdatedState(onSelectToggle)
+    val currentOnDragStart by rememberUpdatedState(onDragStart)
+    val currentOnDrag by rememberUpdatedState(onDrag)
+    val currentOnDragEnd by rememberUpdatedState(onDragEnd)
+
     Surface(
         shape = RoundedCornerShape(12.dp),
         color = cardBgColor,
@@ -560,7 +564,7 @@ fun FavoriteContactCard(
                                 longPressTriggered = true
                                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                 isPressed = false
-                                if (selectionMode) onSelectToggle?.invoke(contact.id) else showMenu = true
+                                if (selectionMode) currentOnSelectToggle?.invoke(contact.id) else showMenu = true
                             }
 
                             loop@ while (true) {
@@ -571,8 +575,8 @@ fun FavoriteContactCard(
                                     longPressJob.cancel()
                                     isPressed = false
                                     when {
-                                        dragStarted -> { isDraggingLocally = false; onDragEnd?.invoke() }
-                                        !longPressTriggered -> { if (selectionMode) onSelectToggle?.invoke(contact.id) else onClick() }
+                                        dragStarted -> { isDraggingLocally = false; currentOnDragEnd?.invoke() }
+                                        !longPressTriggered -> { if (selectionMode) currentOnSelectToggle?.invoke(contact.id) else currentOnClick() }
                                         // long press without drag: menu already shown in job
                                     }
                                     break@loop
@@ -588,7 +592,7 @@ fun FavoriteContactCard(
                                         isDraggingLocally = true
                                         isPressed = false
                                         longPressJob.cancel()
-                                        onDragStart?.invoke(startPos)
+                                        currentOnDragStart?.invoke(startPos)
                                     } else if (!longPressTriggered) {
                                         longPressJob.cancel()
                                         isPressed = false
@@ -598,7 +602,7 @@ fun FavoriteContactCard(
 
                                 if (dragStarted) {
                                     change.consume()
-                                    onDrag?.invoke(delta)
+                                    currentOnDrag?.invoke(delta)
                                 }
                             }
                         }

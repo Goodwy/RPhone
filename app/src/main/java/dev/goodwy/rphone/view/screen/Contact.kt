@@ -107,12 +107,13 @@ fun ContactScreen(navController: NavController, navigator: DestinationsNavigator
     val prefs = koinInject<PreferenceManager>()
     val pillNav = remember { prefs.getBoolean(PreferenceManager.KEY_PILL_NAV, false) }
     val favoritesEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_FAVORITES, false)
+    val callsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_CALLS, true)
     val contactsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_CONTACTS, true)
     val dialpadEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_DIALPAD, true)
     val notesEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_NOTES, false)
     val searchEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_SEARCH, false)
     val settingsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_SETTINGS, true)
-    val showBottomBar = favoritesEnabled || contactsEnabled || dialpadEnabled ||notesEnabled || searchEnabled || settingsEnabled
+    val showBottomBar = favoritesEnabled || callsEnabled || contactsEnabled || dialpadEnabled || notesEnabled || searchEnabled || settingsEnabled
     val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
 
     val contactsVM: ContactsViewModel = koinActivityViewModel()
@@ -329,7 +330,7 @@ fun AccountFilterBar(
         }
         selectedAccount != null -> {
             val acc = accounts.find { it.name == selectedAccount!!.name && it.type == selectedAccount!!.type }
-            "${acc?.name} · ${filteredContacts.size}"
+            "${acc?.name ?: selectedAccount?.name.orEmpty()} · ${filteredContacts.size}"
         }
         else -> pluralStringResource(R.plurals.contacts_count, filteredContacts.size, filteredContacts.size)
     }
@@ -913,7 +914,7 @@ private fun AccountSwitcherSheet(
                 // "Device only" row - for contacts without an account (local device contacts)
                 if (showLocalOnlyAccount) {
                     item {
-                        val deviceOnlyCount = contactCountByAccount(null, null) - contactCountByPrivate
+                        val deviceOnlyCount = (contactCountByAccount(null, null) - contactCountByPrivate).coerceAtLeast(0)
                         AccountRow(
                             icon = ContactUtils.getAccountIcon(null),
                             name = ContactUtils.getFriendlyAccountName(null),
@@ -925,7 +926,7 @@ private fun AccountSwitcherSheet(
                 }
 
                 if (accounts.isNotEmpty()) {
-                    items(accounts, key = { it.name }) { account ->
+                    items(accounts, key = { accountSourceKey(it.type, it.name) }) { account ->
                         val count = contactCountByAccount(account.name, account.type)
                         AccountRow(
                             icon = ContactUtils.getAccountIcon(account),

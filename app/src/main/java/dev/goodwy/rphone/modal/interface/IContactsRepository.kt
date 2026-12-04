@@ -12,8 +12,9 @@ interface IContactsRepository {
     suspend fun getContactById(contactId: String): Contact?
     suspend fun getContactByNumber(number: String): Contact?
     suspend fun toggleFavorite(contactId: String, isFavorite: Boolean)
-    suspend fun saveContact(contact: Contact)
+    suspend fun saveContact(contact: Contact): String?
     suspend fun deleteContact(contactId: String)
+    suspend fun deleteContactKeepBackground(contactId: String)
     suspend fun deleteContacts(contactIds: List<String>)
     suspend fun moveContacts(contactIds: List<String>, accountName: String?, accountType: String?): Map<String, String>
     suspend fun getAvailableAccounts(): List<Account>

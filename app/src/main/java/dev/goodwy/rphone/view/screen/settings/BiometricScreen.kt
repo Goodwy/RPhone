@@ -138,9 +138,14 @@ fun BiometricScreen(navigator: DestinationsNavigator) {
     val currentTimeoutLabel = timeoutOptions.firstOrNull { it.first == timeout }?.second ?: immediatelyOnExit
 
     var allContacts by remember { mutableStateOf(emptyList<Contact>()) }
+    var isLoadingContacts by remember { mutableStateOf(true) }
     LaunchedEffect(Unit) {
-        allContacts = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            contactsRepo.getContacts()
+        try {
+            allContacts = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                contactsRepo.getContacts()
+            }
+        } finally {
+            isLoadingContacts = false
         }
     }
 
@@ -353,7 +358,7 @@ fun BiometricScreen(navigator: DestinationsNavigator) {
                                                 animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
                                                 label = "ButtonShape"
                                             )
-                                            val shape = remember(cornerRadius, index) {
+                                            val shape = remember(cornerRadius, outsideCornerRadius, index) {
                                                 when (index) {
                                                     0 -> RoundedCornerShape(
                                                         topStart = outsideCornerRadius,
@@ -620,6 +625,7 @@ fun BiometricScreen(navigator: DestinationsNavigator) {
     if (showContactPicker) {
         ContactPickerDialog(
             contacts = allContacts,
+            isLoadingContacts = isLoadingContacts,
             initialSelectedNumbers = selectedNumbers,
             onDone = { newNumbers ->
                 val joined = newNumbers.joinToString(",")
@@ -691,6 +697,7 @@ fun BiometricScreen(navigator: DestinationsNavigator) {
 @Composable
 private fun ContactPickerDialog(
     contacts: List<Contact>,
+    isLoadingContacts: Boolean,
     initialSelectedNumbers: Set<String>,
     onDone: (Set<String>) -> Unit,
     onDismiss: () -> Unit
@@ -848,7 +855,7 @@ private fun ContactPickerDialog(
                     bottom = 0.dp
                 )
             ) {
-                if (contacts.isEmpty()) {
+                if (isLoadingContacts && contacts.isEmpty()) {
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         CircularProgressIndicator()
                     }
@@ -939,38 +946,39 @@ private fun ContactPickerDialog(
                 }
 
                 // Floating Done pill
-                val donePillAlpha by animateFloatAsState(
-                    targetValue   = if (selectedContactCount > 0) 1f else 0f,
-                    animationSpec = tween(durationMillis = 500, easing = FastOutSlowInEasing),
-                    label         = "donePillFadeIn"
-                )
-                Button(
-                    onClick = {
-                        val finalNumbers = contacts
-                            .filter(::isContactSelected)
-                            .flatMap { c -> c.phoneNumbers.map { it.filter(Char::isDigit).takeLast(10) } }
-                            .filter { it.isNotEmpty() }
-                            .toSet()
-                        onDone(finalNumbers)
-                    },
-                    shape = RoundedCornerShape(50),
-                    modifier = Modifier
-                        .graphicsLayer { alpha = donePillAlpha }
-                        .align(Alignment.BottomCenter)
-                        .padding(bottom = 28.dp).height(52.dp),
-                    elevation = ButtonDefaults.buttonElevation(
-                        defaultElevation = 0.dp,
-                        pressedElevation = 0.dp,
-                        hoveredElevation = 0.dp
-                    )
+                androidx.compose.animation.AnimatedVisibility(
+                    visible = selectedContactCount > 0,
+                    enter = fadeIn(tween(250)) + scaleIn(initialScale = 0.9f),
+                    exit = fadeOut(tween(200)) + scaleOut(targetScale = 0.9f),
+                    modifier = Modifier.align(Alignment.BottomCenter)
                 ) {
-                    Icon(Icons.Default.Check, null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(10.dp))
-                    Text(
-                        text = stringResource(R.string.done) + "  ·  " + stringResource(R.string.selected_items, selectedContactCount),
-                        style = MaterialTheme.typography.bodyLarge,
-                        fontWeight = FontWeight.SemiBold
-                    )
+                    Button(
+                        onClick = {
+                            val finalNumbers = contacts
+                                .filter(::isContactSelected)
+                                .flatMap { c -> c.phoneNumbers.map { it.filter(Char::isDigit).takeLast(10) } }
+                                .filter { it.isNotEmpty() }
+                                .toSet()
+                            onDone(finalNumbers)
+                        },
+                        shape = RoundedCornerShape(50),
+                        modifier = Modifier
+                            .padding(bottom = 28.dp)
+                            .height(52.dp),
+                        elevation = ButtonDefaults.buttonElevation(
+                            defaultElevation = 0.dp,
+                            pressedElevation = 0.dp,
+                            hoveredElevation = 0.dp
+                        )
+                    ) {
+                        Icon(Icons.Default.Check, null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(10.dp))
+                        Text(
+                            text = stringResource(R.string.done) + "  ·  " + stringResource(R.string.selected_items, selectedContactCount),
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
                 }
             }
         }
@@ -1144,7 +1152,8 @@ fun PinDialogContent(
     onDismiss: () -> Unit,
     title: String = stringResource(R.string.set_pin),
     isVerify: Boolean = false,
-    expectedPin: String = ""
+    expectedPin: String = "",
+    showCloseButton: Boolean = true
 ) {
     var phase by remember { mutableIntStateOf(if (isVerify) 2 else 0) } // 0=enter, 1=confirm, 2=done
     var pin by remember { mutableStateOf("") }
@@ -1364,12 +1373,14 @@ fun PinDialogContent(
                     buttonHeight = 56.dp
                 )
                 Spacer(modifier = Modifier.weight(1f))
-                Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
-                    TextButton(onClick = onDismiss) {
-                        Text(
-                            stringResource(R.string.cancel),
-                            style = MaterialTheme.typography.bodyLarge
-                        )
+                if (showCloseButton) {
+                    Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
+                        TextButton(onClick = onDismiss) {
+                            Text(
+                                stringResource(R.string.cancel),
+                                style = MaterialTheme.typography.bodyLarge
+                            )
+                        }
                     }
                 }
             }
@@ -1475,9 +1486,11 @@ fun PinDialogContent(
                 maxLength = 4
             )
 
-            Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
-                TextButton(onClick = onDismiss) {
-                    Text(stringResource(R.string.cancel))
+            if (showCloseButton) {
+                Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
+                    TextButton(onClick = onDismiss) {
+                        Text(stringResource(R.string.cancel))
+                    }
                 }
             }
         }
@@ -1515,7 +1528,8 @@ fun PinSetupDialog(
                     onDismiss = onDismiss,
                     title = title,
                     isVerify = isVerify,
-                    expectedPin = expectedPin
+                    expectedPin = expectedPin,
+                    showCloseButton = showCloseButton
                 )
             }
         }
@@ -1712,14 +1726,16 @@ fun PasswordDialogContent(
             .fillMaxWidth()
             .padding(top = 6.dp, end = 1.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            TextButton(
-                onClick = onDismiss,
-                modifier = Modifier.weight(1f)
-            ) {
-                Text(
-                    stringResource(R.string.cancel),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis)
+            if (showCloseButton) {
+                TextButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text(
+                        stringResource(R.string.cancel),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis)
+                }
             }
             Button(
                 onClick = {

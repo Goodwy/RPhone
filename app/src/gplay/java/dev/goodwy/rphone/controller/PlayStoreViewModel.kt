@@ -111,18 +111,26 @@ class PlayStoreViewModel (
     }
 
     private fun handlePurchase(purchase: Purchase) {
-        if (purchase.purchaseState == Purchase.PurchaseState.PURCHASED) {
-            if (!purchase.isAcknowledged) {
-                if (purchase.products.any { _iapSkuDetails.value.any { p -> p.productId == it } }) {
-                    handlePurchaseIAP(purchase)
-                } else {
-                    handlePurchaseSub(purchase)
+        when (purchase.purchaseState) {
+            Purchase.PurchaseState.PURCHASED -> {
+                if (!purchase.isAcknowledged) {
+                    if (purchase.products.any { _iapSkuDetails.value.any { p -> p.productId == it } }) {
+                        handlePurchaseIAP(purchase)
+                    } else {
+                        handlePurchaseSub(purchase)
+                    }
                 }
-
                 _purchaseSuccess.value = true
                 viewModelScope.launch {
                     refreshPurchases()
+                    _isLoading.value = false
                 }
+            }
+            Purchase.PurchaseState.PENDING -> {
+                _isLoading.value = false
+            }
+            else -> {
+                _isLoading.value = false
             }
         }
     }
@@ -130,8 +138,10 @@ class PlayStoreViewModel (
     private val purchasesUpdatedListener = PurchasesUpdatedListener { billingResult, purchases ->
         when (billingResult.responseCode) {
             BillingClient.BillingResponseCode.OK -> {
-                purchases?.forEach {
-                    handlePurchase(it)
+                if (purchases.isNullOrEmpty()) {
+                    _isLoading.value = false
+                } else {
+                    purchases.forEach { handlePurchase(it) }
                 }
             }
             BillingClient.BillingResponseCode.USER_CANCELED -> {
@@ -251,7 +261,6 @@ class PlayStoreViewModel (
                         result.productDetailsList?.let {
                             iapDetails.addAll(it)
                             _iapSkuDetails.value = iapDetails
-                            _iapSkuDetailsInitialized.value = true
 
                             // Loading the IAP purchase history
                             billingClient.queryPurchasesAsync(
@@ -261,6 +270,7 @@ class PlayStoreViewModel (
                                 iapHistoryListener
                             )
                         }
+                        _iapSkuDetailsInitialized.value = true
                         checkLoadingComplete()
                     }
                 }
@@ -288,7 +298,6 @@ class PlayStoreViewModel (
                         result.productDetailsList?.let {
                             subDetails.addAll(it)
                             _subSkuDetails.value = subDetails
-                            _subSkuDetailsInitialized.value = true
 
                             // Loading subscription history
                             billingClient.queryPurchasesAsync(
@@ -298,6 +307,7 @@ class PlayStoreViewModel (
                                 subHistoryListener
                             )
                         }
+                        _subSkuDetailsInitialized.value = true
                         checkLoadingComplete()
                     }
                 }

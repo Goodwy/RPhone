@@ -68,6 +68,9 @@ class BiometricCallActivity : FragmentActivity() {
             Rill4Theme {
                 val activity = this
                 val call = callViewModel.currentCallSession.collectAsStateWithLifecycle().value?.call
+                LaunchedEffect(call) {
+                    if (call == null) finish()
+                }
                 if (call != null) BiometricFloatingUi(
                     biometricType  = biometricType,
                     activity       = activity,
@@ -89,7 +92,7 @@ class BiometricCallActivity : FragmentActivity() {
                         finish()
                     },
                     onDismiss = { finish() }
-                ) else finish()
+                )
             }
         }
     }

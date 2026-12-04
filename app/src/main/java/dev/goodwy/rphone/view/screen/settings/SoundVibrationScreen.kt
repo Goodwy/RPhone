@@ -47,6 +47,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.goodwy.rphone.R
 import dev.goodwy.rphone.cardCornerExtraSmall
 import dev.goodwy.rphone.controller.util.PreferenceManager
@@ -73,24 +74,25 @@ import kotlin.math.roundToInt
 fun SoundVibrationScreen(navigator: DestinationsNavigator) {
     val prefs = koinInject<PreferenceManager>()
     val context = LocalContext.current
+    val settingsState by prefs.settingsChanged.collectAsStateWithLifecycle()
 
-    var dtmfTone by remember { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_DTMF_TONE, false)) }
-    var vibrateOnAnswer by remember { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_VIBRATE_ON_ANSWER, true)) }
-    var vibrateOnHangup by remember { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_VIBRATE_ON_HANGUP, false)) }
+    var dtmfTone by remember(settingsState) { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_DTMF_TONE, false)) }
+    var vibrateOnAnswer by remember(settingsState) { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_VIBRATE_ON_ANSWER, true)) }
+    var vibrateOnHangup by remember(settingsState) { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_VIBRATE_ON_HANGUP, false)) }
 
-    var tapHapticsEnabled by remember { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_APP_HAPTICS, true)) }
-    var scrollHapticsEnabled by remember { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_SCROLL_HAPTICS, false)) }
-    var scrollCmPerHaptic by remember { mutableFloatStateOf(prefs.getFloat(PreferenceManager.KEY_SCROLL_CM_PER_HAPTIC, 1.5f)) }
-    var scrollHapticStrength by remember { mutableIntStateOf(prefs.getInt(PreferenceManager.KEY_SCROLL_HAPTIC_STRENGTH, 60)) }
+    var tapHapticsEnabled by remember(settingsState) { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_APP_HAPTICS, true)) }
+    var scrollHapticsEnabled by remember(settingsState) { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_SCROLL_HAPTICS, false)) }
+    var scrollCmPerHaptic by remember(settingsState) { mutableFloatStateOf(prefs.getFloat(PreferenceManager.KEY_SCROLL_CM_PER_HAPTIC, 1.5f)) }
+    var scrollHapticStrength by remember(settingsState) { mutableIntStateOf(prefs.getInt(PreferenceManager.KEY_SCROLL_HAPTIC_STRENGTH, 60)) }
 
     // Haptics popup state
     var showHapticsDialog by remember { mutableStateOf(false) }
-    var hapticsStrength by remember { mutableStateOf(prefs.getString(PreferenceManager.KEY_HAPTICS_STRENGTH, "light") ?: "light") }
+    var hapticsStrength by remember(settingsState) { mutableStateOf(prefs.getString(PreferenceManager.KEY_HAPTICS_STRENGTH, "light") ?: "light") }
 
 
     // Flash on Call state
-    var flashOnCallEnabled by remember { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_FLASH_ON_CALL_ENABLED, false)) }
-    var flashOnCallMode by remember { mutableIntStateOf(prefs.getInt(PreferenceManager.KEY_FLASH_ON_CALL_MODE, 0)) }
+    var flashOnCallEnabled by remember(settingsState) { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_FLASH_ON_CALL_ENABLED, false)) }
+    var flashOnCallMode by remember(settingsState) { mutableIntStateOf(prefs.getInt(PreferenceManager.KEY_FLASH_ON_CALL_MODE, 0)) }
     var showFlashDialog by remember { mutableStateOf(false) }
 
     // Flash Dialog
@@ -519,7 +521,11 @@ fun SoundVibrationScreen(navigator: DestinationsNavigator) {
                             iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkAmber,
                             iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorAmber,
                             trailingIcon = Icons.Default.ChevronRight,
-                            onClick = { context.startActivity(Intent(Settings.ACTION_SOUND_SETTINGS)) }
+                            onClick = {
+                                try {
+                                    context.startActivity(Intent(Settings.ACTION_SOUND_SETTINGS))
+                                } catch (_: Exception) {}
+                            }
                         )
 //                        RillListItem(
 //                            headline = "Do Not Disturb",
@@ -614,7 +620,7 @@ fun SoundVibrationScreen(navigator: DestinationsNavigator) {
                                 "light" -> stringResource(R.string.haptics_soft)
                                 "strong" -> stringResource(R.string.haptics_strong)
                                 else -> (prefs.getFloat(PreferenceManager.KEY_HAPTICS_CUSTOM_INTENSITY, 0.5f) * 100)
-                                    .toString().substringBefore(".") + "%"
+                                    .roundToInt().toString() + "%"
                             }
                             val tapHapticsSubtitle = if (tapHapticsEnabled) {
                                 stringResource(R.string.on) + " · " + stringResource(R.string.haptics_intensity) + ": $tapHapticsValue"
@@ -665,7 +671,10 @@ fun SoundVibrationScreen(navigator: DestinationsNavigator) {
                                         )
                                         Surface(
                                             modifier = Modifier.combinedClickable(
-                                                onClick = { scrollCmPerHaptic = 1.5f },
+                                                onClick = {
+                                                    scrollCmPerHaptic = 1.5f
+                                                    prefs.setFloat(PreferenceManager.KEY_SCROLL_CM_PER_HAPTIC, 1.5f)
+                                                },
                                                 interactionSource = null,
                                                 indication = null,
                                             ),
@@ -706,7 +715,10 @@ fun SoundVibrationScreen(navigator: DestinationsNavigator) {
                                         )
                                         Surface(
                                             modifier = Modifier.combinedClickable(
-                                                onClick = { scrollHapticStrength = 60 },
+                                                onClick = {
+                                                    scrollHapticStrength = 60
+                                                    prefs.setInt(PreferenceManager.KEY_SCROLL_HAPTIC_STRENGTH, 60)
+                                                },
                                                 interactionSource = null,
                                                 indication = null,
                                             ),

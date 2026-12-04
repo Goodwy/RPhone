@@ -583,7 +583,7 @@ fun AutoBackupScreen(
                                                             if (lowerFeaturesEnabled) {
                                                                 val d = v.filter { it.isDigit() }.take(4)
                                                                 autoDeleteTimeValueText = d
-                                                                d.toIntOrNull()?.let { prefs.setAutoDeleteBackupsTimeValue(it) }
+                                                                d.toIntOrNull()?.takeIf { it > 0 }?.let { prefs.setAutoDeleteBackupsTimeValue(it) }
                                                             }
                                                         },
                                                         modifier = Modifier.weight(0.3f),
@@ -695,7 +695,7 @@ fun AutoBackupScreen(
                                                             if (lowerFeaturesEnabled) {
                                                                 val d = v.filter { it.isDigit() }.take(3)
                                                                 autoDeleteCountValueText = d
-                                                                d.toIntOrNull()?.let { prefs.setAutoDeleteBackupsCountValue(it) }
+                                                                d.toIntOrNull()?.takeIf { it > 0 }?.let { prefs.setAutoDeleteBackupsCountValue(it) }
                                                             }
                                                         },
                                                         modifier = Modifier.weight(0.3f),

@@ -31,6 +31,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.goodwy.rphone.R
 import dev.goodwy.rphone.controller.util.PreferenceManager
 import dev.goodwy.rphone.view.components.RillDialog
@@ -54,7 +55,8 @@ fun QuickResponsesScreen(
 ) {
     val context = LocalContext.current
     val prefs = koinInject<PreferenceManager>()
-    var responses by remember { mutableStateOf(prefs.getQuickResponses().toMutableList()) }
+    val settingsState by prefs.settingsChanged.collectAsStateWithLifecycle()
+    var responses by remember(settingsState) { mutableStateOf(prefs.getQuickResponses().toMutableList()) }
     var editingIndex by remember { mutableStateOf<Int?>(null) }
     var editingText by remember { mutableStateOf("") }
     var isAddingNew by remember { mutableStateOf(false) }
@@ -184,9 +186,11 @@ fun QuickResponsesScreen(
                                             )
                                             IconButton(
                                                 onClick = {
-                                                    val updated = responses.toMutableList()
-                                                    updated.removeAt(index)
-                                                    save(updated)
+                                                    if (index in responses.indices) {
+                                                        val updated = responses.toMutableList()
+                                                        updated.removeAt(index)
+                                                        save(updated)
+                                                    }
                                                 }
                                             ) {
                                                 Icon(
@@ -214,15 +218,18 @@ fun QuickResponsesScreen(
             title = stringResource(R.string.add_response),
             icon = ImageVector.vectorResource(id = R.drawable.ic_message_outline),
             confirmButton = {
-                TextButton(onClick = {
-                    val trimmed = editingText.trim()
-                    if (trimmed.isNotEmpty()) {
-                        val updated = responses.toMutableList()
-                        updated.add(trimmed)
-                        save(updated)
+                TextButton(
+                    enabled = editingText.isNotBlank(),
+                    onClick = {
+                        val trimmed = editingText.trim()
+                        if (trimmed.isNotEmpty()) {
+                            val updated = responses.toMutableList()
+                            updated.add(trimmed)
+                            save(updated)
+                        }
+                        isAddingNew = false
                     }
-                    isAddingNew = false
-                }) {
+                ) {
                     Text(
                         stringResource(R.string.save),
                         textAlign = TextAlign.End,
@@ -280,15 +287,18 @@ fun QuickResponsesScreen(
             title = stringResource(R.string.edit_response),
             icon = Icons.Outlined.Edit,
             confirmButton = {
-                TextButton(onClick = {
-                    val trimmed = editingText.trim()
-                    if (trimmed.isNotEmpty()) {
-                        val updated = responses.toMutableList()
-                        updated[index] = trimmed
-                        save(updated)
+                TextButton(
+                    enabled = editingText.isNotBlank(),
+                    onClick = {
+                        val trimmed = editingText.trim()
+                        if (trimmed.isNotEmpty() && index in responses.indices) {
+                            val updated = responses.toMutableList()
+                            updated[index] = trimmed
+                            save(updated)
+                        }
+                        editingIndex = null
                     }
-                    editingIndex = null
-                }) {
+                ) {
                     Text(
                         stringResource(R.string.save),
                         textAlign = TextAlign.End,

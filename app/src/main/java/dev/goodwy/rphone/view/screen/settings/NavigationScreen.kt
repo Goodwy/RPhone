@@ -299,7 +299,7 @@ fun NavigationScreen(navigator: DestinationsNavigator) {
                                             .pointerInput(tabKey) {
                                                 detectDragGestures(
                                                     onDragStart = {
-                                                        draggedIndex = index
+                                                        draggedIndex = tabOrder.indexOf(tabKey)
                                                         dragOffsetY = 0f
                                                     },
                                                     onDragEnd = {
@@ -310,6 +310,7 @@ fun NavigationScreen(navigator: DestinationsNavigator) {
                                                     onDragCancel = {
                                                         draggedIndex = -1
                                                         dragOffsetY = 0f
+                                                        persistTabOrder()
                                                     },
                                                     onDrag = { change, dragAmount ->
                                                         change.consume()

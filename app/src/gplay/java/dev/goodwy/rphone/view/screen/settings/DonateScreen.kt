@@ -347,17 +347,18 @@ fun DonateScreen(navigator: DestinationsNavigator) {
                     Button(
                         onClick = {
                             doHapticIfNeed(context, prefs)
-                            if (isBillingReady) {
+                            val activity = context as? Activity
+                            if (isBillingReady && activity != null) {
                                 val selectedDonate = donates[currentDonate]
                                 if (selectedDonate.isSubscription) {
                                     purchaseHelper.purchaseSubscription(
                                         selectedDonate.productId,
-                                        context as Activity
+                                        activity
                                     )
                                 } else {
                                     purchaseHelper.purchaseDonation(
                                         selectedDonate.productId,
-                                        context as Activity
+                                        activity
                                     )
                                 }
                             } else {

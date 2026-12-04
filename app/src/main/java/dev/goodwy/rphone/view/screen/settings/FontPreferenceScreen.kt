@@ -102,29 +102,6 @@ fun FontPreferenceScreen(
 
     var inspectingFontItem by remember { mutableStateOf<AppFontItem?>(null) }
 
-    val fontPickerLauncher = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
-        if (uri != null) {
-            scope.launch {
-                try {
-                    val fontFile = File(context.filesDir, "custom_font.ttf")
-                    context.contentResolver.openInputStream(uri)?.use { input ->
-                        fontFile.outputStream().use { output -> input.copyTo(output) }
-                    }
-                    prefs.setString(PreferenceManager.KEY_CUSTOM_FONT_PATH, fontFile.absolutePath)
-                    selectedFontId = fontFile.absolutePath
-                    context.toast(context.getString(R.string.custom_font_loaded))
-                } catch (e: Exception) {
-                    context.toast(context.getString(R.string.custom_font_load_failed, e.localizedMessage))
-                }
-            }
-        }
-    }
-
-    val customFile = remember(settingsState) {
-        val file = File(context.filesDir, "custom_font.ttf")
-        if (file.exists()) file else null
-    }
-
     val purchaseHelper: PurchaseHelper = koinInject()
     val isPro by purchaseHelper.isPro.collectAsStateWithLifecycle()
     val proCheckDone by purchaseHelper.proCheckDone.collectAsStateWithLifecycle()
@@ -142,6 +119,40 @@ fun FontPreferenceScreen(
 
     var enabledShake by remember { mutableStateOf(false) }
     var showSnackbar   by remember(settingsState) { mutableStateOf(false) }
+
+    val fontPickerLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+        if (uri != null && isPro) {
+            scope.launch {
+                try {
+                    val fontFile = File(context.filesDir, "custom_font.ttf")
+                    val tempFile = File(context.cacheDir, "custom_font_tmp.ttf")
+                    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                        val inputStream = context.contentResolver.openInputStream(uri)
+                            ?: throw IllegalStateException("Unable to open selected file")
+                        inputStream.use { input ->
+                            tempFile.outputStream().use { output -> input.copyTo(output) }
+                        }
+                        if (!tempFile.exists() || tempFile.length() == 0L) {
+                            throw IllegalStateException("Selected font file is empty")
+                        }
+                        android.graphics.Typeface.createFromFile(tempFile)
+                        tempFile.copyTo(fontFile, overwrite = true)
+                        tempFile.delete()
+                    }
+                    prefs.setString(PreferenceManager.KEY_CUSTOM_FONT_PATH, fontFile.absolutePath)
+                    selectedFontId = fontFile.absolutePath
+                    context.toast(context.getString(R.string.custom_font_loaded))
+                } catch (e: Exception) {
+                    context.toast(context.getString(R.string.custom_font_load_failed, e.localizedMessage ?: ""))
+                }
+            }
+        }
+    }
+
+    val customFile = remember(settingsState) {
+        val file = File(context.filesDir, "custom_font.ttf")
+        if (file.exists()) file else null
+    }
 
     @Suppress("DEPRECATION")
     val rotation = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
@@ -312,7 +323,7 @@ fun FontPreferenceScreen(
                                                 selectedFontId = customFile.absolutePath
                                                 prefs.setString(PreferenceManager.KEY_CUSTOM_FONT_PATH, customFile.absolutePath)
                                             } else {
-                                                fontPickerLauncher.launch("font/ttf")
+                                                fontPickerLauncher.launch(arrayOf("font/*", "application/x-font-ttf", "application/x-font-otf", "application/octet-stream", "*/*"))
                                             }
                                         } else {
                                             enabledShake = true
@@ -336,7 +347,16 @@ fun FontPreferenceScreen(
                                 IconButton(
                                     onClick = {
                                         doHapticIfNeed(context, prefs)
-                                        fontPickerLauncher.launch("font/ttf")
+                                        if (isPro) {
+                                            fontPickerLauncher.launch(arrayOf("font/*", "application/x-font-ttf", "application/x-font-otf", "application/octet-stream", "*/*"))
+                                        } else {
+                                            enabledShake = true
+                                            showSnackbar = true
+                                            scope.launch {
+                                                delay(3000.milliseconds)
+                                                showSnackbar = false
+                                            }
+                                        }
                                     },
                                     modifier = Modifier.size(38.dp)
                                 ) {

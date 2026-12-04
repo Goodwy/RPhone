@@ -46,6 +46,7 @@ import com.ramcosta.composedestinations.annotation.RootGraph
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import dev.goodwy.rphone.COFFEE_URL
 import dev.goodwy.rphone.DONATE_URL
+import dev.goodwy.rphone.controller.PurchaseHelper
 import dev.goodwy.rphone.controller.util.openLink
 import dev.goodwy.rphone.controller.util.toast
 import dev.goodwy.rphone.view.components.doHapticIfNeed
@@ -73,6 +74,7 @@ fun DonateScreen(navigator: DestinationsNavigator) {
     )
 
     val prefs = koinInject<PreferenceManager>()
+    val purchaseHelper: PurchaseHelper = koinInject()
     val settingsState by prefs.settingsChanged.collectAsStateWithLifecycle()
     var isPro by remember(settingsState) { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_IS_PRO_FOSS, false)) }
     val themeMode      = prefs.getString(PreferenceManager.KEY_THEME_MODE, "auto") ?: "auto"
@@ -237,7 +239,7 @@ fun DonateScreen(navigator: DestinationsNavigator) {
                             onCheckedChange = {
                                 doHapticIfNeed(context, prefs)
                                 isPro = it
-                                prefs.setBoolean(PreferenceManager.KEY_IS_PRO_FOSS, it)
+                                purchaseHelper.setProStatusImmediate(it)
                                 context.toast(if (it) thankText else lockedText)
                             },
                             colors = SwitchDefaults.colors(
