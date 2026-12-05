@@ -697,7 +697,9 @@ class MainActivity : FragmentActivity() {
                                             modifier = Modifier
                                                 .weight(1f)
                                                 .background(MaterialTheme.colorScheme.background)
-                                                .fillMaxHeight().then(
+                                                .fillMaxHeight()
+                                                .layerBackdrop(liquidGlassBackdropLandscape)
+                                                .then(
                                                     if (isRotation270) {
                                                         Modifier.windowInsetsPadding(WindowInsets.displayCutout)
                                                     } else {
@@ -717,7 +719,7 @@ class MainActivity : FragmentActivity() {
                             } else {
                                 val liquidGlassBackdrop = rememberLayerBackdrop()
                                 val showBottomBar =
-                                    showFavoritesRail || showContactsRail || showDialpadRail || notesEnabled || searchEnabled || settingsEnabled
+                                    showFavoritesRail || showCallsRail || showContactsRail || showDialpadRail || notesEnabled || searchEnabled || settingsEnabled
                                 CompositionLocalProvider(LocalLiquidGlassBackdrop provides liquidGlassBackdrop) {
                                     Scaffold(
                                         bottomBar = { if (showBottomBar) BottomBar(navController) },
@@ -750,9 +752,11 @@ class MainActivity : FragmentActivity() {
                             LaunchedEffect(Unit) {
                                 val isDefaultDialer = isAlreadyDefaultDialer(this@MainActivity)
                                 val isMainLauncher = intentState?.action == null || intentState?.action == Intent.ACTION_MAIN
-                                if (!isDefaultDialer && isMainLauncher) {
+                                if (!isDefaultDialer && isMainLauncher &&
+                                    navController.currentDestination?.route != DefaultDialerScreenDestination.route
+                                ) {
                                     navController.navigate(DefaultDialerScreenDestination.route) {
-                                        popUpTo(ContactScreenDestination.route) {
+                                        popUpTo(navController.graph.findStartDestination().id) {
                                             inclusive = true
                                         }
                                     }

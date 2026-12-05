@@ -113,6 +113,7 @@ class RillCallScreeningService : CallScreeningService() {
                     CallResponse.Builder()
                         .setDisallowCall(false)
                         .setSilenceCall(true)
+                        .setSkipNotification(true)
                         .build()
                 }
                 else -> {

@@ -120,18 +120,19 @@ fun AZListContent(
     val settingsState by prefs.settingsChanged.collectAsStateWithLifecycle()
 
     val favoritesEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_FAVORITES, false)
+    val callsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_CALLS, true)
     val contactsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_CONTACTS, true)
     val dialpadEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_DIALPAD, true)
     val notesEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_NOTES, false)
     val searchEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_SEARCH, false)
     val settingsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_SETTINGS, true)
-    val showBottomBar = favoritesEnabled || contactsEnabled || dialpadEnabled ||notesEnabled || searchEnabled || settingsEnabled
+    val showBottomBar = favoritesEnabled || callsEnabled || contactsEnabled || dialpadEnabled || notesEnabled || searchEnabled || settingsEnabled
 
     val displayOrder = remember(settingsState) { prefs.getInt(PreferenceManager.KEY_CONTACT_DISPLAY_ORDER, 0) }
     val sortOrder = remember(settingsState) { prefs.getInt(PreferenceManager.KEY_CONTACT_SORT_ORDER, 0) }
     val cardCornerExtraLarge  = prefs.getInt(PreferenceManager.KEY_CARD_ROUNDNESS, RillShapeDefaults.DefaultRoundness).dp
 
-    val finalGrouped = remember(contacts, grouped) {
+    val finalGrouped = remember(contacts, grouped, sortOrder) {
         if (grouped != null) return@remember grouped
 
         val mainGroups = contacts.groupBy {

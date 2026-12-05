@@ -296,31 +296,41 @@ class CallAnalyticsViewModel(
             }
             AnalyticsTimeRange.THIS_MONTH -> {
                 val daysInBucket = 6
-                val calEnd = Calendar.getInstance()
-
-                // Let's move from the past to the present (5 segments of 6 days each = 30 days)
+                // 5 non-overlapping 6-day segments covering the last 30 days
                 for (b in 4 downTo 0) {
-                    calEnd.timeInMillis = System.currentTimeMillis()
-                    calEnd.add(Calendar.DAY_OF_YEAR, -(b * daysInBucket))
-
-                    val calStart = calEnd.clone() as Calendar
-                    calStart.add(Calendar.DAY_OF_YEAR, -daysInBucket)
+                    val calStart = Calendar.getInstance().apply {
+                        add(Calendar.DAY_OF_YEAR, -((b + 1) * daysInBucket - 1))
+                        set(Calendar.HOUR_OF_DAY, 0)
+                        set(Calendar.MINUTE, 0)
+                        set(Calendar.SECOND, 0)
+                        set(Calendar.MILLISECOND, 0)
+                    }
+                    val calEnd = Calendar.getInstance().apply {
+                        add(Calendar.DAY_OF_YEAR, -(b * daysInBucket))
+                        set(Calendar.HOUR_OF_DAY, 23)
+                        set(Calendar.MINUTE, 59)
+                        set(Calendar.SECOND, 59)
+                        set(Calendar.MILLISECOND, 999)
+                    }
 
                     var sum = 0
                     dataMap.forEach { (key, value) ->
                         val parts = key.split("-")
                         if (parts.size == 3) {
-                            val y = parts[0].toInt()
-                            val m = parts[1].toInt() - 1
-                            val d = parts[2].toInt()
-                            val c = Calendar.getInstance().apply { set(y, m, d) }
+                            val y = parts[0].toIntOrNull() ?: return@forEach
+                            val m = (parts[1].toIntOrNull() ?: return@forEach) - 1
+                            val d = parts[2].toIntOrNull() ?: return@forEach
+                            val c = Calendar.getInstance().apply {
+                                set(y, m, d, 12, 0, 0)
+                                set(Calendar.MILLISECOND, 0)
+                            }
                             if (c.timeInMillis in calStart.timeInMillis..calEnd.timeInMillis) {
                                 sum += value
                             }
                         }
                     }
 
-                    // We create a signature in the format "1-7," "8-14," and so on.
+                    // Format bucket label as "1-6", "7-12", etc.
                     val startDay = calStart.get(Calendar.DAY_OF_MONTH)
                     val endDay = calEnd.get(Calendar.DAY_OF_MONTH)
                     val label = "$startDay-$endDay"

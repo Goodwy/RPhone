@@ -158,17 +158,18 @@ fun InterfaceScreen(navigator: DestinationsNavigator) {
     var blurIntensity       by remember(settingsState) { mutableStateOf(prefs.getInt(PreferenceManager.KEY_BLUR_INTENSITY, 20)) }
 
     val favoritesEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_FAVORITES, false)
+    val callsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_CALLS, true)
     val contactsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_CONTACTS, true)
     val dialpadEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_DIALPAD, true)
     val notesEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_NOTES, false)
     val searchEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_SEARCH, false)
     val settingsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_SETTINGS, true)
-    val showBottomBar = favoritesEnabled || contactsEnabled || dialpadEnabled ||notesEnabled || searchEnabled || settingsEnabled
+    val showBottomBar = favoritesEnabled || callsEnabled || contactsEnabled || dialpadEnabled || notesEnabled || searchEnabled || settingsEnabled
 
     // App Name preset picker
     var showAppNameDialog by remember { mutableStateOf(false) }
     val appNamePresets = remember { buildAppNamePresets(context) }
-    var selectedAppNameKey by remember {
+    var selectedAppNameKey by remember(settingsState) {
         mutableStateOf(prefs.getString(PreferenceManager.KEY_APP_NAME_PRESET, "default") ?: "default")
     }
 
@@ -330,7 +331,7 @@ fun InterfaceScreen(navigator: DestinationsNavigator) {
                                                     animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
                                                     label = "ButtonShape"
                                                 )
-                                                val shape = remember(cornerRadius, lineIndex) {
+                                                val shape = remember(cornerRadius, outsideCornerRadius, rowIndex, lineIndex) {
                                                     when {
                                                         rowIndex == 0 && lineIndex == 0  -> RoundedCornerShape(
                                                             topStart = outsideCornerRadius,
@@ -816,10 +817,10 @@ fun InterfaceScreen(navigator: DestinationsNavigator) {
                                 )
 
                                 val icons = remember { buildIcons(context) }
-                                var selectedKey by remember {
+                                val selectedKey by remember(settingsState) {
                                     mutableStateOf(prefs.getString(KEY_SELECTED_APP_ICON, "default") ?: "default")
                                 }
-                                val iconBitmaps = remember {
+                                val iconBitmaps = remember(selectedKey) {
                                     val entry = icons.firstOrNull { it.key == selectedKey }
                                     if (entry != null) loadBitmapFromRes(context, entry.previewRes)?.asImageBitmap() else null
                                 }

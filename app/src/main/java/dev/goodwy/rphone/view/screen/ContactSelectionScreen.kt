@@ -173,10 +173,11 @@ fun ContactSelectionScreen(
     var pickerDialogIcon by remember { mutableStateOf(Icons.Rounded.Phone) }
     var pickerDialogMimeType by remember { mutableStateOf(ContactsContract.CommonDataKinds.Phone.CONTENT_ITEM_TYPE) }
 
-    val hideVoiceSearch = remember { prefs.getBoolean(PreferenceManager.KEY_HIDE_VOICE_SEARCH, false) }
-    val displayOrder = remember { prefs.getInt(PreferenceManager.KEY_CONTACT_DISPLAY_ORDER, 0) }
-    val sortOrder = remember { prefs.getInt(PreferenceManager.KEY_CONTACT_SORT_ORDER, 0) }
-    val cardCorner  = remember { prefs.getInt(PreferenceManager.KEY_CARD_ROUNDNESS, RillShapeDefaults.DefaultRoundness) }
+    val settingsState by prefs.settingsChanged.collectAsState()
+    val hideVoiceSearch = remember(settingsState) { prefs.getBoolean(PreferenceManager.KEY_HIDE_VOICE_SEARCH, false) }
+    val displayOrder = remember(settingsState) { prefs.getInt(PreferenceManager.KEY_CONTACT_DISPLAY_ORDER, 0) }
+    val sortOrder = remember(settingsState) { prefs.getInt(PreferenceManager.KEY_CONTACT_SORT_ORDER, 0) }
+    val cardCorner  = remember(settingsState) { prefs.getInt(PreferenceManager.KEY_CARD_ROUNDNESS, RillShapeDefaults.DefaultRoundness) }
 
     // Voice search
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -259,7 +260,7 @@ fun ContactSelectionScreen(
         }.sortedBy { it.displayName.lowercase() }
     }
 
-    val groupedContacts = remember(filteredContacts) {
+    val groupedContacts = remember(filteredContacts, sortOrder) {
         val mainGroups = filteredContacts.groupBy {
             val firstChar =
                 if (sortOrder == 1) it.familyName.ifBlank { it.displayName }.firstOrNull()?.uppercaseChar() ?: '#'

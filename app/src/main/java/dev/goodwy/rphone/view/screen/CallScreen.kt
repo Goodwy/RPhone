@@ -96,7 +96,11 @@ import dev.goodwy.rphone.liquidglass.shadow.Shadow
 import dev.goodwy.rphone.view.components.RillAvatar
 import dev.goodwy.rphone.view.screen.settings.PasswordSetupDialog
 import dev.goodwy.rphone.view.screen.settings.PinSetupDialog
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.koin.compose.koinInject
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -240,20 +244,21 @@ fun ExpressiveCallScreen(
     }
 
     // Call notes --->
-    var showNoteWindow by remember { mutableStateOf(false) }
-    var noteText by remember { mutableStateOf("") }
+    var showNoteWindow by remember(call) { mutableStateOf(false) }
+    var noteText by remember(call, phoneNumber) { mutableStateOf("") }
+    var noteDirty by remember(call, phoneNumber) { mutableStateOf(false) }
 
     // Call-lock biometric
-    val callLockEnabled = remember {
+    val callLockEnabled = remember(call, phoneNumber, settingsState) {
         preferenceManager.shouldGateCallWithBiometric(phoneNumber)
     }
-    var callBiometricUnlocked by remember { mutableStateOf(!callLockEnabled || skipIncomingScreen) }
+    var callBiometricUnlocked by remember(call) { mutableStateOf(!callLockEnabled || skipIncomingScreen) }
 
-    var showCallBiometricUnlock by remember { mutableStateOf(false) }
-    var biometricGatesScreen by remember { mutableStateOf(false) }
-    var pendingAction by remember { mutableStateOf<(() -> Unit)?>(null) }
+    var showCallBiometricUnlock by remember(call) { mutableStateOf(false) }
+    var biometricGatesScreen by remember(call) { mutableStateOf(false) }
+    var pendingAction by remember(call) { mutableStateOf<(() -> Unit)?>(null) }
 
-    LaunchedEffect(callState) {
+    LaunchedEffect(call, callState, callLockEnabled) {
         if (callLockEnabled && !callBiometricUnlocked && !showCallBiometricUnlock) {
             if (callState == Call.STATE_RINGING) {
                 biometricGatesScreen = true
@@ -262,32 +267,31 @@ fun ExpressiveCallScreen(
         }
     }
 
-    LaunchedEffect(phoneNumber) {
-        if (phoneNumber.isNotEmpty() && noteText.isBlank()) {
-            val existing = NoteManager.readNoteByPhone(context, phoneNumber)
-            if (existing.isNotBlank()) noteText = existing
+    LaunchedEffect(call, phoneNumber) {
+        if (phoneNumber.isNotEmpty() && !noteDirty) {
+            val existing = withContext(Dispatchers.IO) {
+                NoteManager.readNoteByPhone(context, phoneNumber)
+            }
+            if (existing.isNotBlank() && !noteDirty) {
+                noteText = existing
+            }
         }
     }
 
-    LaunchedEffect(contactName) {
-        if (phoneNumber.isNotEmpty() && noteText.isBlank()) {
-            val existing = NoteManager.readNote(context, contactName, phoneNumber)
-            if (existing.isNotBlank()) noteText = existing
-        }
-    }
-
-    LaunchedEffect(noteText) {
-        if (phoneNumber.isNotEmpty() && noteText.isNotBlank()) {
+    LaunchedEffect(call, noteText, noteDirty) {
+        if (noteDirty && phoneNumber.isNotEmpty()) {
             delay(1000.milliseconds)
-            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            withContext(Dispatchers.IO) {
                 NoteManager.writeNote(context, contactName, phoneNumber, noteText)
             }
         }
     }
 
-    LaunchedEffect(callState) {
-        if ((callState == Call.STATE_DISCONNECTED || callState == Call.STATE_DISCONNECTING) && noteText.isNotBlank() && phoneNumber.isNotEmpty()) {
-            NoteManager.writeNote(context, contactName, phoneNumber, noteText)
+    LaunchedEffect(call, callState) {
+        if ((callState == Call.STATE_DISCONNECTED || callState == Call.STATE_DISCONNECTING) && noteDirty && noteText.isNotBlank() && phoneNumber.isNotEmpty()) {
+            withContext(Dispatchers.IO) {
+                NoteManager.writeNote(context, contactName, phoneNumber, noteText)
+            }
         }
     }
     // <--- Call notes
@@ -797,7 +801,15 @@ fun ExpressiveCallScreen(
                                                     enabled = callState != Call.STATE_DIALING,
                                                     onClick = {
                                                         view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
-                                                        if (phoneNumber.isNotEmpty()) NoteManager.writeNote(context, contactName, phoneNumber, noteText)
+                                                        if (noteDirty && phoneNumber.isNotEmpty()) {
+                                                            val appContext = context.applicationContext
+                                                            val nameSnapshot = contactName
+                                                            val numberSnapshot = phoneNumber
+                                                            val textSnapshot = noteText
+                                                            CoroutineScope(Dispatchers.IO).launch {
+                                                                NoteManager.writeNote(appContext, nameSnapshot, numberSnapshot, textSnapshot)
+                                                            }
+                                                        }
                                                         showNoteWindow = false
                                                         showKeypad = false
                                                         showMore = true
@@ -812,7 +824,7 @@ fun ExpressiveCallScreen(
                                                 ) {
                                                     OutlinedTextField(
                                                         value = noteText,
-                                                        onValueChange = { noteText = it },
+                                                        onValueChange = { noteText = it; noteDirty = true },
                                                         modifier = Modifier
                                                             .fillMaxWidth()
                                                             .heightIn(min = 184.dp, max = 184.dp),
@@ -973,8 +985,14 @@ fun ExpressiveCallScreen(
                                 Surface(
                                     onClick = {
                                         view.performHapticFeedback(HapticFeedbackConstants.REJECT)
-                                        if (noteText.isNotBlank() && phoneNumber.isNotEmpty()) {
-                                            NoteManager.writeNote(context, contactName, phoneNumber, noteText)
+                                        if (noteDirty && noteText.isNotBlank() && phoneNumber.isNotEmpty()) {
+                                            val appContext = context.applicationContext
+                                            val nameSnapshot = contactName
+                                            val numberSnapshot = phoneNumber
+                                            val textSnapshot = noteText
+                                            CoroutineScope(Dispatchers.IO).launch {
+                                                NoteManager.writeNote(appContext, nameSnapshot, numberSnapshot, textSnapshot)
+                                            }
                                         }
                                         callDisconnect()
                                     },
@@ -1137,14 +1155,36 @@ fun ExpressiveCallScreen(
                             useLg = useLgCallScreen,
                             useBlur = useBlurCallScreen,
                             blurIntensity = blurIntensity,
-                            onAnswer = { try { call.answer(VideoProfile.STATE_AUDIO_ONLY) } catch (_: Exception) {} },
-                            onDecline = { callDisconnect(true) },
+                            onAnswer = {
+                                if (callBiometricUnlocked) {
+                                    try { call.answer(VideoProfile.STATE_AUDIO_ONLY) } catch (_: Exception) {}
+                                } else {
+                                    pendingAction = { try { call.answer(VideoProfile.STATE_AUDIO_ONLY) } catch (_: Exception) {} }
+                                    showCallBiometricUnlock = true
+                                }
+                            },
+                            onDecline = {
+                                if (callBiometricUnlocked) {
+                                    callDisconnect(true)
+                                } else {
+                                    pendingAction = { callDisconnect(true) }
+                                    showCallBiometricUnlock = true
+                                }
+                            },
                             onAnswerAndDecline = if (otherCall != null) {
                                 {
-                                    try {
-                                        otherCall.disconnect()
-                                        call.answer(VideoProfile.STATE_AUDIO_ONLY)
-                                    } catch (_: Exception) {}
+                                    val action = {
+                                        try {
+                                            otherCall.disconnect()
+                                            call.answer(VideoProfile.STATE_AUDIO_ONLY)
+                                        } catch (_: Exception) {}
+                                    }
+                                    if (callBiometricUnlocked) {
+                                        action()
+                                    } else {
+                                        pendingAction = action
+                                        showCallBiometricUnlock = true
+                                    }
                                 }
                             } else null
                         )
@@ -1152,16 +1192,30 @@ fun ExpressiveCallScreen(
                             useLg = useLgCallScreen,
                             useBlur = useBlurCallScreen,
                             blurIntensity = blurIntensity,
-                            onAnswer = { try { call.answer(VideoProfile.STATE_AUDIO_ONLY) } catch (_: Exception) {} },
-                            onDecline = { callDisconnect(true) },
+                            onAnswer = {
+                                if (callBiometricUnlocked) {
+                                    try { call.answer(VideoProfile.STATE_AUDIO_ONLY) } catch (_: Exception) {}
+                                } else {
+                                    pendingAction = { try { call.answer(VideoProfile.STATE_AUDIO_ONLY) } catch (_: Exception) {} }
+                                    showCallBiometricUnlock = true
+                                }
+                            },
+                            onDecline = {
+                                if (callBiometricUnlocked) {
+                                    callDisconnect(true)
+                                } else {
+                                    pendingAction = { callDisconnect(true) }
+                                    showCallBiometricUnlock = true
+                                }
+                            },
                             onMessage = {
                                 view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
-//                                callDisconnect(true)
-//                                val intent = Intent(Intent.ACTION_SENDTO).apply {
-//                                    data = "smsto:$phoneNumber".toUri()
-//                                }
-//                                context.startActivity(intent)
-                                showQuickResponsesSheet = true
+                                if (callBiometricUnlocked) {
+                                    showQuickResponsesSheet = true
+                                } else {
+                                    pendingAction = { showQuickResponsesSheet = true }
+                                    showCallBiometricUnlock = true
+                                }
                             }
                         )
                         useCustomUI == 3 -> VerticalSwipeToAnswer(
@@ -1296,6 +1350,47 @@ fun ExpressiveCallScreen(
 //                }
             )
         }
+        if (callLockEnabled && !callBiometricUnlocked && biometricGatesScreen) {
+            Surface(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .clickable(
+                        indication = null,
+                        interactionSource = remember { MutableInteractionSource() }
+                    ) {},
+                color = MaterialTheme.colorScheme.surface
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(32.dp),
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Lock,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(48.dp)
+                    )
+                    Spacer(modifier = Modifier.height(16.dp))
+                    Text(
+                        text = stringResource(R.string.verify_your_identity_to_access_call),
+                        style = MaterialTheme.typography.titleMedium,
+                        textAlign = TextAlign.Center,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    if (!showCallBiometricUnlock) {
+                        Spacer(modifier = Modifier.height(24.dp))
+                        Button(onClick = { showCallBiometricUnlock = true }) {
+                            Icon(Icons.Rounded.LockOpen, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(stringResource(R.string.backup_passphrase_unlock_button))
+                        }
+                    }
+                }
+            }
+        }
     }
 
     if (showCallBiometricUnlock) {
@@ -1304,24 +1399,30 @@ fun ExpressiveCallScreen(
         val callActivity = LocalContext.current as? FragmentActivity
         fun onBiometricFail() {
             showCallBiometricUnlock = false
-            pendingAction = null
+            if (!biometricGatesScreen) {
+                pendingAction = null
+            }
         }
         when (biometricType) {
             "system" -> {
-                val activity = callActivity ?: run { onBiometricFail(); return }
-                val titleText = stringResource(R.string.verify_your_identity_to_access_call)
-                LaunchedEffect(showCallBiometricUnlock) {
-                    AppLockManager.authenticate(
-                        activity = activity,
-                        title = titleText,
-                        onSuccess = {
-                            callBiometricUnlocked = true
-                            biometricGatesScreen = false
-                            showCallBiometricUnlock = false
-                            pendingAction?.invoke(); pendingAction = null
-                        },
-                        onError = { _, _ -> onBiometricFail() }
-                    )
+                val activity = callActivity
+                if (activity == null) {
+                    LaunchedEffect(showCallBiometricUnlock) { onBiometricFail() }
+                } else {
+                    val titleText = stringResource(R.string.verify_your_identity_to_access_call)
+                    LaunchedEffect(showCallBiometricUnlock) {
+                        AppLockManager.authenticate(
+                            activity = activity,
+                            title = titleText,
+                            onSuccess = {
+                                callBiometricUnlocked = true
+                                biometricGatesScreen = false
+                                showCallBiometricUnlock = false
+                                pendingAction?.invoke(); pendingAction = null
+                            },
+                            onError = { _, _ -> onBiometricFail() }
+                        )
+                    }
                 }
             }
             "pin" -> {
@@ -1350,6 +1451,7 @@ fun ExpressiveCallScreen(
                     onDismiss = { onBiometricFail() }
                 )
             }
+            else -> LaunchedEffect(showCallBiometricUnlock) { onBiometricFail() }
         }
     }
 

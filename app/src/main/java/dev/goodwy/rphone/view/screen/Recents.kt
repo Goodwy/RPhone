@@ -143,6 +143,7 @@ fun RecentScreen(navController: NavController, navigator: DestinationsNavigator)
     val prefs = koinInject<PreferenceManager>()
     val pillNav = remember { prefs.getBoolean(PreferenceManager.KEY_PILL_NAV, false) }
     val favoritesEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_FAVORITES, false)
+    val callsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_CALLS, true)
     val contactsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_CONTACTS, true)
     val dialpadEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_DIALPAD, true)
     val notesEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_NOTES, false)
@@ -218,7 +219,7 @@ fun RecentScreen(navController: NavController, navigator: DestinationsNavigator)
         }
     }
 
-    val showBottomBar = favoritesEnabled || contactsEnabled || dialpadEnabled ||notesEnabled || searchEnabled || settingsEnabled
+    val showBottomBar = favoritesEnabled || callsEnabled || contactsEnabled || dialpadEnabled || notesEnabled || searchEnabled || settingsEnabled
     Scaffold(
         modifier = Modifier
             .fillMaxSize(),
@@ -557,7 +558,7 @@ fun CallLogFullContent(
         // Track previous filter index for slide direction
         val filterEntries = CallLogFilter.entries
 //        var previousFilterIndex by remember { mutableIntStateOf(filterEntries.indexOf(selectedFilter)) }
-        val groupedLogs = remember(filteredLogs) { filteredLogs.groupBy { context.formatDateHeader(it.date, includeDayOfWeek) } }
+        val groupedLogs = remember(filteredLogs, includeDayOfWeek) { filteredLogs.groupBy { context.formatDateHeader(it.date, includeDayOfWeek) } }
 
         if (showSimPicker && pendingNumber != null) {
             SimPickerDialog(
@@ -579,9 +580,9 @@ fun CallLogFullContent(
                 }
                 SwipeActionType.MESSAGE -> {
                     val intent = Intent(Intent.ACTION_VIEW).apply {
-                            data = "sms:${lg.number}".toUri()
-                        }
-                    context.startActivity(intent)
+                        data = "sms:${lg.number}".toUri()
+                    }
+                    runCatching { context.startActivity(intent) }
                 }
                 SwipeActionType.VIDEO_CALL -> videoLauncher.startVideoCall(lg.number)
                 SwipeActionType.WHATSAPP -> SocialUtils.openWhatsAppChat(context, lg.number)

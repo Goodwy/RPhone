@@ -120,11 +120,12 @@ fun BackupScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val prefs = koinInject<PreferenceManager>()
+    val settingsState by prefs.settingsChanged.collectAsStateWithLifecycle()
 
     var selectedTab by remember { mutableIntStateOf(initialTab) }
     var screenState by remember { mutableStateOf<BackupScreenState>(BackupScreenState.Idle) }
-    var autoBackupEnabled by remember { mutableStateOf(prefs.isAutoBackupEnabled()) }
-    var folderUriStr by remember { mutableStateOf(prefs.getAutoBackupFolderUri()) }
+    var autoBackupEnabled by remember(settingsState) { mutableStateOf(prefs.isAutoBackupEnabled()) }
+    val folderUriStr = remember(settingsState) { prefs.getAutoBackupFolderUri() }
     val isFolderSet = !folderUriStr.isNullOrBlank()
 
     // Backup options state

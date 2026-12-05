@@ -328,7 +328,7 @@ fun BottomBar(navController: NavController) {
     val labelSettings = stringResource(R.string.settings)
     val orderedTabs: List<TabSpec> = remember(
         tabOrder, showFavoritesTab, showCallsTab, showContactsTab, showDialpadTab, showNotesTab, showSearchTab, showSettingsTab,
-        isFavoritesSelected, isRecentsSelected, isContactsSelected, isDialpadSelected, isNotesSelected, isSettingsSelected
+        isFavoritesSelected, isRecentsSelected, isContactsSelected, isDialpadSelected, isNotesSelected, isSearchSelected, isSettingsSelected
     ) {
         tabOrder.mapNotNull { key ->
             when (key) {

@@ -197,6 +197,8 @@ object SocialUtils {
             } catch (_: Exception) {
                 context.toast(context.getString(R.string.no_valid_app_found))
             }
+        } else {
+            context.toast(context.getString(R.string.no_valid_app_found))
         }
     }
 
@@ -508,7 +510,9 @@ object SocialUtils {
         if (uri != null) {
             return try {
                 ctx.startActivity(
-                    Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    Intent(Intent.ACTION_VIEW, uri)
+                        .setPackage(pkg)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 )
                 true
             } catch (_: Exception) { openTelegramChat(ctx, number); true }
@@ -523,7 +527,9 @@ object SocialUtils {
         if (uri != null) {
             return try {
                 ctx.startActivity(
-                    Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    Intent(Intent.ACTION_VIEW, uri)
+                        .setPackage(pkg)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 )
                 true
             } catch (_: Exception) { openTelegramChat(ctx, number); true }

@@ -646,7 +646,6 @@ class PreferenceManager(context: Context) {
         const val DEFAULT_REDIAL_DELAY_MS = 5000
         const val KEY_HIDDEN_CONTACTS_VISIBLE = "hidden_contacts_visible"
 
-        const val KEY_APP_LOCK_ENABLED = "app_lock_enabled"
         const val KEY_APP_LOCK_BIOMETRIC = "app_lock_biometric"
         const val KEY_APP_LOCK_PIN = "app_lock_pin"
         const val KEY_APP_LOCK_TIMEOUT = "app_lock_timeout"
@@ -824,7 +823,7 @@ class PreferenceManager(context: Context) {
     fun setCallAnalyticsTrackingEnabled(enabled: Boolean) = setBoolean(KEY_CALL_ANALYTICS_TRACKING, enabled)
 
     fun isAppLockEnabled(): Boolean = getBoolean(KEY_BIOMETRICS_APP_LOCK, false) && getString(KEY_BIOMETRICS_TYPE, "")?.isNotEmpty() ?: false
-    fun setAppLockEnabled(enabled: Boolean) = setBoolean(KEY_APP_LOCK_ENABLED, enabled)
+    fun setAppLockEnabled(enabled: Boolean) = setBoolean(KEY_BIOMETRICS_APP_LOCK, enabled)
     fun isBiometricLockEnabled(): Boolean = getBoolean(KEY_APP_LOCK_BIOMETRIC, true)
     fun setBiometricLockEnabled(enabled: Boolean) = setBoolean(KEY_APP_LOCK_BIOMETRIC, enabled)
     fun getAppLockPin(): String = getString(KEY_APP_LOCK_PIN, "") ?: ""

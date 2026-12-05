@@ -229,8 +229,10 @@ fun ContactEditScreen(
     var defaultCallingCardStyle by remember { mutableStateOf(CallingCardStyle.ThemeDefault) }
     var showCallingCardEditor by remember { mutableStateOf(false) }
 
-    var isPrivate by remember(existingContact) { mutableStateOf(existingContact?.isPrivate ?: false) }
-    var selectedAccount by remember(existingContact, availableAccounts) {
+    val isNewContact = !isEditingSource && (contactId == null || contactId == "0" || contactId == "null")
+    var isPrivate by remember(existingContact?.id) { mutableStateOf(existingContact?.isPrivate ?: false) }
+    var userChangedAccount by remember(existingContact?.id) { mutableStateOf(false) }
+    var selectedAccount by remember(existingContact?.id) {
         val lastUsed = contactsVM.getLastUsedAccount()
         mutableStateOf(
             when {
@@ -264,6 +266,36 @@ fun ContactEditScreen(
                 }
             }
         )
+    }
+    LaunchedEffect(availableAccounts, existingContact?.id) {
+        if (userChangedAccount) return@LaunchedEffect
+        val lastUsed = contactsVM.getLastUsedAccount()
+        selectedAccount = when {
+            existingContact?.isPrivate == true -> {
+                isPrivate = true
+                availableAccounts.find {
+                    it.name == existingContact.accountName && it.type == existingContact.accountType
+                }
+            }
+            existingContact != null && !existingContact.isPrivate -> {
+                isPrivate = false
+                availableAccounts.find {
+                    it.name == existingContact.accountName && it.type == existingContact.accountType
+                }
+            }
+            lastUsed != null && lastUsed.name == private_only -> {
+                isPrivate = true
+                null
+            }
+            lastUsed != null -> {
+                isPrivate = false
+                availableAccounts.find { it.name == lastUsed.name && it.type == lastUsed.type }
+            }
+            else -> {
+                isPrivate = false
+                null
+            }
+        }
     }
 
     val phoneNumbers = remember(existingContact) {
@@ -339,6 +371,20 @@ fun ContactEditScreen(
             }
             if (isEmpty()) add(blankAddress)
         } 
+    }
+
+    var nextRowId by remember(existingContact?.id) { mutableLongStateOf(0L) }
+    val phoneRowIds = remember(existingContact?.id, phoneDetails.size) {
+        mutableStateListOf<Long>().apply { repeat(phoneDetails.size) { add(nextRowId++) } }
+    }
+    val emailRowIds = remember(existingContact?.id, emails.size) {
+        mutableStateListOf<Long>().apply { repeat(emails.size) { add(nextRowId++) } }
+    }
+    val eventRowIds = remember(existingContact?.id, events.size) {
+        mutableStateListOf<Long>().apply { repeat(events.size) { add(nextRowId++) } }
+    }
+    val addressRowIds = remember(existingContact?.id, addresses.size) {
+        mutableStateListOf<Long>().apply { repeat(addresses.size) { add(nextRowId++) } }
     }
 
     val scope = rememberCoroutineScope()
@@ -428,7 +474,7 @@ fun ContactEditScreen(
         val finalPhotoUri = tempPhotoUri ?: photoUri
 
         val currentContact = Contact(
-            id = contactId ?: "0",
+            id = existingContact?.id ?: contactId?.takeUnless { it == "null" } ?: "0",
             namePrefix = namePrefix,
             givenName = givenName,
             middleName = middleName,
@@ -611,17 +657,27 @@ fun ContactEditScreen(
                 return@launch
             }
 
+            val targetBackgroundContactId: String?
             if (isEditingSource && rawContactId != null) {
                 // Update only the specific RawContact
                 contactsVM.updateRawContact(rawContactId, contactToSave)
-            } else if (isPrivate && contactId != null && contactId != "0" && !contactId.startsWith("p")) {
+                targetBackgroundContactId = backgroundContactId
+            } else if (isPrivate && contactId != null && contactId != "0" && contactId != "null" && !contactId.startsWith("p")) {
                 // If a contact becomes private and previously had a public ID
                 // First, save it as private
-                contactsVM.saveContact(contactToSave)
-                // Next, we delete the public version
-                contactsVM.deleteContact(contactId)
+                val savedId = contactsVM.saveContact(contactToSave)
+                targetBackgroundContactId = savedId ?: backgroundContactId
+                if (selectedBackgroundUri == null && !tempBackgroundDeleted) {
+                    CallBackgroundStore.carryBlocking(context, backgroundContactId, savedId, backgroundNumbers)
+                }
+                if (tempCallingCardStyle == null && !tempCallingCardStyleCleared) {
+                    CallingCardStore.carryBlocking(context, backgroundContactId, savedId, backgroundNumbers)
+                }
+                // Next, we delete the public version without wiping the carried background
+                contactsVM.deleteContactAndWait(contactId, clearBackground = false)
             } else {
-                contactsVM.saveContact(contactToSave)
+                val savedId = contactsVM.saveContact(contactToSave)
+                targetBackgroundContactId = savedId ?: backgroundContactId
             }
 
             // Editing the Background
@@ -629,12 +685,12 @@ fun ContactEditScreen(
                 // If a new background has been selected, save it
                 val saved = CallBackgroundStore.save(
                     context,
-                    backgroundContactId,
+                    targetBackgroundContactId,
                     backgroundNumbers,
                     selectedBackgroundUri!!
                 )
                 if (saved) {
-                    callBackground = CallBackgroundStore.peek(context, backgroundContactId, backgroundNumbers)
+                    callBackground = CallBackgroundStore.peek(context, targetBackgroundContactId, backgroundNumbers)
                     selectedBackgroundUri = null
                     tempCallBackground = null
                     tempBackgroundDeleted = false
@@ -643,26 +699,32 @@ fun ContactEditScreen(
                 }
             } else if (tempBackgroundDeleted) {
                 // If the background was removed (and not replaced with a new one)
-                CallBackgroundStore.clear(context, backgroundContactId, backgroundNumbers)
+                CallBackgroundStore.clear(context, targetBackgroundContactId, backgroundNumbers)
+                if (backgroundContactId != null && backgroundContactId != targetBackgroundContactId) {
+                    CallBackgroundStore.clear(context, backgroundContactId, backgroundNumbers)
+                }
                 callBackground = null
                 tempBackgroundDeleted = false
             }
 
             // Editing the calling card font and name colour
             if (tempCallingCardStyleCleared) {
-                CallingCardStore.clear(context, backgroundContactId, backgroundNumbers)
+                CallingCardStore.clear(context, targetBackgroundContactId, backgroundNumbers)
+                if (backgroundContactId != null && backgroundContactId != targetBackgroundContactId) {
+                    CallingCardStore.clear(context, backgroundContactId, backgroundNumbers)
+                }
                 callingCardStyle = null
             } else {
                 tempCallingCardStyle?.let { style ->
                     CallingCardStore.save(
                         context,
-                        backgroundContactId,
+                        targetBackgroundContactId,
                         backgroundNumbers,
                         style
                     )
                     callingCardStyle = CallingCardStore.peek(
                         context,
-                        backgroundContactId,
+                        targetBackgroundContactId,
                         backgroundNumbers
                     )
                 }
@@ -887,7 +949,6 @@ fun ContactEditScreen(
 
     var showPicker by remember { mutableStateOf(false) }
     // We only show this selection for new contacts
-    val isNewContact = contactId == null || contactId == "0" || contactId == "null"
     if (showPicker && isNewContact) {
         MoveToAccountDialog(
             title = stringResource(R.string.save_to_account),
@@ -899,6 +960,7 @@ fun ContactEditScreen(
                             else accountSourceKey(selectedAccount!!.type, selectedAccount!!.name),
             onDismiss = { showPicker = false },
             onAccountSelected = { account, private ->
+                userChangedAccount = true
                 selectedAccount = account
                 isPrivate = private
                 // If a contact becomes private, we reset the account
@@ -944,7 +1006,7 @@ fun ContactEditScreen(
                         else WindowInsetsSides.Top
                     ),
                     title = { TitleLight(
-                        if (contactId == null || contactId == "0") stringResource(R.string.create_contact)
+                        if (isNewContact) stringResource(R.string.create_contact)
                         else stringResource(R.string.edit_contact))
                     },
                     navigationIcon = {
@@ -995,15 +1057,16 @@ fun ContactEditScreen(
                                     familyName.isNotBlank() || nameSuffix.isNotBlank() || nickname.isNotBlank() ||
                                     company.isNotBlank() || jobTitle.isNotBlank()) &&
                                     (phoneNumbers.any { it.isNotBlank() } || emails.map {it.value}.any { it.isNotBlank() }),
-                            modifier = Modifier.then(if (contactId == null) Modifier.padding(end = 12.dp) else Modifier),
+                            modifier = Modifier.then(if (isNewContact) Modifier.padding(end = 12.dp) else Modifier),
                             shape = RoundedCornerShape(24.dp),
                             elevation = ButtonDefaults.buttonElevation(0.dp)
                         ) {
                             Text(stringResource(R.string.save))
                         }
-                        if (contactId != null) {
+                        if (!isNewContact && contactId != null) {
                             var showSelectionMenuOuter by remember { mutableStateOf(false) }
-//                        val headline = getDisplayName(currentContactForPreview)
+                            val numericContactId = contactId.toLongOrNull()
+                            val canOpenExternally = numericContactId != null && numericContactId > 0L && !contactId.startsWith("p")
                             // Delete confirmation dialog
                             if (showDeleteConfirm) {
                                 var trashEnabled by remember { mutableStateOf(prefs.isContactsTrashEnabled()) }
@@ -1057,19 +1120,23 @@ fun ContactEditScreen(
                                     expanded = showSelectionMenuOuter,
                                     onDismissRequest = { showSelectionMenuOuter = false }
                                 ) {
-                                    DropdownMenuItem(
-                                        contentPadding = PaddingValues(start = 20.dp, end = 24.dp),
-                                        text = { Text(stringResource(R.string.open)) },
-                                        leadingIcon = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, stringResource(R.string.open)) },
-                                        onClick = {
-                                            doHapticIfNeed(context, prefs)
-                                            showSelectionMenuOuter = false
-                                            val intent = Intent(Intent.ACTION_EDIT).apply {
-                                                data = ContentUris.withAppendedId(ContactsContract.Contacts.CONTENT_URI, contactId.toLong())
+                                    if (canOpenExternally) {
+                                        DropdownMenuItem(
+                                            contentPadding = PaddingValues(start = 20.dp, end = 24.dp),
+                                            text = { Text(stringResource(R.string.open)) },
+                                            leadingIcon = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, stringResource(R.string.open)) },
+                                            onClick = {
+                                                doHapticIfNeed(context, prefs)
+                                                showSelectionMenuOuter = false
+                                                val intent = Intent(Intent.ACTION_EDIT).apply {
+                                                    data = ContentUris.withAppendedId(ContactsContract.Contacts.CONTENT_URI, numericContactId)
+                                                }
+                                                try {
+                                                    context.startActivity(intent)
+                                                } catch (_: Exception) {}
                                             }
-                                            context.startActivity(intent)
-                                        }
-                                    )
+                                        )
+                                    }
                                     DropdownMenuItem(
                                         contentPadding = PaddingValues(start = 20.dp, end = 24.dp),
                                         text = { Text(stringResource(R.string.delete)) },
@@ -1674,39 +1741,43 @@ fun ContactEditScreen(
                                         verticalArrangement = Arrangement.spacedBy(8.dp)
                                     ) {
                                         phoneDetails.forEachIndexed { index, phoneDetail ->
-                                            EditPhoneField(
-                                                value = phoneDetail.number,
-                                                onValueChange = {
-                                                    if (index < phoneDetails.size && index < phoneNumbers.size) {
-                                                        phoneDetails[index] = ContactPhoneDetail(phoneDetail.type, phoneDetail.label, it)
-                                                        phoneNumbers[index] = it
-                                                    }
-                                                },
-                                                label = getPhoneTypeText(context, phoneDetail.type, phoneDetail.label),
-                                                onDelete = if (phoneDetails.size > 1) {
-                                                    {
+                                            key(phoneRowIds.getOrElse(index) { index }) {
+                                                EditPhoneField(
+                                                    value = phoneDetail.number,
+                                                    onValueChange = {
                                                         if (index < phoneDetails.size && index < phoneNumbers.size) {
-                                                            phoneDetails.removeAt(index)
-                                                            phoneNumbers.removeAt(index)
+                                                            phoneDetails[index] = ContactPhoneDetail(phoneDetail.type, phoneDetail.label, it)
+                                                            phoneNumbers[index] = it
                                                         }
-                                                    }
-                                                } else null,
-                                                onLabelChange = { newLabel, newType ->
-                                                    val newTypeValue = newType ?: Phone.TYPE_CUSTOM
-                                                    phoneDetails[index] = ContactPhoneDetail(
-                                                        type = newTypeValue,
-                                                        label = if (newType == null) newLabel else null,
-                                                        number = phoneDetail.number
-                                                    )
-                                                    phoneNumbers[index] = phoneDetail.number
-                                                },
-                                                cornerDp = cornerLargeDp,
-                                            )
+                                                    },
+                                                    label = getPhoneTypeText(context, phoneDetail.type, phoneDetail.label),
+                                                    onDelete = if (phoneDetails.size > 1) {
+                                                        {
+                                                            if (index < phoneDetails.size && index < phoneNumbers.size) {
+                                                                phoneDetails.removeAt(index)
+                                                                phoneNumbers.removeAt(index)
+                                                                if (index < phoneRowIds.size) phoneRowIds.removeAt(index)
+                                                            }
+                                                        }
+                                                    } else null,
+                                                    onLabelChange = { newLabel, newType ->
+                                                        val newTypeValue = newType ?: Phone.TYPE_CUSTOM
+                                                        phoneDetails[index] = ContactPhoneDetail(
+                                                            type = newTypeValue,
+                                                            label = if (newType == null) newLabel else null,
+                                                            number = phoneDetail.number
+                                                        )
+                                                        phoneNumbers[index] = phoneDetail.number
+                                                    },
+                                                    cornerDp = cornerLargeDp,
+                                                )
+                                            }
                                         }
                                         AddButton(
                                             text = stringResource(R.string.add_phone),
                                             onClick = {
                                                 doHapticIfNeed(context, prefs)
+                                                phoneRowIds.add(nextRowId++)
                                                 phoneDetails.add(blankPhoneDetail)
                                                 phoneNumbers.add("")
                                             }
@@ -1726,26 +1797,36 @@ fun ContactEditScreen(
                                         verticalArrangement = Arrangement.spacedBy(8.dp)
                                     ) {
                                         emails.forEachIndexed { index, email ->
-                                            EditEmailField(
-                                                value = email.value,
-                                                onValueChange = { emails[index] = ContactEmail(email.type, email.label, it) },
-                                                label = getEmailTypeText(context, email.type, email.label),
-                                                onDelete = if (emails.size > 1) { { if (index < emails.size) { emails.removeAt(index) } } } else null,
-                                                onLabelChange = { newLabel, newType ->
-                                                    val newTypeValue = newType ?: Email.TYPE_CUSTOM
-                                                    emails[index] = ContactEmail(
-                                                        type = newTypeValue,
-                                                        label = if (newType == null) newLabel else null,
-                                                        value = email.value
-                                                    )
-                                                },
-                                                cornerDp = cornerLargeDp,
-                                            )
+                                            key(emailRowIds.getOrElse(index) { index }) {
+                                                EditEmailField(
+                                                    value = email.value,
+                                                    onValueChange = { emails[index] = ContactEmail(email.type, email.label, it) },
+                                                    label = getEmailTypeText(context, email.type, email.label),
+                                                    onDelete = if (emails.size > 1) {
+                                                        {
+                                                            if (index < emails.size) {
+                                                                emails.removeAt(index)
+                                                                if (index < emailRowIds.size) emailRowIds.removeAt(index)
+                                                            }
+                                                        }
+                                                    } else null,
+                                                    onLabelChange = { newLabel, newType ->
+                                                        val newTypeValue = newType ?: Email.TYPE_CUSTOM
+                                                        emails[index] = ContactEmail(
+                                                            type = newTypeValue,
+                                                            label = if (newType == null) newLabel else null,
+                                                            value = email.value
+                                                        )
+                                                    },
+                                                    cornerDp = cornerLargeDp,
+                                                )
+                                            }
                                         }
                                         AddButton(
                                             text = stringResource(R.string.add_email),
                                             onClick = {
                                                 doHapticIfNeed(context, prefs)
+                                                emailRowIds.add(nextRowId++)
                                                 emails.add(blankEmail)
                                             }
                                         )
@@ -1763,26 +1844,36 @@ fun ContactEditScreen(
                                         ),verticalArrangement = Arrangement.spacedBy(8.dp)
                                     ) {
                                         events.forEachIndexed { index, event ->
-                                            EditEventField(
-                                                value = event.date,
-                                                onValueChange = { events[index] = ContactEvent(event.type, event.label, it) },
-                                                label = getEventTypeText(context, event.type, event.label),
-                                                onDelete = if (events.size > 1) { { if (index < events.size) { events.removeAt(index) } } } else null,
-                                                onLabelChange = { newLabel, newType ->
-                                                    val newTypeValue = newType ?: Event.TYPE_CUSTOM
-                                                    events[index] = ContactEvent(
-                                                        type = newTypeValue,
-                                                        label = if (newType == null) newLabel else null,
-                                                        date = event.date
-                                                    )
-                                                },
-                                                cornerDp = cornerLargeDp
-                                            )
+                                            key(eventRowIds.getOrElse(index) { index }) {
+                                                EditEventField(
+                                                    value = event.date,
+                                                    onValueChange = { events[index] = ContactEvent(event.type, event.label, it) },
+                                                    label = getEventTypeText(context, event.type, event.label),
+                                                    onDelete = if (events.size > 1) {
+                                                        {
+                                                            if (index < events.size) {
+                                                                events.removeAt(index)
+                                                                if (index < eventRowIds.size) eventRowIds.removeAt(index)
+                                                            }
+                                                        }
+                                                    } else null,
+                                                    onLabelChange = { newLabel, newType ->
+                                                        val newTypeValue = newType ?: Event.TYPE_CUSTOM
+                                                        events[index] = ContactEvent(
+                                                            type = newTypeValue,
+                                                            label = if (newType == null) newLabel else null,
+                                                            date = event.date
+                                                        )
+                                                    },
+                                                    cornerDp = cornerLargeDp
+                                                )
+                                            }
                                         }
                                         AddButton(
                                             text = stringResource(R.string.add_event),
                                             onClick = {
                                                 doHapticIfNeed(context, prefs)
+                                                eventRowIds.add(nextRowId++)
                                                 events.add(blankEvent)
                                             }
                                         )
@@ -1800,26 +1891,36 @@ fun ContactEditScreen(
                                         ),verticalArrangement = Arrangement.spacedBy(8.dp)
                                     ) {
                                         addresses.forEachIndexed { index, address ->
-                                            EditAddressField(
-                                                value = address.formattedAddress,
-                                                onValueChange = { addresses[index] = ContactAddress(address.type, address.label, it) },
-                                                label = getAddressTypeText(context, address.type, address.label),
-                                                onDelete = if (addresses.size > 1) { { if (index < addresses.size) { addresses.removeAt(index) } } } else null,
-                                                onLabelChange = { newLabel, newType ->
-                                                    val newTypeValue = newType ?: StructuredPostal.TYPE_CUSTOM
-                                                    addresses[index] = ContactAddress(
-                                                        type = newTypeValue,
-                                                        label = if (newType == null) newLabel else null,
-                                                        formattedAddress = address.formattedAddress
-                                                    )
-                                                },
-                                                cornerDp = cornerLargeDp,
-                                            )
+                                            key(addressRowIds.getOrElse(index) { index }) {
+                                                EditAddressField(
+                                                    value = address.formattedAddress,
+                                                    onValueChange = { addresses[index] = ContactAddress(address.type, address.label, it) },
+                                                    label = getAddressTypeText(context, address.type, address.label),
+                                                    onDelete = if (addresses.size > 1) {
+                                                        {
+                                                            if (index < addresses.size) {
+                                                                addresses.removeAt(index)
+                                                                if (index < addressRowIds.size) addressRowIds.removeAt(index)
+                                                            }
+                                                        }
+                                                    } else null,
+                                                    onLabelChange = { newLabel, newType ->
+                                                        val newTypeValue = newType ?: StructuredPostal.TYPE_CUSTOM
+                                                        addresses[index] = ContactAddress(
+                                                            type = newTypeValue,
+                                                            label = if (newType == null) newLabel else null,
+                                                            formattedAddress = address.formattedAddress
+                                                        )
+                                                    },
+                                                    cornerDp = cornerLargeDp,
+                                                )
+                                            }
                                         }
                                         AddButton(
                                             text = stringResource(R.string.add_address),
                                             onClick = {
                                                 doHapticIfNeed(context, prefs)
+                                                addressRowIds.add(nextRowId++)
                                                 addresses.add(blankAddress)
                                             }
                                         )
@@ -1896,6 +1997,7 @@ fun ContactEditScreen(
                                 item {
                                     Surface(
                                         modifier = Modifier.padding(horizontal = paddingHorizontal),
+                                        enabled = isNewContact,
                                         onClick = { doHapticIfNeed(context, prefs); showPicker = true },
                                         shape = RoundedCornerShape(16.dp),
                                         color = MaterialTheme.colorScheme.surfaceContainerHigh
@@ -1925,7 +2027,7 @@ fun ContactEditScreen(
                                                     fontWeight = FontWeight.Bold
                                                 )
                                             }
-                                            Icon(Icons.Default.ArrowDropDown, null)
+                                            if (isNewContact) Icon(Icons.Default.ArrowDropDown, null)
                                         }
                                     }
                                 }
@@ -2482,39 +2584,43 @@ fun ContactEditScreen(
                                     verticalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
                                     phoneDetails.forEachIndexed { index, phoneDetail ->
-                                        EditPhoneField(
-                                            value = phoneDetail.number,
-                                            onValueChange = {
-                                                if (index < phoneDetails.size && index < phoneNumbers.size) {
-                                                    phoneDetails[index] = ContactPhoneDetail(phoneDetail.type, phoneDetail.label, it)
-                                                    phoneNumbers[index] = it
-                                                }
-                                            },
-                                            label = getPhoneTypeText(context, phoneDetail.type, phoneDetail.label),
-                                            onDelete = if (phoneDetails.size > 1) {
-                                                {
+                                        key(phoneRowIds.getOrElse(index) { index }) {
+                                            EditPhoneField(
+                                                value = phoneDetail.number,
+                                                onValueChange = {
                                                     if (index < phoneDetails.size && index < phoneNumbers.size) {
-                                                        phoneDetails.removeAt(index)
-                                                        phoneNumbers.removeAt(index)
+                                                        phoneDetails[index] = ContactPhoneDetail(phoneDetail.type, phoneDetail.label, it)
+                                                        phoneNumbers[index] = it
                                                     }
-                                                }
-                                            } else null,
-                                            onLabelChange = { newLabel, newType ->
-                                                val newTypeValue = newType ?: Phone.TYPE_CUSTOM
-                                                phoneDetails[index] = ContactPhoneDetail(
-                                                    type = newTypeValue,
-                                                    label = if (newType == null) newLabel else null,
-                                                    number = phoneDetail.number
-                                                )
-                                                phoneNumbers[index] = phoneDetail.number
-                                            },
-                                            cornerDp = cornerLargeDp,
-                                        )
+                                                },
+                                                label = getPhoneTypeText(context, phoneDetail.type, phoneDetail.label),
+                                                onDelete = if (phoneDetails.size > 1) {
+                                                    {
+                                                        if (index < phoneDetails.size && index < phoneNumbers.size) {
+                                                            phoneDetails.removeAt(index)
+                                                            phoneNumbers.removeAt(index)
+                                                            if (index < phoneRowIds.size) phoneRowIds.removeAt(index)
+                                                        }
+                                                    }
+                                                } else null,
+                                                onLabelChange = { newLabel, newType ->
+                                                    val newTypeValue = newType ?: Phone.TYPE_CUSTOM
+                                                    phoneDetails[index] = ContactPhoneDetail(
+                                                        type = newTypeValue,
+                                                        label = if (newType == null) newLabel else null,
+                                                        number = phoneDetail.number
+                                                    )
+                                                    phoneNumbers[index] = phoneDetail.number
+                                                },
+                                                cornerDp = cornerLargeDp,
+                                            )
+                                        }
                                     }
                                     AddButton(
                                         text = stringResource(R.string.add_phone),
                                         onClick = {
                                             doHapticIfNeed(context, prefs)
+                                            phoneRowIds.add(nextRowId++)
                                             phoneDetails.add(blankPhoneDetail)
                                             phoneNumbers.add("")
                                         }
@@ -2534,25 +2640,38 @@ fun ContactEditScreen(
                                     verticalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
                                     emails.forEachIndexed { index, email ->
-                                        EditEmailField(
-                                            value = email.value,
-                                            onValueChange = { emails[index] = ContactEmail(email.type, email.label, it) },
-                                            label = getEmailTypeText(context, email.type, email.label),
-                                            onDelete = if (emails.size > 1) { { if (index < emails.size) { emails.removeAt(index) } } } else null,
-                                            onLabelChange = { newLabel, newType ->
-                                                val newTypeValue = newType ?: Email.TYPE_CUSTOM
-                                                emails[index] = ContactEmail(
-                                                    type = newTypeValue,
-                                                    label = if (newType == null) newLabel else null,
-                                                    value = email.value
-                                                )
-                                            },
-                                            cornerDp = cornerLargeDp,
-                                        )
+                                        key(emailRowIds.getOrElse(index) { index }) {
+                                            EditEmailField(
+                                                value = email.value,
+                                                onValueChange = { emails[index] = ContactEmail(email.type, email.label, it) },
+                                                label = getEmailTypeText(context, email.type, email.label),
+                                                onDelete = if (emails.size > 1) {
+                                                    {
+                                                        if (index < emails.size) {
+                                                            emails.removeAt(index)
+                                                            if (index < emailRowIds.size) emailRowIds.removeAt(index)
+                                                        }
+                                                    }
+                                                } else null,
+                                                onLabelChange = { newLabel, newType ->
+                                                    val newTypeValue = newType ?: Email.TYPE_CUSTOM
+                                                    emails[index] = ContactEmail(
+                                                        type = newTypeValue,
+                                                        label = if (newType == null) newLabel else null,
+                                                        value = email.value
+                                                    )
+                                                },
+                                                cornerDp = cornerLargeDp,
+                                            )
+                                        }
                                     }
                                     AddButton(
                                         text = stringResource(R.string.add_email),
-                                        onClick = { doHapticIfNeed(context, prefs); emails.add(blankEmail) }
+                                        onClick = {
+                                            doHapticIfNeed(context, prefs)
+                                            emailRowIds.add(nextRowId++)
+                                            emails.add(blankEmail)
+                                        }
                                     )
                                 }
                             }
@@ -2568,25 +2687,38 @@ fun ContactEditScreen(
                                     ),verticalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
                                     events.forEachIndexed { index, event ->
-                                        EditEventField(
-                                            value = event.date,
-                                            onValueChange = { events[index] = ContactEvent(event.type, event.label, it) },
-                                            label = getEventTypeText(context, event.type, event.label),
-                                            onDelete = if (events.size > 1) { { if (index < events.size) { events.removeAt(index) } } } else null,
-                                            onLabelChange = { newLabel, newType ->
-                                                val newTypeValue = newType ?: Event.TYPE_CUSTOM
-                                                events[index] = ContactEvent(
-                                                    type = newTypeValue,
-                                                    label = if (newType == null) newLabel else null,
-                                                    date = event.date
-                                                )
-                                            },
-                                            cornerDp = cornerLargeDp
-                                        )
+                                        key(eventRowIds.getOrElse(index) { index }) {
+                                            EditEventField(
+                                                value = event.date,
+                                                onValueChange = { events[index] = ContactEvent(event.type, event.label, it) },
+                                                label = getEventTypeText(context, event.type, event.label),
+                                                onDelete = if (events.size > 1) {
+                                                    {
+                                                        if (index < events.size) {
+                                                            events.removeAt(index)
+                                                            if (index < eventRowIds.size) eventRowIds.removeAt(index)
+                                                        }
+                                                    }
+                                                } else null,
+                                                onLabelChange = { newLabel, newType ->
+                                                    val newTypeValue = newType ?: Event.TYPE_CUSTOM
+                                                    events[index] = ContactEvent(
+                                                        type = newTypeValue,
+                                                        label = if (newType == null) newLabel else null,
+                                                        date = event.date
+                                                    )
+                                                },
+                                                cornerDp = cornerLargeDp
+                                            )
+                                        }
                                     }
                                     AddButton(
                                         text = stringResource(R.string.add_event),
-                                        onClick = { doHapticIfNeed(context, prefs); events.add(blankEvent) }
+                                        onClick = {
+                                            doHapticIfNeed(context, prefs)
+                                            eventRowIds.add(nextRowId++)
+                                            events.add(blankEvent)
+                                        }
                                     )
                                 }
                             }
@@ -2602,25 +2734,38 @@ fun ContactEditScreen(
                                     ),verticalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
                                     addresses.forEachIndexed { index, address ->
-                                        EditAddressField(
-                                            value = address.formattedAddress,
-                                            onValueChange = { addresses[index] = ContactAddress(address.type, address.label, it) },
-                                            label = getAddressTypeText(context, address.type, address.label),
-                                            onDelete = if (addresses.size > 1) { { if (index < addresses.size) { addresses.removeAt(index) } } } else null,
-                                            onLabelChange = { newLabel, newType ->
-                                                val newTypeValue = newType ?: StructuredPostal.TYPE_CUSTOM
-                                                addresses[index] = ContactAddress(
-                                                    type = newTypeValue,
-                                                    label = if (newType == null) newLabel else null,
-                                                    formattedAddress = address.formattedAddress
-                                                )
-                                            },
-                                            cornerDp = cornerLargeDp,
-                                        )
+                                        key(addressRowIds.getOrElse(index) { index }) {
+                                            EditAddressField(
+                                                value = address.formattedAddress,
+                                                onValueChange = { addresses[index] = ContactAddress(address.type, address.label, it) },
+                                                label = getAddressTypeText(context, address.type, address.label),
+                                                onDelete = if (addresses.size > 1) {
+                                                    {
+                                                        if (index < addresses.size) {
+                                                            addresses.removeAt(index)
+                                                            if (index < addressRowIds.size) addressRowIds.removeAt(index)
+                                                        }
+                                                    }
+                                                } else null,
+                                                onLabelChange = { newLabel, newType ->
+                                                    val newTypeValue = newType ?: StructuredPostal.TYPE_CUSTOM
+                                                    addresses[index] = ContactAddress(
+                                                        type = newTypeValue,
+                                                        label = if (newType == null) newLabel else null,
+                                                        formattedAddress = address.formattedAddress
+                                                    )
+                                                },
+                                                cornerDp = cornerLargeDp,
+                                            )
+                                        }
                                     }
                                     AddButton(
                                         text = stringResource(R.string.add_address),
-                                        onClick = { doHapticIfNeed(context, prefs); addresses.add(blankAddress) }
+                                        onClick = {
+                                            doHapticIfNeed(context, prefs)
+                                            addressRowIds.add(nextRowId++)
+                                            addresses.add(blankAddress)
+                                        }
                                     )
                                 }
                             }
@@ -2693,9 +2838,9 @@ fun ContactEditScreen(
                             }
 
                             item {
-                                val isNewContact = contactId == null || contactId == "0" || contactId == "null"
                                 Surface(
                                     modifier = Modifier.padding(horizontal = paddingHorizontal),
+                                    enabled = isNewContact,
                                     onClick = { doHapticIfNeed(context, prefs); showPicker = true },
                                     shape = RoundedCornerShape(16.dp),
                                     color = MaterialTheme.colorScheme.surfaceContainerHigh

@@ -5,8 +5,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.Configuration
-import android.media.AudioAttributes
-import android.media.SoundPool
+import android.media.AudioManager
+import android.media.ToneGenerator
 import android.os.Build
 import android.provider.CallLog
 import android.telecom.TelecomManager
@@ -341,7 +341,12 @@ fun DialPadContent(
             )
         }
 
-        val soundPool = remember { buildDtmfSoundPool() }
+        val toneGenerator = remember {
+            runCatching { ToneGenerator(AudioManager.STREAM_DTMF, 80) }.getOrNull()
+        }
+        DisposableEffect(toneGenerator) {
+            onDispose { runCatching { toneGenerator?.release() } }
+        }
 
         val messageLauncher = rememberMessageLauncher()
 
@@ -349,7 +354,9 @@ fun DialPadContent(
             mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_DIALPAD_HIDE_LETTERS, false))
         }
         val t9Enabled = prefs.getBoolean(PreferenceManager.KEY_T9_DIALING, true)
-        val hasSecondaryLang = remember { DialpadT9.getCurrentLanguage() != DialpadT9.LOCALE_EN && !dialpadHideLetters }
+        val hasSecondaryLang = remember(settingsState, dialpadHideLetters) {
+            DialpadT9.getCurrentLanguage() != DialpadT9.LOCALE_EN && !dialpadHideLetters
+        }
         var showSimPicker by remember { mutableStateOf(false) }
         val telecomManager =
             remember { context.getSystemService(Context.TELECOM_SERVICE) as TelecomManager }
@@ -1034,8 +1041,7 @@ fun DialPadContent(
                                             letters = if (!dialpadHideLetters) subKeys[key] ?: "" else null,
                                             subLetters = if (!dialpadHideLetters) getT9SubKey(key) else null,
                                             hasSecondaryLanguage = hasSecondaryLang,
-                                            soundPool = soundPool,
-                                            context = context,
+                                            toneGenerator = toneGenerator,
                                             onClick = { digit -> insertAtCursor(digit) },
                                             onLongClick = { digit ->
                                                 if (!digit.isDigitsOnly()) {
@@ -1931,8 +1937,7 @@ fun DialPadContent(
                                                             letters = if (!dialpadHideLetters) subKeys[key] ?: "" else null,
                                                             subLetters = if (!dialpadHideLetters) getT9SubKey(key) else null,
                                                             hasSecondaryLanguage = hasSecondaryLang,
-                                                            soundPool = soundPool,
-                                                            context = context,
+                                                            toneGenerator = toneGenerator,
                                                             onClick = { digit -> insertAtCursor(digit) },
                                                             onLongClick = { digit ->
                                                                 if (!digit.isDigitsOnly()) {
@@ -2220,8 +2225,7 @@ fun DialPadKey(
     letters: String? = null,
     subLetters: String? = null,
     hasSecondaryLanguage: Boolean = false,
-    soundPool: SoundPool,
-    context: Context,
+    toneGenerator: ToneGenerator? = null,
     onClick: (String) -> Unit,
     onLongClick: (String) -> Unit,
     compact: Boolean = false,
@@ -2281,7 +2285,7 @@ fun DialPadKey(
                             )
                         ) haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         if (prefs.getBoolean(PreferenceManager.KEY_DTMF_TONE, false)) {
-                            playDtmf(context, number, soundPool)
+                            playDtmf(number, toneGenerator)
                         }
                         onClick(number)
                     },
@@ -2291,11 +2295,9 @@ fun DialPadKey(
                                 true
                             )
                         ) haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        if (prefs.getBoolean(PreferenceManager.KEY_DTMF_TONE, false)) playDtmf(
-                            context,
-                            number,
-                            soundPool
-                        )
+                        if (prefs.getBoolean(PreferenceManager.KEY_DTMF_TONE, false)) {
+                            playDtmf(number, toneGenerator)
+                        }
                         val newNumber = when (number) {
                             "0" -> "+"
                             "*" -> ","
@@ -2568,7 +2570,7 @@ private fun Sequence<Contact>.dedupeForDialpad(): Sequence<Contact> {
 }
 
 private fun isSignificantChar(c: Char): Boolean =
-    c.isDigit() || c == '+' || c == '*' || c == '#'
+    c.isDigit() || c == '+' || c == '*' || c == '#' || c == ',' || c == ';'
 
 private fun rawToDisplayIndex(raw: String, display: String, rawIdx: Int): Int {
     if (rawIdx >= raw.length) return display.length
@@ -2642,37 +2644,23 @@ private fun getT9SubKey(
     return letters.ifBlank { null }
 }
 
-private fun buildDtmfSoundPool(): SoundPool {
-    val attributes = AudioAttributes.Builder()
-        .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
-        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-        .build()
-    return SoundPool.Builder().setMaxStreams(1).setAudioAttributes(attributes).build()
-}
-
-private fun playDtmf(context: Context, key: String, soundPool: SoundPool) {
+private fun playDtmf(key: String, toneGenerator: ToneGenerator?) {
     val toneType = when (key) {
-        "0" -> android.media.ToneGenerator.TONE_DTMF_0
-        "1" -> android.media.ToneGenerator.TONE_DTMF_1
-        "2" -> android.media.ToneGenerator.TONE_DTMF_2
-        "3" -> android.media.ToneGenerator.TONE_DTMF_3
-        "4" -> android.media.ToneGenerator.TONE_DTMF_4
-        "5" -> android.media.ToneGenerator.TONE_DTMF_5
-        "6" -> android.media.ToneGenerator.TONE_DTMF_6
-        "7" -> android.media.ToneGenerator.TONE_DTMF_7
-        "8" -> android.media.ToneGenerator.TONE_DTMF_8
-        "9" -> android.media.ToneGenerator.TONE_DTMF_9
-        "*" -> android.media.ToneGenerator.TONE_DTMF_S
-        "#" -> android.media.ToneGenerator.TONE_DTMF_P
+        "0" -> ToneGenerator.TONE_DTMF_0
+        "1" -> ToneGenerator.TONE_DTMF_1
+        "2" -> ToneGenerator.TONE_DTMF_2
+        "3" -> ToneGenerator.TONE_DTMF_3
+        "4" -> ToneGenerator.TONE_DTMF_4
+        "5" -> ToneGenerator.TONE_DTMF_5
+        "6" -> ToneGenerator.TONE_DTMF_6
+        "7" -> ToneGenerator.TONE_DTMF_7
+        "8" -> ToneGenerator.TONE_DTMF_8
+        "9" -> ToneGenerator.TONE_DTMF_9
+        "*" -> ToneGenerator.TONE_DTMF_S
+        "#" -> ToneGenerator.TONE_DTMF_P
         else -> return
     }
-    try {
-        val toneGen = android.media.ToneGenerator(android.media.AudioManager.STREAM_DTMF, 80)
-        toneGen.startTone(toneType, 150)
-        android.os.Handler(android.os.Looper.getMainLooper())
-            .postDelayed({ toneGen.release() }, 200)
-    } catch (_: Exception) {
-    }
+    runCatching { toneGenerator?.startTone(toneType, 150) }
 }
 
 @Composable

@@ -177,6 +177,8 @@ class ContactsRepository(
             ContactsContract.Data.PHOTO_URI,
             ContactsContract.Data.MIMETYPE,
             ContactsContract.Data.DATA1,
+            ContactsContract.Data.DATA2,
+            ContactsContract.Data.DATA3,
             ContactsContract.Data.STARRED,
             ContactsContract.Data.IS_PRIMARY,
             ContactsContract.Data.IS_SUPER_PRIMARY,
@@ -200,6 +202,8 @@ class ContactsRepository(
                 val photoIdx = cursor.getColumnIndex(ContactsContract.Data.PHOTO_URI)
                 val mimeIdx = cursor.getColumnIndex(ContactsContract.Data.MIMETYPE)
                 val data1Idx = cursor.getColumnIndex(ContactsContract.Data.DATA1)
+                val data2Idx = cursor.getColumnIndex(ContactsContract.Data.DATA2)
+                val data3Idx = cursor.getColumnIndex(ContactsContract.Data.DATA3)
                 val starredIdx = cursor.getColumnIndex(ContactsContract.Data.STARRED)
                 val isPrimaryIdx = cursor.getColumnIndex(ContactsContract.Data.IS_PRIMARY)
                 val isSuperPrimaryIdx = cursor.getColumnIndex(ContactsContract.Data.IS_SUPER_PRIMARY)
@@ -242,11 +246,15 @@ class ContactsRepository(
                     val updatedContact = when (mimeType) {
                         CommonDataKinds.Phone.CONTENT_ITEM_TYPE -> {
                             if (data1.isNotBlank()) {
+                                val type = if (data2Idx != -1) cursor.getInt(data2Idx) else CommonDataKinds.Phone.TYPE_MOBILE
+                                val label = if (data3Idx != -1) cursor.getString(data3Idx) else null
                                 val isPrimary = cursor.getInt(isPrimaryIdx) == 1 || cursor.getInt(isSuperPrimaryIdx) == 1
 
                                 current.copy(
                                     phoneNumbers = deduplicateNumbers(current.phoneNumbers + data1),
                                     phoneDetails = deduplicatePhoneDetails(current.phoneDetails + ContactPhoneDetail(
+                                        type = type,
+                                        label = label,
                                         number = data1,
                                         isPrimary = isPrimary
                                     ))
@@ -254,7 +262,9 @@ class ContactsRepository(
                             } else current
                         }
                         CommonDataKinds.Email.CONTENT_ITEM_TYPE -> {
-                            val email = ContactEmail(value = data1)
+                            val type = if (data2Idx != -1) cursor.getInt(data2Idx) else CommonDataKinds.Email.TYPE_HOME
+                            val label = if (data3Idx != -1) cursor.getString(data3Idx) else null
+                            val email = ContactEmail(type = type, label = label, value = data1)
                             if (data1.isNotBlank() && current.emails.none { it == email }) {
                                 current.copy(emails = current.emails + email)
                             } else current
@@ -615,7 +625,7 @@ class ContactsRepository(
                 while (cursor.moveToNext()) {
                     val id = cursor.getString(idIdx) ?: continue
                     val mimeType = cursor.getString(mimeIdx)
-                    val data1 = cursor.getString(data1Idx) ?: continue
+                    val data1 = cursor.getString(data1Idx)
                     val isStarred = cursor.getInt(starredIdx) == 1
                     val ringtone = cursor.getString(ringtoneIdx)
 
@@ -629,6 +639,12 @@ class ContactsRepository(
                     )
 
                     contact = when (mimeType) {
+                        CommonDataKinds.Photo.CONTENT_ITEM_TYPE -> {
+                            val uri = cursor.getString(photoIdx)
+                            if (currentContact.photoUri == null && !uri.isNullOrBlank()) {
+                                currentContact.copy(photoUri = uri)
+                            } else currentContact
+                        }
                         CommonDataKinds.StructuredName.CONTENT_ITEM_TYPE -> {
                             val prefixIndex = cursor.getColumnIndex(CommonDataKinds.StructuredName.PREFIX)
                             val givenNameIndex = cursor.getColumnIndex(CommonDataKinds.StructuredName.GIVEN_NAME)
@@ -651,45 +667,53 @@ class ContactsRepository(
                             )
                         }
                         CommonDataKinds.Nickname.CONTENT_ITEM_TYPE -> {
-                            currentContact.copy(nickname = data1)
+                            if (data1 != null) currentContact.copy(nickname = data1) else currentContact
                         }
                         CommonDataKinds.Phone.CONTENT_ITEM_TYPE -> {
-                            val type = cursor.getInt(data2Idx)
-                            val label = cursor.getString(data3Idx)
-                            val isPrimary = cursor.getInt(isPrimaryIdx) == 1 || cursor.getInt(isSuperPrimaryIdx) == 1
+                            if (data1 != null) {
+                                val type = cursor.getInt(data2Idx)
+                                val label = cursor.getString(data3Idx)
+                                val isPrimary = cursor.getInt(isPrimaryIdx) == 1 || cursor.getInt(isSuperPrimaryIdx) == 1
 
-                            val phoneDetail = ContactPhoneDetail(
-                                number = data1,
-                                type = type,
-                                label = label,
-                                isPrimary = isPrimary
-                            )
+                                val phoneDetail = ContactPhoneDetail(
+                                    number = data1,
+                                    type = type,
+                                    label = label,
+                                    isPrimary = isPrimary
+                                )
 
-                            currentContact.copy(
-                                phoneNumbers = deduplicateNumbers(currentContact.phoneNumbers + data1),
-                                phoneDetails = deduplicatePhoneDetails(currentContact.phoneDetails + phoneDetail)
-                            )
+                                currentContact.copy(
+                                    phoneNumbers = deduplicateNumbers(currentContact.phoneNumbers + data1),
+                                    phoneDetails = deduplicatePhoneDetails(currentContact.phoneDetails + phoneDetail)
+                                )
+                            } else currentContact
                         }
                         CommonDataKinds.Email.CONTENT_ITEM_TYPE -> {
-                            val type = cursor.getInt(data2Idx)
-                            val label = cursor.getString(data3Idx)
-                            val email = ContactEmail(type, label, data1)
-                            currentContact.copy(emails = (currentContact.emails + email).distinct())
+                            if (data1 != null) {
+                                val type = cursor.getInt(data2Idx)
+                                val label = cursor.getString(data3Idx)
+                                val email = ContactEmail(type, label, data1)
+                                currentContact.copy(emails = (currentContact.emails + email).distinct())
+                            } else currentContact
                         }
                         CommonDataKinds.StructuredPostal.CONTENT_ITEM_TYPE -> {
-                            val type = cursor.getInt(data2Idx)
-                            val label = cursor.getString(data3Idx)
-                            val address = ContactAddress(type, label, data1)
-                            currentContact.copy(addresses = (currentContact.addresses + address).distinct())
+                            if (data1 != null) {
+                                val type = cursor.getInt(data2Idx)
+                                val label = cursor.getString(data3Idx)
+                                val address = ContactAddress(type, label, data1)
+                                currentContact.copy(addresses = (currentContact.addresses + address).distinct())
+                            } else currentContact
                         }
                         CommonDataKinds.Event.CONTENT_ITEM_TYPE -> {
-                            val type = cursor.getInt(data2Idx)
-                            val label = cursor.getString(data3Idx)
-                            val event = ContactEvent(type, label, data1)
-                            currentContact.copy(events = (currentContact.events + event).distinct())
+                            if (data1 != null) {
+                                val type = cursor.getInt(data2Idx)
+                                val label = cursor.getString(data3Idx)
+                                val event = ContactEvent(type, label, data1)
+                                currentContact.copy(events = (currentContact.events + event).distinct())
+                            } else currentContact
                         }
                         CommonDataKinds.Note.CONTENT_ITEM_TYPE -> {
-                            currentContact.copy(notes = data1)
+                            if (data1 != null) currentContact.copy(notes = data1) else currentContact
                         }
                         CommonDataKinds.Organization.CONTENT_ITEM_TYPE -> {
                             val companyIndex = cursor.getColumnIndex(CommonDataKinds.Organization.COMPANY)
@@ -850,22 +874,26 @@ class ContactsRepository(
         return Pair(null, null)
     }
 
-    override suspend fun saveContact(contact: Contact) = withContext(Dispatchers.IO) {
+    override suspend fun saveContact(contact: Contact): String? = withContext(Dispatchers.IO) {
         if (contact.isPrivate) {
-            // Check whether such a private contact already exists
-            val existingPrivate = privateContactDao.getAll().find {
-                it.phoneNumbersJson.contains(contact.phoneNumbers.firstOrNull() ?: "")
+            val localIdParam = contact.id.removePrefix("p").toLongOrNull()
+            val existingPrivate = if (contact.id.startsWith("p") && localIdParam != null && localIdParam > 0L) {
+                privateContactDao.getById(localIdParam)
+            } else {
+                null
             }
 
             val entity = PrivateContactEntity.fromContact(contact)
-            if (existingPrivate != null) {
+            val savedLocalId = if (existingPrivate != null) {
                 privateContactDao.update(entity.copy(localId = existingPrivate.localId))
+                existingPrivate.localId
             } else if (entity.localId == 0L) {
                 privateContactDao.insert(entity)
             } else {
                 privateContactDao.update(entity)
+                entity.localId
             }
-            return@withContext
+            return@withContext "p$savedLocalId"
         }
 
         // Local contact (no account): guard against Android 16 restriction.
@@ -879,12 +907,12 @@ class ContactsRepository(
                 "ContactsRepository",
                 "Refusing to create Local contact: default account for new contacts is not Local."
             )
-            return@withContext
+            return@withContext null
         }
 
         if (contact.id.isNotBlank() && contact.id != "0" && !isContactEditable(contact.id)) {
             android.util.Log.w("ContactsRepository", "Refusing to save read-only contact ${contact.id}")
-            return@withContext
+            return@withContext null
         }
 
         val ops = ArrayList<ContentProviderOperation>()
@@ -1059,7 +1087,7 @@ class ContactsRepository(
         } else {
             // Update existing contact
             val rawContactIds = getRawContactIds(contact.id)
-            if (rawContactIds.isEmpty()) return@withContext
+            if (rawContactIds.isEmpty()) return@withContext null
 
             rawContactIds.forEach { rawContactId ->
                 // Update Account (Move contact)
@@ -1226,15 +1254,39 @@ class ContactsRepository(
         }
 
         try {
-            contentResolver.applyBatch(ContactsContract.AUTHORITY, ops)
+            val results = contentResolver.applyBatch(ContactsContract.AUTHORITY, ops)
 
             // Update favorite status
             if (contact.id.isNotEmpty() && contact.id != "0") {
                 toggleFavorite(contact.id, contact.isFavorite)
+                return@withContext contact.id
+            } else {
+                val insertedRawId = results.firstOrNull()?.uri?.lastPathSegment
+                if (insertedRawId != null) {
+                    var resolvedContactId: String? = null
+                    contentResolver.query(
+                        ContactsContract.RawContacts.CONTENT_URI,
+                        arrayOf(ContactsContract.RawContacts.CONTACT_ID),
+                        "${ContactsContract.RawContacts._ID} = ?",
+                        arrayOf(insertedRawId),
+                        null
+                    )?.use { cursor ->
+                        if (cursor.moveToFirst()) {
+                            resolvedContactId = cursor.getString(0)
+                        }
+                    }
+                    if (!resolvedContactId.isNullOrBlank()) {
+                        if (contact.isFavorite) {
+                            toggleFavorite(resolvedContactId, true)
+                        }
+                        return@withContext resolvedContactId
+                    }
+                }
             }
         } catch (e: Exception) {
             e.printStackTrace()
         }
+        return@withContext null
     }
 
     private suspend fun clearCallBackground(contactId: String) {
@@ -1270,6 +1322,10 @@ class ContactsRepository(
 
     override suspend fun deleteContact(contactId: String) = withContext(Dispatchers.IO) {
         deleteContactInternal(contactId, true)
+    }
+
+    override suspend fun deleteContactKeepBackground(contactId: String) = withContext(Dispatchers.IO) {
+        deleteContactInternal(contactId, false)
     }
 
     override suspend fun deleteContacts(contactIds: List<String>) = withContext(Dispatchers.IO) {
@@ -1331,6 +1387,9 @@ class ContactsRepository(
 
         // 2. Transferring regular contacts between accounts
         if (publicIds.isNotEmpty()) {
+            val originalNumbersById = publicIds.associateWith { id ->
+                getContactById(id)?.phoneNumbers ?: emptyList()
+            }
             val ops = ArrayList<ContentProviderOperation>()
 
             publicIds.forEach { id ->
@@ -1359,8 +1418,8 @@ class ContactsRepository(
 
             // We're looking for new IDs for public contacts
             publicIds.forEach { oldId ->
-                val originalContact = getContactById(oldId) ?: return@forEach
-                val newId = originalContact.phoneNumbers.firstNotNullOfOrNull { number ->
+                val numbers = originalNumbersById[oldId].orEmpty()
+                val newId = numbers.firstNotNullOfOrNull { number ->
                     getContactByNumber(number)?.id?.takeIf { it.isNotBlank() && it != oldId }
                 } ?: oldId // If the ID hasn't changed, keep the old one
                 idMapping[oldId] = newId
@@ -2119,7 +2178,7 @@ class ContactsRepository(
                             val colonIndex = line.indexOf(":")
                             if (colonIndex > 0) {
                                 val date = line.substring(colonIndex + 1)
-                                val label = line.substring(9, colonIndex)
+                                val label = if (colonIndex > 8) line.substring(8, colonIndex).ifBlank { "OTHER" } else "OTHER"
                                 if (date.isNotBlank()) {
                                     events.add(ContactEvent(
                                         type = CommonDataKinds.Event.TYPE_CUSTOM,
@@ -2448,7 +2507,7 @@ class ContactsRepository(
                     val id = cursor.getString(idIdx)
                     if (contactId == null) contactId = id
                     val mimeType = cursor.getString(mimeIdx)
-                    val data1 = cursor.getString(data1Idx) ?: continue
+                    val data1 = cursor.getString(data1Idx)
                     val isStarred = cursor.getInt(starredIdx) == 1
 
                     if (mimeType == CommonDataKinds.Photo.CONTENT_ITEM_TYPE) {
@@ -2488,45 +2547,53 @@ class ContactsRepository(
                             )
                         }
                         CommonDataKinds.Nickname.CONTENT_ITEM_TYPE -> {
-                            currentContact.copy(nickname = data1)
+                            if (data1 != null) currentContact.copy(nickname = data1) else currentContact
                         }
                         CommonDataKinds.Phone.CONTENT_ITEM_TYPE -> {
-                            val type = cursor.getInt(data2Idx)
-                            val label = cursor.getString(data3Idx)
-                            val isPrimary = cursor.getInt(isPrimaryIdx) == 1 || cursor.getInt(isSuperPrimaryIdx) == 1
+                            if (data1 != null) {
+                                val type = cursor.getInt(data2Idx)
+                                val label = cursor.getString(data3Idx)
+                                val isPrimary = cursor.getInt(isPrimaryIdx) == 1 || cursor.getInt(isSuperPrimaryIdx) == 1
 
-                            val phoneDetail = ContactPhoneDetail(
-                                number = data1,
-                                type = type,
-                                label = label,
-                                isPrimary = isPrimary
-                            )
+                                val phoneDetail = ContactPhoneDetail(
+                                    number = data1,
+                                    type = type,
+                                    label = label,
+                                    isPrimary = isPrimary
+                                )
 
-                            currentContact.copy(
-                                phoneNumbers = deduplicateNumbers(currentContact.phoneNumbers + data1),
-                                phoneDetails = deduplicatePhoneDetails(currentContact.phoneDetails + phoneDetail)
-                            )
+                                currentContact.copy(
+                                    phoneNumbers = deduplicateNumbers(currentContact.phoneNumbers + data1),
+                                    phoneDetails = deduplicatePhoneDetails(currentContact.phoneDetails + phoneDetail)
+                                )
+                            } else currentContact
                         }
                         CommonDataKinds.Email.CONTENT_ITEM_TYPE -> {
-                            val type = cursor.getInt(data2Idx)
-                            val label = cursor.getString(data3Idx)
-                            val email = ContactEmail(type, label, data1)
-                            currentContact.copy(emails = (currentContact.emails + email).distinct())
+                            if (data1 != null) {
+                                val type = cursor.getInt(data2Idx)
+                                val label = cursor.getString(data3Idx)
+                                val email = ContactEmail(type, label, data1)
+                                currentContact.copy(emails = (currentContact.emails + email).distinct())
+                            } else currentContact
                         }
                         CommonDataKinds.StructuredPostal.CONTENT_ITEM_TYPE -> {
-                            val type = cursor.getInt(data2Idx)
-                            val label = cursor.getString(data3Idx)
-                            val address = ContactAddress(type, label, data1)
-                            currentContact.copy(addresses = (currentContact.addresses + address).distinct())
+                            if (data1 != null) {
+                                val type = cursor.getInt(data2Idx)
+                                val label = cursor.getString(data3Idx)
+                                val address = ContactAddress(type, label, data1)
+                                currentContact.copy(addresses = (currentContact.addresses + address).distinct())
+                            } else currentContact
                         }
                         CommonDataKinds.Event.CONTENT_ITEM_TYPE -> {
-                            val type = cursor.getInt(data2Idx)
-                            val label = cursor.getString(data3Idx)
-                            val event = ContactEvent(type, label, data1)
-                            currentContact.copy(events = (currentContact.events + event).distinct())
+                            if (data1 != null) {
+                                val type = cursor.getInt(data2Idx)
+                                val label = cursor.getString(data3Idx)
+                                val event = ContactEvent(type, label, data1)
+                                currentContact.copy(events = (currentContact.events + event).distinct())
+                            } else currentContact
                         }
                         CommonDataKinds.Note.CONTENT_ITEM_TYPE -> {
-                            currentContact.copy(notes = data1)
+                            if (data1 != null) currentContact.copy(notes = data1) else currentContact
                         }
                         CommonDataKinds.Organization.CONTENT_ITEM_TYPE -> {
                             val companyIndex = cursor.getColumnIndex(CommonDataKinds.Organization.COMPANY)

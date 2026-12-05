@@ -194,8 +194,11 @@ class CallService : InCallService() {
                 if (remaining.isEmpty()) {
                     serviceScope.launch {
                         delay(150.milliseconds)
-                        removeForeground()
-                        cancelNotification()
+                        val stillRemaining = calls?.filter { it.state != Call.STATE_DISCONNECTED } ?: emptyList()
+                        if (stillRemaining.isEmpty()) {
+                            removeForeground()
+                            cancelNotification()
+                        }
                     }
                 }
             } else if (!isCallSuppressedOrPendingIncoming(call)) {
@@ -526,7 +529,14 @@ class CallService : InCallService() {
 
             when (decision) {
                 IncomingCallDecision.BLOCK -> {
-                    handleBlockedCall(call, number)
+                    val alreadyScreenedBlock = callStateManager
+                        .getRecentScreeningResult(number, requireServiceScreened = true)
+                        ?.isExplicitlyBlocked == true
+                    if (alreadyScreenedBlock) {
+                        handledBlockedCalls.add(call)
+                    } else {
+                        handleBlockedCall(call, number)
+                    }
                     return@launch
                 }
                 IncomingCallDecision.REJECT_BUSY_MODE -> {
@@ -538,7 +548,23 @@ class CallService : InCallService() {
 
             // Use existing CallScreeningService evaluation if present; otherwise run fallback local screening.
             val screenedResult = callStateManager.getRecentScreeningResult(number, requireServiceScreened = true)
-            if (screenedResult == null) {
+            if (screenedResult != null) {
+                if (screenedResult.verdict == SpamVerdict.DECLINE || screenedResult.verdict == SpamVerdict.SILENCE) {
+                    handledSpamCalls.add(call)
+                    if (screenedResult.verdict == SpamVerdict.DECLINE) {
+                        try {
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                                call.reject(Call.REJECT_REASON_DECLINED)
+                            } else {
+                                call.disconnect()
+                            }
+                        } catch (_: Exception) {
+                            try { call.disconnect() } catch (_: Exception) {}
+                        }
+                    }
+                    return@launch
+                }
+            } else {
                 val presentation = RillCallScreeningService.mapPresentation(
                     details?.handlePresentation ?: TelecomManager.PRESENTATION_ALLOWED
                 )
@@ -815,9 +841,11 @@ class CallService : InCallService() {
         if (callsList.isEmpty()) {
             serviceScope.launch {
                 delay(100.milliseconds)
-                callRepository.updateCurrentCallSession(null)
-                removeForeground()
-                cancelNotification()
+                if (calls.isNullOrEmpty() && callRepository.allCalls.value.isEmpty()) {
+                    callRepository.updateCurrentCallSession(null)
+                    removeForeground()
+                    cancelNotification()
+                }
             }
         } else {
             callRepository.currentCallSession.value?.call?.let { updateNotification(it) }

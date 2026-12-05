@@ -77,6 +77,7 @@ fun SpeedDialScreen(
     val prefs = koinInject<PreferenceManager>()
     val contactsVM: ContactsViewModel = koinActivityViewModel()
     val allContacts by contactsVM.allContacts.collectAsState()
+    val isLoadingContacts by contactsVM.isLoading.collectAsState()
     val settingsState by prefs.settingsChanged.collectAsState()
 
     var speedDialEnabled by remember(settingsState) { 
@@ -250,6 +251,7 @@ fun SpeedDialScreen(
         ContactPickerDialog(
             voicemailNumbers = voicemailNumbers,
             contacts = allContacts,
+            isLoadingContacts = isLoadingContacts,
             onDismissRequest = { showContactPicker = null },
             onContactSelected = { contact ->
                 val numbers = contact.phoneNumbers
@@ -288,6 +290,7 @@ fun SpeedDialScreen(
 fun ContactPickerDialog(
     voicemailNumbers: Set<String>,
     contacts: List<Contact>,
+    isLoadingContacts: Boolean = false,
     onDismissRequest: () -> Unit,
     onContactSelected: (Contact) -> Unit
 ) {
@@ -402,11 +405,11 @@ fun ContactPickerDialog(
                     bottom = 0.dp
                 )
             ) {
-                if (contacts.isEmpty()) {
+                if (isLoadingContacts && contacts.isEmpty()) {
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         CircularProgressIndicator()
                     }
-                } else if (filteredContacts.isEmpty()) {
+                } else if (filteredContacts.isEmpty() && (searchQuery.isNotBlank() || voicemailNumbers.isEmpty())) {
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(8.dp)) {

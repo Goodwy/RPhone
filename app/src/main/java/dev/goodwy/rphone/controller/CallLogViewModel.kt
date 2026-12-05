@@ -270,16 +270,7 @@ class CallLogViewModel(
                 // This prevents a visible "refresh flicker" when the disk cache
                 // and the freshly-fetched data are identical (the common case on
                 // every app open after the first one).
-                val changed = result.size != cachedLogs.size ||
-                        result.zip(cachedLogs).any { (a, b) ->
-                            a.number != b.number ||
-                                    a.date != b.date ||
-                                    a.type != b.type ||
-                                    a.name != b.name ||
-                                    a.isBlocked != b.isBlocked ||
-                                    a.ids != b.ids ||
-                                    a.types != b.types
-                        }
+                val changed = result != cachedLogs
                 cachedLogs = result
                 try {
                     saveToDisk(result)
