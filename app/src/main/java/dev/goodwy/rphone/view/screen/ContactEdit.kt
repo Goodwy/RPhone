@@ -1048,7 +1048,7 @@ fun ContactEditScreen(
                             }
                             Spacer(modifier = Modifier.size(8.dp))
                         }
-                        if (isMovable) Button(
+                        if (isMovable || isNewContact) Button(
                             onClick = {
                                 doHapticIfNeed(context, prefs)
                                 scope.launch { saveAndExit() }

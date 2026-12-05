@@ -558,8 +558,8 @@ private fun HeroStatusIcon(checkState: CheckState) {
         } else {
             Triple(
                 Icons.Default.Verified,
-                MaterialTheme.colorScheme.secondary.copy(alpha = 0.20f),
-                MaterialTheme.colorScheme.secondary
+                MaterialTheme.colorScheme.customColors.colorGreen, //secondary.copy(alpha = 0.20f),
+                MaterialTheme.colorScheme.customColors.colorDarkGreen, //secondary
             )
         }
         checkState is CheckState.Failed -> Triple(

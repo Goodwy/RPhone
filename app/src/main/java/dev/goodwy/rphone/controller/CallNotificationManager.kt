@@ -23,6 +23,7 @@ import kotlinx.coroutines.withContext
 import dev.goodwy.rphone.MainActivity
 import dev.goodwy.rphone.R
 import dev.goodwy.rphone.controller.util.PreferenceManager
+import androidx.core.graphics.createBitmap
 
 class CallNotificationManager(
     private val context: Context,
@@ -49,7 +50,7 @@ class CallNotificationManager(
         activeMissedCallIds.forEach { id ->
             notificationManager.cancel(id)
         }
-        // We’re clearing the list so we don’t delete them again
+        // WeвЂ™re clearing the list so we donвЂ™t delete them again
         activeMissedCallIds.clear()
     }
 
@@ -116,10 +117,12 @@ class CallNotificationManager(
             else -> NotificationChannel(
                 CHANNEL_ID_LOW,
                 context.getString(R.string.notif_channel_outgoing_calls),
-                NotificationManager.IMPORTANCE_LOW
+                NotificationManager.IMPORTANCE_DEFAULT
             ).apply {
+                setSound(null, null)
                 lockscreenVisibility = Notification.VISIBILITY_PUBLIC
                 enableVibration(false)
+                setShowBadge(false)
             }
         }
         notificationManager.createNotificationChannel(channel)
@@ -203,13 +206,17 @@ class CallNotificationManager(
         }
 
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            val personBuilder = Person.Builder().setName(contactName).setImportant(true)
-            if (contactPhoto != null) {
-                personBuilder.setIcon(Icon.createWithBitmap(contactPhoto))
+            val roundedPhoto = contactPhoto?.let { getRoundedBitmap(it) }
+            val personBuilder = Person.Builder()
+                .setName(contactName)
+                .setImportant(true)
+                .setKey("call:${call.details.handle?.schemeSpecificPart ?: contactName}")
+            if (roundedPhoto != null) {
+                personBuilder.setIcon(Icon.createWithBitmap(roundedPhoto))
             }
             val person = personBuilder.build()
 
-            val notificationColor = ContextCompat.getColor(context, R.color.notification_color)
+//            val notificationColor = ContextCompat.getColor(context, R.color.notification_color)
             val builder = Notification.Builder(context, channelIdToUse)
                 .setSmallIcon(R.drawable.ic_phone)
                 .setContentTitle(contactName)
@@ -217,19 +224,23 @@ class CallNotificationManager(
                 .setContentIntent(fullScreenPendingIntent)
                 .setOngoing(true)
                 .setVisibility(Notification.VISIBILITY_PUBLIC)
-                .setColorized(true)
-                .setColor(notificationColor)
+                .setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE)
+//                .setColorized(false)
+//                .setColor(ContextCompat.getColor(context, android.R.color.system_neutral1_100))
                 .addPerson(person)
+                .setCategory(Notification.CATEGORY_CALL)
                 .setStyle(
                     if (isRinging) Notification.CallStyle.forIncomingCall(person, declinePendingIntent, answerPendingIntent)
                     else Notification.CallStyle.forOngoingCall(person, declinePendingIntent)
                 )
 
+            if (roundedPhoto != null) {
+                builder.setLargeIcon(roundedPhoto)
+            }
+
             if (suppressHeadsUp) {
-                builder.setCategory(Notification.CATEGORY_SERVICE)
                 builder.setOnlyAlertOnce(true)
             } else {
-                builder.setCategory(Notification.CATEGORY_CALL)
                 builder.setOnlyAlertOnce(!isRinging)
                 if (isRinging) {
                     builder.setFullScreenIntent(fullScreenPendingIntent, true)
@@ -272,6 +283,7 @@ class CallNotificationManager(
             val personBuilder = androidx.core.app.Person.Builder()
                 .setName(contactName)
                 .setImportant(true)
+                .setKey("call:${call.details.handle?.schemeSpecificPart ?: contactName}")
             if (contactPhoto != null) {
                 personBuilder.setIcon(IconCompat.createWithBitmap(contactPhoto))
             }
@@ -285,7 +297,9 @@ class CallNotificationManager(
                 .setOngoing(true)
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                 .setAutoCancel(false)
-                .setColorized(false)
+//                .setColorized(false)
+                .setCategory(NotificationCompat.CATEGORY_CALL)
+                .setLargeIcon(contactPhoto)
                 .setStyle(
                     if (isRinging) NotificationCompat.CallStyle.forIncomingCall(person, declinePendingIntent, answerPendingIntent)
                     else NotificationCompat.CallStyle.forOngoingCall(person, declinePendingIntent)
@@ -293,12 +307,10 @@ class CallNotificationManager(
 
             if (suppressHeadsUp) {
                 builder.setPriority(NotificationCompat.PRIORITY_LOW)
-                builder.setCategory(NotificationCompat.CATEGORY_SERVICE)
                 builder.setSilent(true)
                 builder.setOnlyAlertOnce(true)
             } else {
                 builder.setPriority(NotificationCompat.PRIORITY_MAX)
-                builder.setCategory(NotificationCompat.CATEGORY_CALL)
                 builder.setFullScreenIntent(fullScreenPendingIntent, true)
                 builder.setSilent(call.state != Call.STATE_RINGING)
                 builder.setOnlyAlertOnce(!isRinging)
@@ -424,6 +436,7 @@ class CallNotificationManager(
         val personBuilder = androidx.core.app.Person.Builder()
             .setName(contactName)
             .setImportant(true)
+            .setKey("call:${call.details.handle?.schemeSpecificPart ?: contactName}")
 
         if (contactPhoto != null) {
             personBuilder.setIcon(IconCompat.createWithBitmap(contactPhoto))
@@ -436,12 +449,12 @@ class CallNotificationManager(
             .setSmallIcon(R.drawable.ic_phone_missed)
 //            .setContentTitle(getString(R.string.notif_missed_call_title))
 //            .setContentText(missedCallText)
-//            .setLargeIcon(contactPhoto)
+            .setLargeIcon(contactPhoto)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setCategory(NotificationCompat.CATEGORY_MESSAGE)
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)
-            .setColor(ContextCompat.getColor(context, R.color.notification_color))
+//            .setColor(ContextCompat.getColor(context, android.R.color.system_neutral1_100))
             .setStyle(
                 NotificationCompat.MessagingStyle(person)
                     .addMessage(
@@ -453,7 +466,7 @@ class CallNotificationManager(
                     )
                     .setGroupConversation(false)
             )
-            .setColorized(false)
+//            .setColorized(false)
             .addAction(
                 NotificationCompat.Action.Builder(
                     R.drawable.ic_widget_call,
@@ -470,5 +483,20 @@ class CallNotificationManager(
             )
 
         notificationManager.notify(notificationId, builder.build())
+    }
+
+    private fun getRoundedBitmap(bitmap: Bitmap): Bitmap {
+        val size = minOf(bitmap.width, bitmap.height)
+        val output = createBitmap(size, size)
+        val canvas = android.graphics.Canvas(output)
+
+        val paint = android.graphics.Paint().apply {
+            isAntiAlias = true
+            shader = android.graphics.BitmapShader(bitmap, android.graphics.Shader.TileMode.CLAMP, android.graphics.Shader.TileMode.CLAMP)
+        }
+
+        val radius = size / 2f
+        canvas.drawCircle(radius, radius, radius, paint)
+        return output
     }
 }
