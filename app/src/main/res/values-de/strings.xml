@@ -286,6 +286,8 @@
     <string name="fullscreen_calls_off_subtitle">Eingehende Anrufe werden nach Möglichkeit als Benachrichtigung angezeigt</string>
     <string name="open_call_screen_from_notification">Anrufbildschirm nach dem Annehmen öffnen</string>
     <string name="open_call_screen_from_notification_subtitle">Den Anrufbildschirm anzeigen, wenn Sie über eine Benachrichtigung antworten. Deaktivieren, um in der aktuellen App zu bleiben</string>
+    <string name="colorized_call_notification">Farbige Anrufbenachrichtigungen</string>
+    <string name="colorized_call_notification_subtitle">Verwendet die Systemakzentfarbe als Benachrichtigungshintergrund. Aktivieren Sie dies, wenn die Schaltflächen der Anrufbenachrichtigung auf Ihrem Gerät schwer lesbar sind; deaktivieren Sie es, wenn Text und Symbole inkonsistent aussehen (z. B. schwarzer Text auf einer dunklen Schaltfläche)</string>
 
     <!-- Speed dial -->
     <string name="settings_speed_dial_title">Kurzwahl</string>

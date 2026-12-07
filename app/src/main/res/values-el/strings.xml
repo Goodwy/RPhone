@@ -286,6 +286,8 @@
     <string name="fullscreen_calls_off_subtitle">Οι εισερχόμενες κλήσεις εμφανίζονται ως ειδοποίηση όταν είναι δυνατόν</string>
     <string name="open_call_screen_from_notification">Άνοιγμα οθόνης κλήσης μετά την απάντηση</string>
     <string name="open_call_screen_from_notification_subtitle">Εμφάνιση της οθόνης κλήσης όταν απαντάτε από ειδοποίηση. Απενεργοποιήστε για να παραμείνετε στην τρέχουσα εφαρμογή</string>
+    <string name="colorized_call_notification">Χρωματιστές ειδοποιήσεις κλήσεων</string>
+    <string name="colorized_call_notification_subtitle">Χρησιμοποιεί το χρώμα έμφασης του συστήματος ως φόντο ειδοποίησης. Ενεργοποιήστε το αν τα κουμπιά της ειδοποίησης κλήσης είναι δυσαναγνωστα στη συσκευή σας· απενεργοποιήστε το αν το κείμενο και τα εικονίδια φαίνονται ασυνεπή (π.χ. μαύρο κείμενο σε σκούρο κουμπί)</string>
 
     <!-- Speed dial -->
     <string name="settings_speed_dial_title">Ταχεία κλήση</string>

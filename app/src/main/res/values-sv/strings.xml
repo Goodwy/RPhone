@@ -286,6 +286,8 @@
     <string name="fullscreen_calls_off_subtitle">Inkommande samtal visas som en avisering när det är möjligt</string>
     <string name="open_call_screen_from_notification">Öppna samtalskärmen efter att du svarat</string>
     <string name="open_call_screen_from_notification_subtitle">Visa samtalskärmen när du svarar från en avisering. Stäng av för att stanna kvar i den aktuella appen</string>
+    <string name="colorized_call_notification">Färgade samtalsaviseringar</string>
+    <string name="colorized_call_notification_subtitle">Använder systemets accentfärg som aviseringsbakgrund. Aktivera detta om knapparna i samtalsaviseringen är svåra att läsa på din enhet; inaktivera det om text och ikoner ser inkonsekventa ut (t.ex. svart text på en mörk knapp)</string>
 
     <!-- Speed dial -->
     <string name="settings_speed_dial_title">Snabbuppringning</string>

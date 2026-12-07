@@ -285,6 +285,8 @@
     <string name="fullscreen_calls_off_subtitle">Входящие звонки отображаются в виде уведомления, когда это возможно</string>
     <string name="open_call_screen_from_notification">Открывать экран звонка после ответа</string>
     <string name="open_call_screen_from_notification_subtitle">Показывать экран звонка при ответе из уведомления. Отключите, чтобы остаться в текущем приложении</string>
+    <string name="colorized_call_notification">Цветные уведомления о звонке</string>
+    <string name="colorized_call_notification_subtitle">Использовать системный акцентный цвет как фон уведомления. Включите, если кнопки в уведомлении о звонке плохо читаются; выключите, если текст и иконки выглядят несогласованно</string>
 
     <!-- Speed dial -->
     <string name="settings_speed_dial_title">Быстрый набор</string>

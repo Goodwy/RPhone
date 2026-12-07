@@ -45,6 +45,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Label
 import androidx.compose.material.icons.rounded.Abc
 import androidx.compose.material.icons.rounded.AccountCircle
+import androidx.compose.material.icons.rounded.AdUnits
 import androidx.compose.material.icons.rounded.BlurLinear
 import androidx.compose.material.icons.rounded.BlurOff
 import androidx.compose.material.icons.rounded.CallEnd
@@ -156,6 +157,7 @@ fun InterfaceScreen(navigator: DestinationsNavigator) {
     var blurEffects         by remember(settingsState) { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_BLUR_EFFECTS, false)) }
     var cardRoundness       by remember(settingsState) { mutableStateOf(prefs.getInt(PreferenceManager.KEY_CARD_ROUNDNESS, RillShapeDefaults.DefaultRoundness)) }
     var blurIntensity       by remember(settingsState) { mutableStateOf(prefs.getInt(PreferenceManager.KEY_BLUR_INTENSITY, 20)) }
+    var isColorizedCallNotification    by remember(settingsState) { mutableStateOf(prefs.isColorizedCallNotification()) }
 
     val favoritesEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_FAVORITES, false)
     val callsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_CALLS, true)
@@ -699,6 +701,18 @@ fun InterfaceScreen(navigator: DestinationsNavigator) {
                                     iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorGreen,
                                     trailingIcon = Icons.Default.ChevronRight,
                                     onClick = { navigator.navigate(CallerUIScreenDestination) }
+                                )
+                                RillSwitchListItem(
+                                    headline = stringResource(R.string.colorized_call_notification),
+                                    supporting = stringResource(R.string.colorized_call_notification_subtitle),
+                                    leadingIcon = Icons.Rounded.AdUnits,
+                                    iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkPurple,
+                                    iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorPurple,
+                                    checked = isColorizedCallNotification,
+                                    onCheckedChange = {
+                                        isColorizedCallNotification = it
+                                        prefs.setColorizedCallNotification(it)
+                                    }
                                 )
                             }
                         }

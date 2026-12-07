@@ -286,6 +286,8 @@
     <string name="fullscreen_calls_off_subtitle">Połączenia przychodzące są wyświetlane jako powiadomienie, gdy to możliwe</string>
     <string name="open_call_screen_from_notification">Otwieraj ekran połączenia po odebraniu</string>
     <string name="open_call_screen_from_notification_subtitle">Pokazuj ekran połączenia, gdy odbierzesz z powiadomienia. Wyłącz, aby pozostać w bieżącej aplikacji</string>
+    <string name="colorized_call_notification">Kolorowe powiadomienia o połączeniach</string>
+    <string name="colorized_call_notification_subtitle">Używa systemowego koloru akcentu jako tła powiadomienia. Włącz, jeśli przyciski powiadomień o połączeniach są trudne do odczytania na Twoim urządzeniu; wyłącz, jeśli tekst i ikony wyglądają niespójnie (np. czarny tekst na ciemnym przycisku)</string>
 
     <!-- Speed dial -->
     <string name="settings_speed_dial_title">Szybkie wybieranie</string>

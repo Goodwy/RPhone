@@ -286,6 +286,8 @@
     <string name="fullscreen_calls_off_subtitle">Les appels entrants sont affichés sous forme de notification lorsque c\'est possible</string>
     <string name="open_call_screen_from_notification">Ouvrir l\'écran d\'appel après avoir répondu</string>
     <string name="open_call_screen_from_notification_subtitle">Afficher l\'écran d\'appel lorsque vous répondez depuis une notification. Désactivez pour rester dans l\'application en cours</string>
+    <string name="colorized_call_notification">Notifications d\'appel colorées</string>
+    <string name="colorized_call_notification_subtitle">Utilise la couleur d\'accentuation du système comme arrière-plan de la notification. Activez cette option si les boutons de notification d\'appel sont difficiles à lire sur votre appareil ; désactivez-la si le texte et les icônes semblent incohérents (par ex. texte noir sur un bouton sombre)</string>
 
     <!-- Speed dial -->
     <string name="settings_speed_dial_title">Numérotation rapide</string>

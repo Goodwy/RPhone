@@ -286,6 +286,8 @@
     <string name="fullscreen_calls_off_subtitle">इनकमिंग कॉल जब संभव हो सूचना के रूप में दिखाई जाती हैं</string>
     <string name="open_call_screen_from_notification">उत्तर देने के बाद कॉल स्क्रीन खोलें</string>
     <string name="open_call_screen_from_notification_subtitle">सूचना से उत्तर देने पर कॉल स्क्रीन दिखाएँ। वर्तमान ऐप में बने रहने के लिए बंद करें</string>
+    <string name="colorized_call_notification">रंगीन कॉल सूचनाएं</string>
+    <string name="colorized_call_notification_subtitle">सिस्टम एक्सेंट रंग को सूचना बैकग्राउंड के रूप में उपयोग करता है। यदि आपके डिवाइस पर कॉल सूचना के बटन पढ़ने में कठिन हैं तो इसे सक्षम करें; यदि टेक्स्ट और आइकन असंगत दिखते हैं (जैसे गहरे बटन पर काला टेक्स्ट) तो इसे अक्षम करें</string>
 
     <!-- Speed dial -->
     <string name="settings_speed_dial_title">स्पीड डायल</string>

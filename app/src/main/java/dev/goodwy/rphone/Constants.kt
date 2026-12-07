@@ -15,7 +15,6 @@ val GITHUB_API_RELEASES = "https://api.github.com/repos/Goodwy/RPhone/releases/l
 val GITHUB_API_RELEASES_LIST = "https://api.github.com/repos/Goodwy/RPhone/releases"
 val PRIVACY_POLICY = "https://www.goodwy.dev/privacy-policy/privacy-policy-rill-dialer"
 
-// Goodwy
 const val device_only = "local"
 const val private_only = "private"
 
@@ -40,3 +39,6 @@ const val DAY_SECONDS = DAY_MINUTES * 60
 const val WEEK_SECONDS = WEEK_MINUTES * 60
 const val MONTH_SECONDS = MONTH_MINUTES * 60
 const val YEAR_SECONDS = YEAR_MINUTES * 60
+
+const val darkNotificationColor = 0xFF9BCAFF.toInt()
+const val lightNotificationColor = 0xFF0461A3.toInt()

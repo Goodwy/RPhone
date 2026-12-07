@@ -157,7 +157,7 @@ class ContactsRepository(
                 accountName = acc?.first,
                 accountType = acc?.second,
                 rawContactIds = rawIds,
-                hasMultipleSources = sourceKeys.size > 1,
+                hasMultipleSources = rawIds.size > 1,
                 sourceAccountKeys = sourceKeys,
                 isReadOnly = isReadOnlyAccountType(acc?.second)
             )
@@ -235,7 +235,7 @@ class ContactsRepository(
                             accountName = accInfo?.first,
                             accountType = accInfo?.second,
                             rawContactIds = rawContactsMap[id] ?: emptyList(),
-                            hasMultipleSources = (sourceAccountKeysMap[id]?.size ?: 0) > 1,
+                            hasMultipleSources = (rawContactsMap[id]?.size ?: 0) > 1,
                             sourceAccountKeys = sourceAccountKeysMap[id]?.toSet() ?: emptySet(),
                             isReadOnly = isReadOnlyAccountType(accInfo?.second)
                         )
@@ -413,7 +413,7 @@ class ContactsRepository(
                             accountName = acc?.first,
                             accountType = acc?.second,
                             rawContactIds = rawContactsMap[id] ?: emptyList(),
-                            hasMultipleSources = (sourceAccountKeysMap[id]?.size ?: 0) > 1,
+                            hasMultipleSources = (rawContactsMap[id]?.size ?: 0) > 1,
                             sourceAccountKeys = sourceAccountKeysMap[id]?.toSet() ?: emptySet(),
                             isReadOnly = isReadOnlyAccountType(acc?.second)
                         )
@@ -547,6 +547,7 @@ class ContactsRepository(
         val sourceKeys = mutableSetOf<String>()
         var isReadOnly = true
         var hasAnyRaw = false
+        var rawCount = 0
         try {
             contentResolver.query(
                 ContactsContract.RawContacts.CONTENT_URI,
@@ -571,6 +572,7 @@ class ContactsRepository(
                     }
                     sourceKeys.add(accountSourceKey(type, name))
                     hasAnyRaw = true
+                    rawCount++
                     if (!isReadOnlyAccountType(type)) isReadOnly = false
                 }
             }
@@ -736,7 +738,7 @@ class ContactsRepository(
         }
 
         return@withContext contact?.copy(
-            hasMultipleSources = sourceKeys.size > 1,
+            hasMultipleSources = rawCount > 1,
             sourceAccountKeys = sourceKeys,
             isReadOnly = hasAnyRaw && isReadOnly)
     }

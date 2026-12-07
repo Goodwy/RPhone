@@ -286,6 +286,8 @@
     <string name="fullscreen_calls_off_subtitle">As chamadas recebidas são apresentadas como notificação sempre que possível</string>
     <string name="open_call_screen_from_notification">Abrir o ecrã de chamada após atender</string>
     <string name="open_call_screen_from_notification_subtitle">Mostrar o ecrã de chamada quando atende a partir de uma notificação. Desative para continuar na aplicação atual</string>
+    <string name="colorized_call_notification">Notificações de chamada coloridas</string>
+    <string name="colorized_call_notification_subtitle">Usa a cor de destaque do sistema como fundo da notificação. Ative se os botões da notificação de chamada forem difíceis de ler no seu dispositivo; desative se o texto e os ícones parecerem inconsistentes (por exemplo, texto preto num botão escuro)</string>
 
     <!-- Speed dial -->
     <string name="settings_speed_dial_title">Marcação rápida</string>

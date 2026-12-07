@@ -295,6 +295,8 @@
     <string name="fullscreen_calls_off_subtitle">Incoming calls are displayed in a notification whenever possible</string>
     <string name="open_call_screen_from_notification">Open call screen after answering</string>
     <string name="open_call_screen_from_notification_subtitle">Show the in-call screen when you answer from a notification. Turn off to keep using the current app</string>
+    <string name="colorized_call_notification">Colorized call notifications</string>
+    <string name="colorized_call_notification_subtitle">Uses the system accent color as the notification background. Enable this if call notification buttons are hard to read; disable it if text and icons look inconsistent (e.g. black text on a dark button)</string>
 
     <!-- Speed dial -->
     <string name="settings_speed_dial_title">Speed dial</string>

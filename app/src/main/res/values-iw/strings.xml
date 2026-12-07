@@ -287,6 +287,8 @@
     <string name="fullscreen_calls_off_subtitle">שיחות נכנסות מוצגות כהתראה כשאפשר</string>
     <string name="open_call_screen_from_notification">פתח את מסך השיחה לאחר מענה</string>
     <string name="open_call_screen_from_notification_subtitle">הצג את מסך השיחה כשאתה עונה מהתראה. כבה כדי להישאר באפליקציה הנוכחית</string>
+    <string name="colorized_call_notification">התראות שיחה צבעוניות</string>
+    <string name="colorized_call_notification_subtitle">משתמש בצבע ההדגשה של המערכת כרקע ההתראה. הפעל זאת אם כפתורי התראת השיחה קשים לקריאה במכשיר שלך; כבה זאת אם הטקסט והסמלים נראים לא עקביים (למשל טקסט שחור על כפתור כהה)</string>
 
     <!-- Speed dial -->
     <string name="settings_speed_dial_title">חיוג מהיר</string>

@@ -286,6 +286,8 @@
     <string name="fullscreen_calls_off_subtitle">تماس‌های ورودی در صورت امکان به‌صورت اعلان نمایش داده می‌شوند</string>
     <string name="open_call_screen_from_notification">باز کردن صفحه تماس پس از پاسخ</string>
     <string name="open_call_screen_from_notification_subtitle">نمایش صفحه تماس هنگام پاسخ دادن از اعلان. برای ماندن در برنامه فعلی خاموش کنید</string>
+    <string name="colorized_call_notification">اعلان‌های تماس رنگی</string>
+    <string name="colorized_call_notification_subtitle">از رنگ تأکید سیستم به‌عنوان پس‌زمینه اعلان استفاده می‌کند. اگر دکمه‌های اعلان تماس روی دستگاه شما به‌سختی خوانده می‌شوند این گزینه را فعال کنید؛ اگر متن و آیکون‌ها ناسازگار به نظر می‌رسند (مثلاً متن سیاه روی دکمه تیره) آن را غیرفعال کنید</string>
 
     <!-- Speed dial -->
     <string name="settings_speed_dial_title">شماره‌گیری سریع</string>

@@ -534,6 +534,7 @@ fun BottomBar(navController: NavController) {
                     var slideDragOffset by remember { mutableFloatStateOf(0f) }
                     var dragStartViewportX by remember { mutableFloatStateOf(0f) }
                     var hoveredTabKey by remember { mutableStateOf<String?>(null) }
+                    var pressedTabKey by remember { mutableStateOf<String?>(null) }
 
                     fun updateTabBounds(rowCoords: LayoutCoordinates?) {
                         val rc = rowCoords ?: return
@@ -706,6 +707,13 @@ fun BottomBar(navController: NavController) {
                         label = "slidingPillLeft"
                     )
 
+                    val selectedPressed = pressedTabKey == selectedTab?.key
+                    val pressScaleBoost by animateFloatAsState(
+                        targetValue   = if (selectedPressed) 0.08f * highlightPillProgress else 0f,
+                        animationSpec = spring(stiffness = Spring.StiffnessMedium),
+                        label         = "pressScaleBoost"
+                    )
+
                     val activeNavBg = MaterialTheme.colorScheme.primaryContainer
 
                     val pillContent: @Composable () -> Unit = {
@@ -718,7 +726,7 @@ fun BottomBar(navController: NavController) {
                                 .drawBehind {
                                     if (slideToOpen && boundsReady && selectedRect != null && animPillWidth > 0f && highlightPillProgress > 0.005f) {
                                         val cornerRadiusPx = calcHeight / 2f
-                                        val scaleF = 0.85f + 0.15f * highlightPillProgress
+                                        val scaleF = 0.85f + 0.15f * highlightPillProgress + pressScaleBoost
                                         val scaledW = animPillWidth * scaleF
                                         val currentH = if (isSliding) calcHeight else targetHeight
                                         val scaledH = currentH * scaleF
@@ -801,6 +809,9 @@ fun BottomBar(navController: NavController) {
                                             isSliding = false
                                             slideDragOffset = 0f
                                             hoveredTabKey = null
+                                        },
+                                        onPressedChange = { pressed ->
+                                            pressedTabKey = if (pressed) tab.key else null
                                         },
                                         onClick        = {
                                             triggerPillWidthAnimation()
@@ -958,6 +969,7 @@ fun BottomBar(navController: NavController) {
         var standardSlideDragOffset by remember { mutableFloatStateOf(0f) }
         var standardDragStartViewportX by remember { mutableFloatStateOf(0f) }
         var standardHoveredTabKey by remember { mutableStateOf<String?>(null) }
+        var pressedTabKey by remember { mutableStateOf<String?>(null) }
 
         fun updateStandardTabBounds(rowCoords: LayoutCoordinates?) {
             val rc = rowCoords ?: return
@@ -1129,6 +1141,13 @@ fun BottomBar(navController: NavController) {
             label = "standardSlidingPillLeft"
         )
 
+        val selectedPressed = pressedTabKey == standardSelectedTab?.key
+        val pressScaleBoost by animateFloatAsState(
+            targetValue   = if (selectedPressed) 0.08f * standardHighlightPillProgress else 0f,
+            animationSpec = spring(stiffness = Spring.StiffnessMedium),
+            label         = "pressScaleBoost"
+        )
+
         val standardActiveNavBg = MaterialTheme.colorScheme.primaryContainer
 
         Box(
@@ -1170,7 +1189,7 @@ fun BottomBar(navController: NavController) {
                             .drawBehind {
                                 if (slideToOpen && standardBoundsReady && standardSelectedRect != null && standardAnimPillWidth > 0f && standardHighlightPillProgress > 0.005f) {
                                     val cornerRadiusPx = standardCalcHeight / 2f
-                                    val scaleF = 0.85f + 0.15f * standardHighlightPillProgress
+                                    val scaleF = 0.85f + 0.15f * standardHighlightPillProgress + pressScaleBoost
                                     val scaledW = standardAnimPillWidth * scaleF
                                     val currentH = if (standardIsSliding) standardCalcHeight else standardTargetHeight
                                     val scaledH = currentH * scaleF
@@ -1255,6 +1274,9 @@ fun BottomBar(navController: NavController) {
                                                 )
                                             }
                                         }
+                                    },
+                                    onPressedChange = { pressed ->
+                                        pressedTabKey = if (pressed) tab.key else null
                                     },
                                     onClick        = tab.onClick
                                 )
@@ -1348,10 +1370,12 @@ private fun AnimatedNavBarItem(
     onSlideDragEnd: () -> Unit = {},
     onSlideDragCancel: () -> Unit = {},
     onIndicatorPositioned: (LayoutCoordinates) -> Unit = {},
+    onPressedChange: (Boolean) -> Unit = {},
     onClick: () -> Unit
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
+    LaunchedEffect(isPressed) { onPressedChange(isPressed) }
 
     val currentOnClick by rememberUpdatedState(onClick)
     val currentOnSlideDragStart by rememberUpdatedState(onSlideDragStart)
@@ -1367,7 +1391,7 @@ private fun AnimatedNavBarItem(
     )
     val scale by animateFloatAsState(
         targetValue   = when {
-            isPressed -> 0.92f
+            isPressed -> 1.04f
 //            selected  -> 1.04f
             else      -> 1f
         },
@@ -1527,7 +1551,7 @@ private fun AnimatedNavBarItem(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 softWrap = false,
-                modifier           = Modifier.scale(scale),
+//                modifier           = Modifier.scale(scale),
             )
         }
     }
@@ -1552,10 +1576,12 @@ private fun PillNavItem(
     onSlideDrag: (Float) -> Unit = {},
     onSlideDragEnd: () -> Unit = {},
     onSlideDragCancel: () -> Unit = {},
+    onPressedChange: (Boolean) -> Unit = {},
     onClick: () -> Unit
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
+    LaunchedEffect(isPressed) { onPressedChange(isPressed) }
 
     val activeNavBg = MaterialTheme.colorScheme.primaryContainer
     val activeNavFg = MaterialTheme.colorScheme.onPrimaryContainer
@@ -1581,8 +1607,8 @@ private fun PillNavItem(
     // Tap-press squish -> spring back bounce
     val scale by animateFloatAsState(
         targetValue   = when {
-            isPressed -> 0.94f
-            isHovered -> 1.08f
+//            isPressed -> 0.94f
+            isHovered || isPressed -> 1.08f
             selected  -> 1.04f
             else      -> 1f
         },

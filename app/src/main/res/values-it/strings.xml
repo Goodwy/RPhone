@@ -285,6 +285,8 @@
     <string name="fullscreen_calls_off_subtitle">Le chiamate in entrata vengono visualizzate come notifica quando possibile</string>
     <string name="open_call_screen_from_notification">Apri la schermata di chiamata dopo aver risposto</string>
     <string name="open_call_screen_from_notification_subtitle">Mostra la schermata di chiamata quando rispondi da una notifica. Disattiva per rimanere nell\'app corrente</string>
+    <string name="colorized_call_notification">Notifiche di chiamata colorate</string>
+    <string name="colorized_call_notification_subtitle">Usa il colore principale del sistema come sfondo della notifica. Attivalo se i pulsanti della notifica di chiamata sono difficili da leggere sul tuo dispositivo; disattivalo se testo e icone sembrano incoerenti (ad es. testo nero su un pulsante scuro)</string>
 
     <!-- Speed dial -->
     <string name="settings_speed_dial_title">Composizione rapida</string>

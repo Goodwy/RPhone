@@ -286,6 +286,8 @@
     <string name="fullscreen_calls_off_subtitle">Gelen aramalar mümkün olduğunda bildirim olarak gösterilir</string>
     <string name="open_call_screen_from_notification">Yanıtladıktan sonra arama ekranını aç</string>
     <string name="open_call_screen_from_notification_subtitle">Bir bildirimden yanıtladığınızda arama ekranını göster. Mevcut uygulamada kalmak için kapatın</string>
+    <string name="colorized_call_notification">Renkli arama bildirimleri</string>
+    <string name="colorized_call_notification_subtitle">Sistem vurgu rengini bildirim arka planı olarak kullanır. Cihazınızda arama bildirimi düğmeleri okunması zorsa bunu etkinleştirin; metin ve simgeler tutarsız görünüyorsa (ör. koyu bir düğmede siyah metin) devre dışı bırakın</string>
 
     <!-- Speed dial -->
     <string name="settings_speed_dial_title">Hızlı arama</string>

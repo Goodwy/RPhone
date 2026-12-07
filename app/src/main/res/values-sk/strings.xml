@@ -285,6 +285,8 @@
     <string name="fullscreen_calls_off_subtitle">Prichádzajúce hovory sa zobrazujú ako oznámenie, kedykoľvek je to možné</string>
     <string name="open_call_screen_from_notification">Otvoriť obrazovku hovoru po prijatí</string>
     <string name="open_call_screen_from_notification_subtitle">Zobraziť obrazovku hovoru pri prijatí z oznámenia. Vypnite, aby ste zostali v aktuálnej aplikácii</string>
+    <string name="colorized_call_notification">Farebné oznámenia o hovoroch</string>
+    <string name="colorized_call_notification_subtitle">Používa systémovú akcentnú farbu ako pozadie oznámenia. Zapnite, ak sú tlačidlá oznámenia o hovore na vašom zariadení ťažko čitateľné; vypnite, ak text a ikony vyzerajú nekonzistentne (napr. čierny text na tmavom tlačidle)</string>
 
     <!-- Speed dial -->
     <string name="settings_speed_dial_title">Rýchle vytáčanie</string>

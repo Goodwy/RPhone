@@ -3,6 +3,4 @@
     <color name="ic_launcher_background">#FF4F5C39</color>
     <!-- Splash background matches Material3 surface (dark) -->
     <color name="splash_bg">#FF17191F</color>
-
-    <color name="notification_color">#17191F</color>
 </resources>

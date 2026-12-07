@@ -6,6 +6,4 @@
     <color name="white">#FFFFFFFF</color>
     <!-- Splash background matches Material3 surface (light) -->
     <color name="splash_bg">#EDEDF6</color>
-
-    <color name="notification_color">#EDEDF6</color>
 </resources>

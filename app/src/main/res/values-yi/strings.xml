@@ -286,6 +286,8 @@
     <string name="fullscreen_calls_off_subtitle">איינקומענדיקע רופן ווערן געוויזן ווי אַ נאָטיפיקאַציע ווען מעגלעך</string>
     <string name="open_call_screen_from_notification">עפֿענען רוף פאַרשטעל נאָך ענטפֿערן</string>
     <string name="open_call_screen_from_notification_subtitle">ווײַזן דעם רוף פאַרשטעל ווען דו ענטפֿערסט פֿון אַ נאָטיפיקאַציע. שטעל אָפּ צו בלײַבן אין דער איצטיקער אַפּ</string>
+    <string name="colorized_call_notification">פֿאַרביקע רוף נאָטיפיקאַציעס</string>
+    <string name="colorized_call_notification_subtitle">ניצט דעם סיסטעם אַסענט פֿאַרב ווי דעם נאָטיפיקאַציע הינטערגרונט. אַקטיוויזיר דאָס אויב די רוף נאָטיפיקאַציע קנעפּלעך זענען שווער צו לייענען אויף דײַן גערעט; שטעל אָפּ אויב טעקסט און איקאָנען זעען אויס אומקאָנסיסטענט (למשל שוואַרץ טעקסט אויף אַ פֿינצטער קנעפּל)</string>
 
     <!-- Speed dial -->
     <string name="settings_speed_dial_title">גיך ווייל</string>

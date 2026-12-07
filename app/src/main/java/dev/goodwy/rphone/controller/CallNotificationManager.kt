@@ -8,6 +8,7 @@ import android.app.Person
 import android.content.Context
 import android.content.Context.NOTIFICATION_SERVICE
 import android.content.Intent
+import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.drawable.Icon
@@ -24,6 +25,8 @@ import dev.goodwy.rphone.MainActivity
 import dev.goodwy.rphone.R
 import dev.goodwy.rphone.controller.util.PreferenceManager
 import androidx.core.graphics.createBitmap
+import dev.goodwy.rphone.darkNotificationColor
+import dev.goodwy.rphone.lightNotificationColor
 
 class CallNotificationManager(
     private val context: Context,
@@ -138,6 +141,7 @@ class CallNotificationManager(
         suppressHeadsUp: Boolean = false
     ): Notification {
         val fullscreenCalls = preferenceManager.isAlwaysFullscreenCalls()
+        val isColorizedCallNotification = preferenceManager.isColorizedCallNotification()
         val isRinging = call.state == Call.STATE_RINGING
 
         val channelIdToUse: String = when {
@@ -216,7 +220,6 @@ class CallNotificationManager(
             }
             val person = personBuilder.build()
 
-//            val notificationColor = ContextCompat.getColor(context, R.color.notification_color)
             val builder = Notification.Builder(context, channelIdToUse)
                 .setSmallIcon(R.drawable.ic_phone)
                 .setContentTitle(contactName)
@@ -225,14 +228,20 @@ class CallNotificationManager(
                 .setOngoing(true)
                 .setVisibility(Notification.VISIBILITY_PUBLIC)
                 .setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE)
-//                .setColorized(false)
-//                .setColor(ContextCompat.getColor(context, android.R.color.system_neutral1_100))
                 .addPerson(person)
                 .setCategory(Notification.CATEGORY_CALL)
                 .setStyle(
                     if (isRinging) Notification.CallStyle.forIncomingCall(person, declinePendingIntent, answerPendingIntent)
                     else Notification.CallStyle.forOngoingCall(person, declinePendingIntent)
                 )
+
+            if (isColorizedCallNotification) {
+                val notificationColor = getNotificationColor()
+                builder.setColorized(true)
+                builder.setColor(notificationColor)
+            } else {
+                builder.setColorized(false)
+            }
 
             if (roundedPhoto != null) {
                 builder.setLargeIcon(roundedPhoto)
@@ -297,13 +306,20 @@ class CallNotificationManager(
                 .setOngoing(true)
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                 .setAutoCancel(false)
-//                .setColorized(false)
                 .setCategory(NotificationCompat.CATEGORY_CALL)
                 .setLargeIcon(contactPhoto)
                 .setStyle(
                     if (isRinging) NotificationCompat.CallStyle.forIncomingCall(person, declinePendingIntent, answerPendingIntent)
                     else NotificationCompat.CallStyle.forOngoingCall(person, declinePendingIntent)
                 )
+
+            if (isColorizedCallNotification) {
+                val notificationColor = getNotificationColor()
+                builder.setColorized(true)
+                builder.setColor(notificationColor)
+            } else {
+                builder.setColorized(false)
+            }
 
             if (suppressHeadsUp) {
                 builder.setPriority(NotificationCompat.PRIORITY_LOW)
@@ -454,6 +470,7 @@ class CallNotificationManager(
             .setCategory(NotificationCompat.CATEGORY_MESSAGE)
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)
+//            .setColorized(false)
 //            .setColor(ContextCompat.getColor(context, android.R.color.system_neutral1_100))
             .setStyle(
                 NotificationCompat.MessagingStyle(person)
@@ -466,7 +483,6 @@ class CallNotificationManager(
                     )
                     .setGroupConversation(false)
             )
-//            .setColorized(false)
             .addAction(
                 NotificationCompat.Action.Builder(
                     R.drawable.ic_widget_call,
@@ -483,6 +499,19 @@ class CallNotificationManager(
             )
 
         notificationManager.notify(notificationId, builder.build())
+    }
+
+    fun getNotificationColor(): Int {
+        val isNight =
+            (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            ContextCompat.getColor(
+                context,
+                if (isNight) android.R.color.system_accent1_300 else android.R.color.system_accent1_600
+            )
+        } else {
+            if (isNight) darkNotificationColor else lightNotificationColor
+        }
     }
 
     private fun getRoundedBitmap(bitmap: Bitmap): Bitmap {

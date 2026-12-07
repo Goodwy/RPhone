@@ -798,6 +798,7 @@ class PreferenceManager(context: Context) {
         const val KEY_HIGH_SCORE               = "horse_game_high_score"
         const val KEY_ALWAYS_FULLSCREEN_CALLS  = "always_fullscreen_calls"
         const val KEY_OPEN_CALL_SCREEN_FROM_NOTIFICATION  = "open_call_screen_from_notification"
+        const val KEY_COLORIZED_CALL_NOTIFICATION  = "colorized_call_notification"
         const val KEY_DIALPAD_ANIMATION        = "dialpad_animation_enabled"
         const val KEY_DIALPAD_HIDE_LETTERS     = "dialpad_hide_letters"
         const val KEY_HIDE_VOICE_SEARCH        = "hide_voice_search"
@@ -810,6 +811,8 @@ class PreferenceManager(context: Context) {
     fun setAlwaysFullscreenCalls(enabled: Boolean) = setBoolean(KEY_ALWAYS_FULLSCREEN_CALLS, enabled)
     fun isOpenCallScreen(): Boolean = getBoolean(KEY_OPEN_CALL_SCREEN_FROM_NOTIFICATION, true)
     fun setOpenCallScreen(enabled: Boolean) = setBoolean(KEY_OPEN_CALL_SCREEN_FROM_NOTIFICATION, enabled)
+    fun isColorizedCallNotification(): Boolean = getBoolean(KEY_COLORIZED_CALL_NOTIFICATION, false)
+    fun setColorizedCallNotification(enabled: Boolean) = setBoolean(KEY_COLORIZED_CALL_NOTIFICATION, enabled)
     fun isHideSavedContactNumberEnabled(): Boolean = getBoolean(KEY_HIDE_SAVED_CONTACT_NUMBER, false)
     fun setHideSavedContactNumberEnabled(enabled: Boolean) = setBoolean(KEY_HIDE_SAVED_CONTACT_NUMBER, enabled)
 

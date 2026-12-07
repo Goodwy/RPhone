@@ -287,6 +287,8 @@
     <string name="fullscreen_calls_off_subtitle">تظهر المكالمات الواردة كإشعار كلما أمكن ذلك</string>
     <string name="open_call_screen_from_notification">فتح شاشة المكالمة بعد الرد</string>
     <string name="open_call_screen_from_notification_subtitle">إظهار شاشة المكالمة عند الرد من إشعار. أوقف هذا الخيار للبقاء في التطبيق الحالي</string>
+    <string name="colorized_call_notification">إشعارات مكالمات ملونة</string>
+    <string name="colorized_call_notification_subtitle">يستخدم لون التمييز في النظام كخلفية للإشعار. فعّله إذا كانت أزرار إشعار المكالمة يصعب قراءتها على جهازك؛ أوقفه إذا بدا النص والأيقونات غير متناسقين (مثل نص أسود على زر داكن)</string>
 
     <!-- Speed dial -->
     <string name="settings_speed_dial_title">الاتصال السريع</string>

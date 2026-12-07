@@ -10,6 +10,15 @@
 
 Rill Phone is a modern, open-source dialer and contact manager designed for privacy and aesthetics. Built with the latest Android design standards, it combines powerful functionality with a stunning user interface featuring true blur and "Liquid Glass" effects.
 
+### 📱 Screenshots:
+
+<p align="center">
+  <img src="https://github.com/Goodwy/RPhone/blob/main/screenshots/1.png" width="32%" alt="Recents"/>
+  <img src="https://github.com/Goodwy/RPhone/blob/main/screenshots/2.png" width="32%" alt="Dialpad"/>
+  <img src="https://github.com/Goodwy/RPhone/blob/main/screenshots/3.png" width="32%" alt="Contact Details"/>
+  <img src="https://github.com/Goodwy/RPhone/blob/main/screenshots/4.png" width="32%" alt="Call Screen"/>
+</p>
+
 ### Key Features:
 
 **Privacy First:** 100% open-source, no trackers, no ads, and no unnecessary permissions.
