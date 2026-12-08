@@ -62,19 +62,39 @@ android {
         }
     }
 
-    flavorDimensions += "distribution"
+    flavorDimensions += ["distribution", "version"]
     productFlavors {
         register("gplay") { dimension = "distribution" }
         register("foss") { dimension = "distribution" }
         register("rustore") { dimension = "distribution" }
+
+        register("github") {
+            dimension = "version"
+            buildConfigField "boolean", "ENABLE_IN_APP_UPDATES", "true"
+        }
+        register("fdroid") {
+            dimension = "version"
+            buildConfigField "boolean", "ENABLE_IN_APP_UPDATES", "false"
+        }
+    }
+
+    androidComponents {
+        beforeVariants(selector().all()) { variantBuilder ->
+            def flavors = variantBuilder.productFlavors
+            def dist = flavors.find { it.first == "distribution" }?.second
+            def ver = flavors.find { it.first == "version" }?.second
+            // Only the FOSS distribution can ship the GitHub self-updater.
+            if (ver == "github" && dist != "foss") {
+                variantBuilder.enable = false
+            }
+        }
     }
 
     splits {
         abi {
-            enable = true
-            reset()
-            include 'armeabi-v7a', 'arm64-v8a'
-            universalApk = true
+            // Disabled so every variant produces a single Universal APK supporting all ABIs
+            // (arm64-v8a, armeabi-v7a, x86, x86_64) without abiFilters restrictions.
+            enable = false
         }
     }
 

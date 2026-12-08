@@ -84,10 +84,10 @@ private const val EASTER_EGG_REQUIRED_CLICKS_NEXT = 10
 fun AboutAppScreen(navigator: DestinationsNavigator) {
     val context = LocalContext.current
     val appInfo = getAppVersion(context)
-    val storeName = when (BuildConfig.FLAVOR) {
+    val storeName = when (BuildConfig.FLAVOR_distribution) {
         "gplay" -> "GPlay"
         "rustore" -> "RuStore"
-        else -> "FOSS"
+        else -> if (BuildConfig.FLAVOR_version == "fdroid") "F-Droid" else "FOSS"
     }
 
     var visible by remember { mutableStateOf(false) }
@@ -255,7 +255,7 @@ fun AboutAppScreen(navigator: DestinationsNavigator) {
 
             RillAnimatedSection(delayMs = 150L) {
                 RillExpressiveCard {
-                    val isGPlay = BuildConfig.FLAVOR == "gplay"
+                    val isGPlay = BuildConfig.FLAVOR_distribution == "gplay"
                     if (isGPlay) {
                         RillListItem(
                             headline = stringResource(R.string.rate_app),
