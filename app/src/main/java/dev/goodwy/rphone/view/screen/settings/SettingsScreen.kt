@@ -86,6 +86,7 @@ import dev.goodwy.rphone.SITE_URL
 import dev.goodwy.rphone.bottomBarHeight
 import dev.goodwy.rphone.controller.ContactsViewModel
 import dev.goodwy.rphone.controller.PurchaseHelper
+import dev.goodwy.rphone.controller.update.UpdateManager
 import dev.goodwy.rphone.controller.util.ContactUtils.getAccountIcon
 import dev.goodwy.rphone.controller.util.openLink
 import dev.goodwy.rphone.icons.background_replace
@@ -122,10 +123,10 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
     val context = LocalContext.current
     val appInfo = getAppVersion(context)
     val appVersion = appInfo.first
-    val storeName = when (BuildConfig.FLAVOR) {
+    val storeName = when (BuildConfig.FLAVOR_distribution) {
         "gplay" -> "GPlay"
         "rustore" -> "RuStore"
-        else -> "FOSS"
+        else -> if (BuildConfig.FLAVOR_version == "fdroid") "F-Droid" else "FOSS"
     }
 
     val listState = rememberLazyListState()
@@ -138,6 +139,7 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
     }
 
     val prefs: PreferenceManager = koinInject()
+    val updateManager: UpdateManager = koinInject()
     val settingsState by prefs.settingsChanged.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
 
@@ -226,8 +228,8 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
 
     // Search in Settings
     var settingsSearchQuery by remember { mutableStateOf("") }
-    val isGPlay = BuildConfig.FLAVOR == "gplay"
-    val isFoss = BuildConfig.FLAVOR == "foss"
+    val isGPlay = BuildConfig.FLAVOR_distribution == "gplay"
+    val isUpdateSupported = updateManager.isUpdateSupported
     val isAutoBackupOn = prefs.isAutoBackupEnabled()
     val settingsSearchEntries = listOf(
         SettingsSearchEntry(
@@ -753,7 +755,7 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
             iconContainerColor = Color.Black,
             iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorOliva,
         ) { navigator.navigate(AboutAppScreenDestination) }
-    } else if (isFoss) {
+    } else if (isUpdateSupported) {
         settingsSearchEntries + SettingsSearchEntry(
             headline = stringResource(R.string.updates),
             supporting = stringResource(R.string.check_for_updates_subtitle),
@@ -763,7 +765,7 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
             options = listOf(
                 stringResource(R.string.download_update),
             )
-        ) { navigator.navigate(UpdatesScreenDestination) }
+        ) { updateManager.openUpdatesScreen(navigator) }
     } else {
         settingsSearchEntries
     }
@@ -1114,8 +1116,7 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
                                             trailingIcon = Icons.Default.ChevronRight,
                                             onClick = { navigator.navigate(DonateScreenDestination) })
                                     }
-                                    val isFoss = BuildConfig.FLAVOR == "foss"
-                                    if (isFoss) RillListItem(
+                                    if (isUpdateSupported) RillListItem(
                                         headline = stringResource(R.string.updates),
                                         supporting = stringResource(R.string.check_for_updates_subtitle),
                                         leadingIcon = Icons.Rounded.SystemUpdate,
@@ -1123,7 +1124,7 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
                                         iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorOliva,
                                         trailingIcon = Icons.Default.ChevronRight,
                                         onClick = {
-                                            navigator.navigate(UpdatesScreenDestination)
+                                            updateManager.openUpdatesScreen(navigator)
                                         }
                                     )
                                     RillListItem(

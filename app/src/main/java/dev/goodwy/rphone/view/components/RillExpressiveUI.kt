@@ -1825,7 +1825,7 @@ fun SupportProjectItem(
                     .wrapContentHeight(),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                val isFoss = BuildConfig.FLAVOR == "foss"
+                val isFoss = BuildConfig.FLAVOR_distribution == "foss"
                 Text(
                     modifier = Modifier.graphicsLayer { alpha = 0.999f }, // Forces Compose to render the text on a separate layer to which the MIUI 12 inversion does not apply
                     text = if (!isFoss) stringResource(R.string.project_support)
