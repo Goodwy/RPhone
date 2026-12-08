@@ -208,6 +208,8 @@
     <string name="hide_dialpad_letters">Απόκρυψη γραμμάτων στο πληκτρολόγιο</string>
     <string name="hide_voice_search">Απόκρυψη φωνητικής αναζήτησης</string>
     <string name="hide_voice_search_subtitle">Αποκρύπτει το κουμπί φωνητικής αναζήτησης</string>
+    <string name="settings_contacts_shortcut_title">Εικονίδιο συντόμευσης Επαφές</string>
+    <string name="settings_contacts_shortcut_description">Προσθέτει ένα ξεχωριστό εικονίδιο «Επαφές» στην αρχική σας οθόνη που ανοίγει απευθείας την καρτέλα Επαφές. Απενεργοποιήστε το για να το κρύψετε</string>
 
     <!-- Font Settings screen -->
     <string name="font_settings_title">Ρυθμίσεις γραμματοσειράς</string>

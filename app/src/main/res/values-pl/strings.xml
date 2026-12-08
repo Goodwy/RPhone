@@ -208,6 +208,8 @@
     <string name="hide_dialpad_letters">Ukryj litery na klawiaturze</string>
     <string name="hide_voice_search">Ukryj wyszukiwanie głosowe</string>
     <string name="hide_voice_search_subtitle">Ukrywa przycisk wyszukiwania głosowego</string>
+    <string name="settings_contacts_shortcut_title">Ikona skrótu Kontakty</string>
+    <string name="settings_contacts_shortcut_description">Dodaje osobną ikonę „Kontakty” na ekranie głównym, która otwiera bezpośrednio kartę Kontakty. Wyłącz, aby ją ukryć</string>
 
     <!-- Font Settings screen -->
     <string name="font_settings_title">Ustawienia czcionki</string>

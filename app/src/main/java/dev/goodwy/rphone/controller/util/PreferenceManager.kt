@@ -784,6 +784,7 @@ class PreferenceManager(context: Context) {
         const val KEY_SEARCH_FILTER_RECORDING_NOTES = "search_filter_recording_notes"
 
         const val KEY_APP_NAME_PRESET = "app_name_preset"
+        const val KEY_CONTACTS_LAUNCHER_ICON_ENABLED = "contacts_launcher_icon_enabled"
 
         // Flash on Call
         const val KEY_FLASH_ON_CALL_ENABLED    = "flash_on_call_enabled"

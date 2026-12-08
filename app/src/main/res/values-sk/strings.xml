@@ -207,6 +207,8 @@
     <string name="hide_dialpad_letters">Skryť písmená na klávesnici</string>
     <string name="hide_voice_search">Skryť hlasové vyhľadávanie</string>
     <string name="hide_voice_search_subtitle">Skryje tlačidlo hlasového vyhľadávania</string>
+    <string name="settings_contacts_shortcut_title">Ikona skratky Kontakty</string>
+    <string name="settings_contacts_shortcut_description">Pridá na domovskú obrazovku samostatnú ikonu „Kontakty“, ktorá priamo otvorí kartu Kontakty. Vypnite, ak ju chcete skryť</string>
 
     <!-- Font Settings screen -->
     <string name="font_settings_title">Nastavenia písma</string>

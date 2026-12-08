@@ -208,6 +208,8 @@
     <string name="hide_dialpad_letters">پنهان کردن حروف روی صفحه کلید</string>
     <string name="hide_voice_search">پنهان کردن جستجوی صوتی</string>
     <string name="hide_voice_search_subtitle">دکمه جستجوی صوتی را پنهان می‌کند</string>
+    <string name="settings_contacts_shortcut_title">نماد میان‌بر مخاطبان</string>
+    <string name="settings_contacts_shortcut_description">یک نماد «مخاطبان» جداگانه به صفحه اصلی شما اضافه می‌کند که مستقیماً زبانه مخاطبان را باز می‌کند. برای پنهان کردن آن، خاموش کنید</string>
 
     <!-- Font Settings screen -->
     <string name="font_settings_title">تنظیمات قلم</string>

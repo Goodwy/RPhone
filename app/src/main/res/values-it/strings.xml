@@ -207,6 +207,8 @@
     <string name="hide_dialpad_letters">Nascondi le lettere sul tastierino</string>
     <string name="hide_voice_search">Nascondi ricerca vocale</string>
     <string name="hide_voice_search_subtitle">Nasconde il pulsante di ricerca vocale</string>
+    <string name="settings_contacts_shortcut_title">Icona scorciatoia Contatti</string>
+    <string name="settings_contacts_shortcut_description">Aggiunge un\'icona «Contatti» separata alla schermata Home che apre direttamente la scheda Contatti. Disattivala per nasconderla</string>
 
     <!-- Font Settings screen -->
     <string name="font_settings_title">Impostazioni carattere</string>

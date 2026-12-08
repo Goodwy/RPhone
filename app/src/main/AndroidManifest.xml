@@ -116,6 +116,7 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:launchMode="singleTask"
             android:windowSoftInputMode="adjustNothing"
             android:directBootAware="true"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
@@ -287,6 +288,19 @@
             </intent-filter>
         </service>
 
+        <activity-alias
+            android:name=".ContactsLauncherAlias"
+            android:targetActivity=".MainActivity"
+            android:label="@string/contacts"
+            android:icon="@mipmap/ic_launcher_contacts"
+            android:roundIcon="@mipmap/ic_launcher_contacts"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
 
         <activity-alias
             android:name=".MainActivityDefaultIcon"

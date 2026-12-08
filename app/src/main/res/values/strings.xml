@@ -217,6 +217,8 @@
     <string name="hide_dialpad_letters">Hide dialpad letters</string>
     <string name="hide_voice_search">Hide voice search</string>
     <string name="hide_voice_search_subtitle">Hides the voice search button</string>
+    <string name="settings_contacts_shortcut_title">Contacts shortcut icon</string>
+    <string name="settings_contacts_shortcut_description">Adds a separate \'Contacts\' icon to your home screen that opens the Contacts tab directly. Turn off to hide it</string>
 
     <!-- Font Settings screen -->
     <string name="font_settings_title">Font Settings</string>

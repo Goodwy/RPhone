@@ -230,11 +230,16 @@ class MainActivity : FragmentActivity() {
                 } else {
                     // Resolve the configured startup tab. Done once so no flash.
                     val lastOpenedTab = prefs.getString(PreferenceManager.KEY_LAST_OPENED_TAB, null)
+                    val launchedFromContactsAlias = remember {
+                        intent?.component?.className?.contains("ContactsLauncherAlias") == true
+                    }
                     val startDestination = remember {
                         val isDefaultDialer = isAlreadyDefaultDialer(this@MainActivity)
                         val isMainLauncher = intentState?.action == null || intentState?.action == Intent.ACTION_MAIN
                         if (!isDefaultDialer && isMainLauncher) {
                             DefaultDialerScreenDestination
+                        }  else if (launchedFromContactsAlias) {
+                            ContactScreenDestination
                         } else {
                             when (defaultTab) {
                                 "last" -> {
@@ -732,7 +737,10 @@ class MainActivity : FragmentActivity() {
                             }
 
                             LaunchedEffect(intentState) {
-                                handleIntent(intentState, navController)
+                                intentState?.let {
+                                    handleIntent(it, navController)
+                                    intentState = null
+                                }
                             }
                         }
                         if (!isBlurSupported) Box(
@@ -770,8 +778,16 @@ class MainActivity : FragmentActivity() {
 
     private fun handleIntent(intent: Intent?, navController: androidx.navigation.NavController) {
         intent ?: return
+
+        if (intent.component?.className?.contains("ContactsLauncherAlias") == true) {
+            navController.navigate(ContactScreenDestination.route) {
+                popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                launchSingleTop = true
+            }
+            return
+        }
+
         val target = mainViewModel.getNavigationTarget(intent, this) ?: return
-        intentState = null
 
         val requestedType = intent.type ?: when {
             intent.data?.toString()?.contains("postals") == true -> "vnd.android.cursor.dir/postal-address_v2"

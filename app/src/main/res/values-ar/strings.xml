@@ -209,6 +209,8 @@
     <string name="hide_dialpad_letters">إخفاء الحروف على لوحة المفاتيح</string>
     <string name="hide_voice_search">إخفاء البحث الصوتي</string>
     <string name="hide_voice_search_subtitle">يخفي زر البحث الصوتي</string>
+    <string name="settings_contacts_shortcut_title">أيقونة اختصار جهات الاتصال</string>
+    <string name="settings_contacts_shortcut_description">يضيف أيقونة «جهات الاتصال» منفصلة إلى شاشتك الرئيسية تفتح علامة تبويب جهات الاتصال مباشرة. أوقف هذا الخيار لإخفائها</string>
 
     <!-- Font Settings screen -->
     <string name="font_settings_title">إعدادات الخط</string>

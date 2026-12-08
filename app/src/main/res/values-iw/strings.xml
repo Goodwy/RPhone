@@ -209,6 +209,8 @@
     <string name="hide_dialpad_letters">הסתר אותיות בלוח החיוג</string>
     <string name="hide_voice_search">הסתר חיפוש קולי</string>
     <string name="hide_voice_search_subtitle">מסתיר את כפתור החיפוש הקולי</string>
+    <string name="settings_contacts_shortcut_title">סמל קיצור דרך לאנשי קשר</string>
+    <string name="settings_contacts_shortcut_description">מוסיף סמל «אנשי קשר» נפרד למסך הבית שלך שפותח ישירות את לשונית אנשי הקשר. כבה כדי להסתיר אותו</string>
 
     <!-- Font Settings screen -->
     <string name="font_settings_title">הגדרות גופן</string>

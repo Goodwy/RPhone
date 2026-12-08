@@ -208,6 +208,8 @@
     <string name="hide_dialpad_letters">डायलपैड पर अक्षर छुपाएं</string>
     <string name="hide_voice_search">वॉइस खोज छुपाएं</string>
     <string name="hide_voice_search_subtitle">वॉइस खोज बटन छुपाता है</string>
+    <string name="settings_contacts_shortcut_title">संपर्क शॉर्टकट आइकन</string>
+    <string name="settings_contacts_shortcut_description">आपकी होम स्क्रीन पर एक अलग «संपर्क» आइकन जोड़ता है जो सीधे संपर्क टैब खोलता है। इसे छुपाने के लिए बंद करें</string>
 
     <!-- Font Settings screen -->
     <string name="font_settings_title">फ़ॉन्ट सेटिंग्स</string>

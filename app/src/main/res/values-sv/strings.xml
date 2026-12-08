@@ -208,6 +208,8 @@
     <string name="hide_dialpad_letters">Dölj bokstäverna på knappsatsen</string>
     <string name="hide_voice_search">Dölj röstsökning</string>
     <string name="hide_voice_search_subtitle">Döljer knappen för röstsökning</string>
+    <string name="settings_contacts_shortcut_title">Genvägsikon för Kontakter</string>
+    <string name="settings_contacts_shortcut_description">Lägger till en separat ikon ”Kontakter” på din startskärm som öppnar fliken Kontakter direkt. Stäng av för att dölja den</string>
 
     <!-- Font Settings screen -->
     <string name="font_settings_title">Teckensnittsinställningar</string>

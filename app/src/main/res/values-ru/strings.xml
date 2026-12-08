@@ -207,6 +207,8 @@
     <string name="hide_dialpad_letters">Скрыть буквы на клавиатуре</string>
     <string name="hide_voice_search">Скрыть голосовой поиск</string>
     <string name="hide_voice_search_subtitle">Скрывает кнопку голосового поиска</string>
+    <string name="settings_contacts_shortcut_title">Ярлык «Контакты»</string>
+    <string name="settings_contacts_shortcut_description">Добавляет на главный экран отдельную иконку «Контакты», которая сразу открывает вкладку контактов. Отключите, чтобы скрыть её</string>
 
     <!-- Font Settings screen -->
     <string name="font_settings_title">Настройки шрифта</string>

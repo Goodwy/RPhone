@@ -208,6 +208,8 @@
     <string name="hide_dialpad_letters">Masquer les lettres du clavier</string>
     <string name="hide_voice_search">Masquer la recherche vocale</string>
     <string name="hide_voice_search_subtitle">Masque le bouton de recherche vocale</string>
+    <string name="settings_contacts_shortcut_title">Icône de raccourci Contacts</string>
+    <string name="settings_contacts_shortcut_description">Ajoute une icône « Contacts » distincte à votre écran d\'accueil qui ouvre directement l\'onglet Contacts. Désactivez cette option pour la masquer</string>
 
     <!-- Font Settings screen -->
     <string name="font_settings_title">Paramètres de police</string>

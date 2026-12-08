@@ -208,6 +208,8 @@
     <string name="hide_dialpad_letters">Ocultar letras del teclado</string>
     <string name="hide_voice_search">Ocultar búsqueda por voz</string>
     <string name="hide_voice_search_subtitle">Oculta el botón de búsqueda por voz</string>
+    <string name="settings_contacts_shortcut_title">Icono de acceso directo a Contactos</string>
+    <string name="settings_contacts_shortcut_description">Añade un icono «Contactos» independiente a tu pantalla de inicio que abre directamente la pestaña Contactos. Desactívalo para ocultarlo</string>
 
     <!-- Font Settings screen -->
     <string name="font_settings_title">Ajustes de fuente</string>

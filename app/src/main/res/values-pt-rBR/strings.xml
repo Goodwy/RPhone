@@ -208,6 +208,8 @@
     <string name="hide_dialpad_letters">Ocultar letras do teclado</string>
     <string name="hide_voice_search">Ocultar pesquisa por voz</string>
     <string name="hide_voice_search_subtitle">Oculta o botão de pesquisa por voz</string>
+    <string name="settings_contacts_shortcut_title">Ícone de atalho Contatos</string>
+    <string name="settings_contacts_shortcut_description">Adiciona um ícone «Contatos» separado à sua tela inicial que abre diretamente a aba Contatos. Desative para ocultá-lo</string>
 
     <!-- Font Settings screen -->
     <string name="font_settings_title">Configurações de fonte</string>

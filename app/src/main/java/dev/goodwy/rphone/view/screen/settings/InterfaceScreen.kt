@@ -1,8 +1,10 @@
 package dev.goodwy.rphone.view.screen.settings
 
 import android.app.Activity
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -158,6 +160,8 @@ fun InterfaceScreen(navigator: DestinationsNavigator) {
     var cardRoundness       by remember(settingsState) { mutableStateOf(prefs.getInt(PreferenceManager.KEY_CARD_ROUNDNESS, RillShapeDefaults.DefaultRoundness)) }
     var blurIntensity       by remember(settingsState) { mutableStateOf(prefs.getInt(PreferenceManager.KEY_BLUR_INTENSITY, 20)) }
     var isColorizedCallNotification    by remember(settingsState) { mutableStateOf(prefs.isColorizedCallNotification()) }
+    val selectedKey         by remember(settingsState) { mutableStateOf(prefs.getString(KEY_SELECTED_APP_ICON, "default") ?: "default") }
+    var contactsLauncherIconEnabled by remember(settingsState) { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_CONTACTS_LAUNCHER_ICON_ENABLED, true)) }
 
     val favoritesEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_FAVORITES, false)
     val callsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_CALLS, true)
@@ -386,7 +390,7 @@ fun InterfaceScreen(navigator: DestinationsNavigator) {
                                                     },
                                                     shape = shape,
                                                     color = if (selected) MaterialTheme.colorScheme.primary
-                                                            else MaterialTheme.colorScheme.surfaceContainerHigh,
+                                                    else MaterialTheme.colorScheme.surfaceContainerHigh,
                                                     modifier = Modifier
                                                         .weight(1f)
                                                         .height(38.dp),
@@ -399,7 +403,7 @@ fun InterfaceScreen(navigator: DestinationsNavigator) {
                                                             style = MaterialTheme.typography.labelMedium,
                                                             fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
                                                             color = if (selected) MaterialTheme.colorScheme.onPrimary
-                                                                    else MaterialTheme.colorScheme.onSurfaceVariant,
+                                                            else MaterialTheme.colorScheme.onSurfaceVariant,
                                                             maxLines = 1,
                                                             overflow = TextOverflow.Ellipsis,
                                                             modifier = Modifier.padding(horizontal = 8.dp)
@@ -831,9 +835,6 @@ fun InterfaceScreen(navigator: DestinationsNavigator) {
                                 )
 
                                 val icons = remember { buildIcons(context) }
-                                val selectedKey by remember(settingsState) {
-                                    mutableStateOf(prefs.getString(KEY_SELECTED_APP_ICON, "default") ?: "default")
-                                }
                                 val iconBitmaps = remember(selectedKey) {
                                     val entry = icons.firstOrNull { it.key == selectedKey }
                                     if (entry != null) loadBitmapFromRes(context, entry.previewRes)?.asImageBitmap() else null
@@ -844,6 +845,19 @@ fun InterfaceScreen(navigator: DestinationsNavigator) {
                                     leadingImageBitmap = iconBitmaps,
                                     onClick = {
                                         navigator.navigate(AppIconScreenDestination)
+                                    }
+                                )
+                                RillSwitchListItem(
+                                    headline = stringResource(R.string.settings_contacts_shortcut_title),
+                                    supporting = stringResource(R.string.settings_contacts_shortcut_description),
+                                    leadingIcon = Icons.Rounded.Mic,
+                                    iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkAmber,
+                                    iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorAmber,
+                                    checked = contactsLauncherIconEnabled,
+                                    onCheckedChange = {
+                                        contactsLauncherIconEnabled = it
+                                        prefs.setBoolean(PreferenceManager.KEY_CONTACTS_LAUNCHER_ICON_ENABLED, it)
+                                        setExtraLauncherAliasEnabled(context, it)
                                     }
                                 )
                             }
@@ -908,5 +922,32 @@ fun InterfaceScreen(navigator: DestinationsNavigator) {
                 }
             }
         }
+    }
+}
+
+internal fun setExtraLauncherAliasEnabled(
+    context: Context,
+    enabled: Boolean
+) {
+    val aliasComponent = ComponentName(
+        context.packageName,
+        "${context.packageName}.ContactsLauncherAlias"
+    )
+    val newState = if (enabled)
+        PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+    else
+        PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+
+    try {
+        val current = context.packageManager.getComponentEnabledSetting(aliasComponent)
+        if (current != newState) {
+            context.packageManager.setComponentEnabledSetting(
+                aliasComponent,
+                newState,
+                PackageManager.DONT_KILL_APP
+            )
+        }
+    } catch (e: Exception) {
+        e.printStackTrace()
     }
 }

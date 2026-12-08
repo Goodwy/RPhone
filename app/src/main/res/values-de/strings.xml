@@ -208,6 +208,8 @@
     <string name="hide_dialpad_letters">Buchstaben auf dem Wählfeld ausblenden</string>
     <string name="hide_voice_search">Sprachsuche ausblenden</string>
     <string name="hide_voice_search_subtitle">Blendet die Schaltfläche für die Sprachsuche aus</string>
+    <string name="settings_contacts_shortcut_title">Kontakte-Verknüpfungssymbol</string>
+    <string name="settings_contacts_shortcut_description">Fügt Ihrem Startbildschirm ein separates „Kontakte“-Symbol hinzu, das direkt die Registerkarte „Kontakte“ öffnet. Deaktivieren Sie dies, um es auszublenden</string>
 
     <!-- Font Settings screen -->
     <string name="font_settings_title">Schrifteinstellungen</string>

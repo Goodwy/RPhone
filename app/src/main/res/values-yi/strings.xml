@@ -208,6 +208,8 @@
     <string name="hide_dialpad_letters">באַהאַלטן אותיות אויף דעם ווייל לוח</string>
     <string name="hide_voice_search">באַהאַלטן שטים זוכן</string>
     <string name="hide_voice_search_subtitle">באַהאַלטן דעם שטים זוכן קנעפּל</string>
+    <string name="settings_contacts_shortcut_title">קאָנטאַקטן קורצוועג סימבאָל</string>
+    <string name="settings_contacts_shortcut_description">צולייגט אַ באַזונדער «קאָנטאַקטן» סימבאָל צו דײַן היים פאַרשטעל וואָס עפֿנט גלייך דעם קאָנטאַקטן טאַב. שטעל אָפּ צו באַהאַלטן עס</string>
 
     <!-- Font Settings screen -->
     <string name="font_settings_title">שריפֿט איינשטעלונגען</string>

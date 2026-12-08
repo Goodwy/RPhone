@@ -208,6 +208,8 @@
     <string name="hide_dialpad_letters">Tuş takımındaki harfleri gizle</string>
     <string name="hide_voice_search">Sesli aramayı gizle</string>
     <string name="hide_voice_search_subtitle">Sesli arama düğmesini gizler</string>
+    <string name="settings_contacts_shortcut_title">Kişiler kısayol simgesi</string>
+    <string name="settings_contacts_shortcut_description">Ana ekranınıza doğrudan Kişiler sekmesini açan ayrı bir «Kişiler» simgesi ekler. Gizlemek için kapatın</string>
 
     <!-- Font Settings screen -->
     <string name="font_settings_title">Yazı Tipi Ayarları</string>
