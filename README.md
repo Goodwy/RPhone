@@ -13,10 +13,12 @@ Rill Phone is a modern, open-source dialer and contact manager designed for priv
 ### 📱 Screenshots:
 
 <p align="center">
-  <img src="https://github.com/Goodwy/RPhone/blob/main/screenshots/1.png" width="32%" alt="Recents"/>
-  <img src="https://github.com/Goodwy/RPhone/blob/main/screenshots/2.png" width="32%" alt="Dialpad"/>
-  <img src="https://github.com/Goodwy/RPhone/blob/main/screenshots/3.png" width="32%" alt="Contact Details"/>
-  <img src="https://github.com/Goodwy/RPhone/blob/main/screenshots/4.png" width="32%" alt="Call Screen"/>
+  <img src="https://github.com/Goodwy/RPhone/blob/main/screenshots/1.png" width="32%" alt="Recents (Dark theme)"/>
+  <img src="https://github.com/Goodwy/RPhone/blob/main/screenshots/2.png" width="32%" alt="Dialpad (Dark theme)"/>
+  <img src="https://github.com/Goodwy/RPhone/blob/main/screenshots/3.png" width="32%" alt="Contact Details (Dark theme)"/>
+  <img src="https://github.com/Goodwy/RPhone/blob/main/screenshots/4.png" width="32%" alt="Contacts (Light theme)"/>
+  <img src="https://github.com/Goodwy/RPhone/blob/main/screenshots/5.png" width="32%" alt="Customizing call screen (Light theme)"/>
+  <img src="https://github.com/Goodwy/RPhone/blob/main/screenshots/6.png" width="32%" alt="Call Screen (Light theme)"/>
 </p>
 
 ### Key Features:
