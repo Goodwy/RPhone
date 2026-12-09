@@ -17,7 +17,23 @@ dependencyResolutionManagement {
         google()
         mavenCentral()
         maven { url 'https://jitpack.io' }
-        maven { url 'https://nexus-external.rustore.ru/repository/maven-rustore-exposed'}
+
+        def tasks = gradle.startParameter.taskNames.collect { it.toLowerCase(Locale.ROOT) }
+        def isNonRustoreTask = !tasks.isEmpty() &&
+                tasks.any { it.contains("foss") || it.contains("gplay") } &&
+                !tasks.any { it.contains("rustore") }
+        def isFdroidFlag = providers.gradleProperty("fdroid").isPresent() ||
+                providers.gradleProperty("noRustore").isPresent() ||
+                providers.environmentVariable("FDROID").isPresent()
+
+        if (!isNonRustoreTask && !isFdroidFlag) {
+            maven {
+                url 'https://nexus-external.rustore.ru/repository/maven-rustore-exposed'
+                content {
+                    includeGroupByRegex("ru\\.rustore.*")
+                }
+            }
+        }
     }
 }
 
