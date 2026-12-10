@@ -25,14 +25,10 @@ android {
         applicationId = "dev.goodwy.rphone"
         minSdk = 29
         targetSdk = 37
-        versionCode = 86
-        versionName = "0.8.6"
+        versionCode = 87
+        versionName = "0.8.7"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-
-        buildConfigField "String", "PRODUCT_ID_X1", "\"$productId\""
-        buildConfigField "String", "SUBSCRIPTION_ID_X1", "\"$subscriptionId\""
-        buildConfigField "String", "SUBSCRIPTION_YEAR_ID_X1", "\"$subscriptionYearId\""
     }
 
     base {
@@ -57,6 +53,10 @@ android {
             signingConfig signingConfigs.release
             debuggable = false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+
+            vcsInfo {
+                include = false
+            }
         }
         debug {
         }
@@ -64,9 +64,24 @@ android {
 
     flavorDimensions += ["distribution", "version"]
     productFlavors {
-        register("gplay") { dimension = "distribution" }
-        register("foss") { dimension = "distribution" }
-        register("rustore") { dimension = "distribution" }
+        register("gplay") {
+            dimension = "distribution"
+            buildConfigField "String", "PRODUCT_ID_X1", "\"$productId\""
+            buildConfigField "String", "SUBSCRIPTION_ID_X1", "\"$subscriptionId\""
+            buildConfigField "String", "SUBSCRIPTION_YEAR_ID_X1", "\"$subscriptionYearId\""
+        }
+        register("foss") {
+            dimension = "distribution"
+            buildConfigField "String", "PRODUCT_ID_X1", '""'
+            buildConfigField "String", "SUBSCRIPTION_ID_X1", '""'
+            buildConfigField "String", "SUBSCRIPTION_YEAR_ID_X1", '""'
+        }
+        register("rustore") {
+            dimension = "distribution"
+            buildConfigField "String", "PRODUCT_ID_X1", "\"$productId\""
+            buildConfigField "String", "SUBSCRIPTION_ID_X1", "\"$subscriptionId\""
+            buildConfigField "String", "SUBSCRIPTION_YEAR_ID_X1", "\"$subscriptionYearId\""
+        }
 
         register("github") {
             dimension = "version"
@@ -128,6 +143,12 @@ android {
 
     androidResources {
         generateLocaleConfig = true
+    }
+
+    packaging {
+        jniLibs {
+            keepDebugSymbols += "**/libdatastore_shared_counter.so"
+        }
     }
 }
 
