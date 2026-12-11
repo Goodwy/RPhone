@@ -187,8 +187,8 @@ dependencies {
     implementation 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0'
 
     // Compose Destinations
-    implementation 'io.github.raamcosta.compose-destinations:core:2.1.0'
-    ksp 'io.github.raamcosta.compose-destinations:ksp:2.1.0'
+    implementation 'io.github.raamcosta.compose-destinations:core:2.3.0'
+    ksp 'io.github.raamcosta.compose-destinations:ksp:2.3.0'
 
     // Accompanist
     implementation "com.google.accompanist:accompanist-permissions:0.37.3"
