@@ -86,6 +86,7 @@ import com.ramcosta.composedestinations.generated.destinations.BlockedNumbersScr
 import com.ramcosta.composedestinations.generated.destinations.BlurEffectsElementsScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.BusyModeExceptionsScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.CallAnalyticsScreenDestination
+import dev.goodwy.rphone.view.BusyModeBanner
 import com.ramcosta.composedestinations.generated.destinations.CallSettingScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.CallerUIScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.CallingCardOverridesScreenDestination
@@ -452,6 +453,17 @@ class MainActivity : FragmentActivity() {
                             val isDialpadSelected   = currentDest?.hierarchy?.any { it.route == DialPadScreenDestination.route }    == true
                             val isNotesSelected     = currentDest?.hierarchy?.any { it.route == NotesScreenDestination.route }      == true
 
+                            val busyEnd by prefs.busyModeEnd.collectAsStateWithLifecycle(initialValue = null)
+                            val showBusyBanner = busyEnd != null && !isAppLocked && (
+                                isFavoritesSelected || isRecentsSelected || isContactsSelected ||
+                                    isDialpadSelected || isNotesSelected ||
+                                    currentDest?.route == SearchScreenDestination.route ||
+                                    currentDest?.route == SettingsScreenDestination.route
+                                )
+                            if (showBusyBanner) {
+                                BusyModeBanner(requireNotNull(busyEnd)) { prefs.setBusyMode(null) }
+                            }
+
                             fun saveCurrentTab(route: String) {
                                 when {
                                     route.contains(FavoritesScreenDestination.route) ->
@@ -705,7 +717,7 @@ class MainActivity : FragmentActivity() {
                                                 .padding(scaffoldPadding)
                                                 .layerBackdrop(liquidGlassBackdrop)
                                                 .then(
-                                                    if (showCallBanner || showFsiBanner)
+                                                    if (showCallBanner || showFsiBanner || showBusyBanner)
                                                         Modifier.consumeWindowInsets(WindowInsets.statusBars)
                                                     else
                                                         Modifier

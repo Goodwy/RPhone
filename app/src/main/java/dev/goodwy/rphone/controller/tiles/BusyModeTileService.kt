@@ -1,6 +1,7 @@
 package dev.goodwy.rphone.controller.tiles
 
 import android.Manifest
+import android.app.AlertDialog
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.drawable.Icon
@@ -10,42 +11,74 @@ import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import androidx.core.content.ContextCompat
 import dev.goodwy.rphone.R
+import dev.goodwy.rphone.controller.util.BusyDuration
+import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.collect
+import org.koin.android.ext.android.inject
 import dev.goodwy.rphone.controller.util.PreferenceManager
 import dev.goodwy.rphone.controller.util.toast
 
 class BusyModeTileService : TileService() {
 
-    private val prefs by lazy { PreferenceManager(applicationContext) }
+    private val prefs: PreferenceManager by inject()
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private var listening: Job? = null
 
     override fun onStartListening() {
         super.onStartListening()
-        updateTile()
+        listening?.cancel()
+        listening = scope.launch {
+            prefs.busyModeEnd.collect { updateTile(it != null) }
+        }
+    }
+
+    override fun onStopListening() {
+        listening?.cancel()
+        super.onStopListening()
+    }
+
+    override fun onDestroy() {
+        scope.cancel()
+        super.onDestroy()
     }
 
     override fun onClick() {
         super.onClick()
 
-        val isEnabled = prefs.getBoolean(PreferenceManager.KEY_BUSY_MODE_ENABLED, false)
-
-        if (!isEnabled && !hasSmsPermission()) {
+        if (prefs.isBusyModeActive()) {
+            prefs.setBusyMode(null)
+            updateTile(false)
+            return
+        }
+        if (!hasSmsPermission()) {
             this.toast(getString(R.string.busy_mode_permission_required))
             openAppSettings()
             return
         }
 
-        val newState = !isEnabled
-        prefs.setBoolean(PreferenceManager.KEY_BUSY_MODE_ENABLED, newState)
-
-        updateTile(isActive = newState)
+        val options = BusyDuration.entries
+        var selected = BusyDuration.INDEFINITE
+        showDialog(
+            AlertDialog.Builder(this)
+                .setTitle(R.string.busy_duration_title)
+                .setSingleChoiceItems(options.map { getString(it.label) }.toTypedArray(), selected.ordinal) { _, index ->
+                    selected = options[index]
+                }
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.busy_turn_on) { _, _ ->
+                    prefs.setBusyMode(selected)
+                    updateTile(true)
+                }
+                .create()
+        )
     }
 
     override fun onTileAdded() {
-        updateTile()
+        updateTile(prefs.isBusyModeActive())
     }
 
-    private fun updateTile(isActive: Boolean? = null) {
+    private fun updateTile(isEnabled: Boolean) {
         val tile = qsTile ?: return
-        val isEnabled = isActive ?: prefs.getBoolean(PreferenceManager.KEY_BUSY_MODE_ENABLED, false)
 
         tile.state = if (isEnabled) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
 
