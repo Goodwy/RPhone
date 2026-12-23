@@ -123,6 +123,49 @@ class PreferenceManager(context: Context) {
         scope.launch { dataStore.edit { it[intPreferencesKey(key)] = value } }
     }
 
+    private fun Preferences.busyEnd(): Long? =
+        if (this[booleanPreferencesKey(KEY_BUSY_MODE_ENABLED)] == true)
+            this[longPreferencesKey(KEY_BUSY_MODE_END)] ?: 0L
+        else null
+
+    // Check the clock on every incoming call, even after process death or reboot.
+    fun isBusyModeActive() = isBusyAt(_prefsCache.value.busyEnd(), System.currentTimeMillis())
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val busyModeEnd: Flow<Long?> = dataStore.data.map { it.busyEnd() }
+        .distinctUntilChanged()
+        .transformLatest { end ->
+            if (end == null || end == 0L) {
+                emit(end)
+            } else {
+                if (isBusyAt(end, System.currentTimeMillis())) emit(end)
+                // Recheck wall time after sleep or a system clock adjustment.
+                while (true) {
+                    val remaining = end - System.currentTimeMillis()
+                    if (remaining <= 0L) break
+                    delay(minOf(remaining, 60_000L))
+                }
+                emit(null)
+                // An older timer must never switch off a replacement session.
+                dataStore.edit {
+                    if (it.busyEnd() == end && !isBusyAt(end, System.currentTimeMillis())) {
+                        it[booleanPreferencesKey(KEY_BUSY_MODE_ENABLED)] = false
+                        it.remove(longPreferencesKey(KEY_BUSY_MODE_END))
+                    }
+                }
+            }
+        }
+
+    fun setBusyMode(duration: BusyDuration?) {
+        val end = duration?.endTime(System.currentTimeMillis()) ?: 0L
+        scope.launch {
+            dataStore.edit {
+                it[booleanPreferencesKey(KEY_BUSY_MODE_ENABLED)] = duration != null
+                it[longPreferencesKey(KEY_BUSY_MODE_END)] = end
+            }
+        }
+    }
+
     fun getLong(key: String, defaultValue: Long): Long =
         _prefsCache.value[longPreferencesKey(key)] ?: defaultValue
 
@@ -628,7 +671,8 @@ class PreferenceManager(context: Context) {
         const val KEY_CONTACT_DISPLAY_ORDER = "contact_display_order"
 
         const val KEY_POCKET_MODE = "pocket_mode"
-        const val KEY_BUSY_MODE_ENABLED = "busy_mode_enabled"
+        private const val KEY_BUSY_MODE_ENABLED = "busy_mode_enabled"
+        private const val KEY_BUSY_MODE_END = "busy_mode_end"
         const val KEY_BUSY_MODE_MESSAGE_ENABLED = "busy_mode_message_enabled"
         const val KEY_BUSY_MODE_MESSAGE = "busy_mode_message"
         const val KEY_BUSY_MODE_EXCEPTION_CONTACT_IDS = "busy_mode_exception_contact_ids"

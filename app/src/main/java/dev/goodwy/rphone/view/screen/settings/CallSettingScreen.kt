@@ -49,6 +49,9 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import dev.goodwy.rphone.R
 import dev.goodwy.rphone.controller.util.PreferenceManager
+import dev.goodwy.rphone.view.BusyDurationSheet
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.goodwy.rphone.view.components.NavigationIcon
 import dev.goodwy.rphone.view.components.RillAnimatedSection
 import dev.goodwy.rphone.view.components.RillDialog
@@ -99,7 +102,9 @@ fun CallSettingScreen(navigator: DestinationsNavigator) {
     var redialDelaySeconds by remember(settingsState) { mutableStateOf(prefs.getRedialDelaySeconds()) }
 
     val defaultBusyMsg = stringResource(R.string.busy_mode_default_message)
-    var busyMode by remember(settingsState) { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_BUSY_MODE_ENABLED, false)) }
+    val busyEnd by prefs.busyModeEnd.collectAsStateWithLifecycle(initialValue = null)
+    val busyMode = busyEnd != null
+    var showDuration by rememberSaveable { mutableStateOf(false) }
     var busyMessageEnable by remember(settingsState) { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_BUSY_MODE_MESSAGE_ENABLED, false)) }
     var busyMessage by remember(settingsState) { mutableStateOf(prefs.getString(PreferenceManager.KEY_BUSY_MODE_MESSAGE, defaultBusyMsg) ?: defaultBusyMsg) }
     val busyExceptionsCount = remember(settingsState) {
@@ -108,16 +113,24 @@ fun CallSettingScreen(navigator: DestinationsNavigator) {
     var showBusyMessageDialog by remember { mutableStateOf(false) }
     var editingBusyMsgText by remember { mutableStateOf("") }
 
+    val busyPermissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { isGranted ->
+        showDuration = isGranted
+    }
     val smsPermissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { isGranted ->
-        if (isGranted) {
-            busyMode = true
-            prefs.setBoolean(PreferenceManager.KEY_BUSY_MODE_ENABLED, true)
-        } else {
-            busyMode = false
-            prefs.setBoolean(PreferenceManager.KEY_BUSY_MODE_ENABLED, false)
-        }
+        if (isGranted) prefs.setBoolean(PreferenceManager.KEY_BUSY_MODE_MESSAGE_ENABLED, true)
+    }
+    if (showDuration) {
+        BusyDurationSheet(
+            onDismiss = { showDuration = false },
+            onConfirm = {
+                showDuration = false
+                prefs.setBusyMode(it)
+            }
+        )
     }
 
     var visible by remember { mutableStateOf(false) }
@@ -307,14 +320,12 @@ fun CallSettingScreen(navigator: DestinationsNavigator) {
                                 onCheckedChange = { enable ->
                                     if (enable) {
                                         if (ContextCompat.checkSelfPermission(context, Manifest.permission.SEND_SMS) != PackageManager.PERMISSION_GRANTED) {
-                                            smsPermissionLauncher.launch(Manifest.permission.SEND_SMS)
+                                            busyPermissionLauncher.launch(Manifest.permission.SEND_SMS)
                                         } else {
-                                            busyMode = true
-                                            prefs.setBoolean(PreferenceManager.KEY_BUSY_MODE_ENABLED, true)
+                                            showDuration = true
                                         }
                                     } else {
-                                        busyMode = false
-                                        prefs.setBoolean(PreferenceManager.KEY_BUSY_MODE_ENABLED, false)
+                                        prefs.setBusyMode(null)
                                     }
                                 }
                             )

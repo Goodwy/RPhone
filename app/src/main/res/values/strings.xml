@@ -1036,6 +1036,15 @@
 
     <!-- Busy Mode -->
     <string name="busy_mode">Busy mode</string>
+    <string name="busy_duration_title">Turn on Busy Mode</string>
+    <string name="busy_half_hour">For 30 minutes</string>
+    <string name="busy_one_hour">For 1 hour</string>
+    <string name="busy_two_hours">For 2 hours</string>
+    <string name="busy_indefinite">Until I turn it off</string>
+    <string name="busy_active">Busy Mode is on</string>
+    <string name="busy_until">Busy until %1$s</string>
+    <string name="busy_turn_on">Turn on</string>
+    <string name="busy_turn_off">Turn off</string>
     <string name="busy_mode_subtitle">Automatically decline calls and send an SMS auto-reply. Toggleable via Quick Settings</string>
     <string name="busy_mode_message">Auto-reply message</string>
     <string name="busy_mode_message_subtitle">Message sent automatically when Busy Mode declines a call</string>
