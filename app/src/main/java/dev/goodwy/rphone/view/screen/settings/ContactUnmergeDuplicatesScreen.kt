@@ -46,14 +46,14 @@ import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootGraph
 import com.ramcosta.composedestinations.generated.destinations.ContactDetailsScreenDestination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
+import dev.goodwy.core.controller.util.PreferenceManager
+import dev.goodwy.core.view.components.RillAvatar
 import dev.goodwy.rphone.cardCornerExtraSmall
 import dev.goodwy.rphone.controller.util.ContactUtils
-import dev.goodwy.rphone.controller.util.PreferenceManager
 import dev.goodwy.rphone.modal.data.getDisplayName
 import dev.goodwy.rphone.modal.repository.ContactsRepository.ContactSource
 import dev.goodwy.rphone.view.components.NavigationIcon
-import dev.goodwy.rphone.view.components.RillAvatar
 import dev.goodwy.rphone.view.components.ScrollHapticsEffect
 import dev.goodwy.rphone.view.components.Title
 import dev.goodwy.rphone.view.theme.MyColors.cardColor

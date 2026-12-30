@@ -38,9 +38,9 @@ import dev.goodwy.rphone.view.components.RillLoadingIndicatorView
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootGraph
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
 import dev.goodwy.rphone.cardCornerExtraSmall
-import dev.goodwy.rphone.controller.util.PreferenceManager
+import dev.goodwy.core.controller.util.PreferenceManager
 import dev.goodwy.rphone.view.components.ContactListItem
 import dev.goodwy.rphone.view.components.NavigationIcon
 import dev.goodwy.rphone.view.components.ScrollHapticsEffect

@@ -9,7 +9,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import dev.goodwy.rphone.controller.util.*
 import dev.goodwy.rphone.modal.data.Contact
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
 
 class VideoLauncher(
     private val onInitiate: (String, Contact?) -> Unit

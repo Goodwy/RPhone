@@ -1,0 +1,1230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" dir="rtl">
+    <string name="app_launcher_name">טלפון</string>
+
+    <string name="widget_description">שיחות אחרונות עם חיוג מהיר</string>
+    <string name="copy" tools:ignore="PrivateResource">העתק</string>
+    <string name="copy_path">העתק נתיב</string>
+    <string name="paste">הדבק</string>
+    <string name="delete">מחק</string>
+    <string name="delete_contact">מחק איש קשר</string>
+    <string name="delete_contact_subtitle">האם אתה בטוח שברצונך למחוק איש קשר זה? לא ניתן לבטל פעולה זו.</string>
+    <string name="delete_contacts">מחק אנשי קשר</string>
+    <string name="delete_contacts_subtitle">האם אתה בטוח שברצונך למחוק %s אנשי קשר שנבחרו? לא ניתן לבטל פעולה זו.</string>
+    <string name="selected_items">%s נבחרו</string>
+    <string name="select">בחר</string>
+    <string name="select_all">בחר הכול</string>
+    <string name="deselect_all">בטל בחירת הכול</string>
+    <string name="plus_more">%1$s (+%2$s נוספים)</string>
+    <string name="backspace">מחק</string>
+    <string name="back">חזור</string>
+    <string name="edit">ערוך</string>
+    <string name="done">בוצע</string>
+    <string name="ok">אישור</string>
+    <string name="on">פועל</string>
+    <string name="off">כבוי</string>
+    <string name="cancel">ביטול</string>
+    <string name="open">פתח</string>
+    <string name="save">שמור</string>
+    <string name="confirm">אשר</string>
+    <string name="close">סגור</string>
+    <string name="clear">נקה</string>
+    <string name="share">שתף</string>
+    <string name="share_subtitle">שלח פרטי איש קשר לאחרים</string>
+    <string name="use">השתמש</string>
+    <string name="connect_via_social">התחבר באמצעות רשתות חברתיות</string>
+    <string name="import_text">ייבא</string>
+    <string name="export_text">ייצא</string>
+    <string name="call_is_ongoing">שיחה מתבצעת — הקש לחזרה</string>
+    <string name="filter_all">הכל</string>
+    <string name="filter_missed">החמצות</string>
+    <string name="filter_incoming">נכנסות</string>
+    <string name="filter_outgoing">יוצאות</string>
+    <string name="filter_rejected">נדחו</string>
+    <string name="sim_picker_title">בחר כרטיס SIM</string>
+    <string name="label_unknown_number">מספר לא ידוע</string>
+    <string name="reset">איפוס</string>
+    <string name="add">הוסף</string>
+    <string name="use_number">השתמש במספר: %s</string>
+    <string name="scroll_to_top">גלול למעלה</string>
+    <string name="details">פרטים</string>
+    <string name="saved">נשמר</string>
+    <string name="save_failed">השמירה נכשלה</string>
+    <string name="warning">אזהרה</string>
+    <string name="edit_number_before_call">ערוך מספר לפני חיוג</string>
+
+    <!-- Search -->
+    <string name="search">חיפוש</string>
+    <string name="search_contacts">חיפוש אנשי קשר</string>
+    <string name="no_results">אין תוצאות</string>
+    <string name="no_contacts_found">לא נמצאו אנשי קשר</string>
+    <string name="no_calls_found">לא נמצאו שיחות</string>
+    <string name="call_query">התקשר ל-%s</string>
+    <string name="voice_input">קלט קולי</string>
+    <string name="filter_results">סנן תוצאות</string>
+    <string name="lookup">חיפוש</string>
+
+    <!-- Billing -->
+    <string name="no_connection">אין חיבור</string>
+    <string name="loading_price">טוען…</string>
+
+    <!-- Project support -->
+    <string name="project_support">תמיכה בפרויקט</string>
+    <string name="project_support_summary">קבל את האפליקציה בתשלום כדי לתמוך בפיתוחים עתידיים ובתכונות נוספות</string>
+    <string name="project_support_description">
+        <![CDATA[
+        אנו מאמינים שפרטיות צריכה להיות בחינם. לכן כל התכונות החיוניות הן לגמרי שלך מבלי להוציא אגורה.<br>
+        אם אתה אוהב את מה שאנו בונים, שקול לקנות לנו קפה. כתודה, תקבל:<br> <b>כל הערכות הנושא, צבעים מותאמים אישית וגופנים מותאמים אישית.</b><br>
+        זו לא שכבה פרימיום. זו מחווה של תודה. התמיכה שלך שומרת על Rill עצמאי, פרטי וללא פרסומות.
+        ]]>
+    </string>
+    <string name="support_project_to_unlock">תמוך בפרויקט כדי לפתוח</string>
+    <string name="restore_purchase">שחזר רכישה</string>
+    <string name="continue_support">המשך</string>
+    <string name="monthly">חודשי</string>
+    <string name="monthly_description">גמישות למי שרוצה לתרום תרומות חודשיות</string>
+    <string name="yearly">שנתי</string>
+    <string name="yearly_description">תמיכה שנתית לאפליקציית השיחות הטובה בעולם</string>
+    <string name="lifetime">לכל החיים</string>
+    <string name="lifetime_description">שלם פעם אחת ותהנה מנוחות אולטימטיבית בכל השיחות שלך לכל החיים</string>
+    <string name="most_flexible">הגמיש ביותר</string>
+    <string name="bast_value">הערך הטוב ביותר</string>
+    <string name="pay_once">שלם פעם אחת</string>
+    <string name="support_development">תמוך בפיתוח</string>
+    <string name="support_all_options">תמוך בכל האפשרויות</string>
+    <string name="support_development_description1">Rill Phone גאה להיות בקוד פתוח ובחינם לחלוטין. התמיכה שלך עוזרת לנו לשמור על כך.</string>
+    <string name="support_development_description2">בתרומה, אתה לא רק פותח תכונות — אתה משקיע בפרטיות, בשקיפות ובעתיד של פיתוח עצמאי באמת.</string>
+    <string name="support_development_description3">כל תרומה, ללא קשר לגודלה, עושה את ההבדל.</string>
+    <string name="unlock_all_features">פתח את כל התכונות</string>
+    <string name="all_features_unlocked">✨ כל התכונות נפתחו! תודה על התמיכה שלך!</string>
+    <string name="thank_you_for_your_support">תודה על התמיכה שלך! ❤️</string>
+    <string name="features_locked">התכונות נעולות</string>
+    <string name="your_donation_ensures">התרומה שלך מבטיחה:</string>
+    <string name="your_donation_ensures_1">✅ עדכונים שוטפים ותיקוני אבטחה</string>
+    <string name="your_donation_ensures_2">✅ תכונות ושיפורים חדשים</string>
+    <string name="your_donation_ensures_3">✅ גישה חינם לכולם</string>
+    <string name="your_donation_ensures_4">✅ פיתוח בקוד פתוח</string>
+
+    <!-- About -->
+    <string name="about">אודות</string>
+    <string name="rate_app">דרג את האפליקציה</string>
+    <string name="other_apps">האפליקציות הנוספות שלנו</string>
+    <string name="source_code">קוד מקור</string>
+    <string name="privacy_policy">מדיניות פרטיות</string>
+    <string name="github_repository">מאגר GitHub</string>
+    <string name="easter_egg_hello">שלום!</string>
+    <string name="easter_egg_unlocked">האפליקציה נפתחה</string>
+    <string name="theme_colors_title">צבעי ערכת הנושא הנוכחיים</string>
+    <string name="game_title">🏇 מרוץ סוסים</string>
+    <string name="game_cycle_day">☀️ יום</string>
+    <string name="game_cycle_sunset">🌅 שקיעה</string>
+    <string name="game_cycle_night">🌙 לילה</string>
+    <string name="game_cycle_dawn">🌅 עלות השחר</string>
+    <string name="game_over">💀 המשחק נגמר!</string>
+    <string name="game_score_label">ניקוד: %1$d</string>
+    <string name="game_replay">🔄 שחק שוב</string>
+    <string name="game_exit">❌ יציאה</string>
+    <string name="game_jump">🦘 קפוץ!</string>
+    <string name="game_tap_jump_hint">הקש קפוץ כדי להימנע ממכשולים!</string>
+    <string name="rate_dialog_title">דרג את האפליקציה</string>
+    <string name="rate_dialog_subtitle">המשוב שלך עוזר לנו להשתפר!</string>
+    <string name="rate_star_description">כוכב %1$d</string>
+    <string name="rate_label_terrible">נורא</string>
+    <string name="rate_label_bad">רע</string>
+    <string name="rate_label_okay">בסדר</string>
+    <string name="rate_label_good">טוב</string>
+    <string name="rate_label_excellent">מצוין! 🎉</string>
+    <string name="rate_label_tap_hint">הקש על כוכב כדי לדרג</string>
+    <string name="rate_message_appreciate">אנו מעריכים את המשוב שלך!</string>
+    <string name="rate_message_thank_you">תודה!</string>
+    <string name="rate_action_submit">שלח משוב</string>
+
+    <!-- Updates -->
+    <string name="updates">עדכונים</string>
+    <string name="check_for_updates">בדוק עדכונים</string>
+    <string name="check_for_updates_subtitle">בדוק אם גרסה חדשה זמינה</string>
+    <string name="auto_check_for_updates">בדיקת עדכונים אוטומטית</string>
+    <string name="auto_check_for_updates_subtitle">בדוק אוטומטית גרסאות חדשות בעת הפעלת האפליקציה</string>
+    <string name="checking_for_updates">בודק עדכונים…</string>
+    <string name="up_to_date">מעודכן</string>
+    <string name="up_to_date_subtitle">האפליקציה מריצה את הגרסה האחרונה %1$s.</string>
+    <string name="update_available">עדכון זמין</string>
+    <string name="update_available_subtitle">גרסה %1$s זמינה.</string>
+    <string name="update_available_subtitle_dialog">גרסה חדשה יותר של Rill Phone מוכנה להורדה ולגילוי.</string>
+    <string name="download_update">להוריד עדכון?</string>
+    <string name="download_update_subtitle">Rill Phone v%1$s זמין (יש לך v%2$s). קובץ ה-APK יורד לתיקיית ההורדות שלך.</string>
+    <string name="install_update">להתקין עדכון?</string>
+    <string name="install_update_subtitle">העדכון v%1$s כבר הורד. האם ברצונך להתקין אותו עכשיו?</string>
+    <string name="download">הורד</string>
+    <string name="not_now">לא עכשיו</string>
+    <string name="downloading_update">מוריד עדכון</string>
+    <string name="please_wait">אנא המתן…</string>
+    <string name="check_failed">הבדיקה נכשלה</string>
+    <string name="check_failed_subtitle">לא ניתן היה לבדוק עדכונים. אנא נסה שוב מאוחר יותר.</string>
+    <string name="download_complete">ההורדה הושלמה</string>
+    <string name="download_complete_subtitle">העדכון לגרסה %1$s הורד בהצלחה.</string>
+    <string name="open_downloads_folder_manually">פתח את תיקיית ההורדות ידנית</string>
+    <string name="try_again">נסה שוב</string>
+    <string name="couldnt_check_for_updates">לא ניתן היה לבדוק עדכונים</string>
+    <string name="couldnt_check_for_updates_subtitle">לא ניתן להגיע למאגר הגרסאות של GitHub. אנא בדוק את החיבור שלך.</string>
+    <string name="no_release_notes">לא סופקו הערות גרסה עבור גרסה זו.</string>
+    <string name="installed">מותקן</string>
+    <string name="latest">האחרונה</string>
+    <string name="later">מאוחר יותר</string>
+    <string name="view_update">הצג עדכון</string>
+
+
+    <!-- Contributors -->
+    <string name="contributors">תורמים</string>
+    <string name="development_team">צוות הפיתוח</string>
+    <string name="origin_and_credits">מקור ותודות</string>
+
+    <!-- Settings -->
+    <string name="settings">הגדרות</string>
+    <string name="appearance">מראה</string>
+    <string name="interface_settings">ממשק</string>
+    <string name="interface_settings_subtitle">ערכות נושא, צבעים ופריסה</string>
+    <string name="app_theme">ערכת נושא של האפליקציה</string>
+    <string name="theme_auto">אוטומטי</string>
+    <string name="theme_light">בהיר</string>
+    <string name="theme_dark">כהה</string>
+    <string name="theme_auto_black_white">אוטומטי שחור/לבן</string>
+    <string name="theme_white">לבן</string>
+    <string name="theme_black">שחור</string>
+    <string name="custom_color">צבעים מותאמים אישית</string>
+    <string name="custom_color_subtitle">סכמת צבעים המבוססת על צבע מותאם אישית</string>
+    <string name="hex_color">צבע הקסדצימלי</string>
+    <string name="hex_color_subtitle">הזן קוד הקסדצימלי תקין של 6 ספרות</string>
+    <string name="font_size">גודל גופן</string>
+    <string name="rounding_radius">רדיוס עיגול</string>
+    <string name="app_icon">סמל האפליקציה</string>
+    <string name="app_icon_subtitle">בחר את סמל האפליקציה המוצג במסך הבית שלך</string>
+    <string name="app_name_change">שם האפליקציה</string>
+    <string name="language">שפה</string>
+    <string name="visual_effects">אפקטים ויזואליים</string>
+    <string name="not_supported_on_this_device">לא נתמך במכשיר זה</string>
+    <string name="not_supported_on_this_device_subtitle">טשטוש וזכוכית נוזלית דורשים Android 12 ומעלה</string>
+    <string name="material_liquid_you_glass">זכוכית נוזלית Material You</string>
+    <string name="material_liquid_you_glass_subtitle">החל אפקט זכוכית נוזלית</string>
+    <string name="material_blur_effects">אפקטי טשטוש Material</string>
+    <string name="material_blur_effects_subtitle">החל אפקט טשטוש רקע</string>
+    <string name="blur_intensity">עוצמת טשטוש</string>
+    <string name="liquid_glass_elements">רכיבי זכוכית נוזלית</string>
+    <string name="liquid_glass_elements_subtitle">בחר אילו רכיבי ממשק משתמשים באפקט הזכוכית הנוזלית</string>
+    <string name="screen_corner_radius">רדיוס פינות המסך</string>
+    <string name="screen_corner_radius_description">התאם את הקשת לפינת המסך שלך</string>
+    <string name="screen_corner_radius_subtitle">רדיוס פינות התצוגה להתאמה. משפיע על אופן ההתאמה של הסרגל התחתון לפינות המעוגלות של המכשיר</string>
+    <string name="blur_effect_elements">רכיבי אפקט טשטוש</string>
+    <string name="blur_effect_elements_subtitle">בחר אילו רכיבי ממשק משתמשים באפקט הטשטוש</string>
+    <string name="bottom_navigation_bar">סרגל ניווט תחתון</string>
+    <string name="liquid_glass_bottom_navigation_bar">החל את אפקט הזכוכית הנוזלית על סרגל הניווט התחתון</string>
+    <string name="blur_effect_bottom_navigation_bar">החל אפקט טשטוש על סרגל הניווט התחתון</string>
+    <string name="call_screen">מסך שיחה</string>
+    <string name="liquid_glass_call_screen">החל את אפקט הזכוכית הנוזלית על מסך השיחה</string>
+    <string name="blur_effect_call_screen">החל אפקט טשטוש על מסך השיחה</string>
+    <string name="liquid_glass_dialpad">החל את אפקט הזכוכית הנוזלית על לוח החיוג</string>
+    <string name="blur_effect_dialpad">החל אפקט טשטוש על לוח החיוג</string>
+    <string name="scroll_animation">אנימציית גלילה</string>
+    <string name="scroll_animation_device">אנימציית הופעה לפריטי רשימה בעת הגלילה</string>
+    <string name="call_ui">ממשק שיחה</string>
+    <string name="incoming_call_ui">ממשק שיחה נכנסת</string>
+    <string name="incoming_call_ui_subtitle">בחר כיצד לענות לשיחות נכנסות</string>
+    <string name="incoming_call_ui_default_swipe">החלקה ברירת מחדל</string>
+    <string name="incoming_call_ui_horizontal_swipe">החלקה אופקית</string>
+    <string name="incoming_call_ui_buttons">כפתורים</string>
+    <string name="incoming_call_ui_slide_to_answer">גלול כדי לענות (iOS)</string>
+    <string name="incoming_call_ui_vertical_swipe">החלקה אנכית</string>
+    <string name="dialpad_animations">אנימציות לוח חיוג</string>
+    <string name="dialpad_animations_subtitle">הצג אנימציות בעת הקלדת ספרות</string>
+    <string name="hide_dialpad_letters">הסתר אותיות בלוח החיוג</string>
+    <string name="hide_voice_search">הסתר חיפוש קולי</string>
+    <string name="hide_voice_search_subtitle">מסתיר את כפתור החיפוש הקולי</string>
+    <string name="settings_contacts_shortcut_title">סמל קיצור דרך לאנשי קשר</string>
+    <string name="settings_contacts_shortcut_description">מוסיף סמל «אנשי קשר» נפרד למסך הבית שלך שפותח ישירות את לשונית אנשי הקשר. כבה כדי להסתיר אותו</string>
+
+    <!-- Font Settings screen -->
+    <string name="font_settings_title">הגדרות גופן</string>
+    <string name="font_settings_description">בחר את הגופן המשמש באפליקציה והתאם את גודל הטקסט לפי העדפותיך</string>
+    <string name="fonts_section_label">גופנים</string>
+    <!-- Custom font row -->
+    <string name="custom_font">גופן מותאם אישית</string>
+    <string name="custom_font_subtitle">הקש כדי לבחור קובץ .ttf</string>
+    <string name="custom_font_loaded">הגופן המותאם אישית נטען</string>
+    <string name="custom_font_load_failed">טעינת קובץ הגופן נכשלה: %1$s</string>
+    <string name="custom_font_pick_file">בחר קובץ .ttf</string>
+    <string name="custom_font_delete">מחק גופן מותאם אישית</string>
+    <!-- Font info / license dialog -->
+    <string name="font_info_content_description">אודות &amp; רישיון עבור %1$s</string>
+    <string name="font_info_designer_label">מעצב</string>
+    <string name="font_info_about_label">אודות</string>
+    <string name="font_info_license_label">רישיון</string>
+    <string name="font_info_show_license">הצג טקסט רישיון</string>
+    <string name="font_info_hide_license">הסתר טקסט</string>
+    <string name="font_info_view_upstream">הצג</string>
+    <string name="font_info_license_copied">הרישיון הועתק ללוח</string>
+
+    <string name="avatars_settings">הגדרות אווטאר</string>
+    <string name="avatars_settings_subtitle">התאמה אישית של צבעים, מסגרות ועוד</string>
+    <string name="avatar_colors">צבעי אווטאר</string>
+    <string name="colorful">צבעוני</string>
+    <string name="primary_color">צבע ראשי</string>
+    <string name="secondary_color">צבע משני</string>
+    <string name="google_contacts_color">צבע אנשי קשר של Google</string>
+    <string name="show_first_letter_in_avatar">הצג אות ראשונה באווטאר</string>
+    <string name="show_first_letter_in_avatar_subtitle">מציג אות כאשר התמונה חסרה</string>
+    <string name="avatar_frame">מסגרת אווטאר</string>
+    <string name="avatar_frame_subtitle">הצג גבול סביב האווטאר</string>
+    <string name="show_picture_in_avatar">הצג תמונה באווטאר</string>
+    <string name="show_picture_in_avatar_subtitle">מציג את תמונת איש הקשר אם זמינה</string>
+
+    <string name="сaller_ui">ממשק מתקשר</string>
+    <string name="сaller_ui_subtitle">התאמה אישית של מסך השיחה והפקדים</string>
+    <string name="end_call_button">כפתור סיום שיחה</string>
+    <string name="customize_width">התאמת רוחב</string>
+    <string name="customize_width_subtitle">התאם את רוחב כפתור סיום השיחה</string>
+
+    <string name="navigations">ניווט</string>
+    <string name="navigations_subtitle">נראות וסגנון לשוניות</string>
+    <string name="tab_sections">קטעי לשוניות</string>
+    <string name="tab_sections_subtitle">בחר אילו לשוניות גלויות, וגרור את הידית כדי לסדר אותן מחדש בסרגל הניווט</string>
+    <string name="navigation_style">סגנון ניווט</string>
+    <string name="pill_style_navigation">ניווט בסגנון גלולה</string>
+    <string name="pill_style_navigation_subtitle">הצג סרגל ניווט צף בסגנון גלולה במקום הסרגל התחתון הסטנדרטי</string>
+    <string name="icon_only_bottom_bar">סרגל תחתון עם סמלים בלבד</string>
+    <string name="icon_only_bottom_bar_subtitle">מסיר תוויות טקסט מהניווט</string>
+    <string name="startup_tab">לשונית הפעלה</string>
+    <string name="startup_tab_subtitle">בחר איזו לשונית תיפתח בעת הפעלת האפליקציה</string>
+    <string name="last_used">האחרון בשימוש</string>
+
+    <string name="calls_and_system">שיחות ומערכת</string>
+    <string name="call_settings">הגדרות שיחות</string>
+    <string name="call_settings_subtitle">חשבונות, חיישן ומצב כיס</string>
+    <string name="default_sim">SIM ברירת מחדל</string>
+    <string name="ask_first">שאל קודם</string>
+    <string name="calling_accounts">חשבונות שיחות</string>
+    <string name="system_settings">הגדרות מערכת</string>
+    <string name="call_behavior">התנהגות שיחה</string>
+    <string name="proximity_sensor">חיישן קירבה ברקע</string>
+    <string name="proximity_sensor_subtitle">כבה את המסך כאשר הטלפון קרוב לאוזן במהלך שיחה</string>
+    <string name="proximity_sensor_disable_in_background_title">השבת חיישן הקרבה ברקע</string>
+    <string name="proximity_sensor_disable_in_background_subtitle">כבה את חיישן הקרבה כשמסך השיחה ממוזער</string>
+    <string name="pocket_mode_prevention">מצב כיס</string>
+    <string name="pocket_mode_prevention_subtitle">מניעת מענה/דחייה מקרית כאשר הטלפון נמצא בכיס</string>
+    <string name="floating_ongoing_call">בועת שיחה צפה</string>
+    <string name="floating_ongoing_call_subtitle">הצג בועה צפה הניתנת לגרירה במהלך שיחות. דורש הרשאת \'הצג מעל אפליקציות אחרות\'</string>
+    <string name="direct_call_on_tap">שיחה ישירה בהקשה</string>
+    <string name="direct_call_on_tap_subtitle">הקש על רשומה ביומן השיחות כדי להתקשר ישירות</string>
+    <string name="auto_speaker">רמקול אוטומטי</string>
+    <string name="auto_speaker_subtitle">עבור אוטומטית לרמקול כאשר הטלפון רחוק מהאוזן, ובחזרה לאפרכסת כאשר הוא קרוב</string>
+    <string name="fullscreen_calls">שיחות במסך מלא</string>
+    <string name="fullscreen_calls_subtitle">שיחות נכנסות מוצגות תמיד במצב מסך מלא</string>
+    <string name="fullscreen_calls_off_subtitle">שיחות נכנסות מוצגות כהתראה כשאפשר</string>
+    <string name="open_call_screen_from_notification">פתח את מסך השיחה לאחר מענה</string>
+    <string name="open_call_screen_from_notification_subtitle">הצג את מסך השיחה כשאתה עונה מהתראה. כבה כדי להישאר באפליקציה הנוכחית</string>
+    <string name="colorized_call_notification">התראות שיחה צבעוניות</string>
+    <string name="colorized_call_notification_subtitle">משתמש בצבע ההדגשה של המערכת כרקע ההתראה. הפעל זאת אם כפתורי התראת השיחה קשים לקריאה במכשיר שלך; כבה זאת אם הטקסט והסמלים נראים לא עקביים (למשל טקסט שחור על כפתור כהה)</string>
+
+    <!-- Speed dial -->
+    <string name="settings_speed_dial_title">חיוג מהיר</string>
+    <string name="settings_speed_dial_enable">הפעל חיוג מהיר</string>
+    <string name="settings_speed_dial_enable_supporting">לחץ לחיצה ארוכה על מקש כדי להתקשר למספר שהוקצה</string>
+    <string name="settings_speed_dial_assignments_header">הקצאות</string>
+    <string name="settings_speed_dial_not_assigned">לא הוקצה</string>
+    <string name="settings_speed_dial_no_number">אין מספר</string>
+    <string name="settings_speed_dial_open">לפתוח את הגדרות החיוג המהיר?</string>
+
+    <!-- Call Log -->
+    <string name="settings_call_log_limit">מגבלת שיחות אחרונות</string>
+    <string name="settings_call_log_limit_supporting">הגבל את מספר רשומות יומן השיחות האחרונות שנטענות כדי לשפר את מהירות הטעינה והביצועים</string>
+    <string name="settings_call_log_limit_100">100 שיחות</string>
+    <string name="settings_call_log_limit_250">250 שיחות</string>
+    <string name="settings_call_log_limit_500">500 שיחות</string>
+    <string name="settings_call_log_limit_1000">1,000 שיחות</string>
+    <string name="settings_call_log_limit_unlimited">ללא הגבלה</string>
+    <string name="settings_include_day_of_week">הצג יום בשבוע בכותרות תאריך</string>
+    <string name="settings_include_day_of_week_supporting">מוסיף את יום השבוע לכותרות התאריך בשיחות האחרונות שלך</string>
+
+    <string name="quick_response">תגובה מהירה</string>
+    <string name="quick_responses">תגובות מהירות</string>
+    <string name="quick_responses_subtitle">ניהול תגובות SMS מוכנות לדחיית שיחות נכנסות</string>
+    <string name="quick_responses_description">הקש על כפתור ההודעה במהלך שיחה נכנסת כדי לדחות ולשלוח אחת מהתגובות המוכנות הללו ב-SMS.</string>
+    <string name="add_response">הוסף תגובה מהירה</string>
+    <string name="edit_response">ערוך תגובה מהירה</string>
+    <string name="default_quick_responses_1">לא יכול לדבר עכשיו. מה קרה?</string>
+    <string name="default_quick_responses_2">אתקשר אליך מיד בחזרה.</string>
+    <string name="default_quick_responses_3">אתקשר אליך מאוחר יותר.</string>
+    <string name="default_quick_responses_4">לא יכול לדבר עכשיו. תתקשר אליי מאוחר יותר?</string>
+    <string name="write_your_own">כתוב משלך…</string>
+    <string name="type_message">הקלד הודעה</string>
+    <string name="canned_responses">תגובות מוכנות (%s)</string>
+    <string name="no_quick_responses_configured">לא הוגדרו תגובות מהירות</string>
+    <string name="reset_to_defaults">אפס לברירת מחדל</string>
+    <string name="reset_to_defaults_description">לשחזר את התגובות המהירות המוגדרות מראש?</string>
+    <string name="decline_call_and_reply_to">דחה שיחה והשב ל-%s</string>
+    <string name="send">שלח</string>
+
+    <string name="sound_and_vibration">צליל ורעידות</string>
+    <string name="sound_and_vibration_subtitle">צלילי רינגטון, צלילי חיוג ומשוב הפטי בכל האפליקציה</string>
+    <string name="tap_haptics">משוב הפטי להקשה</string>
+    <string name="enable_tap_haptics">הפעל משוב הפטי להקשה</string>
+    <string name="haptics_intensity">עוצמה</string>
+    <string name="haptics_soft">רך</string>
+    <string name="haptics_strong">חזק</string>
+    <string name="haptics_custom">מותאם אישית</string>
+    <string name="preview_haptic">תצוגה מקדימה של המשוב ההפטי</string>
+    <string name="ringtone_settings">הגדרות רינגטון</string>
+    <string name="dialpad_tones">צלילי חיוג</string>
+    <string name="dialpad_tones_subtitle">צליל לוח החיוג המושמע בעת לחיצה על מקשים</string>
+    <string name="calls">שיחות</string>
+    <string name="vibrate_on_answer">רעידה במענה</string>
+    <string name="vibrate_on_answer_subtitle">רעידה כאשר הצד השני עונה</string>
+    <string name="vibrate_on_hang_up">רעידה בסיום שיחה</string>
+    <string name="vibrate_on_hang_up_subtitle">רעידה כאשר השיחה מסתיימת</string>
+    <string name="haptics_across_app">משוב הפטי בכל האפליקציה</string>
+    <string name="scroll_haptics">משוב הפטי לגלילה</string>
+    <string name="scroll_haptics_subtitle">רעידה בתנועות גלילה באפליקציה</string>
+    <string name="haptic_interval">מרווח משוב הפטי</string>
+    <string name="haptic_interval_value">1 לכל %.1f ס"מ</string>
+    <string name="haptic_strength">עוצמת משוב הפטי</string>
+
+    <!-- Flash Notification on Call -->
+    <string name="flash_on_call">הבזק בשיחה</string>
+    <string name="flash_on_call_subtitle">הבהוב פלאש המצלמה בשיחות נכנסות</string>
+    <string name="flash_on_call_mode">מצב הבזק</string>
+    <string name="flash_mode_always">תמיד</string>
+    <string name="flash_mode_silent_vibrate">שקט / רטט בלבד</string>
+
+    <string name="manage_blocked">ניהול חסומים</string>
+    <string name="manage_blocked_subtitle">ניהול שיחות חסומות וספאם</string>
+    <string name="blocked_numbers">מספרים חסומים</string>
+    <string name="blocked_numbers_system_info">שיחות ממספרים ברשימת החסימה של המערכת מסוננות על ידי Android לפני שהן מגיעות לאפליקציה שלנו. אין לנו שליטה על התנהגות זו.</string>
+    <string name="blocking_notifications">התראות חסימה</string>
+    <string name="blocking_notifications_subtitle">הצג התראה בעדיפות נמוכה לשיחות חסומות</string>
+    <string name="block_method">שיטת חסימה</string>
+    <string name="block_method_subtitle">כיצד מטפלים בשיחות חסומות</string>
+    <string name="decline_automatically">דחה אוטומטית</string>
+    <string name="ring_silently">צלצל בשקט</string>
+    <string name="log_visibility">נראות ביומן</string>
+    <string name="log_visibility_subtitle">הצג או הסתר שיחות חסומות באחרונות</string>
+    <string name="hide_from_logs">הסתר מיומנים</string>
+    <string name="show_in_logs">הצג ביומנים</string>
+    <string name="blocked_size">חסומים: %s</string>
+    <string name="blocking_pattern_notifications">התראות חסימת שיחות לפי תבנית</string>
+    <string name="blocking_pattern_notifications_subtitle">הצג התראה בעדיפות נמוכה על שיחות שנחסמו לפי תבנית</string>
+    <string name="add_blocked_number">הוסף מספר או תבנית</string>
+    <string name="add_blocked_number_subtitle">חסום מספר ספציפי או השתמש ב-* כתו כללי</string>
+    <string name="blocked_pattern_label">תבנית עם תו כללי</string>
+    <string name="system_blocked_numbers">רשימת החסימה של המערכת</string>
+    <string name="system_blocked_numbers_subtitle">פתח את הגדרות רשימת החסימה של מערכת ההפעלה</string>
+    <string name="number_or_pattern">מספר או תבנית</string>
+    <string name="pattern_help_text">השתמש ב-* כתו כללי.\nדוגמאות: +1800* (מתחיל ב-), *1919 (מסתיים ב-), *800* (מכיל).</string>
+    <string name="unblock_number">בטל חסימת מספר</string>
+    <string name="unblock_number_confirm">להסיר את %s מרשימת החסימה?</string>
+    <string name="block_number_failed">לא ניתן היה לחסום את המספר. ודא ש-RPhone מוגדר כאפליקציית הטלפון המוגדרת כברירת מחדל.</string>
+
+    <!-- Call Recorder -->
+    <string name="recording">הקלטת שיחה</string>
+    <string name="recordings">הקלטות</string>
+    <string name="call_recordings">הקלטות שיחות</string>
+    <string name="recording_notes">הערות הקלטה</string>
+    <string name="add_recording_notes">הוסף הערות על הקלטה זו…</string>
+    <string name="settings_call_recording">הגדרות הקלטת שיחות</string>
+    <string name="settings_call_recording_title">הקלטת שיחות</string>
+    <string name="settings_call_recording_subtitle">הגדר הקלטה אוטומטית של שיחות, פורמט שמע והיכן ההקלטות נשמרות</string>
+    <string name="settings_enable_call_recording_title">הפעל הקלטת שיחות</string>
+    <string name="settings_enable_call_recording_on">הקלטת שיחות פעילה. כבה כדי לעצור לחלוטין את ניטור השיחות</string>
+    <string name="settings_enable_call_recording_off">כבוי — השיחות אינן מנוטרות ואינן מוקלטות</string>
+    <string name="settings_auto_delete_title">מחיקה אוטומטית</string>
+    <string name="settings_auto_delete_with_respect_to_time_title">מחיקה אוטומטית לפי זמן</string>
+    <string name="settings_auto_delete_with_respect_to_time_subtitle">מחק הקלטות ישנות מ:</string>
+    <string name="settings_auto_delete_with_respect_to_time_description">הקלטות ישנות מ-%1$s %2$s יימחקו בפתיחה הבאה של האפליקציה</string>
+    <string name="settings_auto_delete_with_respect_to_space_title">מחיקה אוטומטית לפי מקום</string>
+    <string name="settings_auto_delete_with_respect_to_space_subtitle">מחק את ההקלטות הישנות ביותר כאשר התיקייה עולה על:</string>
+    <string name="settings_auto_delete_with_respect_to_space_description">ההקלטות הישנות ביותר נמחקות כאשר התיקייה עולה על %1$s %2$s</string>
+    <string name="recording_info_type">סוג</string>
+    <string name="recording_info_merged_call">שיחה מאוחדת (2 אנשים)</string>
+    <string name="recording_info_multi_party_call">שיחת מרובה משתתפים</string>
+    <string name="recording_info_contact_1">איש קשר 1</string>
+    <string name="recording_info_number_1">מספר 1</string>
+    <string name="recording_info_contact_2">איש קשר 2</string>
+    <string name="recording_info_number_2">מספר 2</string>
+    <string name="size">גודל</string>
+    <string name="newest_first">החדשות ביותר קודם</string>
+    <string name="oldest_first">הישנות ביותר קודם</string>
+    <string name="name_a_z">שם A → Z</string>
+    <string name="name_z_a">שם Z → A</string>
+    <string name="date">תאריך</string>
+    <string name="direction">כיוון</string>
+    <string name="time">שעה</string>
+    <string name="duration">משך</string>
+    <string name="format">פורמט</string>
+    <string name="favorite">מועדף</string>
+    <string name="yes">כן</string>
+    <string name="no">לא</string>
+    <string name="call_recording_disabled_banner_title">הקלטת שיחות כבויה</string>
+    <string name="call_recording_disabled_banner_subtitle">השיחות אינן מנוטרות ואינן מוקלטות. הקש כדי להפעיל בהגדרות.</string>
+    <string name="no_recordings_yet">אין הקלטות עדיין</string>
+    <string name="no_recordings_yet_description">ההקלטות יופיעו כאן ברגע שיוקלטו שיחות</string>
+    <string name="no_favorites_recordings_yet_description">סמן את הקלטת השיחה בלב כדי להוסיף אותה כאן</string>
+    <string name="recording_play">נגן</string>
+    <string name="recording_pause">השהה</string>
+    <string name="recording_seek_back">אחורה</string>
+    <string name="recording_seek_forward">קדימה</string>
+    <string name="recording_selected">נבחר</string>
+    <string name="recording_share">שתף הקלטה</string>
+    <string name="recording_share_multiple">שתף הקלטות</string>
+    <string name="recording_delete_dialog_title">למחוק הקלטה?</string>
+    <string name="recording_delete_dialog_message">ההקלטה של %1$s תימחק לצמיתות. לא ניתן לבטל פעולה זו.</string>
+    <string name="recording_multi_call_one_on_hold">1 פעילה, 1 בהמתנה • %1$s &amp; %2$s</string>
+    <string name="recording_multi_call_two_connected">2 שיחות מחוברות</string>
+    <string name="setup_progress">התקדמות ההגדרה</string>
+    <string name="recording_banner_shizuku_not_installed_title">Shizuku לא מותקן</string>
+    <string name="recording_banner_shizuku_not_installed_subtitle">הקש כדי להתקין את Shizuku</string>
+    <string name="recording_banner_shizuku_not_installed_warning">נדרשת התקנת Shizuku</string>
+    <string name="recording_banner_shizuku_not_installed_description">Android מגביל הקלטת השמע של הצד המרוחק. Shizuku מאפשר גישת ADB מוגברת להקלטת שמע שיחה דו-כיווני ברור ללא root.</string>
+    <string name="call_recording_play_restriction_title">הקלטת שיחות אינה זמינה בגרסה זו</string>
+    <string name="call_recording_play_restriction_body">מדיניות Google Play אינה מאפשרת לאפליקציות להקליט שיחות טלפון באמצעות Accessibility API. גרסה זו של Rill Phone מופצת דרך Google Play, ולכן הקלטת שיחות אינה כלולה. ניתן לצפות בקוד המקור ובגרסאות ב-GitHub.</string>
+    <string name="call_recording_play_restriction_action">הצג ב-GitHub</string>
+    <string name="recording_banner_shizuku_not_running_title">Shizuku אינו פועל</string>
+    <string name="recording_banner_shizuku_not_running_subtitle">הקש כדי לפתוח את Shizuku ולהפעיל את השירות (נדרש ADB או root)</string>
+    <string name="recording_banner_shizuku_no_permission_title">נדרשת הרשאה</string>
+    <string name="recording_banner_shizuku_no_permission_subtitle">הקש כדי להעניק ל-Shizuku גישה לאפליקציה הזו</string>
+
+    <!-- Spam Protection -->
+    <string name="spam_protection">הגנה מפני ספאם</string>
+    <string name="spam_protection_subtitle">זיהוי ספאם במכשיר, STIR/SHAKEN ורשימות חסימה לא מקוונות</string>
+    <string name="spam_enable_protection">הפעל הגנה מפני ספאם</string>
+    <string name="spam_enable_protection_subtitle">סינון שיחות נכנסות באופן מקומי ללא שליחת נתונים לשרת</string>
+    <string name="spam_privacy_badge_title">פרטיות 100% במכשיר</string>
+    <string name="spam_privacy_badge_subtitle">כל בדיקות הספאם פועלות באופן מקומי במכשיר שלך. מספרי טלפון ויומני שיחות לעולם אינם יוצאים מהטלפון שלך.</string>
+    <string name="spam_screening_role_title">הפעל סינון שיחות מערכתי</string>
+    <string name="spam_screening_role_subtitle">הענק את התפקיד \"זיהוי מתקשר והגנה מפני ספאם\" כדי ש-Rill Phone יוכל לסנן שיחות לפני שהן מצלצלות</string>
+    <string name="spam_screening_role_active">סינון שיחות מערכתי פעיל</string>
+    <string name="spam_screening_role_active_subtitle">שיחות נכנסות מסוננות על ידי Rill Phone לפני שהן מצלצלות</string>
+    <string name="spam_screening_grant_action">הפעל</string>
+    <string name="spam_action_mode">כאשר מזוהה ספאם</string>
+    <string name="spam_action_mode_subtitle">בחר כיצד לטפל בשיחות ספאם חשודות</string>
+    <string name="spam_action_warn">התראה במסך השיחה</string>
+    <string name="spam_action_silence">השתקה אוטומטית</string>
+    <string name="spam_action_decline">דחייה אוטומטית</string>
+    <string name="spam_detection_rules">כללי זיהוי</string>
+    <string name="spam_silence_unknown">השתק מתקשרים לא מוכרים</string>
+    <string name="spam_silence_unknown_subtitle">השתק שיחות ממספרים שאינם שמורים באנשי הקשר שלך</string>
+    <string name="spam_block_private">סנן מספרים פרטיים ומוסתרים</string>
+    <string name="spam_block_private_subtitle">השתק או דחה שיחות עם זיהוי מתקשר מוסתר</string>
+    <string name="spam_stir_shaken">בדיקת התחזות לזיהוי מתקשר</string>
+    <string name="spam_stir_shaken_subtitle">סמן שיחות שנכשלות באימות STIR/SHAKEN של המפעיל (Android 11+)</string>
+    <string name="spam_burst_protection">הגנה מפני שיחות חוזרות מהירות</string>
+    <string name="spam_burst_protection_subtitle">סמן מספרים לא מוכרים שמתקשרים שוב ושוב בטווח זמן קצר</string>
+    <string name="spam_neighbor_spoofing">זיהוי התחזות למספרי שכנים</string>
+    <string name="spam_neighbor_spoofing_subtitle">התראה כאשר מתקשר לא מוכר מחקה את קידומת האזור המקומי שלך</string>
+    <string name="spam_notifications">התראות ספאם</string>
+    <string name="spam_notifications_subtitle">הצג התראה בעדיפות נמוכה כאשר שיחת ספאם מסוננת</string>
+    <string name="spam_database_section">רשימת ספאם מקומית</string>
+    <string name="spam_add_number">דווח על מספר ספאם</string>
+    <string name="spam_add_number_subtitle">הוסף מספר לרשימת הספאם המקומית שלך</string>
+    <string name="spam_view_list">רשימת ספאם מקומית (%d)</string>
+    <string name="spam_view_list_empty">אין מספרים ברשימת הספאם המקומית</string>
+    <string name="spam_view_list_subtitle">סקור או הסר מספרי ספאם שדווחו ויובאו</string>
+    <string name="spam_import_blocklist">ייבא רשימת חסימה לא מקוונת</string>
+    <string name="spam_import_blocklist_subtitle">טען מספרים מקובץ CSV או TXT מקומי</string>
+    <string name="spam_export_blocklist">ייצא רשימת ספאם</string>
+    <string name="spam_export_blocklist_subtitle">שמור את מסד נתוני הספאם המקומי כקובץ CSV</string>
+    <string name="spam_manage_blocked_link">מספרים חסומים ותבניות עם תו כללי</string>
+    <string name="spam_manage_blocked_link_subtitle">נהל חסימות מדויקות וכללי תו כללי</string>
+    <string name="spam_category_label">קטגוריה</string>
+    <string name="spam_category_spam">ספאם</string>
+    <string name="spam_category_not_spam">לא ספאם</string>
+    <string name="spam_category_telemarketer">טלמרקטינג</string>
+    <string name="spam_category_scam">הונאה / Fraud</string>
+    <string name="spam_category_robocall">שיחה אוטומטית</string>
+    <string name="spam_category_spoofed">כנראה מזויף</string>
+    <string name="spam_category_private">מספר פרטי</string>
+    <string name="spam_category_unknown">מתקשר לא מוכר</string>
+    <string name="spam_category_reported">דווח על ידי משתמש</string>
+    <string name="spam_also_block_system">הוסף גם לרשימת החסימה של המערכת</string>
+    <string name="spam_report_action">דווח כספאם</string>
+    <string name="spam_reported_toast">%s דווח כספאם</string>
+    <string name="spam_invalid_number_toast">הזן מספר טלפון תקין</string>
+    <string name="spam_import_success">יובאו %1$d מספרים (%2$d דולגו)</string>
+    <string name="spam_import_empty">לא נמצאו מספרים תקינים בקובץ</string>
+    <string name="spam_export_success">רשימת הספאם יוצאה</string>
+    <string name="spam_export_empty">רשימת הספאם המקומית ריקה</string>
+    <string name="spam_add_confirm">להוסיף את %s לרשימת הספאם המקומית שלך?</string>
+    <string name="spam_remove_confirm">להסיר את %s מרשימת הספאם המקומית שלך?</string>
+    <string name="spam_clear_imported">נקה רשימות חסימה מיובאות</string>
+    <string name="spam_clear_imported_confirm">להסיר את כל המספרים שנוספו דרך קובצי רשימות חסימה מיובאים?</string>
+    <string name="spam_badge_suspected">חשד לספאם</string>
+    <string name="spam_badge_spoofed">לא מאומת / כנראה מזויף</string>
+    <string name="spam_badge_verified">מתקשר מאומת</string>
+    <string name="notif_spam_call_title">שיחת ספאם סוננה</string>
+    <string name="notif_spam_call_text">%1$s (%2$s)</string>
+
+    <string name="authentication">אימות</string>
+    <string name="authentication_method">שיטת אימות</string>
+    <string name="system_biometrics">ביומטריה מערכתית</string>
+    <string name="system_biometrics_subtitle">טביעת אצבע, זיהוי פנים או אישורי התקן</string>
+    <string name="system_biometrics_not_available">לא זמין במכשיר זה</string>
+    <string name="custom_biometrics">ביומטריה מותאמת אישית</string>
+    <string name="custom_pin">קוד PIN מותאם אישית</string>
+    <string name="custom_password">סיסמה מותאמת אישית</string>
+    <string name="pin">קוד PIN</string>
+    <string name="pin_subtitle">הגדר קוד PIN מספרי</string>
+    <string name="password">סיסמה</string>
+    <string name="password_subtitle">הגדר סיסמה אלפאנומרית מותאמת אישית</string>
+    <string name="remove_biometric">הסר נעילה ביומטרית</string>
+    <string name="not_configured">לא הוגדר</string>
+    <string name="lock_app_on_open">נעל אפליקציה בפתיחה</string>
+    <string name="lock_app_on_open_subtitle">דרוש אימות בעת פתיחת האפליקציה</string>
+    <string name="lock_call_actions">נעל פעולות שיחה</string>
+    <string name="lock_call_actions_subtitle">דרוש אימות כדי לענות או לדחות שיחות נכנסות</string>
+    <string name="lock_scope">היקף נעילת השיחה</string>
+    <string name="all_calls">כל השיחות</string>
+    <string name="all_calls_subtitle">ביומטריה נדרשת לכל שיחה נכנסת</string>
+    <string name="blacklist">רשימה שחורה</string>
+    <string name="blacklist_count">אנשי קשר שלגביהם אימות מענה מופעל: %s</string>
+    <string name="blacklist_subtitle">בחר אנשי קשר הדורשים ביומטריה כדי לענות</string>
+    <string name="whitelist">רשימה לבנה</string>
+    <string name="whitelist_count">אנשי קשר שלגביהם אימות מענה מושבת: %s</string>
+    <string name="whitelist_subtitle">בחר אנשי קשר לדילוג על הנעילה הביומטרית</string>
+    <string name="select_contacts">בחר אנשי קשר</string>
+    <string name="set_pin">הגדר קוד PIN</string>
+    <string name="set_pin_subtitle">הזן קוד PIN בן 4 ספרות</string>
+    <string name="enter_pin">הזן קוד PIN</string>
+    <string name="confirm_pin">אשר קוד PIN</string>
+    <string name="confirm_pin_subtitle">הזן שוב את קוד ה-PIN שלך לאישור</string>
+    <string name="incorrect_pin">קוד PIN שגוי. אנא נסה שוב.</string>
+    <string name="pin_dont_match">קודי ה-PIN אינם תואמים. אנא התחל מחדש.</string>
+    <string name="set_password">הגדר סיסמה</string>
+    <string name="set_password_subtitle">הזן כל סיסמה. תומכת באותיות, מספרים ותווים מיוחדים.</string>
+    <string name="enter_password">הזן סיסמה</string>
+    <string name="confirm_password">אשר סיסמה</string>
+    <string name="incorrect_password">סיסמה שגויה</string>
+    <string name="incorrect_password_subtitle">על הסיסמה להכיל לפחות 4 תווים</string>
+    <string name="password_dont_match">הסיסמאות אינן תואמות</string>
+    <string name="lock_on_minimize">נעל בעת מזעור</string>
+    <string name="lock_on_minimize_subtitle">אם זה כבוי, האפליקציה תסתיים רק כאשר היא תורד לחלוטין מהזיכרון</string>
+    <string name="verify_your_identity_to_continue">אמת את זהותך כדי להמשיך</string>
+    <string name="verify_your_identity_to_access_call">אמת את זהותך כדי לגשת לשיחה זו</string>
+    <string name="lock_timeout">פסק זמן נעילה</string>
+    <string name="immediately_on_exit">מיד ביציאה</string>
+    <string name="after_1_minute">אחרי דקה</string>
+    <string name="after_5_minutes">אחרי 5 דקות</string>
+    <string name="after_15_minutes">אחרי 15 דקות</string>
+    <string name="after_30_minutes">אחרי 30 דקות</string>
+
+    <string name="manage_contacts">ניהול אנשי קשר</string>
+    <string name="manage_contacts_subtitle">אנשי קשר פרטיים, חשבונות להצגה, וניקוי הרשימה</string>
+    <string name="display">תצוגה</string>
+    <string name="sort_by">מיין לפי</string>
+    <string name="name_format">פורמט שם</string>
+    <string name="first_name_first">שם פרטי קודם</string>
+    <string name="last_name_first">שם משפחה קודם</string>
+    <string name="merge_and_fix">מיזוג ותיקון</string>
+    <string name="standardize">תקנן</string>
+    <string name="standardize_phone_numbers">תקנן מספרי טלפון</string>
+    <string name="standardize_phone_numbers_subtitle">הסר רווחים ותווים מיוחדים ממספרי הטלפון</string>
+    <string name="total_contacts">סה"כ אנשי קשר</string>
+    <string name="contacts_with_changes">אנשי קשר עם שינויים</string>
+    <string name="numbers_to_standardize">מספרים לתקנון</string>
+    <string name="all_numbers_are_already_standardized">✅ כל המספרים כבר תקינים!</string>
+    <string name="examples_of_changes">דוגמאות לשינויים:</string>
+    <string name="and_more">ועוד %s…</string>
+
+    <string name="contacts_trash_title">אשפה</string>
+    <string name="contacts_trash_empty_title">האשפה ריקה</string>
+    <string name="contacts_trash_empty_desc">אנשי קשר שנמחקו כשהאשפה מופעלת יופיעו כאן למשך 30 יום לפני שיוסרו לצמיתות.</string>
+    <string name="contacts_trash_header_hint">פריטים באשפה נמחקים לצמיתות לאחר 30 יום</string>
+    <string name="contacts_trash_restore_action">שחזר</string>
+    <string name="contacts_trash_delete_action">מחק לצמיתות</string>
+    <string name="contacts_trash_delete_action_subtitle">למחוק את \"%1$s\" לצמיתות? לא ניתן לבטל פעולה זו.</string>
+    <string name="contacts_trash_empty_all">רוקן אשפה</string>
+    <string name="contacts_trash_empty_all_confirm_title">לרוקן את האשפה?</string>
+    <string name="contacts_trash_empty_all_confirm_msg">כל %1$d אנשי הקשר באשפה יימחקו לצמיתות. לא ניתן לבטל פעולה זו.</string>
+    <string name="contacts_trash_restored_toast">%1$s שוחזר</string>
+    <string name="contacts_trash_days_left">נותרו %1$s ימים</string>
+    <string name="settings_contacts_trash_title">אשפה עבור אנשי קשר שנמחקו</string>
+    <string name="settings_contacts_trash_supporting">שמור אנשי קשר שנמחקו באשפה למשך 30 יום לפני הסרתם לצמיתות</string>
+    <string name="settings_contacts_trash_view_supporting">הצג ושחזר אנשי קשר שנמחקו (%1$d באשפה)</string>
+    <string name="trash_contact">העבר לאשפה</string>
+    <string name="trash_contact_subtitle">להעביר איש קשר זה לאשפה? ניתן לשחזרו תוך 30 יום.</string>
+    <string name="trash_contacts_subtitle">להעביר %s אנשי קשר נבחרים לאשפה? ניתן לשחזרם תוך 30 יום.</string>
+
+    <string name="merging_contacts">מיזוג אנשי קשר</string>
+    <string name="merging_contacts_subtitle">איתור ומיזוג אנשי קשר כפולים</string>
+    <string name="merging_contacts_description">אנשי קשר ממוזגים הם רשומות מרובות מחשבונות שונים המקושרות לאחת. ניתן לערוך כל מקור בנפרד או לבטל את הקישור ביניהן.</string>
+    <string name="no_duplicates_found">לא נמצאו כפילים</string>
+    <string name="duplicates_in">כפילים ב: %s</string>
+    <string name="merge_duplicates">מזג כפילים (%s אנשי קשר)</string>
+
+    <string name="unmerging_contacts">בטל קישור אנשי קשר</string>
+    <string name="unmerging_contacts_subtitle">איתור וביטול קישור של אנשי קשר ממוזגים</string>
+    <string name="unmerging_contacts_description">מידע איש הקשר ממספר מקורות. בחר אחד לעריכה, או בטל את הקישור של כולם כדי לקבל אותם כאנשי קשר נפרדים.</string>
+    <string name="no_merged_contacts_found">לא נמצאו אנשי קשר ממוזגים</string>
+    <string name="merged_from_sources">מוזג מ-%s מקורות</string>
+    <string name="unlink">בטל קישור</string>
+    <string name="warning_cannot_be_undone">⚠️ לא ניתן לבטל פעולה זו.</string>
+
+    <string name="managing_contact_sources">ניהול מקורות אנשי קשר</string>
+    <string name="managing_contact_sources_subtitle">בחר אילו חשבונות להציג ברשימה שלך</string>
+    <string name="managing_contact_sources_description">בחר אילו חשבונות צריכים להיות גלויים ברשימת אנשי הקשר שלך. ביטול בחירה של חשבון יסתיר את אנשי הקשר שלו אך לא ימחק אותם.</string>
+    <string name="contact_sources">מקורות אנשי קשר</string>
+    <string name="contacts_stored_on_app">אנשי קשר המאוחסנים באפליקציה</string>
+    <string name="contacts_stored_on_device">אנשי קשר המאוחסנים במכשיר</string>
+
+    <string name="private_contacts">אנשי קשר פרטיים</string>
+    <string name="private_contacts_subtitle">נהל את אנשי הקשר המקומיים המוצפנים שלך</string>
+
+    <!-- Voicemail -->
+    <string name="settings_voicemail_title">תא קולי</string>
+
+    <!-- Call -->
+    <string name="call_failed_airplane_mode">לא ניתן לבצע שיחה כשמצב טיסה פועל</string>
+    <string name="call_failed_no_network">השיחה נכשלה: רשת סלולרית אינה זמינה</string>
+    <string name="call_failed_restricted">השיחה נכשלה: השיחה מוגבלת</string>
+    <string name="call_failed_generic">לא ניתן היה להשלים את השיחה</string>
+    <string name="no_valid_app_found">לא נמצאה אפליקציה מתאימה</string>
+    <string name="video_call">שיחת וידאו</string>
+    <string name="voice_call">שיחת קול</string>
+    <string name="call">שיחה</string>
+    <string name="incoming">נכנסת</string>
+    <string name="outgoing">יוצאת</string>
+    <string name="missed">החמצה</string>
+    <string name="rejected">נדחתה</string>
+    <string name="blocked">חסומה</string>
+    <string name="answer">ענה</string>
+    <string name="decline">דחה</string>
+    <string name="answer_and_decline">ענה וסיים שיחה אחרת</string>
+    <string name="end_call">סיים שיחה</string>
+    <string name="back_to_call">חזור לשיחה</string>
+    <string name="keypad">לוח מקשים</string>
+    <string name="mute">השתק</string>
+    <string name="unmute">בטל השתקה</string>
+    <string name="audio_route_speaker">רמקול</string>
+    <string name="audio_route_handset">שפופרת</string>
+    <string name="audio_route_headset">אוזניות</string>
+    <string name="audio_route_bluetooth">Bluetooth</string>
+    <string name="audio_route_bluetooth_short">BT</string>
+    <string name="audio_output_title">פלט שמע</string>
+    <string name="add_call">הוסף שיחה</string>
+    <string name="resume">המשך</string>
+    <string name="swap">החלף</string>
+    <string name="merge">מזג</string>
+    <string name="manage">נהל</string>
+    <string name="conference">ועידה</string>
+    <string name="more">עוד</string>
+    <string name="hold">העמדת המתנה</string>
+    <string name="call_status_on_hold">בהמתנה</string>
+    <string name="call_status_ended">השיחה הסתיימה</string>
+    <string name="call_status_calling">מתקשר…</string>
+    <string name="call_status_incoming">שיחה נכנסת</string>
+    <string name="call_status_connecting">מתחבר…</string>
+    <string name="slide_to_answer">גלול כדי לענות</string>
+    <string name="swipe_up_to_answer">החלק למעלה כדי לענות</string>
+    <string name="swipe_down_to_reject">החלק למטה כדי לדחות</string>
+
+    <!-- Recents -->
+    <string name="recents">אחרונות</string>
+    <string name="home_tab">בית</string>
+    <string name="call_history">היסטוריית שיחות</string>
+    <string name="history_with">היסטוריה עם %s</string>
+    <string name="no_call_history_found">לא נמצאה היסטוריית שיחות</string>
+    <string name="delete_call_logs">מחק יומני שיחות</string>
+    <string name="delete_call_logs_selected">האם אתה בטוח שברצונך למחוק %s יומני שיחות שנבחרו?</string>
+    <string name="deleted_from_call_log">נמחק מיומן השיחות</string>
+    <string name="could_not_delete">לא ניתן למחוק</string>
+    <string name="clear_all_filtered_logs">נקה את כל היומנים המסוננים</string>
+    <string name="clear_all_filtered_logs_selected">פעולה זו תמחק את כל היסטוריית השיחות המוצגת. לא ניתן לבטל פעולה זו.</string>
+
+    <string name="action_block">חסום</string>
+    <string name="action_unblock">בטל חסימה</string>
+    <string name="action_block_number">חסום מספר</string>
+    <string name="action_unblock_number">בטל חסימת מספר</string>
+    <string name="contact_block">חסום איש קשר</string>
+    <string name="contact_block_supporting">חסום שיחות נכנסות והודעות מאיש קשר זה</string>
+    <string name="contact_unblock">בטל חסימת איש קשר</string>
+    <string name="contact_unblock_supporting">אפשר שוב שיחות והודעות מאיש קשר זה</string>
+    <string name="call_log_block_title">לחסום מספרים?</string>
+    <string name="call_log_block_message">שיחות מ-%1$d רשומות שנבחרו ייחסמו.</string>
+
+    <string name="contact_call_background">רקע מסך שיחה</string>
+    <string name="contact_call_background_set">תמונה מותאמת אישית נבחרה</string>
+    <string name="contact_call_background_none">השתמש ברקע ברירת המחדל</string>
+    <string name="contact_call_background_choose">בחר תמונה</string>
+    <string name="contact_call_background_change">שנה תמונה</string>
+    <string name="contact_call_background_remove">הסר רקע</string>
+    <string name="contact_call_background_saving">שומר תמונה…</string>
+    <string name="contact_call_background_error">לא ניתן היה לשמור תמונה זו</string>
+    <string name="contact_call_background_no_target">שמור קודם את המספר כאיש קשר</string>
+    <string name="contact_call_background_preview">תצוגה מקדימה של רקע מסך שיחה</string>
+    <string name="settings_call_default_background">רקע שיחה ברירת מחדל</string>
+    <string name="settings_call_default_background_set">תמונה מותאמת אישית מוצגת בכל שיחה</string>
+    <string name="settings_call_default_background_none">לא הוגדר — שיחות משתמשות בערכת הנושא של האפליקציה</string>
+    <string name="settings_interface_hide_avatar_with_bg">הסתר תמונת פרופיל עם רקע ברירת מחדל</string>
+    <string name="settings_interface_hide_avatar_with_bg_supporting">רקעי שיחה מותאמים אישית תמיד מסתירים את אווטאר המתקשר. הגדרה זו חלה רק על רקע ברירת המחדל</string>
+    <string name="calling_card_customize_title">התאם אישית</string>
+    <string name="calling_card_next">הבא</string>
+    <string name="calling_card_no_photo">לא נבחרה תמונה</string>
+    <string name="calling_card_photo_preview">התמונה שנבחרה למסך השיחה</string>
+    <string name="calling_card_action_camera">מצלמה</string>
+    <string name="calling_card_action_gallery">גלריה</string>
+    <string name="calling_card_action_google_photos">Google תמונות</string>
+    <string name="calling_card_action_remove">הסר</string>
+    <string name="calling_card_camera_unavailable">אין אפליקציית מצלמה זמינה במכשיר זה.</string>
+    <string name="calling_card_camera_failed">לא ניתן היה לשמור את התמונה. נסה שוב.</string>
+    <string name="calling_card_image_unreadable">לא ניתן היה לפתוח את התמונה. בחר תמונה אחרת.</string>
+    <string name="calling_card_google_photos_not_installed">Google תמונות אינו מותקן.</string>
+    <string name="calling_card_google_photos_use_gallery">השתמש בגלריה</string>
+    <string name="calling_card_color_default">ערכת נושא</string>
+    <string name="calling_card_style_customized">גופן וצבע טקסט מותאמים אישית</string>
+    <string name="calling_card_font_system">ברירת מחדל</string>
+    <string name="calling_card_overrides_title">רקעים וסגנונות שיחה</string>
+    <string name="calling_card_overrides_subtitle">נהל רקעים וסגנונות עבור אנשי קשר ומספרים</string>
+    <string name="calling_card_overrides_numbers">מספרים</string>
+    <string name="calling_card_overrides_empty">אין עדיין רקעים או סגנונות מותאמים אישית</string>
+    <string name="calling_card_override_badge_background">רקע</string>
+    <string name="calling_card_override_badge_style">סגנון</string>
+    <string name="calling_card_override_deleted">ההתאמה האישית הוסרה</string>
+    <string name="calling_card_override_saved">ההתאמה האישית נשמרה</string>
+    <string name="calling_card_override_save_failed">לא ניתן היה לשמור את הרקע</string>
+    <string name="calling_card_override_unknown_contact">איש קשר #%1$s</string>
+    <string name="calling_card_sync_warning_message">מראה מסך השיחה נשמר רק באפליקציה זו. הוא אינו מסונכרן עם אנשי קשר של Google או פנקסי כתובות אחרים, מכיוון שאין להם שדה לכך. שינויים כאן משפיעים רק על שיחות באפליקציה זו. כדי להעביר הגדרות אלה ותמונות רקע להתקן אחר, השתמש בגיבוי ושחזור.</string>
+    <string name="calling_card_zoom_hint">צבוט כדי להתקרב, גרור כדי להזיז</string>
+    <string name="calling_card_reset_framing">אפס מסגור</string>
+
+    <!-- Shortcuts -->
+    <string name="add_to_home_screen">הוסף למסך הבית</string>
+    <string name="shortcut_view_contact_subtitle">קיצור הדרך פותח את דף המידע של איש קשר זה</string>
+    <string name="shortcut_call_subtitle">קיצור הדרך מתקשר לאיש קשר זה מיד</string>
+    <string name="shortcut_save_number">שמור קודם מספר זה באנשי הקשר שלך</string>
+
+    <!-- Contacts -->
+    <string name="contacts">אנשי קשר</string>
+    <string name="view_contact">הצג איש קשר</string>
+    <string name="view_contacts">הצג אנשי קשר</string>
+    <string name="contacts_settings">הגדרות אנשי קשר</string>
+    <string name="create_contact">צור איש קשר</string>
+    <string name="add_contact">הוסף איש קשר</string>
+    <string name="add_to_contact">הוסף לאיש קשר</string>
+    <string name="edit_contact">ערוך איש קשר</string>
+    <string name="contact_info">פרטי איש קשר</string>
+    <string name="favorites">מועדפים</string>
+    <string name="message">הודעה</string>
+    <string name="video">וידאו</string>
+    <string name="email">אימייל</string>
+    <string name="default_number">ברירת מחדל</string>
+    <string name="recent_number">אחרון</string>
+    <string name="recent_activity">פעילות אחרונה</string>
+    <string name="add_to_favorites">הוסף למועדפים</string>
+    <string name="remove_from_favorites">הסר מהמועדפים</string>
+    <string name="no_favorites_yet">אין עדיין מועדפים</string>
+    <string name="no_favorites_yet_subtitle">סמן איש קשר בכוכב כדי להוסיף אותו לכאן</string>
+    <string name="move_contact">העבר איש קשר</string>
+    <string name="move_to_another_account">העבר לחשבון אחר</string>
+    <string name="move_to_device_storage">העבר לאחסון המכשיר</string>
+    <string name="contact_moved_successfully">איש הקשר הועבר בהצלחה</string>
+    <string name="save_to_account">שמור בחשבון</string>
+    <string name="show_full_history">הצג היסטוריה מלאה</string>
+    <string name="contact_qr">קוד QR של איש הקשר</string>
+    <string name="tap_phone_to_share_NFC">הקש על הטלפון כדי לשתף באמצעות NFC</string>
+    <string name="nfc_is_turned_off">NFC כבוי</string>
+    <string name="phone_number">מספר טלפון</string>
+    <string name="name">שם</string>
+    <string name="prefix">קידומת</string>
+    <string name="prefix_description">מר, גברת, ד"ר, וכו'.</string>
+    <string name="first_name">שם פרטי</string>
+    <string name="middle_name">שם אמצעי</string>
+    <string name="middle_name_description">שם אמצעי או ראשי תיבות</string>
+    <string name="last_name">שם משפחה</string>
+    <string name="suffix">סיומת</string>
+    <string name="suffix_description">ג\'וניור, סניור, III, וכו\'.</string>
+    <string name="nickname">כינוי</string>
+    <string name="nickname_description">שם קצר או כינוי</string>
+    <string name="company">חברה</string>
+    <string name="job_title">תפקיד</string>
+    <string name="job_title_description">תפקיד בחברה</string>
+    <string name="add_field">הוסף שדה</string>
+    <string name="add_phone">הוסף טלפון</string>
+    <string name="add_email">הוסף אימייל</string>
+    <string name="add_event">הוסף אירוע</string>
+    <string name="add_address">הוסף כתובת</string>
+    <string name="add_note">הוסף הערה</string>
+    <string name="add_photo">הוסף תמונה</string>
+    <string name="contact_ringtone">רינגטון איש קשר</string>
+    <string name="unsaved_changes">שינויים לא שמורים</string>
+    <string name="unsaved_changes_subtitle">האם ברצונך לשמור את השינויים שלך לפני היציאה?</string>
+    <string name="ringtone_custom">מותאם אישית</string>
+    <plurals name="contacts_count">
+        <item quantity="one">איש קשר אחד</item>
+        <item quantity="two">שני אנשי קשר</item>
+        <item quantity="other">%d אנשי קשר</item>
+    </plurals>
+    <plurals name="add_to_favorites_confirmation">
+        <item quantity="one">להוסיף איש קשר אחד למועדפים?</item>
+        <item quantity="two">להוסיף שני אנשי קשר למועדפים?</item>
+        <item quantity="other">להוסיף %d אנשי קשר למועדפים?</item>
+    </plurals>
+    <plurals name="remove_from_favorites_confirmation">
+        <item quantity="one">להסיר איש קשר אחד מהמועדפים?</item>
+        <item quantity="two">להסיר שני אנשי קשר מהמועדפים?</item>
+        <item quantity="other">להסיר %d אנשי קשר מהמועדפים?</item>
+    </plurals>
+    <string name="view_only">תצוגה בלבד</string>
+    <string name="no_contact_details">אין פרטי קשר</string>
+
+    <!-- Permission -->
+    <string name="allow">אפשר</string>
+    <string name="call_history_permission">Rill Phone צריך גישה ליומני השיחות שלך כדי להציג את הפעילות האחרונה שלך ושיחות שהוחמצו.</string>
+    <string name="contacts_permission">נדרשת הרשאת אנשי קשר</string>
+    <string name="contacts_permission_description">כדי להציג את אנשי הקשר שלך, אפשר הרשאת אנשי קשר.</string>
+    <string name="search_contacts_permission_description">כדי לחפש באנשי הקשר שלך ולזהות שיחות נכנסות, אפשר הרשאת אנשי קשר.</string>
+    <string name="save_local_blocked_by_system">לא ניתן לשמור איש קשר מקומי: חשבון ברירת המחדל של המערכת לאנשי קשר חדשים מוגדר כחשבון ענן. שנה זאת בהגדרות המערכת או בחר חשבון אחר.</string>
+    <string name="fsi_banner_title">שיחות במסך מלא מוגבלות</string>
+    <string name="fsi_banner_message">ייתכן ששיחות נכנסות לא יוצגו כראוי במסך הנעילה. אפשר התראות במסך מלא כדי שהשיחות יופיעו כראוי כשהמסך נעול.</string>
+
+    <!-- Default Dialer -->
+    <string name="default_phone_number_cleared">מספר הטלפון המוגדר כברירת מחדל נמחק</string>
+    <string name="set_as_default">הגדר כברירת מחדל</string>
+    <string name="clear_default">נקה ברירת מחדל</string>
+    <string name="default_phone_set">%s הוגדר כברירת מחדל</string>
+    <string name="default_dialer_title">הגדר את Rill Phone כברירת מחדל</string>
+    <string name="default_dialer_subtitle">Rill Phone יכול להתחיל ולקבל שיחות רק אם היא אפליקציית הטלפון המוגדרת כברירת מחדל שלך</string>
+    <string name="default_dialer_warning">האפליקציה לא יכולה לפעול ללא הרשאה זו. אנא נסה שוב.</string>
+
+    <!-- Call notes -->
+    <string name="notes">הערות</string>
+    <string name="notes_contact">הערות</string>
+    <string name="call_notes">הערות שיחה</string>
+    <string name="about_call_notes">אודות הערות שיחה</string>
+    <string name="about_call_notes_subtitle">הערות מהירות שאתה רושם במהלך שיחה. הן מאוחסנות באופן מקומי בקבצי האפליקציה, המקושרים למספר הטלפון (לא מסונכרנות עם אנשי קשר של Google ואחרים). לכל מספר יש הערה פרטית משלו, שניתן לגשת אליה רק מיומן השיחות בפרטי איש הקשר בתוך האפליקציה או מהלשונית "הערות שיחה".</string>
+    <string name="type_your_note">הקלד את ההערה שלך…</string>
+    <string name="no_notes_yet">אין עדיין הערות</string>
+    <string name="no_notes_yet_subtitle">הערות שנרשמו במהלך שיחות מופיעות כאן</string>
+    <string name="delete_notes">מחק הערות</string>
+    <string name="delete_notes_subtitle">האם אתה בטוח שברצונך למחוק %s הערות שנבחרו?</string>
+    <string name="delete_note">מחק הערה</string>
+    <string name="delete_note_subtitle">למחוק הערה עבור %s?"</string>
+
+    <!-- Times -->
+    <string name="just_now">עכשיו</string>
+    <string name="yesterday">אתמול</string>
+    <string name="today">היום</string>
+    <string name="seconds_letter">%dש</string>
+    <string name="minutes_letter">%dד</string>
+    <string name="hours_letter">%dש</string>
+    <string name="days_letter">%dי</string>
+
+    <!-- Phone numbers -->
+    <string name="no_label">ללא תווית</string>
+    <string name="custom_label">תווית מותאמת אישית</string>
+    <string name="change_label">שנה תווית</string>
+    <string name="mobile">נייד</string>
+    <string name="main_number">ראשי</string>
+    <string name="home">בית</string>
+    <string name="work">עבודה</string>
+    <string name="work_fax">פקס בעבודה</string>
+    <string name="home_fax">פקס בבית</string>
+    <string name="pager">זימונית</string>
+    <string name="other">אחר</string>
+    <string name="send_whatsapp">שלח ב-WhatsApp</string>
+
+    <!-- Events -->
+    <string name="other_information">מידע נוסף</string>
+    <string name="birthday">יום הולדת</string>
+    <string name="anniversary">יום נישואין</string>
+
+    <!-- Dialpad -->
+    <string name="add_pause">הוסף הפסקה של 2 שניות</string>
+    <string name="add_wait">הוסף המתנה</string>
+    <string name="suggested">מוצע</string>
+
+    <!-- Onboarding -->
+    <string name="skip">דלג</string>
+    <string name="page_title_one">פרטי מעיצוב</string>
+    <string name="page_subtitle_one">אנשי הקשר שלך נשארים במכשיר שלך. לעולם איננו מעלים, עוקבים או משתפים את הנתונים שלך עם אף אחד. לעולם.</string>
+    <string name="page_title_two">קוד פתוח ושקוף</string>
+    <string name="page_subtitle_two">אפס טלמטריה. אפס פרסומות. אפס מעקב. שליטה מלאה על התקשורת שלך.</string>
+    <string name="page_title_three">מהיר ואמין</string>
+    <string name="page_subtitle_three">חיפוש T9 מיידי, אנימציות חלקות ושיחות מהירות ברק. רק אפליקציית טלפון שעובדת.</string>
+    <string name="page_title_warning">בפיתוח</string>
+    <string name="page_subtitle_warning">אפליקציה זו עדיין בפיתוח. ייתכן שחלק מהתכונות לא יפעלו כמצופה. אנא השתמש בזהירות ודווח על בעיות שאתה נתקל בהן.</string>
+
+    <!-- Call notifications (CallService) -->
+    <string name="notif_channel_blocked_calls_silent">שיחות חסומות (שקט)</string>
+    <string name="notif_channel_locked_screen_incoming_calls">התראת שיחה במסך נעול</string>
+    <string name="notif_channel_silent_in_call">שקט במהלך השיחה</string>
+    <string name="notif_channel_outgoing_calls">שיחות יוצאות</string>
+    <string name="notif_channel_incoming_calls">שיחות נכנסות</string>
+    <string name="notif_channel_fullscreen_incoming_calls">שיחות נכנסות (מסך מלא)</string>
+    <string name="notif_channel_missed_calls">שיחות שהוחמצו</string>
+    <string name="notif_blocked_call_title">שיחה חסומה</string>
+    <string name="notif_blocked_call_text">שיחה חסומה מ-%1$s</string>
+    <string name="notif_missed_call_title">שיחה שהוחמצה</string>
+    <string name="notif_missed_call_text">שיחה שהוחמצה מ-%1$s בשעה %2$s</string>
+    <string name="notif_via_sim">דרך %1$s</string>
+    <string name="notif_active_call">שיחה פעילה</string>
+    <string name="notif_call_back">התקשר בחזרה</string>
+
+    <!-- Backup & Restore -->
+    <string name="backup_and_restore">גיבוי ושחזור</string>
+    <string name="backup_and_restore_supporting">שמור הגדרות אפליקציה, רקעי שיחות, אנשי קשר ויומני שיחות לקובץ</string>
+
+    <!-- Backup screen: tabs -->
+    <string name="create_backup">צור גיבוי</string>
+    <string name="restore_backup">שחזר גיבוי</string>
+
+    <!-- Backup screen: create tab -->
+    <string name="select_data_to_backup">בחר אילו נתונים לכלול בקובץ הגיבוי שלך</string>
+    <string name="backup_settings_supporting">העדפות אפליקציה, כולל גופנים מותאמים אישית (מראה מסך השיחה מגובה בנפרד)</string>
+    <string name="backup_contacts_supporting">רשימת אנשי קשר של המכשיר ומקומיים</string>
+    <string name="backup_private_contacts_supporting">אנשי קשר פרטיים המאוחסנים רק באפליקציה זו (לא בספר הכתובות של המערכת)</string>
+    <string name="backup_call_backgrounds_title">מראה מסך השיחה</string>
+    <string name="backup_call_backgrounds_supporting">רקעים וסגנונות של אנשי קשר (גופן, צבע, טשטוש), מראה ברירת המחדל של מסך השיחה וכל קובצי תמונות הרקע</string>
+    <string name="backup_call_logs_supporting">היסטוריית שיחות ויומנים של המכשיר</string>
+    <string name="backup_call_notes_supporting">הערות אנשי קשר והערות עצמאיות כלליות</string>
+    <string name="backup_recordings_supporting">הקלטות שמע, מועדפים, הערות והעדפות המקליט</string>
+    <string name="backup_share_button">שתף גיבוי</string>
+    <string name="backup_save_button">שמור גיבוי</string>
+    <string name="backup_auto_backup_title">גיבוי אוטומטי</string>
+    <string name="backup_auto_backup_enabled">מופעל · גיבויים אוטומטיים מתוזמנים</string>
+    <string name="backup_auto_backup_disabled">מושבת · הגדר גיבויים אוטומטיים</string>
+
+    <!-- Auto backup screen: main -->
+    <string name="auto_backup_settings_title">הגדרות גיבוי אוטומטי</string>
+    <string name="auto_backup_enabled_supporting">גיבוי אוטומטי מופעל</string>
+    <string name="auto_backup_disabled_supporting">הפעל כדי ליצור גיבויים אוטומטיים של הנתונים שלך</string>
+
+    <!-- Auto backup screen: folder -->
+    <string name="auto_backup_folder_title">תיקיית גיבויים</string>
+    <string name="auto_backup_folder_none">לא נבחרה תיקייה</string>
+    <string name="auto_backup_folder_none_hint">לא נבחרה תיקייה • הקש כדי לבחור תיקיית גיבויים</string>
+
+    <!-- Auto backup screen: what to backup -->
+    <string name="auto_backup_what_title">מה לגבות</string>
+    <string name="auto_backup_what_summary_none">לא נבחר דבר</string>
+
+    <!-- Auto backup screen: interval -->
+    <string name="auto_backup_every_title">גיבוי כל:</string>
+    <string name="auto_backup_interval_value_label">ערך</string>
+    <plurals name="auto_backup_unit_minutes">
+        <item quantity="one">דקה</item>
+        <item quantity="two">שתי דקות</item>
+        <item quantity="many">דקות</item>
+        <item quantity="other">דקות</item>
+    </plurals>
+    <plurals name="auto_backup_unit_hours">
+        <item quantity="one">שעה</item>
+        <item quantity="two">שעתיים</item>
+        <item quantity="many">שעות</item>
+        <item quantity="other">שעות</item>
+    </plurals>
+    <plurals name="auto_backup_unit_days">
+        <item quantity="one">יום</item>
+        <item quantity="two">יומיים</item>
+        <item quantity="many">ימים</item>
+        <item quantity="other">ימים</item>
+    </plurals>
+
+    <!-- Auto backup screen: auto delete section -->
+    <string name="auto_backup_delete_section">מחיקה אוטומטית של גיבויים</string>
+    <string name="auto_backup_delete_by_time_title">מחק גיבויים אוטומטית לפי גיל</string>
+    <string name="auto_backup_delete_by_time_supporting">מחק גיבויים ישנים מ:</string>
+    <string name="auto_backup_delete_amount_label">כמות</string>
+    <string name="auto_backup_delete_by_count_title">מחק גיבויים אוטומטית לפי מספר</string>
+    <string name="auto_backup_delete_by_count_supporting">מספר גיבויים מקסימלי לשמירה:</string>
+    <string name="auto_backup_delete_count_label">מספר</string>
+
+    <!-- Backup screen: restore tab -->
+    <string name="restore_select_file_hint">בחר קובץ גיבוי .rphone מהאחסון שלך</string>
+    <string name="restore_no_file_selected">לא נבחר קובץ גיבוי</string>
+    <string name="restore_tap_to_choose">הקש כדי לבחור קובץ גיבוי לשחזור</string>
+    <string name="restore_tap_to_choose_another">הקש כדי לבחור קובץ גיבוי אחר לשחזור</string>
+    <string name="restore_file_size">%1$d KB</string>
+    <string name="restore_select_items_hint">בחר פריטים לשחזור מקובץ זה</string>
+    <string name="restore_not_in_backup">לא קיים בגיבוי זה</string>
+    <string name="restore_selected_button">שחזר נבחרים</string>
+    <string name="restore_backup_version">גרסת גיבוי: %1$d</string>
+    <string name="restore_backup_created_at">נוצר: %1$s</string>
+    <string name="restore_backup_newer_version_warning">גיבוי זה נוצר על ידי גרסת אפליקציה חדשה יותר (גיבוי v%1$d, אפליקציה v%2$d). ייתכן שחלק מהנתונים לא ישוחזרו כראוי.</string>
+
+    <!-- Backup screen: dialogs -->
+    <string name="backup_creating_title">יוצר גיבוי…</string>
+    <string name="backup_creating_message">אנא המתן בזמן שארכיון הגיבוי שלך נוצר.</string>
+    <string name="backup_restoring_title">משחזר גיבוי…</string>
+    <string name="backup_restoring_message">אנא המתן בזמן שהנתונים שנבחרו משוחזרים.</string>
+    <string name="backup_success_title">גיבוי נוצר</string>
+    <string name="backup_success_message">קובץ הגיבוי שלך נוצר בהצלחה:\n%1$s</string>
+    <string name="restore_success_title">השחזור הושלם</string>
+    <string name="restore_success_message">הנתונים וההגדרות שלך שוחזרו בהצלחה. מומלץ להפעיל מחדש את האפליקציה כדי להחיל את כל השינויים החזותיים.</string>
+    <string name="backup_error_title">הפעולה נכשלה</string>
+    <string name="backup_error_save">שמירת הגיבוי נכשלה</string>
+    <string name="backup_error_create">יצירת הגיבוי נכשלה</string>
+    <string name="backup_error_restore">השחזור נכשל</string>
+    <string name="backup_error_read_file">קריאת קובץ הגיבוי נכשלה</string>
+    <string name="backup_error_unknown">שגיאה לא ידועה במהלך השחזור</string>
+
+    <!-- Backup encryption -->
+    <string name="backup_encryption_section">הצפנת גיבויים</string>
+    <string name="backup_encryption_title">הצפנה</string>
+    <string name="backup_encryption_mode_none">כבוי (ללא הצפנה)</string>
+    <string name="backup_encryption_mode_none_supporting">ארכיון .rphone סטנדרטי ללא הצפנה</string>
+    <string name="backup_encryption_mode_passphrase">ביטוי סיסמה (נייד)</string>
+    <string name="backup_encryption_mode_passphrase_supporting">AES-256-GCM עם סיסמה. שחזור בכל מכשיר.</string>
+    <string name="backup_encryption_mode_keystore">נעילת מכשיר (Keystore)</string>
+    <string name="backup_encryption_mode_keystore_supporting">מפתח מגובה חומרה שנפתח בביומטריה או בנעילת מסך. שחזור רק במכשיר זה, כל עוד האפליקציה לא הוסרה, הותקנה מחדש או שהנתונים שלה נמחקו.</string>
+    <string name="backup_encryption_mode_keystore_unavailable">הגדר נעילת מסך (PIN, תבנית, סיסמה או ביומטריה) בהגדרות Android כדי להשתמש בהצפנת נעילת מכשיר.</string>
+    <string name="backup_encryption_passphrase_hint">מוגן ב-AES-256-GCM. תזין ביטוי סיסמה בעת השמירה ותוכל לשחזר גיבוי זה בכל מכשיר.</string>
+    <string name="backup_encryption_keystore_hint">מוגן על ידי Android Keystore המגובה חומרה של מכשיר זה. לא ניתן להעתיק או להעביר את המפתח. גיבוי זה ניתן לשחזור רק במכשיר זה, ורק כל עוד האפליקציה לא הוסרה, הותקנה מחדש או שהנתונים שלה נמחקו. עדכון האפליקציה אינו משפיע על השחזור. הגיבוי הופך לבלתי ניתן לשחזור לאחר החלפת מכשיר, איפוס להגדרות יצרן, הסרה או התקנה מחדש של האפליקציה, או מחיקת הנתונים שלה.</string>
+    <string name="backup_encryption_change_passphrase">שנה ביטוי סיסמה</string>
+    <string name="backup_encryption_change_passphrase_supporting">עדכן את ביטוי הסיסמה המשמש לגיבויים אוטומטיים מתוזמנים</string>
+    <string name="backup_encryption_passphrase_not_set">ביטוי סיסמה לא הוגדר • הקש להגדרה</string>
+    <string name="backup_passphrase_set_title">הגדר ביטוי סיסמה לגיבוי</string>
+    <string name="backup_passphrase_set_supporting">מצפין את הגיבוי שלך ב-AES-256-GCM. אם תשכח את ביטוי הסיסמה הזה, לא ניתן יהיה לשחזר את הגיבוי.</string>
+    <string name="backup_passphrase_label">ביטוי סיסמה</string>
+    <string name="backup_passphrase_confirm_label">אשר ביטוי סיסמה</string>
+    <string name="backup_passphrase_show">הצג ביטוי סיסמה</string>
+    <string name="backup_passphrase_hide">הסתר ביטוי סיסמה</string>
+    <string name="backup_passphrase_error_short">ביטוי הסיסמה חייב להכיל לפחות 6 תווים</string>
+    <string name="backup_passphrase_error_mismatch">ביטויי הסיסמה אינם תואמים</string>
+    <string name="backup_passphrase_enter_title">פתח גיבוי מוצפן</string>
+    <string name="backup_passphrase_enter_supporting">הזן את ביטוי הסיסמה ששימש להצפנת קובץ הגיבוי הזה.</string>
+    <string name="backup_passphrase_unlock_button">פתח</string>
+    <string name="backup_passphrase_incorrect">ביטוי סיסמה שגוי. אנא נסה שוב.</string>
+    <string name="backup_keystore_prompt_title">פתח גיבוי מוצפן</string>
+    <string name="backup_keystore_prompt_subtitle">אמת את זהותך כדי לפענח גיבוי נעילת מכשיר זה</string>
+    <string name="backup_keystore_wrong_device_title">נעול למכשיר אחר</string>
+    <string name="backup_keystore_wrong_device_message">גיבוי זה הוצפן במפתח החומרה של מכשיר אחר או של התקנה קודמת של האפליקציה ולא ניתן לפענח אותו כאן.</string>
+    <string name="backup_encrypted_locked_passphrase">מוצפן בביטוי סיסמה • הקש פתח כדי לבדוק ולשחזר</string>
+    <string name="backup_encrypted_locked_keystore">מוצפן בנעילת מכשיר • אמת את זהותך כדי לבדוק ולשחזר</string>
+    <string name="backup_encrypted_badge_passphrase">מוצפן · ביטוי סיסמה (AES-256-GCM)</string>
+    <string name="backup_encrypted_badge_keystore">מוצפן · נעילת מכשיר (Keystore)</string>
+    <string name="backup_unlocking_title">פותח גיבוי…</string>
+    <string name="backup_unlocking_message">גוזר מפתח הצפנה ומאמת את שלמות הגיבוי.</string>
+    <string name="backup_error_invalid_file">קובץ זה אינו גיבוי RPhone תקין או נתמך.</string>
+    <string name="backup_error_keystore_unavailable">הצפנת נעילת מכשיר דורשת נעילת מסך (PIN, תבנית, סיסמה או ביומטריה) מוגדרת במכשיר זה.</string>
+    <string name="backup_error_passphrase_save_failed">לא ניתן היה לשמור באופן מאובטח את ביטוי הסיסמה של הגיבוי האוטומטי.</string>
+
+    <!-- Pocket Mode -->
+    <string name="pocket_mode_active">מצב כיס פעיל</string>
+    <string name="pocket_mode_active_description">נעילות מגע במסך ננעלו כדי למנוע נגיעות מקריות בכיס.</string>
+    <string name="pocket_mode_dismiss">בטל הגנת מגע</string>
+
+    <!-- Call Analytics -->
+    <string name="settings_call_analytics_title">ניתוח שיחות</string>
+    <string name="settings_call_analytics_supporting">עקוב אחר מדדי שיחות, סטטיסטיקות זמן דיבור, שעות שיא ומידע על אנשי קשר תכופים</string>
+    <string name="call_analytics_disabled_title">ניתוח שיחות מושבת</string>
+    <string name="call_analytics_disabled_desc">ניתוח שיחות ומעקב זמן דיבור מושבתים כעת. הפעל אפשרות זו כדי לחשב זמן דיבור, שעות שיא ומידע על אנשי קשר.</string>
+    <string name="call_analytics_enable_action">הפעל ניתוח</string>
+    <string name="this_week">השבוע</string>
+    <string name="this_month">החודש</string>
+    <string name="all_time">כל הזמן</string>
+    <string name="total_talk_time">סה"כ זמן דיבור</string>
+    <string name="total_calls">סה"כ שיחות</string>
+    <string name="avg_duration">משך ממוצע</string>
+    <string name="call_volume">נפח שיחות</string>
+    <string name="call_breakdown">פירוט שיחות</string>
+    <string name="sim_usage_breakdown">שימוש ב-SIM</string>
+    <string name="most_talked_persons">האנשים שדיברת איתם הכי הרבה</string>
+    <string name="no_call_records_this_period">לא נמצאו רשומות שיחות לתקופה זו</string>
+    <string name="total_calls_in_number">%1$s שיחות (נכנס: %2$s, יוצא: %3$s, הוחמץ: %4$s)</string>
+
+    <!-- Busy Mode -->
+    <string name="busy_mode">מצב עסוק</string>
+    <string name="busy_duration_title">הפעל מצב עסוק</string>
+    <string name="busy_half_hour">ל-30 דקות</string>
+    <string name="busy_one_hour">לשעה</string>
+    <string name="busy_two_hours">לשעתיים</string>
+    <string name="busy_indefinite">עד שאכבה</string>
+    <string name="busy_active">מצב עסוק פעיל</string>
+    <string name="busy_until">עסוק עד %1$s</string>
+    <string name="busy_turn_on">הפעל</string>
+    <string name="busy_turn_off">כבה</string>
+    <string name="busy_mode_subtitle">דחה שיחות אוטומטית ושלח תגובת SMS אוטומטית. ניתן להפעיל דרך ההגדרות המהירות</string>
+    <string name="busy_mode_message">הודעת תגובה אוטומטית</string>
+    <string name="busy_mode_message_subtitle">הודעה הנשלחת אוטומטית כאשר מצב עסוק דוחה שיחה</string>
+    <string name="busy_mode_default_message">אני עסוק עכשיו, תתקשר אליי מאוחר יותר</string>
+    <string name="busy_mode_call_rejected_toast">השיחה נדחתה (מצב עסוק).</string>
+    <string name="busy_mode_call_rejected_sent_sms_toast">השיחה נדחתה (מצב עסוק). SMS נשלח.</string>
+    <string name="edit_busy_message">ערוך את הודעת מצב עסוק</string>
+    <string name="busy_mode_permission_required">הענק הרשאה לשלוח הודעות SMS בהגדרות האפליקציה</string>
+    <string name="busy_mode_exceptions">חריגים</string>
+    <string name="busy_mode_exceptions_subtitle">אפשר לאנשי קשר ולמספרים נבחרים לצלצל כרגיל כשמצב עסוק פועל</string>
+    <string name="busy_mode_exceptions_none">אין חריגים</string>
+    <plurals name="busy_mode_exceptions_count">
+        <item quantity="one">חריג אחד</item>
+        <item quantity="two">שני חריגים</item>
+        <item quantity="many">%d חריגים</item>
+        <item quantity="other">%d חריגים</item>
+    </plurals>
+    <string name="busy_mode_exceptions_select_contacts">בחר אנשי קשר שמורים</string>
+    <string name="busy_mode_exceptions_select_contacts_subtitle">בחר איש קשר שמור אחד או יותר שמורשה לעקוף את מצב עסוק</string>
+    <string name="busy_mode_exceptions_add_number">הוסף מספר טלפון</string>
+    <string name="busy_mode_exceptions_add_number_subtitle">הזן מספר טלפון ידנית כדי לעקוף את מצב עסוק</string>
+    <string name="busy_mode_exceptions_saved_contacts_section">אנשי קשר שמורים</string>
+    <string name="busy_mode_exceptions_manual_numbers_section">מספרים שהוספו ידנית</string>
+    <string name="busy_mode_exceptions_empty_title">אין חריגים למצב עסוק</string>
+    <string name="busy_mode_exceptions_empty_description">אנשי קשר נבחרים ומספרים שהוספו ידנית יצלצלו כרגיל כשמצב עסוק מופעל. מספרים חסומים תמיד נשארים חסומים.</string>
+    <string name="busy_mode_exceptions_invalid_number">הזן מספר טלפון תקין</string>
+    <string name="busy_mode_exceptions_duplicate_number">מספר טלפון זה כבר נמצא בחריגים שלך</string>
+    <string name="busy_mode_exceptions_contacts_permission_required">אפשר הרשאת אנשי קשר כדי לבחור אנשי קשר שמורים</string>
+    <string name="busy_mode_exceptions_remove_action">הסר חריג</string>
+
+    <!-- Caller UI: Hide Saved Contact Phone Numbers -->
+    <string name="hide_saved_contact_numbers">הסתר מספרי טלפון של אנשי קשר שמורים</string>
+    <string name="hide_saved_contact_numbers_subtitle">הצג רק את שם איש הקשר במהלך שיחות ובבועת השיחה הצפה. מתקשרים לא מוכרים עדיין מציגים מספרים</string>
+
+    <!-- Avatar Cropping -->
+    <string name="crop_avatar_title">חיתוך וסיבוב</string>
+    <string name="action_crop">חתוך</string>
+    <string name="action_rotate">סובב</string>
+
+    <!-- Swipe Actions and Tap -->
+    <string name="settings_swipe_and_taps_title">החלקות והקשות</string>
+    <string name="settings_swipe_and_taps_supporting">הגדר מה קורה כשאתה מחליק או מקיש</string>
+    <string name="settings_swipe_actions_enable">הפעל מחוות החלקה</string>
+    <string name="settings_swipe_actions_enable_supporting">החלק שמאלה או ימינה על הפריטים ברשימה כדי להפעיל פעולות</string>
+    <string name="settings_swipe_right_action">פעולות החלקה ימינה</string>
+    <string name="settings_swipe_right_action_second">פעולה משנית להחלקה ימינה</string>
+    <string name="settings_swipe_left_action">פעולות החלקה שמאלה</string>
+    <string name="settings_swipe_left_action_second">פעולה משנית להחלקה שמאלה</string>
+    <string name="settings_swipe_actions_reset">אפס פעולות החלקה</string>
+    <string name="swipe_action_none">ללא</string>
+    <string name="swipe_action_copy_number">העתק מספר</string>
+
+    <!-- After-Call Screen & Auto-Redial -->
+    <string name="after_call_section_title">מסך לאחר שיחה</string>
+    <string name="after_call_enable_title">הצג מסך לאחר שיחה</string>
+    <string name="after_call_enable_subtitle">הצג עמוד סיכום עם פעולות מהירות וחיוג חוזר אוטומטי כששיחה מסתיימת</string>
+    <string name="after_call_auto_close_title">השהיית סגירה אוטומטית</string>
+    <string name="after_call_auto_close_subtitle">נסגר אוטומטית אם אינך מקיים אינטראקציה עם המסך</string>
+    <string name="after_call_auto_close_never">לעולם לא (סגירה ידנית)</string>
+    <string name="after_call_seconds_option">%d שניות</string>
+    <string name="after_call_auto_redial_auto_start_title">התחל חיוג חוזר אוטומטי כשאין מענה</string>
+    <string name="after_call_auto_redial_auto_start_subtitle">התחל אוטומטית את הספירה לאחור לחיוג חוזר כאשר שיחה יוצאת נשארת ללא מענה</string>
+    <string name="after_call_redial_attempts_title">מקסימום ניסיונות חיוג חוזר</string>
+    <string name="after_call_redial_attempts_option">%d ניסיונות</string>
+    <string name="after_call_redial_delay_title">השהיה בין חיוגים חוזרים</string>
+
+    <string name="after_call_outcome_no_answer">אין מענה</string>
+    <string name="after_call_outcome_busy">הקו תפוס</string>
+    <string name="after_call_outcome_declined">השיחה נדחתה</string>
+    <string name="after_call_outcome_failed">השיחה נכשלה</string>
+    <string name="after_call_outcome_canceled">השיחה בוטלה</string>
+    <string name="after_call_closing_in">נסגר בעוד %ds</string>
+
+    <string name="after_call_auto_redial_title">חיוג חוזר אוטומטי</string>
+    <string name="after_call_auto_redial_idle_subtitle">נסה עד %1$d פעמים כל %2$ds עד למענה</string>
+    <string name="after_call_auto_redial_start">התחל חיוג חוזר אוטומטי</string>
+    <string name="after_call_auto_redial_countdown">חיוג חוזר בעוד %1$ds · ניסיון %2$d מתוך %3$d</string>
+    <string name="after_call_auto_redial_dialing">ניסיון %1$d מתוך %2$d…</string>
+    <string name="after_call_auto_redial_completed">אין מענה לאחר %d ניסיונות</string>
+    <string name="after_call_auto_redial_call_now">התקשר עכשיו</string>
+    <string name="after_call_action_contact">איש קשר</string>
+
+    <string name="after_call_note_placeholder">הוסף הערה מהירה לשיחה זו…</string>
+    <string name="after_call_note_saved">ההערה נשמרה</string>
+    <string name="after_call_block_confirm_title">לחסום מספר?</string>
+    <string name="after_call_block_confirm_message">לחסום שיחות והודעות מ-%s?</string>
+    <string name="after_call_number_blocked_toast">המספר נחסם</string>
+    <string name="after_call_number_unblocked_toast">חסימת המספר בוטלה</string>
+</resources>

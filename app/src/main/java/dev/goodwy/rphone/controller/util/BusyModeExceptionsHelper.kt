@@ -1,7 +1,6 @@
 package dev.goodwy.rphone.controller.util
 
 import android.telephony.PhoneNumberUtils
-import com.google.i18n.phonenumbers.PhoneNumberUtil
 import dev.goodwy.rphone.modal.data.Contact
 
 enum class IncomingCallDecision {
@@ -23,8 +22,6 @@ data class AddManualNumberResult(
 )
 
 object BusyModeExceptionsHelper {
-
-    private val phoneNumberUtil: PhoneNumberUtil by lazy { PhoneNumberUtil.getInstance() }
 
     /** Normalizes a manually entered phone number into digits with an optional leading '+'. */
     fun normalizeManualNumber(raw: String): String {
@@ -56,26 +53,14 @@ object BusyModeExceptionsHelper {
         return if (normalized.any { it.isDigit() }) normalized else ""
     }
 
-    /** Compares two phone numbers using platform comparison with libphonenumber fallback. */
     fun comparePhoneNumbers(a: String?, b: String?): Boolean {
         if (a.isNullOrBlank() || b.isNullOrBlank()) return false
-
         val normalizedA = normalizeManualNumber(a)
         val normalizedB = normalizeManualNumber(b)
         if (normalizedA.isEmpty() || normalizedB.isEmpty()) return false
         if (normalizedA == normalizedB) return true
-
-        val androidMatch = try {
-            PhoneNumberUtils.compare(normalizedA, normalizedB)
-        } catch (_: Throwable) {
-            null
-        }
-        if (androidMatch != null) return androidMatch
-
         return try {
-            val matchType = phoneNumberUtil.isNumberMatch(normalizedA, normalizedB)
-            matchType == PhoneNumberUtil.MatchType.EXACT_MATCH ||
-                matchType == PhoneNumberUtil.MatchType.NSN_MATCH
+            PhoneNumberUtils.compare(normalizedA, normalizedB)
         } catch (_: Throwable) {
             false
         }

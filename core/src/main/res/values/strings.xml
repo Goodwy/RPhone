@@ -1,0 +1,1236 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_launcher_name">Phone</string>
+    <string name="app_name" translatable="false">Rill Phone</string>
+    <string name="call_screen_sim_label" translatable="false">SIM %1$s</string>
+    <string name="label_unknown" translatable="false">Unknown</string>
+    <string name="whatsapp" translatable="false">WhatsApp</string>
+    <string name="telegram" translatable="false">Telegram</string>
+    <string name="calling_card_font_inter" translatable="false">Inter</string>
+    <string name="calling_card_font_lora" translatable="false">Lora</string>
+    <string name="calling_card_font_playfair" translatable="false">Playfair</string>
+    <string name="calling_card_font_mono" translatable="false">Mono</string>
+    <string name="calling_card_font_caveat" translatable="false">Caveat</string>
+
+    <string name="widget_description">Recent calls with quick dial</string>
+    <string name="copy" tools:ignore="PrivateResource">Copy</string>
+    <string name="copy_path">Copy Path</string>
+    <string name="paste">Paste</string>
+    <string name="delete">Delete</string>
+    <string name="delete_contact">Delete Contact</string>
+    <string name="delete_contact_subtitle">Are you sure you want to delete this contact? This action cannot be undone.</string>
+    <string name="delete_contacts">Delete Contacts</string>
+    <string name="delete_contacts_subtitle">Are you sure you want to delete %s selected contacts? This action cannot be undone.</string>
+    <string name="selected_items">%s selected</string>
+    <string name="select">Select</string>
+    <string name="select_all">Select all</string>
+    <string name="deselect_all">Deselect all</string>
+    <string name="plus_more">%1$s (+%2$s more)</string>
+    <string name="backspace">Backspace</string>
+    <string name="back">Back</string>
+    <string name="edit">Edit</string>
+    <string name="done">Done</string>
+    <string name="ok">OK</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+    <string name="cancel">Cancel</string>
+    <string name="open">Open</string>
+    <string name="save">Save</string>
+    <string name="confirm">Confirm</string>
+    <string name="close">Close</string>
+    <string name="clear">Clear</string>
+    <string name="share">Share</string>
+    <string name="share_subtitle">Send contact details to others</string>
+    <string name="use">Use</string>
+    <string name="connect_via_social">Connect via Social</string>
+    <string name="import_text">Import</string>
+    <string name="export_text">Export</string>
+    <string name="call_is_ongoing">Call is Ongoing — Tap to return</string>
+    <string name="filter_all">All</string>
+    <string name="filter_missed">Missed</string>
+    <string name="filter_incoming">Incoming</string>
+    <string name="filter_outgoing">Outgoing</string>
+    <string name="filter_rejected">Rejected</string>
+    <string name="sim_picker_title">Select SIM Card</string>
+    <string name="label_unknown_number">Unknown Number</string>
+    <string name="reset">Reset</string>
+    <string name="add">Add</string>
+    <string name="use_number">Use number: %s</string>
+    <string name="scroll_to_top">Scroll to top</string>
+    <string name="details">Details</string>
+    <string name="saved">Saved</string>
+    <string name="save_failed">Failed to save</string>
+    <string name="warning">Warning</string>
+    <string name="edit_number_before_call">Edit number before call</string>
+
+    <!-- Search -->
+    <string name="search">Search</string>
+    <string name="search_contacts">Search contacts</string>
+    <string name="no_results">No results</string>
+    <string name="no_contacts_found">No contacts found</string>
+    <string name="no_calls_found">No calls found</string>
+    <string name="call_query">Call %s</string>
+    <string name="voice_input">Voice Input</string>
+    <string name="filter_results">Filter results</string>
+    <string name="lookup">Lookup</string>
+
+    <!-- Billing -->
+    <string name="no_connection">No connection</string>
+    <string name="loading_price">Loading…</string>
+
+    <!-- Project support -->
+    <string name="project_support">Project support</string>
+    <string name="project_support_summary">Get the paid app to support future developments and extra features</string>
+    <string name="project_support_description">
+        <![CDATA[
+        We believe privacy should be free. That\'s why all essential features are completely yours without spending a dime.<br>
+        If you love what we\'re building, consider buying us a coffee. As a thank you, you\'ll get:<br> <b>all themes, custom color, fonts, and call screen background settings.</b><br>
+        This isn\'t a premium tier. It\'s a thank-you gesture. Your support keeps Rill independent, private, and ad-free.
+        ]]>
+    </string>
+    <string name="support_project_to_unlock">Support the project to unlock</string>
+    <string name="restore_purchase">Restore purchase</string>
+    <string name="continue_support">Continue</string>
+    <string name="monthly">Monthly</string>
+    <string name="monthly_description">Flexibility for those who want to make monthly contributions</string>
+    <string name="yearly">Yearly</string>
+    <string name="yearly_description">Annual support for the world\'s best calling app</string>
+    <string name="lifetime">Lifetime</string>
+    <string name="lifetime_description">Pay once and enjoy ultimate convenience on all your calls for life</string>
+    <string name="most_flexible">Most flexible</string>
+    <string name="bast_value">Bast value</string>
+    <string name="pay_once">Pay once</string>
+    <string name="support_development">Support Development</string>
+    <string name="support_all_options">Support all options</string>
+    <string name="support_development_description1">Rill Phone is proudly open-source and completely free. Your support helps us keep it that way.</string>
+    <string name="support_development_description2">By making a donation, you\'re not just unlocking features — you\'re investing in privacy, transparency, and the future of truly independent development.</string>
+    <string name="support_development_description3">Every contribution, no matter the size, makes a difference.</string>
+    <string name="unlock_all_features">Unlock All Features</string>
+    <string name="all_features_unlocked">✨ All features unlocked! Thank you for your support!</string>
+    <string name="thank_you_for_your_support">Thank you for your support! ❤️</string>
+    <string name="features_locked">Features locked</string>
+    <string name="your_donation_ensures">Your donation ensures:</string>
+    <string name="your_donation_ensures_1">✅ Regular updates and security patches</string>
+    <string name="your_donation_ensures_2">✅ New features and improvements</string>
+    <string name="your_donation_ensures_3">✅ Free access for everyone</string>
+    <string name="your_donation_ensures_4">✅ Open-source development</string>
+
+    <!-- About -->
+    <string name="about">About</string>
+    <string name="rate_app">Rate app</string>
+    <string name="other_apps">Our other apps</string>
+    <string name="source_code">Source code</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="github_repository">GitHub Repository</string>
+    <string name="easter_egg_hello">Hello!</string>
+    <string name="easter_egg_unlocked">App unlocked</string>
+    <string name="theme_colors_title">Current theme colors</string>
+    <string name="game_title">🏇 Horse Runner</string>
+    <string name="game_cycle_day">☀️ Day</string>
+    <string name="game_cycle_sunset">🌅 Sunset</string>
+    <string name="game_cycle_night">🌙 Night</string>
+    <string name="game_cycle_dawn">🌅 Dawn</string>
+    <string name="game_over">💀 Game Over!</string>
+    <string name="game_score_label">Score: %1$d</string>
+    <string name="game_replay">🔄 Replay</string>
+    <string name="game_exit">❌ Exit</string>
+    <string name="game_jump">🦘 Jump!</string>
+    <string name="game_tap_jump_hint">Tap JUMP to avoid obstacles!</string>
+    <!-- Rating dialog -->
+    <string name="rate_dialog_title">Rate this app</string>
+    <string name="rate_dialog_subtitle">Your feedback helps us improve!</string>
+    <string name="rate_star_description">Star %1$d</string>
+    <string name="rate_label_terrible">Terrible</string>
+    <string name="rate_label_bad">Bad</string>
+    <string name="rate_label_okay">Okay</string>
+    <string name="rate_label_good">Good</string>
+    <string name="rate_label_excellent">Excellent! 🎉</string>
+    <string name="rate_label_tap_hint">Tap a star to rate</string>
+    <string name="rate_message_appreciate">We appreciate your feedback!</string>
+    <string name="rate_message_thank_you">Thank you!</string>
+    <string name="rate_action_submit">Submit Feedback</string>
+
+    <!-- Updates -->
+    <string name="updates">Updates</string>
+    <string name="check_for_updates">Check for updates</string>
+    <string name="check_for_updates_subtitle">Check if a new version is available</string>
+    <string name="auto_check_for_updates">Auto check for updates</string>
+    <string name="auto_check_for_updates_subtitle">Automatically check for new releases when app launches</string>
+    <string name="checking_for_updates">Checking for updates…</string>
+    <string name="up_to_date">Up to date</string>
+    <string name="up_to_date_subtitle">The app is running the latest version %1$s.</string>
+    <string name="update_available">Update available</string>
+    <string name="update_available_subtitle">Version %1$s is available.</string>
+    <string name="update_available_subtitle_dialog">A newer build of Rill Phone is ready to download &amp; explore.</string>
+    <string name="download_update">Download update?</string>
+    <string name="download_update_subtitle">Rill Phone v%1$s is available (you have v%2$s). The APK will be downloaded to your Downloads folder.</string>
+    <string name="install_update">Install update?</string>
+    <string name="install_update_subtitle">Update v%1$s has already been downloaded. Would you like to install it now?</string>
+    <string name="download">Download</string>
+    <string name="not_now">Not now</string>
+    <string name="downloading_update">Downloading update</string>
+    <string name="please_wait">Please wait…</string>
+    <string name="check_failed">Check failed</string>
+    <string name="check_failed_subtitle">Could not check for updates. Please try again later.</string>
+    <string name="download_complete">Download complete</string>
+    <string name="download_complete_subtitle">The update to version %1$s has been successfully downloaded.</string>
+    <string name="open_downloads_folder_manually">Open the Downloads folder manually</string>
+    <string name="try_again">Try Again</string>
+    <string name="couldnt_check_for_updates">Couldn\'t check for updates</string>
+    <string name="couldnt_check_for_updates_subtitle">Unable to reach the GitHub releases repository. Please verify your connection.</string>
+    <string name="no_release_notes">No release notes were provided for this version.</string>
+    <string name="installed">Installed</string>
+    <string name="latest">Latest</string>
+    <string name="later">Later</string>
+    <string name="view_update">View update</string>
+
+    <!-- Contributors -->
+    <string name="contributors">Contributors</string>
+    <string name="development_team">Development Team</string>
+    <string name="origin_and_credits">Origin &amp; Credits</string>
+
+    <!-- Settings -->
+    <string name="settings">Settings</string>
+    <string name="appearance">Appearance</string>
+    <string name="interface_settings">Interface</string>
+    <string name="interface_settings_subtitle">Themes, colors, and layout</string>
+    <string name="app_theme">App Theme</string>
+    <string name="theme_auto">Auto</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_auto_black_white">Auto B/W</string>
+    <string name="theme_white">White</string>
+    <string name="theme_black">Black</string>
+    <string name="custom_color">Custom Colors</string>
+    <string name="custom_color_subtitle">Color scheme based on a custom color</string>
+    <string name="hex_color">Hex Color</string>
+    <string name="hex_color_subtitle">Enter a valid 6-digit hex code</string>
+    <string name="font_size">Font size</string>
+    <string name="rounding_radius">Rounding radius</string>
+    <string name="app_icon">App icon</string>
+    <string name="app_icon_subtitle">Choose the app icon displayed on your home screen</string>
+    <string name="app_name_change">App name</string>
+    <string name="language">Language</string>
+    <string name="visual_effects">Visual effects</string>
+    <string name="not_supported_on_this_device">Not supported on this device</string>
+    <string name="not_supported_on_this_device_subtitle">Blur and Liquid Glass require Android 12 or higher</string>
+    <string name="material_liquid_you_glass">Material Liquid You Glass</string>
+    <string name="material_liquid_you_glass_subtitle">Apply a liquid glass effect</string>
+    <string name="material_blur_effects">Material Blur effects</string>
+    <string name="material_blur_effects_subtitle">Apply a background blur effect</string>
+    <string name="blur_intensity">Blur intensity</string>
+    <string name="liquid_glass_elements">Liquid Glass elements</string>
+    <string name="liquid_glass_elements_subtitle">Choose which UI elements use the liquid glass effect</string>
+    <string name="screen_corner_radius">Screen corner radius</string>
+    <string name="screen_corner_radius_description">Match the arc to your screen\'s corner</string>
+    <string name="screen_corner_radius_subtitle">Corner radius of the display to match. Affects how the bottom bar follows your device\'s rounded corners</string>
+    <string name="blur_effect_elements">Blur effect elements</string>
+    <string name="blur_effect_elements_subtitle">Choose which UI elements use the blur effect</string>
+    <string name="bottom_navigation_bar">Bottom navigation bar</string>
+    <string name="liquid_glass_bottom_navigation_bar">Apply the liquid glass effect to the bottom navigation bar</string>
+    <string name="blur_effect_bottom_navigation_bar">Apply a blur effect to the bottom navigation bar</string>
+    <string name="call_screen">Call screen</string>
+    <string name="liquid_glass_call_screen">Apply the liquid glass effect to the call screen</string>
+    <string name="blur_effect_call_screen">Apply a blur effect to the call screen</string>
+    <string name="liquid_glass_dialpad">Apply the liquid glass effect to the keypad</string>
+    <string name="blur_effect_dialpad">Apply a blur effect to the keypad</string>
+    <string name="scroll_animation">Scroll Animation</string>
+    <string name="scroll_animation_device">Fade-in animation for list items as you scroll</string>
+    <string name="call_ui">Call UI</string>
+    <string name="incoming_call_ui">Incoming Call UI</string>
+    <string name="incoming_call_ui_subtitle">Choose how to answer incoming calls</string>
+    <string name="incoming_call_ui_default_swipe">Default Swipe</string>
+    <string name="incoming_call_ui_horizontal_swipe">Horizontal Swipe (Google)</string>
+    <string name="incoming_call_ui_buttons">Buttons</string>
+    <string name="incoming_call_ui_slide_to_answer">Slide to Answer (iOS)</string>
+    <string name="incoming_call_ui_vertical_swipe">Vertical Swipe</string>
+    <string name="dialpad_animations">Dialpad animations</string>
+    <string name="dialpad_animations_subtitle">Show animations when typing digits</string>
+    <string name="hide_dialpad_letters">Hide dialpad letters</string>
+    <string name="hide_voice_search">Hide voice search</string>
+    <string name="hide_voice_search_subtitle">Hides the voice search button</string>
+    <string name="settings_contacts_shortcut_title">Contacts shortcut icon</string>
+    <string name="settings_contacts_shortcut_description">Adds a separate \'Contacts\' icon to your home screen that opens the Contacts tab directly. Turn off to hide it</string>
+
+    <!-- Font Settings screen -->
+    <string name="font_settings_title">Font Settings</string>
+    <string name="font_settings_description">Choose the typeface used across the app and adjust text size to your preference</string>
+    <string name="fonts_section_label">Fonts</string>
+    <!-- Custom font row -->
+    <string name="custom_font">Custom font</string>
+    <string name="custom_font_subtitle">Tap to pick a .ttf file</string>
+    <string name="custom_font_loaded">Custom font loaded</string>
+    <string name="custom_font_load_failed">Failed to load font file: %1$s</string>
+    <string name="custom_font_pick_file">Pick .ttf file</string>
+    <string name="custom_font_delete">Delete custom font</string>
+    <!-- Font info / license dialog -->
+    <string name="font_info_content_description">About &amp; license for %1$s</string>
+    <string name="font_info_designer_label">DESIGNER</string>
+    <string name="font_info_about_label">ABOUT</string>
+    <string name="font_info_license_label">LICENSE</string>
+    <string name="font_info_show_license">Show license text</string>
+    <string name="font_info_hide_license">Hide text</string>
+    <string name="font_info_view_upstream">View</string>
+    <string name="font_info_license_copied">License copied to clipboard</string>
+
+    <string name="сaller_ui">Caller UI</string>
+    <string name="сaller_ui_subtitle">Customize the in-call screen layout and controls</string>
+    <string name="end_call_button">End Call Button</string>
+    <string name="customize_width">Customize Width</string>
+    <string name="customize_width_subtitle">Adjust the width of the end call button</string>
+
+    <string name="avatars_settings">Avatars Settings</string>
+    <string name="avatars_settings_subtitle">Customizing colors, frames, and more</string>
+    <string name="avatar_colors">Avatar Colors</string>
+    <string name="colorful">Colorful</string>
+    <string name="primary_color">Primary Color</string>
+    <string name="secondary_color">Secondary Color</string>
+    <string name="google_contacts_color">Google Contacts Color</string>
+    <string name="show_first_letter_in_avatar">Show First Letter in Avatar</string>
+    <string name="show_first_letter_in_avatar_subtitle">Displays letter when picture is missing</string>
+    <string name="avatar_frame">Avatar Frame</string>
+    <string name="avatar_frame_subtitle">Show a border around the avatar</string>
+    <string name="show_picture_in_avatar">Show Picture in Avatar</string>
+    <string name="show_picture_in_avatar_subtitle">Shows the contact picture if available</string>
+
+    <string name="navigations">Navigations</string>
+    <string name="navigations_subtitle">Tab visibility and tab style</string>
+    <string name="tab_sections">Tab Sections</string>
+    <string name="tab_sections_subtitle">Choose which tabs are visible, and drag the handle to reorder them in the navigation bar</string>
+    <string name="navigation_style">Navigation Style</string>
+    <string name="pill_style_navigation">Pill Style Navigation</string>
+    <string name="pill_style_navigation_subtitle">Show a floating pill-style nav bar instead of the standard bottom bar</string>
+    <string name="icon_only_bottom_bar">Icon-Only Bottom Bar</string>
+    <string name="icon_only_bottom_bar_subtitle">Removes text labels from navigation</string>
+    <string name="startup_tab">Startup tab</string>
+    <string name="startup_tab_subtitle">Choose which tab opens when the app starts</string>
+    <string name="last_used">Last used</string>
+
+    <string name="calls_and_system">Calls &amp; System</string>
+    <string name="call_settings">Call Settings</string>
+    <string name="call_settings_subtitle">Accounts, sensor, and pocket mode</string>
+    <string name="default_sim">Default SIM</string>
+    <string name="ask_first">Ask first</string>
+    <string name="calling_accounts">Calling accounts</string>
+    <string name="system_settings">System Settings</string>
+    <string name="call_behavior">Call Behavior</string>
+    <string name="proximity_sensor">Proximity Sensor on in background</string>
+    <string name="proximity_sensor_subtitle">Turn off-screen when phone is near ear during a call</string>
+    <string name="proximity_sensor_disable_in_background_title">Disable proximity sensor in background</string>
+    <string name="proximity_sensor_disable_in_background_subtitle">Turn off the proximity sensor when the call screen is minimized</string>
+    <string name="pocket_mode_prevention">Pocket Mode Prevention</string>
+    <string name="pocket_mode_prevention_subtitle">Block accidental answer/decline when phone is in pocket</string>
+    <string name="floating_ongoing_call">Floating Ongoing Call</string>
+    <string name="floating_ongoing_call_subtitle">Show a draggable floating bubble during calls. Requires \'Display over other apps\' permission</string>
+    <string name="direct_call_on_tap">Direct Call on Tap</string>
+    <string name="direct_call_on_tap_subtitle">Tap a call log entry to call directly instead</string>
+    <string name="auto_speaker">Auto Speaker</string>
+    <string name="auto_speaker_subtitle">Automatically switch to loudspeaker when phone is away from ear, and back to earpiece when near</string>
+    <string name="fullscreen_calls">Full-screen calls</string>
+    <string name="fullscreen_calls_subtitle">Incoming calls are always displayed in full-screen mode</string>
+    <string name="fullscreen_calls_off_subtitle">Incoming calls are displayed in a notification whenever possible</string>
+    <string name="open_call_screen_from_notification">Open call screen after answering</string>
+    <string name="open_call_screen_from_notification_subtitle">Show the in-call screen when you answer from a notification. Turn off to keep using the current app</string>
+    <string name="colorized_call_notification">Colorized call notifications</string>
+    <string name="colorized_call_notification_subtitle">Uses the system accent color as the notification background. Enable this if call notification buttons are hard to read; disable it if text and icons look inconsistent (e.g. black text on a dark button)</string>
+
+    <!-- Speed dial -->
+    <string name="settings_speed_dial_title">Speed dial</string>
+    <string name="settings_speed_dial_enable">Enable speed dial</string>
+    <string name="settings_speed_dial_enable_supporting">Long press a key to call assigned</string>
+    <string name="settings_speed_dial_assignments_header">Assignments</string>
+    <string name="settings_speed_dial_not_assigned">Not assigned</string>
+    <string name="settings_speed_dial_no_number">No number</string>
+    <string name="settings_speed_dial_open">Open Speed Dial Settings?</string>
+
+    <!-- Call Log -->
+    <string name="settings_call_log_limit">Recent calls limit</string>
+    <string name="settings_call_log_limit_supporting">Limit the number of recent call log entries loaded to improve loading speed and performance</string>
+    <string name="settings_call_log_limit_100">100 calls</string>
+    <string name="settings_call_log_limit_250">250 calls</string>
+    <string name="settings_call_log_limit_500">500 calls</string>
+    <string name="settings_call_log_limit_1000">1,000 calls</string>
+    <string name="settings_call_log_limit_unlimited">Unlimited</string>
+    <string name="settings_include_day_of_week">Show weekday in date headers</string>
+    <string name="settings_include_day_of_week_supporting">Adds the day of the week to date headers in your recent calls</string>
+
+    <string name="quick_response">Quick Response</string>
+    <string name="quick_responses">Quick Responses</string>
+    <string name="quick_responses_subtitle">Manage canned SMS decline responses for incoming calls</string>
+    <string name="quick_responses_description">Tap the message button during an incoming call to decline and send one of these canned replies via SMS.</string>
+    <string name="add_response">Add quick response</string>
+    <string name="edit_response">Edit quick response</string>
+    <string name="default_quick_responses_1">Can\'t talk now. What\'s up?</string>
+    <string name="default_quick_responses_2">I\'ll call you right back.</string>
+    <string name="default_quick_responses_3">I\'ll call you later.</string>
+    <string name="default_quick_responses_4">Can\'t talk now. Call me later?</string>
+    <string name="write_your_own">Write your own…</string>
+    <string name="type_message">Type a message</string>
+    <string name="canned_responses">Canned responses (%s)</string>
+    <string name="no_quick_responses_configured">No quick responses configured</string>
+    <string name="reset_to_defaults">Reset to Defaults</string>
+    <string name="reset_to_defaults_description">Restore original preset quick responses?</string>
+    <string name="decline_call_and_reply_to">Decline call and reply to %s</string>
+    <string name="send">Send</string>
+
+    <string name="sound_and_vibration">Sound &amp; Vibration</string>
+    <string name="sound_and_vibration_subtitle">Ringtones, dialpad tones, and haptics across app</string>
+    <string name="tap_haptics">Tap Haptics</string>
+    <string name="enable_tap_haptics">Enable Tap Haptics</string>
+    <string name="haptics_intensity">Intensity</string>
+    <string name="haptics_soft">Soft</string>
+    <string name="haptics_strong">Strong</string>
+    <string name="haptics_custom">Custom</string>
+    <string name="preview_haptic">Preview Haptic</string>
+    <string name="ringtone_settings">Ringtone Settings</string>
+    <string name="dialpad_tones">Dialpad tones</string>
+    <string name="dialpad_tones_subtitle">Dialpad tone that plays during keypress</string>
+    <string name="calls">Calls</string>
+    <string name="vibrate_on_answer">Vibrate on Answer</string>
+    <string name="vibrate_on_answer_subtitle">Vibrate when the other party answers</string>
+    <string name="vibrate_on_hang_up">Vibrate on Hang up</string>
+    <string name="vibrate_on_hang_up_subtitle">Vibrate when the call ends</string>
+    <string name="haptics_across_app">Haptics Across App</string>
+    <string name="scroll_haptics">Scroll Haptics</string>
+    <string name="scroll_haptics_subtitle">Vibrate on scroll gestures across the app</string>
+    <string name="haptic_interval">Haptic Interval</string>
+    <string name="haptic_interval_value">1 per %.1f cm</string>
+    <string name="haptic_strength">Haptic Strength</string>
+
+    <!-- Flash Notification on Call -->
+    <string name="flash_on_call">Flash on call</string>
+    <string name="flash_on_call_subtitle">Blink camera flashlight on incoming calls</string>
+    <string name="flash_on_call_mode">Flash mode</string>
+    <string name="flash_mode_always">Always</string>
+    <string name="flash_mode_silent_vibrate">Silent / Vibrate only</string>
+
+    <string name="manage_blocked">Manage blocked</string>
+    <string name="manage_blocked_subtitle">Manage blocked calls and spam</string>
+    <string name="blocked_numbers">Blocked numbers</string>
+    <string name="blocked_numbers_system_info">Calls from numbers on the system block list are filtered by Android before our app receives them. We have no control over this behavior.</string>
+    <string name="blocking_notifications">Blocking notifications</string>
+    <string name="blocking_notifications_subtitle">Show a low-priority alert for blocked calls</string>
+    <string name="block_method">Block method</string>
+    <string name="block_method_subtitle">How blocked calls are handled</string>
+    <string name="decline_automatically">Decline automatically</string>
+    <string name="ring_silently">Ring silently</string>
+    <string name="log_visibility">Log visibility</string>
+    <string name="log_visibility_subtitle">Show or hide blocked calls in recents</string>
+    <string name="hide_from_logs">Hide from logs</string>
+    <string name="show_in_logs">Show in logs</string>
+    <string name="blocked_size">Blocked: %s</string>
+    <string name="blocking_pattern_notifications">Pattern-based call blocking notifications</string>
+    <string name="blocking_pattern_notifications_subtitle">Show a low-priority notification about blocked calls based on pattern</string>
+    <string name="add_blocked_number">Add number or pattern</string>
+    <string name="add_blocked_number_subtitle">Block a specific number or use * as a wildcard</string>
+    <string name="blocked_pattern_label">Wildcard pattern</string>
+    <string name="system_blocked_numbers">System block list</string>
+    <string name="system_blocked_numbers_subtitle">Open the OS block list settings</string>
+    <string name="number_or_pattern">Number or pattern</string>
+    <string name="pattern_help_text">Use * as a wildcard.\nExamples: +1800* (starts with), *1919 (ends with), *800* (contains).</string>
+    <string name="unblock_number">Unblock number</string>
+    <string name="unblock_number_confirm">Remove %s from the block list?</string>
+    <string name="block_number_failed">Unable to block number. Make sure RPhone is set as the default phone app.</string>
+
+    <!-- Call Recorder -->
+    <string name="recording">Recording</string>
+    <string name="recordings">Recordings</string>
+    <string name="call_recordings">Call recordings</string>
+    <string name="recording_notes">Recording notes</string>
+    <string name="add_recording_notes">Add notes about this recording…</string>
+    <string name="settings_call_recording">Call recording settings</string>
+    <string name="settings_call_recording_title">Call recording</string>
+    <string name="settings_call_recording_subtitle">Set up automatic call recording, audio format, and where recordings are saved</string>
+    <string name="settings_enable_call_recording_title">Enable call recording</string>
+    <string name="settings_enable_call_recording_on">Call recording is active. Turn off to fully stop all call monitoring</string>
+    <string name="settings_enable_call_recording_off">Off — nothing about your calls is monitored or recorded</string>
+    <string name="settings_auto_delete_title">Auto delete</string>
+    <string name="settings_auto_delete_with_respect_to_time_title">Auto delete with respect to time</string>
+    <string name="settings_auto_delete_with_respect_to_time_subtitle">Delete recordings older than:</string>
+    <string name="settings_auto_delete_with_respect_to_time_description">Recordings older than %1$s %2$s will be deleted on next app open</string>
+    <string name="settings_auto_delete_with_respect_to_space_title">Auto delete with respect to space</string>
+    <string name="settings_auto_delete_with_respect_to_space_subtitle">Delete oldest recordings when folder exceeds:</string>
+    <string name="settings_auto_delete_with_respect_to_space_description">Oldest recordings deleted when folder exceeds %1$s %2$s</string>
+    <string name="recording_info_type">Type</string>
+    <string name="recording_info_merged_call">Merged Call (2 people)</string>
+    <string name="recording_info_multi_party_call">Multi-party Call</string>
+    <string name="recording_info_contact_1">Contact 1</string>
+    <string name="recording_info_number_1">Number 1</string>
+    <string name="recording_info_contact_2">Contact 2</string>
+    <string name="recording_info_number_2">Number 2</string>
+    <string name="size">Size</string>
+    <string name="newest_first">Newest first</string>
+    <string name="oldest_first">Oldest first</string>
+    <string name="name_a_z">Name A → Z</string>
+    <string name="name_z_a">Name Z → A</string>
+    <string name="date">Date</string>
+    <string name="direction">Direction</string>
+    <string name="time">Time</string>
+    <string name="duration">Duration</string>
+    <string name="format">Format</string>
+    <string name="favorite">Favorite</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="call_recording_disabled_banner_title">Call recording is turned off</string>
+    <string name="call_recording_disabled_banner_subtitle">Calls aren\'t being monitored or recorded. Tap to turn it on in Settings.</string>
+    <string name="no_recordings_yet">No recordings yet</string>
+    <string name="no_recordings_yet_description">Recordings will appear here once calls are captured</string>
+    <string name="no_favorites_recordings_yet_description">Mark the call recorder with a heart to add it here</string>
+    <string name="recording_play">Play</string>
+    <string name="recording_pause">Pause</string>
+    <string name="recording_seek_back">Back</string>
+    <string name="recording_seek_forward">Forward</string>
+    <string name="recording_selected">Selected</string>
+    <string name="recording_share">Share Recording</string>
+    <string name="recording_share_multiple">Share Recordings</string>
+    <string name="recording_delete_dialog_title">Delete Recording?</string>
+    <string name="recording_delete_dialog_message">This will permanently delete the recording of %1$s. This action cannot be undone.</string>
+    <string name="recording_multi_call_one_on_hold">1 active, 1 on hold • %1$s &amp; %2$s</string>
+    <string name="recording_multi_call_two_connected">2 calls connected</string>
+    <string name="setup_progress">Setup progress</string>
+    <string name="recording_banner_shizuku_not_installed_title">Shizuku is not installed</string>
+    <string name="recording_banner_shizuku_not_installed_subtitle">Tap to install Shizuku</string>
+    <string name="recording_banner_shizuku_not_installed_warning">Требуется установка Shizuku</string>
+    <string name="recording_banner_shizuku_not_installed_description">Android restricts recording remote caller audio. Shizuku enables elevated ADB access to capture clear 2-way call audio without root.</string>
+    <string name="call_recording_play_restriction_title">Call recording is unavailable in this build</string>
+    <string name="call_recording_play_restriction_body">Google Play policy does not allow apps to record phone calls using Accessibility API. This version of Rill Phone is distributed through Google Play, so call recording is not included. You can view the source code and builds on GitHub.</string>
+    <string name="call_recording_play_restriction_action">View on GitHub</string>
+    <string name="recording_banner_shizuku_not_running_title">Shizuku is not running</string>
+    <string name="recording_banner_shizuku_not_running_subtitle">Tap to open Shizuku and activate the service (requires ADB or root)</string>
+    <string name="recording_banner_shizuku_no_permission_title">Permission required</string>
+    <string name="recording_banner_shizuku_no_permission_subtitle">Tap to grant Shizuku access to this app</string>
+
+    <!-- Spam Protection -->
+    <string name="spam_protection">Spam protection</string>
+    <string name="spam_protection_subtitle">On-device spam detection, STIR/SHAKEN &amp; offline blocklists</string>
+    <string name="spam_enable_protection">Enable spam protection</string>
+    <string name="spam_enable_protection_subtitle">Screen incoming calls locally without sending data to any server</string>
+    <string name="spam_privacy_badge_title">100% On-Device Privacy</string>
+    <string name="spam_privacy_badge_subtitle">All spam checks run locally on your device. No phone numbers or call logs ever leave your phone.</string>
+    <string name="spam_screening_role_title">Enable system call screening</string>
+    <string name="spam_screening_role_subtitle">Grant the Caller ID &amp; spam role so Rill Phone can screen calls before they ring</string>
+    <string name="spam_screening_role_active">System call screening active</string>
+    <string name="spam_screening_role_active_subtitle">Incoming calls are screened by Rill Phone before ringing</string>
+    <string name="spam_screening_grant_action">Enable</string>
+    <string name="spam_action_mode">When spam is detected</string>
+    <string name="spam_action_mode_subtitle">Choose how suspected spam calls are handled</string>
+    <string name="spam_action_warn">Warn on call screen</string>
+    <string name="spam_action_silence">Silence automatically</string>
+    <string name="spam_action_decline">Decline automatically</string>
+    <string name="spam_detection_rules">Detection rules</string>
+    <string name="spam_silence_unknown">Silence unknown callers</string>
+    <string name="spam_silence_unknown_subtitle">Silence calls from numbers not saved in your contacts</string>
+    <string name="spam_block_private">Filter private &amp; hidden numbers</string>
+    <string name="spam_block_private_subtitle">Silence or decline calls with withheld caller ID</string>
+    <string name="spam_stir_shaken">Caller ID spoofing check</string>
+    <string name="spam_stir_shaken_subtitle">Flag calls that fail carrier STIR/SHAKEN verification (Android 11+)</string>
+    <string name="spam_burst_protection">Rapid repeat call protection</string>
+    <string name="spam_burst_protection_subtitle">Flag unknown numbers calling repeatedly within a short window</string>
+    <string name="spam_neighbor_spoofing">Neighbor spoofing detection</string>
+    <string name="spam_neighbor_spoofing_subtitle">Warn when an unknown caller mimics your local area prefix</string>
+    <string name="spam_notifications">Spam notifications</string>
+    <string name="spam_notifications_subtitle">Show a low-priority notification when a spam call is filtered</string>
+    <string name="spam_database_section">Local spam list</string>
+    <string name="spam_add_number">Report spam number</string>
+    <string name="spam_add_number_subtitle">Add a number to your local spam list</string>
+    <string name="spam_view_list">Local spam list (%d)</string>
+    <string name="spam_view_list_empty">No numbers in local spam list</string>
+    <string name="spam_view_list_subtitle">Review or remove reported and imported spam numbers</string>
+    <string name="spam_import_blocklist">Import offline blocklist</string>
+    <string name="spam_import_blocklist_subtitle">Load numbers from a local CSV or TXT file</string>
+    <string name="spam_export_blocklist">Export spam list</string>
+    <string name="spam_export_blocklist_subtitle">Save your local spam database as a CSV file</string>
+    <string name="spam_manage_blocked_link">Blocked numbers &amp; wildcard patterns</string>
+    <string name="spam_manage_blocked_link_subtitle">Manage exact blocks and wildcard rules</string>
+    <string name="spam_category_label">Category</string>
+    <string name="spam_category_spam">Spam</string>
+    <string name="spam_category_not_spam">Not spam</string>
+    <string name="spam_category_telemarketer">Telemarketer</string>
+    <string name="spam_category_scam">Scam / Fraud</string>
+    <string name="spam_category_robocall">Robocall</string>
+    <string name="spam_category_spoofed">Likely spoofed</string>
+    <string name="spam_category_private">Private number</string>
+    <string name="spam_category_unknown">Unknown caller</string>
+    <string name="spam_category_reported">User reported</string>
+    <string name="spam_also_block_system">Also add to system block list</string>
+    <string name="spam_report_action">Report as spam</string>
+    <string name="spam_reported_toast">Reported %s as spam</string>
+    <string name="spam_invalid_number_toast">Enter a valid phone number</string>
+    <string name="spam_import_success">Imported %1$d numbers (%2$d skipped)</string>
+    <string name="spam_import_empty">No valid numbers found in file</string>
+    <string name="spam_export_success">Spam list exported</string>
+    <string name="spam_export_empty">Local spam list is empty</string>
+    <string name="spam_add_confirm">Add %s to your local spam list?</string>
+    <string name="spam_remove_confirm">Remove %s from your local spam list?</string>
+    <string name="spam_clear_imported">Clear imported blocklists</string>
+    <string name="spam_clear_imported_confirm">Remove all numbers added via imported blocklist files?</string>
+    <string name="spam_badge_suspected">Suspected Spam</string>
+    <string name="spam_badge_spoofed">Unverified / Likely Spoofed</string>
+    <string name="spam_badge_verified">Verified Caller</string>
+    <string name="notif_spam_call_title">Spam call filtered</string>
+    <string name="notif_spam_call_text">%1$s (%2$s)</string>
+
+    <string name="authentication">Authentication</string>
+    <string name="authentication_method">Authentication method</string>
+    <string name="system_biometrics">System biometrics</string>
+    <string name="system_biometrics_subtitle">Fingerprint, face unlock, or device credentials</string>
+    <string name="system_biometrics_not_available">Not available on this device</string>
+    <string name="custom_biometrics">Custom biometrics</string>
+    <string name="custom_pin">Custom PIN</string>
+    <string name="custom_password">Custom password</string>
+    <string name="pin">PIN</string>
+    <string name="pin_subtitle">Set a numeric PIN</string>
+    <string name="password">Password</string>
+    <string name="password_subtitle">Set a custom alphanumeric password</string>
+    <string name="remove_biometric">Remove biometric lock</string>
+    <string name="not_configured">Not configured</string>
+    <string name="lock_app_on_open">Lock app on open</string>
+    <string name="lock_app_on_open_subtitle">Require authentication when opening app</string>
+    <string name="lock_call_actions">Lock call actions</string>
+    <string name="lock_call_actions_subtitle">Require authentication to answer or reject incoming calls</string>
+    <string name="lock_scope">Scope of Lock Call</string>
+    <string name="all_calls">All calls</string>
+    <string name="all_calls_subtitle">Biometric required for every incoming call</string>
+    <string name="blacklist">Blacklist</string>
+    <string name="blacklist_count">Contacts for whom call-answering authentication is enabled: %s</string>
+    <string name="blacklist_subtitle">Choose contacts that require biometric to answer</string>
+    <string name="whitelist">Whitelist</string>
+    <string name="whitelist_count">Contacts for whom call-answering authentication is disabled: %s</string>
+    <string name="whitelist_subtitle">Choose contacts to skip the biometric lock</string>
+    <string name="select_contacts">Select contacts</string>
+    <string name="set_pin">Set PIN</string>
+    <string name="set_pin_subtitle">Enter a 4-digit PIN</string>
+    <string name="enter_pin">Enter PIN</string>
+    <string name="confirm_pin">Confirm PIN</string>
+    <string name="confirm_pin_subtitle">Re-enter your PIN to confirm</string>
+    <string name="incorrect_pin">Incorrect PIN. Please try again.</string>
+    <string name="pin_dont_match">PINs don\'t match. Please start over.</string>
+    <string name="set_password">Set password</string>
+    <string name="set_password_subtitle">Enter any password. Supports letters, numbers and special characters.</string>
+    <string name="enter_password">Enter password</string>
+    <string name="confirm_password">Confirm password</string>
+    <string name="incorrect_password">Incorrect password</string>
+    <string name="incorrect_password_subtitle">Password must be at least 4 characters</string>
+    <string name="password_dont_match">Passwords don\'t match</string>
+    <string name="lock_on_minimize">Lock when minimised</string>
+    <string name="lock_on_minimize_subtitle">If this is turned off, the app will only be terminated when it is completely unloaded from memory</string>
+    <string name="verify_your_identity_to_continue">Verify your identity to continue</string>
+    <string name="verify_your_identity_to_access_call">Verify your identity to access this call</string>
+    <string name="lock_timeout">Lock timeout</string>
+    <string name="immediately_on_exit">Immediately on exit</string>
+    <string name="after_1_minute">After 1 minute</string>
+    <string name="after_5_minutes">After 5 minutes</string>
+    <string name="after_15_minutes">After 15 minutes</string>
+    <string name="after_30_minutes">After 30 minutes</string>
+
+    <string name="manage_contacts">Manage Contacts</string>
+    <string name="manage_contacts_subtitle">Private contacts, Accounts to show, and clean up your list</string>
+    <string name="display">Display</string>
+    <string name="sort_by">Sort by</string>
+    <string name="name_format">Name format</string>
+    <string name="first_name_first">First name first</string>
+    <string name="last_name_first">Last name first</string>
+    <string name="merge_and_fix">Merge &amp; fix</string>
+    <string name="standardize">Standardize</string>
+    <string name="standardize_phone_numbers">Standardize phone numbers</string>
+    <string name="standardize_phone_numbers_subtitle">Remove spaces and special characters from phone numbers</string>
+    <string name="total_contacts">Total contacts</string>
+    <string name="contacts_with_changes">Contacts with changes</string>
+    <string name="numbers_to_standardize">Numbers to standardize</string>
+    <string name="all_numbers_are_already_standardized">✅ All numbers are already standardized!</string>
+    <string name="examples_of_changes">Examples of changes:</string>
+    <string name="and_more">And %s more…</string>
+
+    <string name="contacts_trash_title">Trash</string>
+    <string name="contacts_trash_empty_title">Trash is empty</string>
+    <string name="contacts_trash_empty_desc">Contacts deleted with Trash enabled will appear here for 30 days before being permanently removed.</string>
+    <string name="contacts_trash_header_hint">Items in Trash are permanently deleted after 30 days</string>
+    <string name="contacts_trash_restore_action">Restore</string>
+    <string name="contacts_trash_delete_action">Delete permanently</string>
+    <string name="contacts_trash_delete_action_subtitle">Permanently delete \"%1$s\"? This action cannot be undone.</string>
+    <string name="contacts_trash_empty_all">Empty Trash</string>
+    <string name="contacts_trash_empty_all_confirm_title">Empty Trash?</string>
+    <string name="contacts_trash_empty_all_confirm_msg">All %1$d contacts in Trash will be permanently deleted. This action cannot be undone.</string>
+    <string name="contacts_trash_restored_toast">Restored %1$s</string>
+    <string name="contacts_trash_days_left">%1$s days left</string>
+    <string name="settings_contacts_trash_title">Trash for deleted contacts</string>
+    <string name="settings_contacts_trash_supporting">Keep deleted contacts in Trash for 30 days before permanently removing them</string>
+    <string name="settings_contacts_trash_view_supporting">View and restore deleted contacts (%1$d in Trash)</string>
+    <string name="trash_contact">Move to Trash</string>
+    <string name="trash_contact_subtitle">Are you sure you want to move this contact to Trash? It can be restored within 30 days.</string>
+    <string name="trash_contacts_subtitle">Are you sure you want to move %s selected contacts to Trash? They can be restored within 30 days.</string>
+
+    <string name="merging_contacts">Merging Contacts</string>
+    <string name="merging_contacts_subtitle">Finding and merging duplicate contacts</string>
+    <string name="merging_contacts_description">Merged contacts are multiple entries from different accounts linked into one. You can edit each source separately or unlink them.</string>
+    <string name="no_duplicates_found">No duplicates found</string>
+    <string name="duplicates_in">Duplicates in: %s</string>
+    <string name="merge_duplicates">Merge duplicates (%s contacts)</string>
+
+    <string name="unmerging_contacts">Unlink Contacts</string>
+    <string name="unmerging_contacts_subtitle">Finding for and unlink merged contacts</string>
+    <string name="unmerging_contacts_description">Contact info is from multiple sources. Select one to edit, or unlink all and have them as unlink Contacts.</string>
+    <string name="no_merged_contacts_found">No merged contacts found</string>
+    <string name="merged_from_sources">Merged from %s sources</string>
+    <string name="unlink">Unlink</string>
+    <string name="warning_cannot_be_undone">⚠️ This action cannot be undone.</string>
+
+    <string name="managing_contact_sources">Managing Contact Sources</string>
+    <string name="managing_contact_sources_subtitle">Choose which accounts to show in your list</string>
+    <string name="managing_contact_sources_description">Select which accounts should be visible in your contact list. Deselecting an account will hide its contacts but won\'t delete them.</string>
+    <string name="contact_sources">Contact Sources</string>
+    <string name="contacts_stored_on_app">Contacts stored on app</string>
+    <string name="contacts_stored_on_device">Contacts stored on device</string>
+
+    <string name="private_contacts">Private Contacts</string>
+    <string name="private_contacts_subtitle">Manage your encrypted local contacts</string>
+
+    <!-- Voicemail -->
+    <string name="settings_voicemail_title">Voicemail</string>
+
+    <!-- Call -->
+    <string name="call_failed_airplane_mode">Cannot place call while Airplane mode is on</string>
+    <string name="call_failed_no_network">Call failed: Cellular network unavailable</string>
+    <string name="call_failed_restricted">Call failed: Call is restricted</string>
+    <string name="call_failed_generic">Call could not be completed</string>
+    <string name="no_valid_app_found">No valid app found</string>
+    <string name="video_call">Video call</string>
+    <string name="voice_call">Voice call</string>
+    <string name="call">Call</string>
+    <string name="incoming">Incoming</string>
+    <string name="outgoing">Outgoing</string>
+    <string name="missed">Missed</string>
+    <string name="rejected">Rejected</string>
+    <string name="blocked">Blocked</string>
+    <string name="answer">Answer</string>
+    <string name="decline">Decline</string>
+    <string name="answer_and_decline">Answer &amp; end other call</string>
+    <string name="end_call">End Call</string>
+    <string name="back_to_call">Back to call</string>
+    <string name="keypad">Keypad</string>
+    <string name="mute">Mute</string>
+    <string name="unmute">Unmute</string>
+    <string name="audio_route_speaker">Speaker</string>
+    <string name="audio_route_handset">Handset</string>
+    <string name="audio_route_headset">Headset</string>
+    <string name="audio_route_bluetooth">Bluetooth</string>
+    <string name="audio_route_bluetooth_short">BT</string>
+    <string name="audio_output_title">Audio Output</string>
+    <string name="add_call">Add call</string>
+    <string name="resume">Resume</string>
+    <string name="swap">Swap</string>
+    <string name="merge">Merge</string>
+    <string name="manage">Manage</string>
+    <string name="conference">Conference</string>
+    <string name="more">More</string>
+    <string name="hold">Hold</string>
+    <string name="call_status_on_hold">On hold</string>
+    <string name="call_status_ended">Call ended</string>
+    <string name="call_status_calling">Calling…</string>
+    <string name="call_status_incoming">Incoming call</string>
+    <string name="call_status_connecting">Connecting…</string>
+    <string name="slide_to_answer">slide to answer</string>
+    <string name="swipe_up_to_answer">Swipe up to answer</string>
+    <string name="swipe_down_to_reject">Swipe down to reject</string>
+
+    <!-- Recents -->
+    <string name="recents">Recents</string>
+    <string name="home_tab">Home</string>
+    <string name="call_history">Call history</string>
+    <string name="history_with">History with %s</string>
+    <string name="no_call_history_found">No call history found</string>
+    <string name="delete_call_logs">Delete call logs</string>
+    <string name="delete_call_logs_selected">Are you sure you want to delete %s selected call logs?</string>
+    <string name="deleted_from_call_log">Deleted from call log</string> <!-- Not used -->
+    <string name="could_not_delete">Could not delete</string> <!-- Not used -->
+    <string name="clear_all_filtered_logs">Clear all filtered logs</string>
+    <string name="clear_all_filtered_logs_selected">This will delete all displayed call history. This action cannot be undone.</string>
+
+    <!-- Blocking -->
+    <string name="action_block">Block</string>
+    <string name="action_unblock">Unblock</string>
+    <string name="action_block_number">Block a number</string>
+    <string name="action_unblock_number">Unblock a number</string>
+    <string name="contact_block">Block contact</string>
+    <string name="contact_block_supporting">Block incoming calls and messages from this contact</string>
+    <string name="contact_unblock">Unblock contact</string>
+    <string name="contact_unblock_supporting">Allow calls and messages from this contact again</string>
+    <string name="call_log_block_title">Block numbers?</string>
+    <string name="call_log_block_message">Calls from the %1$d selected entries will be blocked.</string>
+
+    <!-- Contact call screen background -->
+    <string name="contact_call_background">Call screen background</string>
+    <string name="contact_call_background_set">Custom image selected</string>
+    <string name="contact_call_background_none">Use the default background</string>
+    <string name="contact_call_background_choose">Choose an image</string>
+    <string name="contact_call_background_change">Change image</string>
+    <string name="contact_call_background_remove">Remove background</string>
+    <string name="contact_call_background_saving">Saving image…</string>
+    <string name="contact_call_background_error">Could not save that image</string>
+    <string name="contact_call_background_no_target">Save the number as a contact first</string>
+    <string name="contact_call_background_preview">Call screen background preview</string>
+    <string name="settings_call_default_background">Default call background</string>
+    <string name="settings_call_default_background_set">A custom image is shown on every call</string>
+    <string name="settings_call_default_background_none">Not set — calls use the app theme</string>
+    <string name="settings_interface_hide_avatar_with_bg">Hide profile picture with default background</string>
+    <string name="settings_interface_hide_avatar_with_bg_supporting">Custom call backgrounds always hide the caller avatar. This setting applies to the default background only</string>
+    <string name="calling_card_customize_title">Customize</string>
+    <string name="calling_card_next">Next</string>
+    <string name="calling_card_no_photo">No photo selected</string>
+    <string name="calling_card_photo_preview">Selected calling card photo</string>
+    <string name="calling_card_action_camera">Camera</string>
+    <string name="calling_card_action_gallery">Gallery</string>
+    <string name="calling_card_action_google_photos">Google Photos</string>
+    <string name="calling_card_action_remove">Remove</string>
+    <string name="calling_card_camera_unavailable">No camera app is available on this device.</string>
+    <string name="calling_card_camera_failed">Could not save that photo. Try again.</string>
+    <string name="calling_card_image_unreadable">That image could not be opened. Choose another one.</string>
+    <string name="calling_card_google_photos_not_installed">Google Photos is not installed.</string>
+    <string name="calling_card_google_photos_use_gallery">Use gallery</string>
+    <string name="calling_card_color_default">Theme</string>
+    <string name="calling_card_style_customized">Custom font and text color</string>
+    <string name="calling_card_font_system">Default</string>
+    <string name="calling_card_overrides_title">Call backgrounds &amp; styles</string>
+    <string name="calling_card_overrides_subtitle">Manage backgrounds and styles for contacts and numbers</string>
+    <string name="calling_card_overrides_numbers">Numbers</string>
+    <string name="calling_card_overrides_empty">No custom backgrounds or styles yet</string>
+    <string name="calling_card_override_badge_background">Background</string>
+    <string name="calling_card_override_badge_style">Style</string>
+    <string name="calling_card_override_deleted">Customization removed</string>
+    <string name="calling_card_override_saved">Customization saved</string>
+    <string name="calling_card_override_save_failed">Couldn\'t save the background</string>
+    <string name="calling_card_override_unknown_contact">Contact #%1$s</string>
+    <string name="calling_card_sync_warning_message">Call screen appearance is stored only in this app. It is not synced with Google Contacts or other address books, because they have no field for it. Changes here affect calls in this app only. To move these settings and background images to another device, use Backup &amp; Restore.</string>
+    <string name="calling_card_zoom_hint">Pinch to zoom, drag to move</string>
+    <string name="calling_card_reset_framing">Reset framing</string>
+
+    <!-- Shortcuts -->
+    <string name="add_to_home_screen">Add to home screen</string>
+    <string name="shortcut_view_contact_subtitle">Shortcut opens this contact\'s info page</string>
+    <string name="shortcut_call_subtitle">Shortcut calls this contact right away</string>
+    <string name="shortcut_save_number">First, save this number in your contacts</string>
+
+    <!-- Contacts -->
+    <string name="contacts">Contacts</string>
+    <string name="view_contact">View contact</string>
+    <string name="view_contacts">View contacts</string>
+    <string name="contacts_settings">Contact settings</string>
+    <string name="create_contact">Create contact</string>
+    <string name="add_contact">Add contact</string>
+    <string name="add_to_contact">Add to contact</string>
+    <string name="edit_contact">Edit Contact</string>
+    <string name="contact_info">Contact info</string>
+    <string name="favorites">Favorites</string>
+    <string name="message">Message</string>
+    <string name="video">Video</string>
+    <string name="email">Email</string>
+    <string name="default_number">Default</string>
+    <string name="recent_number">Recent</string>
+    <string name="recent_activity">Recent activity</string>
+    <string name="add_to_favorites">Add to favorites</string>
+    <string name="remove_from_favorites">Remove from favorites</string>
+    <string name="no_favorites_yet">No favorites yet</string>
+    <string name="no_favorites_yet_subtitle">Star a contact to add them here</string>
+    <string name="move_contact">Move contact</string>
+    <string name="move_to_another_account">Move to another account</string>
+    <string name="move_to_device_storage">Move to Device Storage</string>
+    <string name="contact_moved_successfully">Contact moved successfully</string>
+    <string name="save_to_account">Save to Account</string>
+    <string name="show_full_history">Show full history</string>
+    <string name="contact_qr">Contact QR</string>
+    <string name="tap_phone_to_share_NFC">Tap phone to share via NFC</string>
+    <string name="nfc_is_turned_off">NFC is turned off</string>
+    <string name="phone_number">Phone number</string>
+    <string name="name">Name</string>
+    <string name="prefix">Prefix</string>
+    <string name="prefix_description">Mr., Mrs., Dr., etc.</string>
+    <string name="first_name">First name</string>
+    <string name="middle_name">Middle name</string>
+    <string name="middle_name_description">Middle name or initial</string>
+    <string name="last_name">Last name</string>
+    <string name="suffix">Suffix</string>
+    <string name="suffix_description">Jr., Sr., III, etc.</string>
+    <string name="nickname">Nickname</string>
+    <string name="nickname_description">Short name or alias</string>
+    <string name="company">Company</string>
+    <string name="job_title">Job title</string>
+    <string name="job_title_description">Position at the company</string>
+    <string name="add_field">Add field</string>
+    <string name="add_phone">Add Phone</string>
+    <string name="add_email">Add Email</string>
+    <string name="add_event">Add Event</string>
+    <string name="add_address">Add Address</string>
+    <string name="add_note">Add note</string>
+    <string name="add_photo">Add a photo</string>
+    <string name="contact_ringtone">Contact ringtone</string>
+    <string name="unsaved_changes">Unsaved Changes</string>
+    <string name="unsaved_changes_subtitle">Do you want to save your changes before leaving?</string>
+    <string name="ringtone_custom">Custom</string>
+    <plurals name="contacts_count">
+        <item quantity="one">%d contact</item>
+        <item quantity="few">%d contacts</item>
+        <item quantity="many">%d contacts</item>
+        <item quantity="other">%d contacts</item>
+    </plurals>
+    <plurals name="add_to_favorites_confirmation">
+        <item quantity="one">Add %d contact to Favorites?</item>
+        <item quantity="few">Add %d contacts to Favorites?</item>
+        <item quantity="many">Add %d contacts to Favorites?</item>
+        <item quantity="other">Add %d contacts to Favorites?</item>
+    </plurals>
+    <plurals name="remove_from_favorites_confirmation">
+        <item quantity="one">Remove %d contact from Favorites?</item>
+        <item quantity="few">Remove %d contacts from Favorites?</item>
+        <item quantity="many">Remove %d contacts from Favorites?</item>
+        <item quantity="other">Remove %d contacts from Favorites?</item>
+    </plurals>
+    <string name="view_only">View-only</string>
+    <string name="no_contact_details">No contact details</string>
+
+    <!-- Permission -->
+    <string name="allow">Allow</string>
+    <string name="call_history_permission">Rill Phone needs access to your call logs to show your recent activity and missed calls.</string>
+    <string name="contacts_permission">Contacts Permission Required</string>
+    <string name="contacts_permission_description">To view your contacts, allow contacts permission.</string>
+    <string name="search_contacts_permission_description">To search your contacts and identify incoming calls, allow contacts permission.</string>
+    <string name="save_local_blocked_by_system">Cannot save a local contact: the system default account for new contacts is set to a cloud account. Change it in system settings or choose another account.</string>
+    <string name="fsi_banner_title">Full-screen calls are limited</string>
+    <string name="fsi_banner_message">Incoming calls may not show correctly on the lock screen. Allow full-screen notifications so calls appear properly when the screen is locked.</string>
+
+    <!-- Default  -->
+    <string name="default_phone_number_cleared">Default phone number cleared</string>
+    <string name="set_as_default">Set as default</string>
+    <string name="clear_default">Clear default</string>
+    <string name="default_phone_set">%s set as default</string>
+    <string name="default_dialer_title">Set Rill Phone as default</string>
+    <string name="default_dialer_subtitle">Rill Phone can only start &amp; receive calls if it\'s your default phone app</string>
+    <string name="default_dialer_warning">The app cannot function without this permission. Please try again.</string>
+
+    <!-- Call notes -->
+    <string name="notes">Notes</string>
+    <string name="notes_contact">Notes</string>
+    <string name="call_notes">Call notes</string>
+    <string name="about_call_notes">About call notes</string>
+    <string name="about_call_notes_subtitle">Quick notes you take during a call. They are stored locally in the app\'s files, linked to the phone number (not synced with Google Contacts and others). Each number has its own private note, which can only be accessed from the call log in the contact details within the app or from the “Call Notes” tab.</string>
+    <string name="type_your_note">Type your note…</string>
+    <string name="no_notes_yet">No notes yet</string>
+    <string name="no_notes_yet_subtitle">Notes taken during calls appear here</string>
+    <string name="delete_notes">Delete Notes</string>
+    <string name="delete_notes_subtitle">Are you sure you want to delete %s selected notes?</string>
+    <string name="delete_note">Delete Note</string>
+    <string name="delete_note_subtitle">Delete note for %s?"</string>
+
+    <!-- Times -->
+    <string name="just_now">Just now</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="today">Today</string>
+    <string name="seconds_letter">%ds</string>
+    <string name="minutes_letter">%dm</string>
+    <string name="hours_letter">%dh</string>
+    <string name="days_letter">%dd</string>
+
+    <!-- Phone numbers -->
+    <string name="no_label">No label</string>
+    <string name="custom_label">Custom label</string>
+    <string name="change_label">Change label</string>
+    <string name="mobile">Mobile</string>
+    <string name="main_number">Main</string>
+    <string name="home">Home</string>
+    <string name="work">Work</string>
+    <string name="work_fax">Work Fax</string>
+    <string name="home_fax">Home Fax</string>
+    <string name="pager">Pager</string>
+    <string name="other">Other</string>
+    <string name="send_whatsapp">Send WhatsApp</string>
+
+    <!-- Events -->
+    <string name="other_information">Other Information</string>
+    <string name="birthday">Birthday</string>
+    <string name="anniversary">Anniversary</string>
+
+    <!-- Dialpad -->
+    <string name="add_pause">Add 2-sec pause</string>
+    <string name="add_wait">Add wait</string>
+    <string name="suggested">Suggested</string>
+
+    <!-- Onboarding -->
+    <string name="skip">Skip</string>
+    <string name="page_title_one">Private by Design</string>
+    <string name="page_subtitle_one">Your contacts stay on your device. We never upload, track, or share your data with anyone. Ever.</string>
+    <string name="page_title_two">Open Source &amp; Transparent</string>
+    <string name="page_subtitle_two">Zero telemetry. Zero ads. Zero tracking. Full control over your communication.</string>
+    <string name="page_title_three">Fast &amp; Reliable</string>
+    <string name="page_subtitle_three">Instant T9 search, smooth animations, and blazing-fast calling. Just a phone app that works.</string>
+    <string name="page_title_warning">Under Development</string>
+    <string name="page_subtitle_warning">This app is still in development. Some features may not work as expected. Please use with caution and report any issues you encounter.</string>
+
+    <!-- Call notifications (CallService) -->
+    <string name="notif_channel_blocked_calls_silent">Blocked calls (silent)</string>
+    <string name="notif_channel_locked_screen_incoming_calls">Call Notification on a Locked Screen</string>
+    <string name="notif_channel_silent_in_call">Silent in-call</string>
+    <string name="notif_channel_outgoing_calls">Outgoing calls</string>
+    <string name="notif_channel_incoming_calls">Incoming calls</string>
+    <string name="notif_channel_fullscreen_incoming_calls">Fullscreen Incoming Calls</string>
+    <string name="notif_channel_missed_calls">Missed calls</string>
+    <string name="notif_blocked_call_title">Blocked call</string>
+    <string name="notif_blocked_call_text">Blocked call from %1$s</string>
+    <string name="notif_missed_call_title">Missed call</string>
+    <string name="notif_missed_call_text">Missed call from %1$s at %2$s</string>
+    <string name="notif_via_sim">via %1$s</string>
+    <string name="notif_active_call">Active call</string>
+    <string name="notif_call_back">Call back</string>
+
+    <!-- Backup & Restore -->
+    <string name="backup_and_restore">Backup &amp; Restore</string>
+    <string name="backup_and_restore_supporting">Save app settings, call backgrounds, contacts and call logs to a file</string>
+
+    <!-- Backup screen: tabs -->
+    <string name="create_backup">Create backup</string>
+    <string name="restore_backup">Restore backup</string>
+
+    <!-- Backup screen: create tab -->
+    <string name="select_data_to_backup">Select data to include in your backup file</string>
+    <string name="backup_settings_supporting">App preferences, including custom fonts (call screen appearance is backed up separately)</string>
+    <string name="backup_contacts_supporting">Device &amp; local contacts list</string>
+    <string name="backup_private_contacts_supporting">Private contacts stored only in this app (not in the system address book)</string>
+    <string name="backup_call_backgrounds_title">Call screen appearance</string>
+    <string name="backup_call_backgrounds_supporting">Contact backgrounds and styles (font, color, blur), the default call screen appearance, and all background image files</string>
+    <string name="backup_call_logs_supporting">Device call history and logs</string>
+    <string name="backup_call_notes_supporting">Contact notes and general standalone notes</string>
+    <string name="backup_recordings_supporting">Audio recordings, favourites, notes and recorder preferences</string>
+    <string name="backup_share_button">Share backup</string>
+    <string name="backup_save_button">Save backup</string>
+    <string name="backup_auto_backup_title">Auto backup</string>
+    <string name="backup_auto_backup_enabled">Enabled · Automatic backups scheduled</string>
+    <string name="backup_auto_backup_disabled">Disabled · Configure automatic backups</string>
+
+    <!-- Auto backup screen: main -->
+    <string name="auto_backup_settings_title">Auto backup settings</string>
+    <string name="auto_backup_enabled_supporting">Automatic backup is turned on</string>
+    <string name="auto_backup_disabled_supporting">Enable to create automatic backups of your data</string>
+
+    <!-- Auto backup screen: folder -->
+    <string name="auto_backup_folder_title">Backup folder</string>
+    <string name="auto_backup_folder_none">No folder selected</string>
+    <string name="auto_backup_folder_none_hint">No folder selected • Tap to select a backup folder</string>
+
+    <!-- Auto backup screen: what to backup -->
+    <string name="auto_backup_what_title">What to backup</string>
+    <string name="auto_backup_what_summary_none">None selected</string>
+
+    <!-- Auto backup screen: interval -->
+    <string name="auto_backup_every_title">Backup every:</string>
+    <string name="auto_backup_interval_value_label">Value</string>
+    <plurals name="auto_backup_unit_minutes">
+        <item quantity="one">Minute</item>
+        <item quantity="other">Minutes</item>
+    </plurals>
+    <plurals name="auto_backup_unit_hours">
+        <item quantity="one">Hour</item>
+        <item quantity="other">Hours</item>
+    </plurals>
+    <plurals name="auto_backup_unit_days">
+        <item quantity="one">Day</item>
+        <item quantity="other">Days</item>
+    </plurals>
+
+    <!-- Auto backup screen: auto delete section -->
+    <string name="auto_backup_delete_section">Auto delete backups</string>
+    <string name="auto_backup_delete_by_time_title">Auto-delete backups by age</string>
+    <string name="auto_backup_delete_by_time_supporting">Delete backups older than:</string>
+    <string name="auto_backup_delete_amount_label">Amount</string>
+    <string name="auto_backup_delete_by_count_title">Auto-delete backups by count</string>
+    <string name="auto_backup_delete_by_count_supporting">Maximum number of backups to keep:</string>
+    <string name="auto_backup_delete_count_label">Count</string>
+
+    <!-- Backup screen: restore tab -->
+    <string name="restore_select_file_hint">Select an .rphone backup file from your storage</string>
+    <string name="restore_no_file_selected">No backup file selected</string>
+    <string name="restore_tap_to_choose">Tap to choose a backup file to restore</string>
+    <string name="restore_tap_to_choose_another">Tap to choose a different backup file to restore</string>
+    <string name="restore_file_size">%1$d KB</string>
+    <string name="restore_select_items_hint">Select items to restore from this file</string>
+    <string name="restore_not_in_backup">Not present in this backup</string>
+    <string name="restore_selected_button">Restore selected</string>
+    <string name="restore_backup_version">Backup version: %1$d</string>
+    <string name="restore_backup_created_at">Created: %1$s</string>
+    <string name="restore_backup_newer_version_warning">This backup was created by a newer app version (backup v%1$d, app v%2$d). Some data may not be restored correctly.</string>
+
+    <!-- Backup screen: dialogs -->
+    <string name="backup_creating_title">Creating backup…</string>
+    <string name="backup_creating_message">Please wait while your backup archive is being created.</string>
+    <string name="backup_restoring_title">Restoring backup…</string>
+    <string name="backup_restoring_message">Please wait while your selected data is restored.</string>
+    <string name="backup_success_title">Backup created</string>
+    <string name="backup_success_message">Your backup file has been created successfully:\n%1$s</string>
+    <string name="restore_success_title">Restore complete</string>
+    <string name="restore_success_message">Your data and settings have been restored successfully. It is recommended to restart the app to apply all visual changes.</string>
+    <string name="backup_error_title">Operation failed</string>
+    <string name="backup_error_save">Failed to save backup</string>
+    <string name="backup_error_create">Failed to create backup</string>
+    <string name="backup_error_restore">Restore failed</string>
+    <string name="backup_error_read_file">Failed to read backup file</string>
+    <string name="backup_error_unknown">Unknown error during restore</string>
+
+    <!-- Backup encryption -->
+    <string name="backup_encryption_section">Backup encryption</string>
+    <string name="backup_encryption_title">Encryption</string>
+    <string name="backup_encryption_mode_none">Off (Unencrypted)</string>
+    <string name="backup_encryption_mode_none_supporting">Standard .rphone archive without encryption</string>
+    <string name="backup_encryption_mode_passphrase">Passphrase (Portable)</string>
+    <string name="backup_encryption_mode_passphrase_supporting">AES-256-GCM with password. Restore on any device.</string>
+    <string name="backup_encryption_mode_keystore">Device Lock (Keystore)</string>
+    <string name="backup_encryption_mode_keystore_supporting">Hardware-backed key unlocked by biometrics or screen lock. Restore only on this device, while the app is not uninstalled, reinstalled, or has its data cleared.</string>
+    <string name="backup_encryption_mode_keystore_unavailable">Set a screen lock (PIN, pattern, password, or biometric) in Android Settings to use Device Lock encryption.</string>
+    <string name="backup_encryption_passphrase_hint">Protected with AES-256-GCM. You will enter a passphrase when saving, and can restore this backup on any device.</string>
+    <string name="backup_encryption_keystore_hint">Protected with this device\'s hardware-backed Android Keystore. The key cannot be copied or transferred. This backup can only be restored on this device, and only while the app is not uninstalled, reinstalled, or has its data cleared. Updating the app does not affect restore. The backup becomes unrecoverable after changing devices, factory reset, uninstalling or reinstalling the app, or clearing the app\'s data.</string>
+    <string name="backup_encryption_change_passphrase">Change passphrase</string>
+    <string name="backup_encryption_change_passphrase_supporting">Update the passphrase used for scheduled auto-backups</string>
+    <string name="backup_encryption_passphrase_not_set">Passphrase not set • Tap to configure</string>
+    <string name="backup_passphrase_set_title">Set backup passphrase</string>
+    <string name="backup_passphrase_set_supporting">Encrypts your backup with AES-256-GCM. If you forget this passphrase, the backup cannot be recovered.</string>
+    <string name="backup_passphrase_label">Passphrase</string>
+    <string name="backup_passphrase_confirm_label">Confirm passphrase</string>
+    <string name="backup_passphrase_show">Show passphrase</string>
+    <string name="backup_passphrase_hide">Hide passphrase</string>
+    <string name="backup_passphrase_error_short">Passphrase must be at least 6 characters</string>
+    <string name="backup_passphrase_error_mismatch">Passphrases do not match</string>
+    <string name="backup_passphrase_enter_title">Unlock encrypted backup</string>
+    <string name="backup_passphrase_enter_supporting">Enter the passphrase used to encrypt this backup file.</string>
+    <string name="backup_passphrase_unlock_button">Unlock</string>
+    <string name="backup_passphrase_incorrect">Incorrect passphrase. Please try again.</string>
+    <string name="backup_keystore_prompt_title">Unlock encrypted backup</string>
+    <string name="backup_keystore_prompt_subtitle">Authenticate to decrypt this Device Lock backup</string>
+    <string name="backup_keystore_wrong_device_title">Locked to another device</string>
+    <string name="backup_keystore_wrong_device_message">This backup was encrypted with another device\'s hardware key or a previous app installation and cannot be decrypted here.</string>
+    <string name="backup_encrypted_locked_passphrase">Encrypted with a passphrase • Tap Unlock to inspect and restore</string>
+    <string name="backup_encrypted_locked_keystore">Encrypted with Device Lock • Authenticate to inspect and restore</string>
+    <string name="backup_encrypted_badge_passphrase">Encrypted · Passphrase (AES-256-GCM)</string>
+    <string name="backup_encrypted_badge_keystore">Encrypted · Device Lock (Keystore)</string>
+    <string name="backup_unlocking_title">Unlocking backup…</string>
+    <string name="backup_unlocking_message">Deriving encryption key and verifying backup integrity.</string>
+    <string name="backup_error_invalid_file">This file is not a valid or supported RPhone backup.</string>
+    <string name="backup_error_keystore_unavailable">Device Lock encryption requires a screen lock (PIN, pattern, password, or biometric) configured on this device.</string>
+    <string name="backup_error_passphrase_save_failed">Could not save the Auto-Backup passphrase securely.</string>
+
+    <!-- Pocket Mode -->
+    <string name="pocket_mode_active">Pocket Mode Active</string>
+    <string name="pocket_mode_active_description">Screen touches are locked to prevent accidental touches in your pocket.</string>
+    <string name="pocket_mode_dismiss">Dismiss Touch Guard</string>
+
+    <!-- Call Analytics -->
+    <string name="settings_call_analytics_title">Call analytics</string>
+    <string name="settings_call_analytics_supporting">Track call metrics, talk time statistics, peak hours, and frequent contact insights</string>
+    <string name="call_analytics_disabled_title">Call analytics disabled</string>
+    <string name="call_analytics_disabled_desc">Call analytics and talk time tracking are currently turned off. Enable this option to compute talk time, peak hours, and contact insights.</string>
+    <string name="call_analytics_enable_action">Enable analytics</string>
+    <string name="this_week">This week</string>
+    <string name="this_month">This month</string>
+    <string name="all_time">All time</string>
+    <string name="total_talk_time">Total talk time</string>
+    <string name="total_calls">Total calls</string>
+    <string name="avg_duration">Avg duration</string>
+    <string name="call_volume">Call volume</string>
+    <string name="call_breakdown">Call breakdown</string>
+    <string name="sim_usage_breakdown">SIM usage breakdown</string>
+    <string name="most_talked_persons">Most talked persons</string>
+    <string name="no_call_records_this_period">No call records found for this period</string>
+    <string name="total_calls_in_number">%1$s calls (in: %2$s, out: %3$s, miss: %4$s)</string>
+
+    <!-- Busy Mode -->
+    <string name="busy_mode">Busy mode</string>
+    <string name="busy_duration_title">Turn on Busy Mode</string>
+    <string name="busy_half_hour">For 30 minutes</string>
+    <string name="busy_one_hour">For 1 hour</string>
+    <string name="busy_two_hours">For 2 hours</string>
+    <string name="busy_indefinite">Until I turn it off</string>
+    <string name="busy_active">Busy Mode is on</string>
+    <string name="busy_until">Busy until %1$s</string>
+    <string name="busy_turn_on">Turn on</string>
+    <string name="busy_turn_off">Turn off</string>
+    <string name="busy_mode_subtitle">Automatically decline calls and send an SMS auto-reply. Toggleable via Quick Settings</string>
+    <string name="busy_mode_message">Auto-reply message</string>
+    <string name="busy_mode_message_subtitle">Message sent automatically when Busy Mode declines a call</string>
+    <string name="busy_mode_default_message">I am busy now call me later</string>
+    <string name="busy_mode_call_rejected_toast">Call declined (Busy Mode).</string>
+    <string name="busy_mode_call_rejected_sent_sms_toast">Call declined (Busy Mode). SMS sent.</string>
+    <string name="edit_busy_message">Edit the Busy Mode message</string>
+    <string name="busy_mode_permission_required">Grant permission to send SMS messages in the app settings</string>
+    <string name="busy_mode_exceptions">Exceptions</string>
+    <string name="busy_mode_exceptions_subtitle">Allow selected contacts and phone numbers to ring normally while Busy Mode is on</string>
+    <string name="busy_mode_exceptions_none">No exceptions</string>
+    <plurals name="busy_mode_exceptions_count">
+        <item quantity="one">%d exception</item>
+        <item quantity="other">%d exceptions</item>
+    </plurals>
+    <string name="busy_mode_exceptions_select_contacts">Select saved contacts</string>
+    <string name="busy_mode_exceptions_select_contacts_subtitle">Choose one or more saved contacts allowed to bypass Busy Mode</string>
+    <string name="busy_mode_exceptions_add_number">Add phone number</string>
+    <string name="busy_mode_exceptions_add_number_subtitle">Enter a phone number manually to bypass Busy Mode</string>
+    <string name="busy_mode_exceptions_saved_contacts_section">Saved contacts</string>
+    <string name="busy_mode_exceptions_manual_numbers_section">Manual phone numbers</string>
+    <string name="busy_mode_exceptions_empty_title">No Busy Mode exceptions</string>
+    <string name="busy_mode_exceptions_empty_description">Selected contacts and manually added numbers will ring normally when Busy Mode is enabled. Blocked numbers always remain blocked.</string>
+    <string name="busy_mode_exceptions_invalid_number">Enter a valid phone number</string>
+    <string name="busy_mode_exceptions_duplicate_number">This phone number is already in your exceptions</string>
+    <string name="busy_mode_exceptions_contacts_permission_required">Allow contacts permission to select saved contacts</string>
+    <string name="busy_mode_exceptions_remove_action">Remove exception</string>
+
+    <!-- Caller UI: Hide Saved Contact Phone Numbers -->
+    <string name="hide_saved_contact_numbers">Hide phone numbers for saved contacts</string>
+    <string name="hide_saved_contact_numbers_subtitle">Show only the contact name during calls and in the floating call bubble. Unknown callers still show numbers</string>
+
+    <!-- Avatar Cropping -->
+    <string name="crop_avatar_title">Crop &amp; rotate</string>
+    <string name="action_crop">Crop</string>
+    <string name="action_rotate">Rotate</string>
+
+    <!-- Swipe Actions and Tap -->
+    <string name="settings_swipe_and_taps_title">Swipes &amp; Taps</string>
+    <string name="settings_swipe_and_taps_supporting">Set what happens when you swipe or tap</string>
+    <string name="settings_swipe_actions_enable">Enable swipe gestures</string>
+    <string name="settings_swipe_actions_enable_supporting">Swipe left or right on the entries in the list to trigger actions</string>
+    <string name="settings_swipe_right_action">Right swipe actions</string>
+    <string name="settings_swipe_right_action_second">Secondary action for swiping right</string>
+    <string name="settings_swipe_left_action">Left swipe actions</string>
+    <string name="settings_swipe_left_action_second">Secondary action for swiping left</string>
+    <string name="settings_swipe_actions_reset">Reset swipe actions</string>
+    <string name="swipe_action_none">None</string>
+    <string name="swipe_action_copy_number">Copy number</string>
+
+    <!-- After-Call Screen & Auto-Redial -->
+    <string name="after_call_section_title">After-call screen</string>
+    <string name="after_call_enable_title">Show after-call screen</string>
+    <string name="after_call_enable_subtitle">Show a summary page with quick actions and auto-redial when a call ends</string>
+    <string name="after_call_auto_close_title">Auto-close delay</string>
+    <string name="after_call_auto_close_subtitle">Closes automatically unless you interact with the screen</string>
+    <string name="after_call_auto_close_never">Never (manual close)</string>
+    <string name="after_call_seconds_option">%d seconds</string>
+    <string name="after_call_auto_redial_auto_start_title">Auto-start redial on no answer</string>
+    <string name="after_call_auto_redial_auto_start_subtitle">Start the redial countdown automatically when an outgoing call goes unanswered</string>
+    <string name="after_call_redial_attempts_title">Max redial attempts</string>
+    <string name="after_call_redial_attempts_option">%d attempts</string>
+    <string name="after_call_redial_delay_title">Delay between redials</string>
+
+    <string name="after_call_outcome_no_answer">No answer</string>
+    <string name="after_call_outcome_busy">Line busy</string>
+    <string name="after_call_outcome_declined">Call declined</string>
+    <string name="after_call_outcome_failed">Call failed</string>
+    <string name="after_call_outcome_canceled">Call canceled</string>
+    <string name="after_call_closing_in">Closing in %ds</string>
+
+    <string name="after_call_auto_redial_title">Auto-redial</string>
+    <string name="after_call_auto_redial_idle_subtitle">Retry up to %1$d times every %2$ds until answered</string>
+    <string name="after_call_auto_redial_start">Start auto-redial</string>
+    <string name="after_call_auto_redial_countdown">Redialing in %1$ds · Attempt %2$d of %3$d</string>
+    <string name="after_call_auto_redial_dialing">Placing attempt %1$d of %2$d…</string>
+    <string name="after_call_auto_redial_completed">No answer after %d attempts</string>
+    <string name="after_call_auto_redial_call_now">Call now</string>
+    <string name="after_call_action_contact">Contact</string>
+
+    <string name="after_call_note_placeholder">Add a quick note for this call…</string>
+    <string name="after_call_note_saved">Note saved</string>
+    <string name="after_call_block_confirm_title">Block number?</string>
+    <string name="after_call_block_confirm_message">Block calls and messages from %s?</string>
+    <string name="after_call_number_blocked_toast">Number blocked</string>
+    <string name="after_call_number_unblocked_toast">Number unblocked</string>
+</resources>

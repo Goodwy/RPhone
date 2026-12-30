@@ -6,8 +6,8 @@ import android.telecom.Call
 import android.telecom.CallScreeningService
 import android.telecom.Connection
 import android.telecom.TelecomManager
-import dev.goodwy.rphone.R
-import dev.goodwy.rphone.controller.util.PreferenceManager
+import dev.goodwy.core.R
+import dev.goodwy.core.controller.util.PreferenceManager
 import dev.goodwy.rphone.modal.data.CallerPresentation
 import dev.goodwy.rphone.modal.data.SpamCategory
 import dev.goodwy.rphone.modal.data.SpamVerdict

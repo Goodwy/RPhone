@@ -7,7 +7,7 @@ import android.telecom.PhoneAccountHandle
 import android.telecom.TelecomManager
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
 import dev.goodwy.rphone.controller.util.AutoRedialPhase
 import dev.goodwy.rphone.modal.data.AfterCallSession
 import dev.goodwy.rphone.modal.data.CallerMetadata

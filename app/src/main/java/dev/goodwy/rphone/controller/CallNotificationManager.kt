@@ -22,8 +22,8 @@ import androidx.core.graphics.drawable.IconCompat
 import androidx.core.net.toUri
 import kotlinx.coroutines.withContext
 import dev.goodwy.rphone.MainActivity
-import dev.goodwy.rphone.R
-import dev.goodwy.rphone.controller.util.PreferenceManager
+import dev.goodwy.core.R
+import dev.goodwy.core.controller.util.PreferenceManager
 import androidx.core.graphics.createBitmap
 import dev.goodwy.rphone.darkNotificationColor
 import dev.goodwy.rphone.lightNotificationColor
@@ -417,6 +417,7 @@ class CallNotificationManager(
         val handle = call.details.handle
         val number = handle?.schemeSpecificPart ?: ""
 
+        val safeName = contactName.ifBlank { context.getString(R.string.label_unknown_number) }
         val contactPhoto = getContactBitmap(photoUri)
         val notificationId = number.hashCode()
         activeMissedCallIds.add(notificationId)
@@ -450,9 +451,9 @@ class CallNotificationManager(
         )
 
         val personBuilder = androidx.core.app.Person.Builder()
-            .setName(contactName)
+            .setName(safeName)
             .setImportant(true)
-            .setKey("call:${call.details.handle?.schemeSpecificPart ?: contactName}")
+            .setKey("call:${call.details.handle?.schemeSpecificPart ?: safeName}")
 
         if (contactPhoto != null) {
             personBuilder.setIcon(IconCompat.createWithBitmap(contactPhoto))

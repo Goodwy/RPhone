@@ -40,15 +40,14 @@ import androidx.navigation.NavController
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.currentBackStackEntryAsState
-import dev.goodwy.rphone.R
-import dev.goodwy.rphone.controller.util.PreferenceManager
+import dev.goodwy.core.R
+import dev.goodwy.core.controller.util.PreferenceManager
 import com.ramcosta.composedestinations.generated.destinations.ContactScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.FavoritesScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.NotesScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.RecentScreenDestination
 import kotlinx.coroutines.delay
 import org.koin.compose.koinInject
-import androidx.compose.ui.platform.LocalConfiguration
 import android.content.res.Configuration
 import android.os.Build
 import androidx.compose.animation.core.Animatable
@@ -70,10 +69,12 @@ import androidx.compose.material.icons.automirrored.filled.StickyNote2
 import androidx.compose.material.icons.automirrored.outlined.StickyNote2
 import androidx.compose.material.icons.filled.Assistant
 import androidx.compose.material.icons.filled.Dialpad
+import androidx.compose.material.icons.filled.Lens
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.Assistant
+import androidx.compose.material.icons.outlined.PanoramaFishEye
 import androidx.compose.material.icons.rounded.AccessTime
 import androidx.compose.material.icons.rounded.AccessTimeFilled
 import androidx.compose.ui.draw.drawBehind
@@ -88,6 +89,7 @@ import androidx.compose.ui.input.pointer.changedToUp
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -107,10 +109,13 @@ import dev.goodwy.rphone.view.theme.MyColors.bottomBarColor
 import com.ramcosta.composedestinations.generated.destinations.DialPadScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.InterfaceScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.NavigationScreenDestination
+import com.ramcosta.composedestinations.generated.destinations.RecordingsScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.SearchScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.SettingsScreenDestination
+import dev.goodwy.core.controller.RecordingsHolder
 import dev.goodwy.rphone.controller.CallLogViewModel
 import dev.goodwy.rphone.controller.ContactsViewModel
+import dev.goodwy.rphone.feature.AppFeatures
 import dev.goodwy.rphone.view.screen.DialpadDraftHolder
 import dev.goodwy.rphone.view.screen.FavoritesHolder
 import dev.goodwy.rphone.view.screen.NotesHolder
@@ -131,6 +136,7 @@ private val TAB_ROUTES = setOf(
     FavoritesScreenDestination.route,
     ContactScreenDestination.route,
     RecentScreenDestination.route,
+    RecordingsScreenDestination.route,
     NotesScreenDestination.route,
     DialPadScreenDestination.route,
 //    SettingsScreenDestination.route,
@@ -151,6 +157,7 @@ data class TabSpec(
 /** Parses the user-configured tab order preference into an ordered list of tab keys. */
 fun parseTabOrder(raw: String?): List<String> {
     val fallback = PreferenceManager.DEFAULT_TAB_ORDER.split(",")
+        .filter { it != "recordings" || AppFeatures.isCallRecorderAvailable }
     if (raw.isNullOrBlank()) return fallback
     val parsed = raw.split(",").map { it.trim() }.filter { it.isNotBlank() }
     // Ensure any tab keys missing from a stale/older saved order are still appended,
@@ -181,11 +188,15 @@ fun BottomBar(navController: NavController) {
     val showCallsTab        = remember(settingsState) { prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_CALLS,     true) }
     val showContactsTab     = remember(settingsState) { prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_CONTACTS,  true) }
     val showDialpadTab      = remember(settingsState) { prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_DIALPAD, true) }
+    val showRecordingsTab   = remember(settingsState) {
+        AppFeatures.isCallRecorderAvailable && prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_RECORDINGS, true)
+    }
     val showNotesTab        = remember(settingsState) { prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_NOTES,     false) }
     val showSearchTab       = remember(settingsState) { prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_SEARCH,     false) }
     val showSettingsTab     = remember(settingsState) { prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_SETTINGS,     true) }
     val tabOrder            = remember(settingsState) { parseTabOrder(prefs.getString(PreferenceManager.KEY_TAB_ORDER, null)) }
     val cardCorner          = remember(settingsState) { prefs.getInt(PreferenceManager.KEY_CARD_ROUNDNESS, RillShapeDefaults.DefaultRoundness) }
+    val screenRoundness     = remember(settingsState) { prefs.getInt(PreferenceManager.KEY_SCREEN_ROUNDNESS, 0) }
     val labelStyle: TextStyle = MaterialTheme.typography.labelMedium
 
     val slideToOpen      = SLIDE_TO_OPEN_ALWAYS_ON
@@ -203,6 +214,9 @@ fun BottomBar(navController: NavController) {
             (!showContactsTab && currentDestination?.hierarchy?.any { it.route == ContactScreenDestination.route } == true)
     val isContactsSelected  = currentDestination?.hierarchy?.any { it.route == ContactScreenDestination.route } == true
     val isDialpadSelected   = currentDestination?.hierarchy?.any { it.route == DialPadScreenDestination.route } == true
+    val isRecordingsSelected = currentDestination?.hierarchy?.any {
+        it.route?.contains("recording", ignoreCase = true) == true
+    } == true
     val isNotesSelected     = currentDestination?.hierarchy?.any { it.route == NotesScreenDestination.route } == true
     val isSearchSelected    = currentDestination?.hierarchy?.any { it.route == SearchScreenDestination.route } == true
     val isSettingsSelected  = currentDestination?.hierarchy?.any {
@@ -214,9 +228,10 @@ fun BottomBar(navController: NavController) {
         buildSet {
             if (showFavoritesTab) add(FavoritesScreenDestination.route)
             add(RecentScreenDestination.route)
-            // Add contacts if вЂ�FavoritesвЂ™ and вЂ�ContactsвЂ™ are hidden to make the вЂ�View contactsвЂ™ button work
+            // Add contacts if Favorites and Contacts are hidden to make the View contacts button work
             add(ContactScreenDestination.route)
             if (showDialpadTab)   add(DialPadScreenDestination.route)
+            if (showRecordingsTab) add(RecordingsScreenDestination.route)
             if (showNotesTab)     add(NotesScreenDestination.route)
             if (showSearchTab)    add(SearchScreenDestination.route)
             if (showSettingsTab)  add(SettingsScreenDestination.route)
@@ -225,12 +240,17 @@ fun BottomBar(navController: NavController) {
         }
     }
 
+    val isRecordingsFromSettings = currentRoute.contains("recordings_screen", ignoreCase = true) &&
+            (navBackStackEntry?.arguments?.getBoolean("openedFromSettings", false) == true ||
+                    navBackStackEntry?.arguments?.getString("openedFromSettings") == "true")
+
     // Only render pill when a visible tab screen is active, and not while a tab screen
     // (e.g. Recordings) is showing its own full-screen onboarding content.
     val isOnTabScreen = visibleTabRoutes.any { currentRoute.contains(it, ignoreCase = true) } &&
-//            !NavBarVisibilityState.hideForOnboarding &&
-//            !NavBarVisibilityState.hideForSelectionMode &&
-//            !NavBarVisibilityState.hideForSettingsEntry &&
+            !isRecordingsFromSettings &&
+            !NavBarVisibilityState.hideForOnboarding &&
+            !NavBarVisibilityState.hideForSelectionMode &&
+            !NavBarVisibilityState.hideForSettingsEntry &&
             !NavBarVisibilityState.hideForSearchResult
 
     // If current tab is now hidden, redirect to first visible tab. This must only fire for
@@ -240,13 +260,15 @@ fun BottomBar(navController: NavController) {
     // away again in a loop.
     val isOnHiddenTab = TAB_ROUTES.any { currentRoute.contains(it, ignoreCase = true) } &&
             visibleTabRoutes.none { currentRoute.contains(it, ignoreCase = true) } &&
-//            !NavBarVisibilityState.hideForSettingsEntry &&
+            !isRecordingsFromSettings &&
+            !NavBarVisibilityState.hideForSettingsEntry &&
             !NavBarVisibilityState.hideForSearchResult
     fun routeForTabKey(key: String): String? = when (key) {
         "favorites"  -> FavoritesScreenDestination.route
         "calls"      -> RecentScreenDestination.route
         "contacts"   -> ContactScreenDestination.route
         "dialpad"    -> DialPadScreenDestination.route
+        "recordings" -> RecordingsScreenDestination.route
         "notes"      -> NotesScreenDestination.route
         "search"     -> SearchScreenDestination.route
         "settings"   -> SettingsScreenDestination.route
@@ -336,6 +358,10 @@ fun BottomBar(navController: NavController) {
             DialpadDraftHolder.requestToggleVisibility()
             return
         }
+        if (isRecordingsSelected && route.contains("recording", ignoreCase = true)) {
+            RecordingsHolder.requestScrollToTop()
+            return
+        }
         if (isNotesSelected && route == NotesScreenDestination().route) {
             NotesHolder.requestScrollToTop()
             return
@@ -361,12 +387,13 @@ fun BottomBar(navController: NavController) {
         else stringResource(R.string.recents)
     val labelContacts = stringResource(R.string.contacts)
     val labelKeypad = stringResource(R.string.keypad)
+    val labelRecordings = stringResource(R.string.recordings)
     val labelNotes = stringResource(R.string.notes)
     val labelSearch = stringResource(R.string.search)
     val labelSettings = stringResource(R.string.settings)
     val orderedTabs: List<TabSpec> = remember(
-        tabOrder, showFavoritesTab, showCallsTab, showContactsTab, showDialpadTab, showNotesTab, showSearchTab, showSettingsTab,
-        isFavoritesSelected, isRecentsSelected, isContactsSelected, isDialpadSelected, isNotesSelected, isSearchSelected, isSettingsSelected
+        tabOrder, showFavoritesTab, showCallsTab, showContactsTab, showDialpadTab, showRecordingsTab, showNotesTab, showSearchTab, showSettingsTab,
+        isFavoritesSelected, isRecentsSelected, isContactsSelected, isDialpadSelected, isRecordingsSelected, isNotesSelected, isSearchSelected, isSettingsSelected
     ) {
         tabOrder.mapNotNull { key ->
             when (key) {
@@ -405,6 +432,15 @@ fun BottomBar(navController: NavController) {
                     unselectedIcon = Icons.Filled.Dialpad,
                     label          = labelKeypad,
                     onClick        = { doHaptic(); navigate(DialPadScreenDestination(initialNumber = "").route) }
+                ) else null
+                "recordings" -> if (showRecordingsTab) TabSpec(
+                    key            = key,
+                    route          = RecordingsScreenDestination.route,
+                    selected       = isRecordingsSelected,
+                    selectedIcon   = Icons.Filled.Lens,
+                    unselectedIcon = Icons.Outlined.PanoramaFishEye,
+                    label          = labelRecordings,
+                    onClick        = { doHaptic(); navigate(RecordingsScreenDestination.route) }
                 ) else null
                 "notes" -> if (showNotesTab) TabSpec(
                     key            = key,
@@ -710,7 +746,7 @@ fun BottomBar(navController: NavController) {
 
                     val selectedPressed = pressedTabKey == selectedTab?.key
                     val pressScaleBoost by animateFloatAsState(
-                        targetValue   = if (selectedPressed) 0.08f * highlightPillProgress else 0f,
+                        targetValue   = if (selectedPressed || isSliding) 0.1f * highlightPillProgress else 0f,
                         animationSpec = spring(stiffness = Spring.StiffnessMedium),
                         label         = "pressScaleBoost"
                     )
@@ -727,18 +763,23 @@ fun BottomBar(navController: NavController) {
                                 .drawBehind {
                                     if (slideToOpen && boundsReady && selectedRect != null && animPillWidth > 0f && highlightPillProgress > 0.005f) {
                                         val cornerRadiusPx = calcHeight / 2f
-                                        val scaleF = 0.85f + 0.15f * highlightPillProgress + pressScaleBoost
+                                        val scaleF =
+                                            0.85f + 0.15f * highlightPillProgress + pressScaleBoost
                                         val scaledW = animPillWidth * scaleF
                                         val currentH = if (isSliding) calcHeight else targetHeight
                                         val scaledH = currentH * scaleF
                                         val currentTop = if (isSliding) calcTop else targetTop
-                                        val leftOffset = animPillLeft + (animPillWidth - scaledW) / 2f
+                                        val leftOffset =
+                                            animPillLeft + (animPillWidth - scaledW) / 2f
                                         val topOffset = currentTop + (currentH - scaledH) / 2f
                                         drawRoundRect(
                                             color = activeNavBg.copy(alpha = activeNavBg.alpha * highlightPillProgress),
                                             topLeft = Offset(leftOffset, topOffset),
                                             size = Size(scaledW, scaledH),
-                                            cornerRadius = CornerRadius(cornerRadiusPx * scaleF, cornerRadiusPx * scaleF)
+                                            cornerRadius = CornerRadius(
+                                                cornerRadiusPx * scaleF,
+                                                cornerRadiusPx * scaleF
+                                            )
                                         )
                                     }
                                 }
@@ -764,7 +805,10 @@ fun BottomBar(navController: NavController) {
                                                 childCoordinates[tab.key] = coords
                                                 rowCoordinates?.let { parentCoords ->
                                                     if (coords.isAttached && parentCoords.isAttached) {
-                                                        val pos = parentCoords.localPositionOf(coords, Offset.Zero)
+                                                        val pos = parentCoords.localPositionOf(
+                                                            coords,
+                                                            Offset.Zero
+                                                        )
                                                         tabBounds[tab.key] = Rect(
                                                             pos.x,
                                                             pos.y,
@@ -892,8 +936,8 @@ fun BottomBar(navController: NavController) {
                                     )
                                     .drawPlainBackdrop(
                                         backdrop = globalBackdrop,
-                                        shape    = { pillShape },
-                                        effects  = { blur(blurIntensity * density) }
+                                        shape = { pillShape },
+                                        effects = { blur(blurIntensity * density) }
                                     )
                             ) { pillContent() }
                         } else {
@@ -938,13 +982,20 @@ fun BottomBar(navController: NavController) {
             liquidGlass && lgBottomNav && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && globalBackdrop != null
         val useBlurBottomNav =
             blurEffects && blurBottomNav && !useLgBottomNav && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && globalBackdrop != null
-        val navBarShape = if (useLgBottomNav) RoundedCornerShape(12.dp) else RoundedCornerShape(0.dp)
+        val navBarShape =
+            if (useLgBottomNav) RoundedCornerShape(
+                topStart = 12.dp,
+                topEnd = 12.dp,
+                bottomStart = screenRoundness.dp,
+                bottomEnd = screenRoundness.dp
+            )
+            else RoundedCornerShape(0.dp)
 
         val standardScrollState = rememberScrollState()
         val screenWidth = configuration.screenWidthDp.dp
         val standardEdgePadding = 14.dp
         val standardAvailableWidth = (screenWidth - 2 * standardEdgePadding).coerceAtLeast(0.dp)
-        val minItemWidth = if (iconOnly) 64.dp else 80.dp
+        val minItemWidth = if (iconOnly) 64.dp else 72.dp
         val naturalItemWidth = standardAvailableWidth / orderedTabs.size.coerceAtLeast(1)
         val likelyCanStandardScroll = (orderedTabs.size * minItemWidth.value).dp > standardAvailableWidth
         var standardScrollMeasured by remember { mutableStateOf(false) }
@@ -1190,18 +1241,25 @@ fun BottomBar(navController: NavController) {
                             .drawBehind {
                                 if (slideToOpen && standardBoundsReady && standardSelectedRect != null && standardAnimPillWidth > 0f && standardHighlightPillProgress > 0.005f) {
                                     val cornerRadiusPx = standardCalcHeight / 2f
-                                    val scaleF = 0.85f + 0.15f * standardHighlightPillProgress + pressScaleBoost
+                                    val scaleF =
+                                        0.85f + 0.15f * standardHighlightPillProgress + pressScaleBoost
                                     val scaledW = standardAnimPillWidth * scaleF
-                                    val currentH = if (standardIsSliding) standardCalcHeight else standardTargetHeight
+                                    val currentH =
+                                        if (standardIsSliding) standardCalcHeight else standardTargetHeight
                                     val scaledH = currentH * scaleF
-                                    val currentTop = if (standardIsSliding) standardCalcTop else standardTargetTop
-                                    val leftOffset = standardAnimPillLeft + (standardAnimPillWidth - scaledW) / 2f
+                                    val currentTop =
+                                        if (standardIsSliding) standardCalcTop else standardTargetTop
+                                    val leftOffset =
+                                        standardAnimPillLeft + (standardAnimPillWidth - scaledW) / 2f
                                     val topOffset = currentTop + (currentH - scaledH) / 2f
                                     drawRoundRect(
                                         color = standardActiveNavBg.copy(alpha = standardActiveNavBg.alpha * standardHighlightPillProgress),
                                         topLeft = Offset(leftOffset, topOffset),
                                         size = Size(scaledW, scaledH),
-                                        cornerRadius = CornerRadius(cornerRadiusPx * scaleF, cornerRadiusPx * scaleF)
+                                        cornerRadius = CornerRadius(
+                                            cornerRadiusPx * scaleF,
+                                            cornerRadiusPx * scaleF
+                                        )
                                     )
                                 }
                             }
@@ -1538,7 +1596,9 @@ private fun AnimatedNavBarItem(
                 Icon(
                     imageVector        = if (sel) selectedIcon else unselectedIcon,
                     contentDescription = label,
-                    modifier           = Modifier.size(iconSize).scale(scale),
+                    modifier           = Modifier
+                        .size(iconSize)
+                        .scale(scale),
                     tint               = iconTint
                 )
             }
@@ -1559,7 +1619,6 @@ private fun AnimatedNavBarItem(
 }
 
 // Pill nav item
-
 @Composable
 private fun PillNavItem(
     selected: Boolean,
@@ -1846,7 +1905,8 @@ private fun ScrollIndicatorPill(
                 .pointerInput(scrollState.maxValue) {
                     detectTapGestures { tapOffset ->
                         if (scrollState.maxValue > 0) {
-                            val targetFraction = (tapOffset.x / size.width.toFloat()).coerceIn(0f, 1f)
+                            val targetFraction =
+                                (tapOffset.x / size.width.toFloat()).coerceIn(0f, 1f)
                             coroutineScope.launch {
                                 scrollState.animateScrollTo((targetFraction * scrollState.maxValue).roundToInt())
                             }

@@ -126,4 +126,17 @@ class CallStateManager(private val getCallerNameUseCase: GetCallerNameUseCase) {
         val normalized = BusyModeExceptionsHelper.normalizeManualNumber(number)
         return normalized.ifEmpty { number.trim() }
     }
+
+    suspend fun resolveCallerMetadata(number: String, cnam: String?): CallerMetadata? {
+        if (number.isBlank()) return null
+        return try {
+            val metadata = getCallerNameUseCase(number, cnam)
+            val cachedSpam = getRecentScreeningResult(number)
+            val result = if (cachedSpam != null) metadata.copy(spamEvaluation = cachedSpam) else metadata
+            _callerMetadataMap.update { current -> current + (number to result) }
+            result
+        } catch (_: Exception) {
+            null
+        }
+    }
 }

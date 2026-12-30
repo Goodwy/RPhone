@@ -30,101 +30,20 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
 import dev.goodwy.rphone.view.theme.MyColors.cardColor
-import dev.goodwy.rphone.controller.util.PreferenceManager
+import dev.goodwy.core.controller.util.PreferenceManager
 import com.ramcosta.composedestinations.generated.destinations.SearchScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.SettingsScreenDestination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import dev.goodwy.rphone.view.theme.RillShapeDefaults
 import org.koin.compose.koinInject
 
-/** Non-editable Search pill that opens the unified SearchScreenDestination. */
-@Composable
-fun SearchBarPill(navigator: DestinationsNavigator, modifier: Modifier = Modifier) {
-    val context = LocalContext.current
-    val prefs = koinInject<PreferenceManager>()
-    val searchSource = remember { MutableInteractionSource() }
-    val searchPressed by searchSource.collectIsPressedAsState()
-    val searchScale by animateFloatAsState(
-        targetValue = if (searchPressed) 0.96f else 1f,
-        animationSpec = spring(stiffness = Spring.StiffnessLow, dampingRatio = Spring.DampingRatioMediumBouncy),
-        label = "searchScale"
-    )
-    // Settings button press animation
-    val settingsSource = remember { MutableInteractionSource() }
-    val micSource = remember { MutableInteractionSource() }
-    val hideVoiceSearch = remember { prefs.getBoolean(PreferenceManager.KEY_HIDE_VOICE_SEARCH, false) }
-
-    Surface(
-        onClick = {
-            doHapticIfNeed(context, prefs)
-            navigator.navigate(SearchScreenDestination())
-        },
-        modifier = modifier.height(52.dp).scale(searchScale),
-        shape = MaterialTheme.shapes.extraLarge,
-        color = cardColor,
-        interactionSource = searchSource
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp)
-        ) {
-            Icon(
-                imageVector = Icons.Default.Search,
-                contentDescription = stringResource(R.string.search),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Text(
-                text = stringResource(R.string.search),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.weight(1f)
-            )
-
-            if (!hideVoiceSearch) {
-                Icon(
-                    imageVector = Icons.Rounded.MicNone,
-                    contentDescription = stringResource(R.string.voice_input),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier
-                        .combinedClickable(
-                            onClick = {
-                                doHapticIfNeed(context, prefs)
-                                navigator.navigate(SearchScreenDestination(true))
-                            },
-                            interactionSource = micSource,
-                            indication = ripple(bounded = false, radius = 22.dp)
-                        ),
-                )
-            }
-
-            if (!prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_SETTINGS, true)) {
-                Spacer(modifier = Modifier.size(0.dp))
-                Icon(
-                    painter = painterResource(id = R.drawable.ic_settings),
-                    contentDescription = stringResource(R.string.settings),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier
-                        .combinedClickable(
-                            onClick = {
-                                doHapticIfNeed(context, prefs)
-                                navigator.navigate(SettingsScreenDestination)
-                            },
-                            interactionSource = settingsSource,
-                            indication = ripple(bounded = false, radius = 22.dp)
-                        ),
-                )
-            }
-        }
-    }
-}
-
 @Composable
 fun TopBar(
     navController: NavController,
-    navigator: DestinationsNavigator
+    navigator: DestinationsNavigator,
+    content: (@Composable RowScope.() -> Unit)? = null
 ) {
     val context = LocalContext.current
     val configuration = LocalConfiguration.current
@@ -224,7 +143,9 @@ fun TopBar(
                         )
                     }
 
-                    if (!prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_SETTINGS, true)) {
+                    if (content != null) {
+                        Row(content = content)
+                    } else if (!prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_SETTINGS, true)) {
                         Spacer(modifier = Modifier.size(0.dp))
                         Icon(
                             painter = painterResource(id = R.drawable.ic_settings),

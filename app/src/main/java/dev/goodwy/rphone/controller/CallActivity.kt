@@ -37,12 +37,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
+import dev.goodwy.core.controller.util.PreferenceManager
+import dev.goodwy.core.view.theme.Rill4Theme
 import dev.goodwy.rphone.controller.util.AutoRedialPhase
 import dev.goodwy.rphone.controller.util.CallBackgroundStore
 import dev.goodwy.rphone.controller.util.CallingCardStore
 import dev.goodwy.rphone.controller.util.CallingCardStyle
-import dev.goodwy.rphone.controller.util.PreferenceManager
 import dev.goodwy.rphone.controller.util.isConference
 import dev.goodwy.rphone.liquidglass.LocalLiquidGlassBackdrop
 import dev.goodwy.rphone.liquidglass.backdrops.rememberLayerBackdrop
@@ -51,7 +52,6 @@ import dev.goodwy.rphone.modal.`interface`.CallSession
 import dev.goodwy.rphone.modal.`interface`.IContactsRepository
 import dev.goodwy.rphone.view.screen.AfterCallScreen
 import dev.goodwy.rphone.view.screen.ExpressiveCallScreen
-import dev.goodwy.rphone.view.theme.Rill4Theme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -605,28 +605,30 @@ class CallActivity : FragmentActivity() { //ComponentActivity()
         callViewModel.setIsActivityVisible(false)
     }
 
+    // Moved the logic to the CallService
     private fun acquireProximityLock() {
-        val route = callViewModel.audioState.value?.route
-        val isHandsFree = route == android.telecom.CallAudioState.ROUTE_SPEAKER ||
-                route == android.telecom.CallAudioState.ROUTE_BLUETOOTH ||
-                route == android.telecom.CallAudioState.ROUTE_WIRED_HEADSET
-
-        if (!isHandsFree && preferenceManager.getBoolean(PreferenceManager.KEY_PROXIMITY_SENSOR, true)) {
-            try {
-                proximityWakeLock?.let { if (!it.isHeld) it.acquire(60*60*1000L /* 1 hour */) }
-            } catch (e: Exception) {
-                Log.e("CallActivity", "Failed to acquire proximity lock", e)
-            }
-        } else {
-            releaseProximityLock()
-        }
+//        val route = callViewModel.audioState.value?.route
+//        val isHandsFree = route == android.telecom.CallAudioState.ROUTE_SPEAKER ||
+//                route == android.telecom.CallAudioState.ROUTE_BLUETOOTH ||
+//                route == android.telecom.CallAudioState.ROUTE_WIRED_HEADSET
+//
+//        if (!isHandsFree && preferenceManager.getBoolean(PreferenceManager.KEY_PROXIMITY_SENSOR, true)) {
+//            try {
+//                proximityWakeLock?.let { if (!it.isHeld) it.acquire(60*60*1000L /* 1 hour */) }
+//            } catch (e: Exception) {
+//                Log.e("CallActivity", "Failed to acquire proximity lock", e)
+//            }
+//        } else {
+//            releaseProximityLock()
+//        }
     }
 
+    // Moved the logic to the CallService
     private fun releaseProximityLock() {
-        try {
-            proximityWakeLock?.let { if (it.isHeld) it.release() }
-        } catch (e: Exception) {
-            Log.e("CallActivity", "Failed to release proximity lock", e)
-        }
+//        try {
+//            proximityWakeLock?.let { if (it.isHeld) it.release() }
+//        } catch (e: Exception) {
+//            Log.e("CallActivity", "Failed to release proximity lock", e)
+//        }
     }
 }

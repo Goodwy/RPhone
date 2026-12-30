@@ -10,7 +10,6 @@ import android.media.ToneGenerator
 import android.os.Build
 import android.provider.CallLog
 import android.telecom.TelecomManager
-import android.telephony.TelephonyManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.*
@@ -51,7 +50,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.content.ContextCompat
 import androidx.navigation.NavController
 import dev.goodwy.rphone.controller.ContactsViewModel
-import dev.goodwy.rphone.controller.util.PreferenceManager
+import dev.goodwy.core.controller.util.PreferenceManager
 import dev.goodwy.rphone.controller.util.makeCall
 import dev.goodwy.rphone.view.components.SimPickerDialog
 import dev.goodwy.rphone.view.components.SingleTile
@@ -88,26 +87,29 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.core.text.isDigitsOnly
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.goodwy.rphone.R
-import dev.goodwy.rphone.bottomBarHeight
-import dev.goodwy.rphone.controller.CallLogViewModel
-import dev.goodwy.rphone.liquidglass.LocalLiquidGlassBackdrop
-import dev.goodwy.rphone.view.components.PermissionDeniedView
-import dev.goodwy.rphone.view.components.PlaceholderView
-import dev.goodwy.rphone.view.theme.MyColors.dialpadColor
-import dev.goodwy.rphone.view.theme.MyColors.dialpadKeyColor
-import dev.goodwy.rphone.view.theme.TabTransitionStyle
-import dev.goodwy.rphone.view.theme.color_call_button
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.PermissionStatus
 import com.google.accompanist.permissions.rememberPermissionState
 import com.ramcosta.composedestinations.generated.destinations.ContactEditScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.ContactSelectionScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.SpeedDialScreenDestination
+import dev.goodwy.core.R
+import dev.goodwy.core.view.components.PlaceholderView
+import dev.goodwy.core.controller.util.formatPhoneNumber
+import dev.goodwy.core.controller.util.formatPhoneNumberRaw
+import dev.goodwy.core.controller.util.resolveFormatRegion
+import dev.goodwy.core.view.components.RillSectionHeader
+import dev.goodwy.rphone.bottomBarHeight
+import dev.goodwy.rphone.controller.CallLogViewModel
+import dev.goodwy.rphone.liquidglass.LocalLiquidGlassBackdrop
+import dev.goodwy.rphone.view.components.PermissionDeniedView
+import dev.goodwy.rphone.view.theme.MyColors.dialpadColor
+import dev.goodwy.rphone.view.theme.MyColors.dialpadKeyColor
+import dev.goodwy.rphone.view.theme.TabTransitionStyle
+import dev.goodwy.rphone.view.theme.color_call_button
 import dev.goodwy.rphone.controller.UssdRepository
 import dev.goodwy.rphone.controller.util.DialpadT9
 import dev.goodwy.rphone.controller.util.forceLtr
-import dev.goodwy.rphone.controller.util.formatPhoneNumberRaw
 import dev.goodwy.rphone.controller.util.normalizeNumberDigits
 import dev.goodwy.rphone.liquidglass.backdrops.layerBackdrop
 import dev.goodwy.rphone.liquidglass.backdrops.rememberLayerBackdrop
@@ -116,7 +118,6 @@ import dev.goodwy.rphone.modal.data.Contact
 import dev.goodwy.rphone.modal.data.getDisplayContactInfo
 import dev.goodwy.rphone.modal.data.getDisplayName
 import dev.goodwy.rphone.view.components.RillDialog
-import dev.goodwy.rphone.view.components.RillSectionHeader
 import dev.goodwy.rphone.view.components.doHapticIfNeed
 import dev.goodwy.rphone.view.components.rememberMessageLauncher
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -124,7 +125,6 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
-import java.util.Locale
 import kotlin.time.Duration.Companion.milliseconds
 
 /** Keeps the in-progress dialed digits alive while the dialpad sheet is dismissed and reopened. */
@@ -276,12 +276,7 @@ fun DialPadContent(
         val allContacts by contactsVM.visibleContacts.collectAsStateWithLifecycle()
         val logs by logsViewModel.allCallLogs.collectAsStateWithLifecycle()
         var number by remember { mutableStateOf(initialNumber ?: DialpadDraftHolder.pendingNumber) }
-        val region = remember {
-            val tm = context.getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
-            tm.networkCountryIso?.uppercase()
-                ?: tm.simCountryIso?.uppercase()
-                ?: Locale.getDefault().country.uppercase()
-        }
+        val region = remember { resolveFormatRegion(context) }
         val displayNumber = remember(number, region) {
             formatPhoneNumberRaw(number, region)
         }
@@ -804,15 +799,13 @@ fun DialPadContent(
                                                 onCall = { initiateCall(entry.number) },
                                                 onClick = {
                                                     doHapticIfNeed(context, prefs)
-                                                    if (targetContactId != null) {
-                                                        navigator?.navigate(
-                                                            ContactDetailsScreenDestination(contactId = targetContactId)
+                                                    navigator?.navigate(
+                                                        ContactDetailsScreenDestination(
+                                                            contactId = targetContactId ?: "null",
+                                                            phoneNumber = entry.number,
+                                                            initialName = if (entry.number != entry.name) entry.name else null
                                                         )
-                                                    } else {
-                                                        navigator?.navigate(
-                                                            ContactDetailsScreenDestination(phoneNumber = entry.number)
-                                                        )
-                                                    }
+                                                    )
                                                 },
                                                 menuOffset = DpOffset(56.dp, 64.dp)
                                             )
@@ -923,12 +916,16 @@ fun DialPadContent(
                                         verticalArrangement = Arrangement.spacedBy(2.dp),
                                     ) {
                                         filteredSearchLogsResults.forEach { log ->
-                                            val displayName =
+                                            val avatarName =
                                                 if (log.name == log.number) log.number.forceLtr()
                                                 else log.name?.ifEmpty { log.number } ?: log.number.ifEmpty { "Unknown" }
+                                            val displayName =
+                                                if (log.name == log.number) formatPhoneNumber(log.number, region).forceLtr()
+                                                else log.name?.ifEmpty { log.number } ?: log.number.ifEmpty { "Unknown" }
                                             SingleTile(
+                                                avatarName = avatarName,
                                                 title = displayName,
-                                                subtitle = if (log.name == log.number) null else log.number,
+                                                subtitle = if (log.name == log.number) null else formatPhoneNumber(log.number, region).forceLtr(),
                                                 photoUri = log.photoUri,
                                                 phoneNumber = log.number,
                                                 trailingContent = {
@@ -1238,9 +1235,12 @@ fun DialPadContent(
                                                         } else null
                                                     }
 
-                                                    val displayName = matchingContact?.let { getDisplayName(it, displayOrder) }
+                                                    val avatarName = matchingContact?.let { getDisplayName(it, displayOrder) }
                                                         ?: entry.name?.takeIf { it.isNotBlank() && it != entry.number }
                                                         ?: entry.number.forceLtr()
+                                                    val displayName = matchingContact?.let { getDisplayName(it, displayOrder) }
+                                                        ?: entry.name?.takeIf { it.isNotBlank() && it != entry.number }
+                                                        ?: formatPhoneNumber(entry.number, region).forceLtr()
 
                                                     val subtitle = if (matchingContact != null) {
                                                         val contactSub = getDisplayContactInfo(matchingContact)
@@ -1253,6 +1253,7 @@ fun DialPadContent(
                                                     val targetContactId = matchingContact?.id ?: entry.contactId?.takeIf { it.isNotBlank() }
 
                                                     SingleTile(
+                                                        avatarName = avatarName,
                                                         title = displayName,
                                                         subtitle = subtitle,
                                                         photoUri = photoUri,
@@ -1272,15 +1273,13 @@ fun DialPadContent(
                                                         onCall = { initiateCall(entry.number) },
                                                         onClick = {
                                                             doHapticIfNeed(context, prefs)
-                                                            if (targetContactId != null) {
-                                                                navigator?.navigate(
-                                                                    ContactDetailsScreenDestination(contactId = targetContactId)
+                                                            navigator?.navigate(
+                                                                ContactDetailsScreenDestination(
+                                                                    contactId = targetContactId ?: "null",
+                                                                    phoneNumber = entry.number,
+                                                                    initialName = if (entry.number != entry.name) entry.name else null
                                                                 )
-                                                            } else {
-                                                                navigator?.navigate(
-                                                                    ContactDetailsScreenDestination(phoneNumber = entry.number)
-                                                                )
-                                                            }
+                                                            )
                                                         },
                                                         menuOffset = DpOffset(56.dp, 64.dp)
                                                     )
@@ -1532,12 +1531,16 @@ fun DialPadContent(
                                                 verticalArrangement = Arrangement.spacedBy(2.dp),
                                             ) {
                                                 filteredSearchLogsResults.forEach { log ->
-                                                    val displayName =
+                                                    val avatarName =
                                                         if (log.name == log.number) log.number.forceLtr()
                                                         else log.name?.ifEmpty { log.number } ?: log.number.ifEmpty { "Unknown" }
+                                                    val displayName =
+                                                        if (log.name == log.number) formatPhoneNumber(log.number, region).forceLtr()
+                                                        else log.name?.ifEmpty { log.number } ?: log.number.ifEmpty { "Unknown" }
                                                     SingleTile(
+                                                        avatarName = avatarName,
                                                         title = displayName,
-                                                        subtitle = if (log.name == log.number) null else log.number,
+                                                        subtitle = if (log.name == log.number) null else formatPhoneNumber(log.number, region).forceLtr(),
                                                         photoUri = log.photoUri,
                                                         phoneNumber = log.number,
                                                         trailingContent = {

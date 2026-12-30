@@ -25,7 +25,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.ContextCompat
 import dev.goodwy.rphone.cardCornerExtraSmall
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
 import dev.goodwy.rphone.view.theme.MyColors.cardColor
 
 @Composable

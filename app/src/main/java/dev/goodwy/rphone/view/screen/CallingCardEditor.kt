@@ -118,7 +118,10 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.core.view.ViewCompat
 import coil.compose.AsyncImage
 import dev.goodwy.rphone.liquidglass.backdrops.rememberLayerBackdrop
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
+import dev.goodwy.core.controller.util.PreferenceManager
+import dev.goodwy.core.view.theme.LocalIsDarkTheme
+import dev.goodwy.core.view.theme.customColors
 import dev.goodwy.rphone.cardCornerExtraSmall
 import dev.goodwy.rphone.cardSpacedBy
 import dev.goodwy.rphone.controller.util.CallingCardFont
@@ -126,7 +129,6 @@ import dev.goodwy.rphone.controller.util.CallingCardPhotoSupport
 import dev.goodwy.rphone.controller.util.CallingCardStyle
 import dev.goodwy.rphone.controller.util.CallingCardStyleCodec
 import dev.goodwy.rphone.controller.util.CallingCardTransformMath
-import dev.goodwy.rphone.controller.util.PreferenceManager
 import dev.goodwy.rphone.controller.util.WallpaperTransform
 import dev.goodwy.rphone.view.components.ColorSwatch
 import dev.goodwy.rphone.view.components.NavigationIcon
@@ -134,9 +136,7 @@ import dev.goodwy.rphone.view.components.RillDialog
 import dev.goodwy.rphone.view.components.RillDialogAction
 import dev.goodwy.rphone.view.components.Title
 import dev.goodwy.rphone.view.components.doHapticIfNeed
-import dev.goodwy.rphone.view.theme.LocalIsDarkTheme
 import dev.goodwy.rphone.view.theme.MyColors.dialpadKeyColor
-import dev.goodwy.rphone.view.theme.customColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Job

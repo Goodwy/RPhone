@@ -12,7 +12,7 @@ import androidx.core.content.ContextCompat
 import dev.goodwy.rphone.modal.`interface`.ICallLogRepository
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import dev.goodwy.rphone.controller.util.PreferenceManager
+import dev.goodwy.core.controller.util.PreferenceManager
 import dev.goodwy.rphone.modal.data.CallLogEntry
 import dev.goodwy.rphone.modal.data.CallLogFilter
 import kotlinx.coroutines.Dispatchers
@@ -29,7 +29,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.io.File
 import kotlin.time.Duration.Companion.milliseconds

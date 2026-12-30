@@ -1,12 +1,8 @@
 package dev.goodwy.rphone.view.components
 
 import android.annotation.SuppressLint
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
-import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutLinearInEasing
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -18,7 +14,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -34,9 +29,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.StarHalf
 import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.rounded.AccountCircle
 import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.CheckBox
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material3.*
@@ -48,12 +43,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
@@ -61,20 +54,30 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
 import dev.goodwy.rphone.bottomBarHeight
 import dev.goodwy.rphone.cardCornerExtraSmall
 import dev.goodwy.rphone.cardSpacedBy
-import dev.goodwy.rphone.controller.util.PreferenceManager
+import dev.goodwy.core.controller.util.PreferenceManager
 import dev.goodwy.rphone.controller.ContactsViewModel
 import dev.goodwy.rphone.modal.data.Contact
 import dev.goodwy.rphone.view.theme.MyColors.cardColor
 import dev.goodwy.rphone.view.theme.MyColors.cardColorSelected
-import dev.goodwy.rphone.view.theme.customColors
+import dev.goodwy.core.view.theme.customColors
 import com.ramcosta.composedestinations.generated.destinations.ContactDetailsScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.ContactEditScreenDestination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import dev.goodwy.core.controller.util.doHapticIfNeed
+import dev.goodwy.core.modal.data.SwipeActionType
+import dev.goodwy.core.view.components.RillAvatar
+import dev.goodwy.core.view.components.SwipeableContainer
+import dev.goodwy.rphone.controller.util.SocialUtils
+import dev.goodwy.rphone.controller.util.copyToClipboard
+import dev.goodwy.rphone.controller.util.makeCall
+import dev.goodwy.rphone.controller.util.placeCallWithSimPreference
+import dev.goodwy.rphone.feature.AppFeatures
 import dev.goodwy.rphone.modal.data.getDisplayContactInfo
 import dev.goodwy.rphone.modal.data.getDisplayName
 import dev.goodwy.rphone.view.theme.RillShapeDefaults
@@ -83,7 +86,6 @@ import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinActivityViewModel
 
 @Composable
-@OptIn(ExperimentalFoundationApi::class)
 fun AZListScroll(
     contacts: List<Contact>,
     navigator: DestinationsNavigator,
@@ -106,7 +108,6 @@ fun AZListScroll(
 
 @SuppressLint("ConfigurationScreenWidthHeight")
 @Composable
-@OptIn(ExperimentalFoundationApi::class)
 fun AZListContent(
     contacts: List<Contact>,
     navigator: DestinationsNavigator,
@@ -116,21 +117,31 @@ fun AZListContent(
     onToggleSelection: (String) -> Unit = {},
     grouped: Map<Char, List<Contact>>? = null,
 ) {
+    val context = LocalContext.current
+    val contactsVM: ContactsViewModel = koinActivityViewModel()
     val prefs = koinInject<PreferenceManager>()
     val settingsState by prefs.settingsChanged.collectAsStateWithLifecycle()
 
     val favoritesEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_FAVORITES, false)
-    val callsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_CALLS, true)
+//    val callsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_CALLS, true)
     val contactsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_CONTACTS, true)
     val dialpadEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_DIALPAD, true)
+    val recordingsEnabled =
+        AppFeatures.isCallRecorderAvailable && prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_RECORDINGS, true)
     val notesEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_NOTES, false)
     val searchEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_SEARCH, false)
     val settingsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_SETTINGS, true)
-    val showBottomBar = favoritesEnabled || callsEnabled || contactsEnabled || dialpadEnabled || notesEnabled || searchEnabled || settingsEnabled
+    val showBottomBar =
+        favoritesEnabled || contactsEnabled || dialpadEnabled || recordingsEnabled || notesEnabled || searchEnabled || settingsEnabled
 
     val displayOrder = remember(settingsState) { prefs.getInt(PreferenceManager.KEY_CONTACT_DISPLAY_ORDER, 0) }
     val sortOrder = remember(settingsState) { prefs.getInt(PreferenceManager.KEY_CONTACT_SORT_ORDER, 0) }
     val cardCornerExtraLarge  = prefs.getInt(PreferenceManager.KEY_CARD_ROUNDNESS, RillShapeDefaults.DefaultRoundness).dp
+    val swipeEnabled by remember(settingsState) { mutableStateOf(prefs.isSwipeActionsEnabled()) }
+    val swipeRightAction by remember(settingsState) { mutableStateOf(SwipeActionType.fromId(prefs.getSwipeRightActionContacts())) }
+    val swipeLeftAction by remember(settingsState) { mutableStateOf(SwipeActionType.fromId(prefs.getSwipeLeftActionContacts())) }
+    val swipeLeftSecondAction by remember(settingsState) { mutableStateOf(SwipeActionType.fromId(prefs.getSwipeLeftSecondActionContacts())) }
+    val haptics = prefs.getBoolean(PreferenceManager.KEY_APP_HAPTICS, true)
 
     val finalGrouped = remember(contacts, grouped, sortOrder) {
         if (grouped != null) return@remember grouped
@@ -178,7 +189,121 @@ fun AZListContent(
         }
     }
 
-    Box(modifier = modifier.fillMaxSize().padding(top = 8.dp)) {
+    val videoLauncher = rememberVideoLauncher()
+    var pendingDeleteId by remember { mutableStateOf<String?>(null) }
+    var showSimPicker by remember { mutableStateOf(false) }
+    var pendingNumber by remember { mutableStateOf<String?>(null) }
+    var pendingNumbers by remember { mutableStateOf<List<String>>(emptyList()) }
+    var pendingAction by remember { mutableStateOf<SwipeActionType?>(null) }
+    val simPref = remember(settingsState) { prefs.getInt(PreferenceManager.KEY_DEFAULT_SIM, prefs.getDefaultSimIndexDefault()) }
+
+    if (showSimPicker && pendingNumber != null) {
+        SimPickerDialog(
+            onDismissRequest = { showSimPicker = false },
+            onSimSelected = { handle ->
+                pendingNumber?.let { number -> makeCall(context, number, handle) }
+                showSimPicker = false
+            }
+        )
+    }
+
+    fun swipeActionForNumber(number: String, action: SwipeActionType) {
+        when (action) {
+            SwipeActionType.CALL -> {
+                placeCallWithSimPreference(context, number, simPref) {
+                    pendingNumber = number
+                    showSimPicker = true
+                }
+            }
+            SwipeActionType.MESSAGE -> {
+                val intent = Intent(Intent.ACTION_VIEW).apply {
+                    data = "sms:${number}".toUri()
+                }
+                runCatching { context.startActivity(intent) }
+            }
+            SwipeActionType.VIDEO_CALL -> videoLauncher.startVideoCall(number)
+            SwipeActionType.WHATSAPP -> SocialUtils.openWhatsAppChat(context, number)
+            SwipeActionType.TELEGRAM -> SocialUtils.openTelegramChat(context, number)
+            SwipeActionType.COPY_NUMBER -> { context.copyToClipboard(number) }
+            else -> {}
+        }
+    }
+
+    fun swipeAction(contact: Contact, action: SwipeActionType) {
+        when (action) {
+            SwipeActionType.SELECT -> {
+                onToggleSelection(contact.id)
+            }
+            SwipeActionType.DELETE -> { pendingDeleteId = contact.id }
+            else -> {
+                val primaryNumber =
+                    if (contact.phoneDetails.size != 1) contact.phoneDetails.firstOrNull { it.isPrimary }?.number
+                    else contact.phoneDetails.firstOrNull()?.number
+                if (primaryNumber != null) {
+                    swipeActionForNumber(primaryNumber, action)
+                } else {
+                    pendingNumbers = contact.phoneDetails.map { it.number }
+                    pendingAction = action
+                }
+            }
+        }
+    }
+
+    if (pendingNumbers.isNotEmpty() && pendingAction != null) {
+        NumberPickerDialog(
+            numbers = pendingNumbers,
+            onDismissRequest = {
+                pendingNumbers = emptyList()
+                pendingAction != null
+            },
+            onNumberSelected = {
+                pendingNumbers = emptyList()
+                swipeActionForNumber(it, pendingAction!!)
+                pendingAction != null
+            }
+        )
+    }
+
+    if (pendingDeleteId != null) {
+        var trashEnabled by remember { mutableStateOf(prefs.isContactsTrashEnabled()) }
+        RillDialog(
+            onDismissRequest = { pendingDeleteId = null },
+            title = if (trashEnabled) stringResource(R.string.trash_contact) else stringResource(R.string.delete_contact),
+            icon = ImageVector.vectorResource(id = R.drawable.ic_delete),
+            iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkRed,
+            iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorRed,
+            confirmButton = {
+                TextButton(onClick = {
+                    doHapticIfNeed(context, prefs)
+                    pendingDeleteId?.let { contactsVM.deleteContact(it) }
+                    pendingDeleteId = null
+                }) {
+                    Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = {
+                    doHapticIfNeed(context, prefs)
+                    pendingDeleteId = null }
+                ) {
+                    Text(stringResource(R.string.cancel))
+                }
+            }
+        ) {
+            Text(
+                if (trashEnabled) stringResource(R.string.trash_contact_subtitle)
+                else stringResource(R.string.delete_contact_subtitle),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+    }
+
+    Box(modifier = modifier
+        .fillMaxSize()
+        .padding(top = 8.dp)) {
         val configuration = LocalConfiguration.current
         val screenHeightDp = configuration.screenHeightDp.dp
         val bottomPadding = if (screenHeightDp > 340.dp) screenHeightDp - 340.dp else (screenHeightDp * 0.3f)
@@ -234,21 +359,31 @@ fun AZListContent(
 
                     Box(modifier = Modifier.padding(horizontal = 16.dp)) {
                         RillScrollAnimatedItem(delayMs = (index * 25L).coerceAtMost(250L)) {
-                            Surface(
-                                shape = shape,
-                                color = MaterialTheme.colorScheme.surface,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(bottom = bottomPadding)
+                            SwipeableContainer(
+                                enabled = swipeEnabled && !selectionMode,
+                                swipeRightAction = swipeRightAction,
+                                swipeLeftAction = swipeLeftAction,
+                                swipeLeftSecondAction = swipeLeftSecondAction,
+                                doHaptic = { if (haptics) doHapticIfNeed(context) },
+                                onSwipeRight = { swipeAction(contact, swipeRightAction) },
+                                onSwipeLeft = { swipeAction(contact, swipeLeftAction) },
+                                onSwipeLeftSecond = { swipeAction(contact, swipeLeftSecondAction) },
+                                modifier = Modifier.padding(bottom = bottomPadding)
                             ) {
-                                ContactListItem(
-                                    contact = contact,
-                                    navigator = navigator,
-                                    selectionMode = selectionMode,
-                                    isSelected = isSelected,
-                                    displayOrder = displayOrder,
-                                    onSelectToggle = { onToggleSelection(contact.id) }
-                                )
+                                Surface(
+                                    shape = shape,
+                                    color = MaterialTheme.colorScheme.surface,
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    ContactListItem(
+                                        contact = contact,
+                                        navigator = navigator,
+                                        selectionMode = selectionMode,
+                                        isSelected = isSelected,
+                                        displayOrder = displayOrder,
+                                        onSelectToggle = { onToggleSelection(contact.id) }
+                                    )
+                                }
                             }
                         }
                     }
@@ -305,7 +440,6 @@ fun AZListContent(
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun ContactListItem(
     contact: Contact,
@@ -316,7 +450,6 @@ fun ContactListItem(
     onSelectToggle: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
-    val haptic = LocalHapticFeedback.current
     val prefs = koinInject<PreferenceManager>()
     val contactsVM: ContactsViewModel = koinActivityViewModel()
     var showMenu by remember { mutableStateOf(false) }
@@ -360,7 +493,8 @@ fun ContactListItem(
             }
         ) {
             Text(
-                if (trashEnabled) stringResource(R.string.trash_contact_subtitle) else stringResource(R.string.delete_contact_subtitle),
+                if (trashEnabled) stringResource(R.string.trash_contact_subtitle)
+                else stringResource(R.string.delete_contact_subtitle),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -386,7 +520,6 @@ fun ContactListItem(
             .scale(scale),
         shadowElevation = 0.dp
     ) {
-//        val defaultOrFirstPhone = contact.phoneDetails.firstOrNull { it.isPrimary }?.number ?: contact.phoneNumbers.firstOrNull()
         val contactInfo = getDisplayContactInfo(contact)
         Row(
             modifier = Modifier
@@ -433,7 +566,8 @@ fun ContactListItem(
                 )
                 RillAvatar(
                     name = "",
-                    modifier = Modifier.size(42.dp)
+                    modifier = Modifier
+                        .size(42.dp)
                         .scale(iconScale)
                         .alpha(iconAlpha),
                     icon = Icons.Rounded.Check,
@@ -499,7 +633,7 @@ fun ContactListItem(
                     DropdownMenuItem(
                         contentPadding = PaddingValues(start = 20.dp, end = 26.dp),
                         text = { Text(stringResource(R.string.select)) },
-                        leadingIcon = { Icon(Icons.Rounded.CheckBox, null) },
+                        leadingIcon = { Icon(Icons.Outlined.CheckCircle, null) },
                         onClick = {
                             doHapticIfNeed(context, prefs)
                             showMenu = false
@@ -553,15 +687,10 @@ fun ContactListItem(
                         onClick = {
                             doHapticIfNeed(context, prefs)
                             showMenu = false
-                            val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                            clipboard.setPrimaryClip(ClipData.newPlainText("Phone number", contactInfo))
-                            Toast.makeText(context, "Number copied", Toast.LENGTH_SHORT).show()
+                            context.copyToClipboard(contactInfo)
                         }
                     )
                 }
-                HorizontalDivider(
-                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
-                )
                 DropdownMenuItem(
                     contentPadding = PaddingValues(start = 20.dp, end = 26.dp),
                     text = { Text(if (contact.isFavorite) stringResource(R.string.remove_from_favorites) else stringResource(R.string.add_to_favorites)) },
@@ -598,7 +727,7 @@ fun AlphabetSideBar(
     onLetterSelected: (Char) -> Unit,
     onDragEnd: () -> Unit
 ) {
-    var columnHeight by remember { mutableStateOf(0) }
+    var columnHeight by remember { mutableIntStateOf(0) }
 
     Surface(
         modifier = modifier

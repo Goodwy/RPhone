@@ -35,7 +35,8 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.core.content.pm.PackageInfoCompat
 import androidx.core.net.toUri
-import dev.goodwy.rphone.R
+import dev.goodwy.core.controller.util.PreferenceManager
+import dev.goodwy.core.R
 import java.io.File
 
 fun makeCall(context: Context, number: String, accountHandle: PhoneAccountHandle? = null, contactId: String? = null) {
@@ -229,7 +230,7 @@ fun processSecretCode(context: Context, fullCode: String): Boolean {
             "android.telephony.action.SECRET_CODE"
         }
         val intent1 = Intent(actionSecretCode).apply {
-            data = Uri.parse("android_secret_code://$code")
+            data = "android_secret_code://$code".toUri()
         }
         context.sendBroadcast(intent1)
         handled = true
@@ -240,7 +241,7 @@ fun processSecretCode(context: Context, fullCode: String): Boolean {
     // 3. Broadcast legacy android.provider.Telephony.SECRET_CODE for older Android receivers
     try {
         val intent2 = Intent("android.provider.Telephony.SECRET_CODE").apply {
-            data = Uri.parse("android_secret_code://$code")
+            data = "android_secret_code://$code".toUri()
         }
         context.sendBroadcast(intent2)
         handled = true
@@ -487,28 +488,6 @@ fun isCustomPermissionDevice(): Boolean {
             manufacturer.contains("oneplus")
 }
 
-
-// Goodwy
-fun String.isLetter(): Boolean {
-    return this.length == 1 && this[0].isLetter()
-}
-
-fun String.isEmoji(): Boolean {
-    return matches(
-        ("(?:[\uD83C\uDF00-\uD83D\uDDFF]|[\uD83E\uDD00-\uD83E\uDDFF]|" +
-                "[\uD83D\uDE00-\uD83D\uDE4F]|[\uD83D\uDE80-\uD83D\uDEFF]|" +
-                "[\u2600-\u26FF]\uFE0F?|[\u2700-\u27BF]\uFE0F?|\u24C2\uFE0F?|" +
-                "[\uD83C\uDDE6-\uD83C\uDDFF]{1,2}|" +
-                "[\uD83C\uDD70\uD83C\uDD71\uD83C\uDD7E\uD83C\uDD7F\uD83C\uDD8E\uD83C\uDD91-\uD83C\uDD9A]\uFE0F?|" +
-                "[\u0023\u002A\u0030-\u0039]\uFE0F?\u20E3|[\u2194-\u2199\u21A9-\u21AA]\uFE0F?|[\u2B05-\u2B07\u2B1B\u2B1C\u2B50\u2B55]\uFE0F?|" +
-                "[\u2934\u2935]\uFE0F?|[\u3030\u303D]\uFE0F?|[\u3297\u3299]\uFE0F?|" +
-                "[\uD83C\uDE01\uD83C\uDE02\uD83C\uDE1A\uD83C\uDE2F\uD83C\uDE32-\uD83C\uDE3A\uD83C\uDE50\uD83C\uDE51]\uFE0F?|" +
-                "[\u203C\u2049]\uFE0F?|[\u25AA\u25AB\u25B6\u25C0\u25FB-\u25FE]\uFE0F?|" +
-                "[\u00A9\u00AE]\uFE0F?|[\u2122\u2139]\uFE0F?|\uD83C\uDC04\uFE0F?|\uD83C\uDCCF\uFE0F?|" +
-                "[\u231A\u231B\u2328\u23CF\u23E9-\u23F3\u23F8-\u23FA]\uFE0F?)+").toRegex()
-    )
-}
-
 fun getPhoneTypeText(context: Context, type: Int?, label: String?): String {
     return when (type) {
         ContactsContract.CommonDataKinds.Phone.TYPE_CUSTOM -> label ?: context.resources.getString(R.string.no_label)
@@ -721,4 +700,77 @@ fun Context.getFileSize(uri: Uri): Long? {
         ContentResolver.SCHEME_FILE -> File(uri.path ?: "").length().takeIf { it > 0 }
         else -> null
     }
+}
+
+fun levenshteinDistance(s1: String, s2: String): Int {
+    if (s1 == s2) return 0
+    if (s1.isEmpty()) return s2.length
+    if (s2.isEmpty()) return s1.length
+
+    val d = Array(s1.length + 1) { IntArray(s2.length + 1) }
+    for (i in 0..s1.length) d[i][0] = i
+    for (j in 0..s2.length) d[0][j] = j
+
+    for (i in 1..s1.length) {
+        for (j in 1..s2.length) {
+            val cost = if (s1[i - 1] == s2[j - 1]) 0 else 1
+            d[i][j] = minOf(
+                d[i - 1][j] + 1,       // deletion
+                d[i][j - 1] + 1,       // insertion
+                d[i - 1][j - 1] + cost // substitution
+            )
+        }
+    }
+    return d[s1.length][s2.length]
+}
+
+fun matchesFuzzySearch(target: String, query: String): Boolean {
+    if (query.isBlank()) return true
+    if (target.isBlank()) return false
+
+    val tLower = target.lowercase()
+    val qLower = query.trim().lowercase()
+
+    if (tLower.contains(qLower)) return true
+
+    val tNoSpaces = tLower.replace(" ", "")
+    val qNoSpaces = qLower.replace(" ", "")
+    if (qNoSpaces.isNotEmpty() && tNoSpaces.contains(qNoSpaces)) return true
+
+    val qTokens = qLower.split("\\s+".toRegex()).filter { it.isNotBlank() }
+    val tTokens = tLower.split("[\\s_\\-•,]+".toRegex()).filter { it.isNotBlank() }
+
+    if (qTokens.isEmpty()) return false
+
+    val allTokensMatch = qTokens.all { qTok ->
+        val maxAllowedDistance = when {
+            qTok.length <= 3 -> 0
+            qTok.length in 4..6 -> 1
+            else -> 2
+        }
+
+        if (tLower.contains(qTok)) {
+            true
+        } else {
+            tTokens.any { tTok ->
+                if (tTok.contains(qTok)) true
+                else if (maxAllowedDistance > 0 && kotlin.math.abs(tTok.length - qTok.length) <= maxAllowedDistance) {
+                    levenshteinDistance(tTok, qTok) <= maxAllowedDistance
+                } else false
+            }
+        }
+    }
+
+    if (allTokensMatch) return true
+
+    val totalMaxDist = when {
+        qNoSpaces.length <= 4 -> 0
+        qNoSpaces.length in 5..8 -> 1
+        else -> 2
+    }
+    if (totalMaxDist > 0 && kotlin.math.abs(tNoSpaces.length - qNoSpaces.length) <= totalMaxDist) {
+        if (levenshteinDistance(tNoSpaces, qNoSpaces) <= totalMaxDist) return true
+    }
+
+    return false
 }

@@ -34,11 +34,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
+import dev.goodwy.core.view.theme.Rill4Theme
 import dev.goodwy.rphone.controller.util.NoteManager
 import dev.goodwy.rphone.view.components.SpringIconButton
 import dev.goodwy.rphone.view.theme.MyColors.cardColor
-import dev.goodwy.rphone.view.theme.Rill4Theme
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

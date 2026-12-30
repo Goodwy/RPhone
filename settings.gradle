@@ -39,3 +39,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "RPhone"
 include ':app'
+include ':core'
+include ':recorder'

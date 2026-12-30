@@ -29,8 +29,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.goodwy.rphone.R
-import dev.goodwy.rphone.controller.util.PreferenceManager
+import dev.goodwy.core.R
+import dev.goodwy.core.controller.util.PreferenceManager
 import org.koin.compose.koinInject
 
 /** Persisted search filter flags, defaulting to all enabled. */
@@ -108,6 +108,22 @@ fun SearchFilterButton(modifier: Modifier = Modifier, size: Dp = 52.dp) {
                 onCheckedChange = {
                     doHapticIfNeed(context, prefs)
                     prefs.setBoolean(PreferenceManager.KEY_SEARCH_FILTER_CONTACT_NOTES, it)
+                }
+            )
+            SearchFilterCheckRow(
+                label = stringResource(R.string.call_recordings),
+                checked = state.recordings,
+                onCheckedChange = {
+                    doHapticIfNeed(context, prefs)
+                    prefs.setBoolean(PreferenceManager.KEY_SEARCH_FILTER_RECORDINGS, it)
+                }
+            )
+            SearchFilterCheckRow(
+                label = stringResource(R.string.recording_notes),
+                checked = state.recordingNotes,
+                onCheckedChange = {
+                    doHapticIfNeed(context, prefs)
+                    prefs.setBoolean(PreferenceManager.KEY_SEARCH_FILTER_RECORDING_NOTES, it)
                 }
             )
         }

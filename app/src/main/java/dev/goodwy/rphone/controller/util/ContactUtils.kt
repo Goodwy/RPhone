@@ -9,7 +9,7 @@ import androidx.compose.material.icons.rounded.SimCard
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.vectorResource
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
 import dev.goodwy.rphone.modal.data.Contact
 
 object ContactUtils {

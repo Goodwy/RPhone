@@ -11,7 +11,7 @@ import com.ramcosta.composedestinations.generated.destinations.UpdatesScreenDest
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import dev.goodwy.rphone.APP_VERSION
 import dev.goodwy.rphone.GITHUB_API_RELEASES
-import dev.goodwy.rphone.controller.util.PreferenceManager
+import dev.goodwy.core.controller.util.PreferenceManager
 import dev.goodwy.rphone.controller.util.fetchLatestRelease
 import dev.goodwy.rphone.controller.util.isNewerVersion
 import dev.goodwy.rphone.view.components.UpdateAvailableDialog

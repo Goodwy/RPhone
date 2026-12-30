@@ -152,12 +152,12 @@ class RecentCallsFactory(
         views.setTextViewText(R.id.tv_time, formatRelativeTime(entry.date))
 
         val iconRes = when (entry.type) {
-            CallLog.Calls.INCOMING_TYPE -> R.drawable.ic_widget_incoming
-            CallLog.Calls.OUTGOING_TYPE -> R.drawable.ic_widget_outgoing
-            CallLog.Calls.MISSED_TYPE   -> R.drawable.ic_widget_missed
-            CallLog.Calls.REJECTED_TYPE   -> R.drawable.ic_widget_missed
-            CallLog.Calls.BLOCKED_TYPE   -> R.drawable.ic_widget_missed
-            else                        -> R.drawable.ic_widget_incoming
+            CallLog.Calls.INCOMING_TYPE -> dev.goodwy.core.R.drawable.ic_widget_incoming
+            CallLog.Calls.OUTGOING_TYPE -> dev.goodwy.core.R.drawable.ic_widget_outgoing
+            CallLog.Calls.MISSED_TYPE   -> dev.goodwy.core.R.drawable.ic_widget_missed
+            CallLog.Calls.REJECTED_TYPE   -> dev.goodwy.core.R.drawable.ic_widget_missed
+            CallLog.Calls.BLOCKED_TYPE   -> dev.goodwy.core.R.drawable.ic_widget_missed
+            else                        -> dev.goodwy.core.R.drawable.ic_widget_incoming
         }
         views.setImageViewResource(R.id.iv_call_type, iconRes)
 
@@ -186,11 +186,11 @@ class RecentCallsFactory(
         val now = System.currentTimeMillis()
         val diff = now - timestamp
         return when {
-            diff < DateUtils.MINUTE_IN_MILLIS -> context.getString(R.string.just_now)
+            diff < DateUtils.MINUTE_IN_MILLIS -> context.getString(dev.goodwy.core.R.string.just_now)
             diff < DateUtils.HOUR_IN_MILLIS   -> "${diff / DateUtils.MINUTE_IN_MILLIS}m ago"
             diff < DateUtils.DAY_IN_MILLIS    -> "${diff / DateUtils.HOUR_IN_MILLIS}h ago"
-            DateUtils.isToday(timestamp)      -> context.getString(R.string.today)
-            DateUtils.isToday(timestamp + DateUtils.DAY_IN_MILLIS) -> context.getString(R.string.yesterday)
+            DateUtils.isToday(timestamp)      -> context.getString(dev.goodwy.core.R.string.today)
+            DateUtils.isToday(timestamp + DateUtils.DAY_IN_MILLIS) -> context.getString(dev.goodwy.core.R.string.yesterday)
             else -> SimpleDateFormat("MMM d", Locale.getDefault()).format(Date(timestamp))
         }
     }

@@ -4,7 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.provider.ContactsContract
 import androidx.lifecycle.ViewModel
-import dev.goodwy.rphone.controller.util.PreferenceManager
+import dev.goodwy.core.controller.util.PreferenceManager
 import dev.goodwy.rphone.controller.util.isAlreadyDefaultDialer
 import dev.goodwy.rphone.controller.util.makeCall
 

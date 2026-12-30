@@ -1,0 +1,1229 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_launcher_name">Telefoon</string>
+    <string name="app_name" translatable="false">Rill Phone</string>
+    <string name="call_screen_sim_label" translatable="false">SIM %1$s</string>
+    <string name="label_unknown" translatable="false">Unknown</string>
+    <string name="whatsapp" translatable="false">WhatsApp</string>
+    <string name="telegram" translatable="false">Telegram</string>
+    <string name="calling_card_font_inter" translatable="false">Inter</string>
+    <string name="calling_card_font_lora" translatable="false">Lora</string>
+    <string name="calling_card_font_playfair" translatable="false">Playfair</string>
+    <string name="calling_card_font_mono" translatable="false">Mono</string>
+    <string name="calling_card_font_caveat" translatable="false">Caveat</string>
+
+    <string name="widget_description">Recente oproepen met snelkiezen</string>
+    <string name="copy" tools:ignore="PrivateResource">Kopiëren</string>
+    <string name="copy_path">Pad kopiëren</string>
+    <string name="paste">Plakken</string>
+    <string name="delete">Verwijderen</string>
+    <string name="delete_contact">Contact verwijderen</string>
+    <string name="delete_contact_subtitle">Weet je zeker dat je dit contact wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt.</string>
+    <string name="delete_contacts">Contacten verwijderen</string>
+    <string name="delete_contacts_subtitle">Weet je zeker dat je %s geselecteerde contacten wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt.</string>
+    <string name="selected_items">%s geselecteerd</string>
+    <string name="select">Selecteren</string>
+    <string name="select_all">Alles selecteren</string>
+    <string name="deselect_all">Selectie opheffen</string>
+    <string name="plus_more">%1$s (+%2$s meer)</string>
+    <string name="backspace">Backspace</string>
+    <string name="back">Terug</string>
+    <string name="edit">Bewerken</string>
+    <string name="done">Gereed</string>
+    <string name="ok">OK</string>
+    <string name="on">Aan</string>
+    <string name="off">Uit</string>
+    <string name="cancel">Annuleren</string>
+    <string name="open">Openen</string>
+    <string name="save">Opslaan</string>
+    <string name="confirm">Bevestigen</string>
+    <string name="close">Sluiten</string>
+    <string name="clear">Wissen</string>
+    <string name="share">Delen</string>
+    <string name="share_subtitle">Contactgegevens naar anderen sturen</string>
+    <string name="use">Gebruiken</string>
+    <string name="connect_via_social">Verbinden via sociale media</string>
+    <string name="import_text">Importeren</string>
+    <string name="export_text">Exporteren</string>
+    <string name="call_is_ongoing">Gesprek loopt — Tik om terug te keren</string>
+    <string name="filter_all">Alle</string>
+    <string name="filter_missed">Gemist</string>
+    <string name="filter_incoming">Inkomend</string>
+    <string name="filter_outgoing">Uitgaand</string>
+    <string name="filter_rejected">Geweigerd</string>
+    <string name="sim_picker_title">SIM-kaart selecteren</string>
+    <string name="label_unknown_number">Onbekend nummer</string>
+    <string name="reset">Resetten</string>
+    <string name="add">Toevoegen</string>
+    <string name="use_number">Nummer gebruiken: %s</string>
+    <string name="scroll_to_top">Naar boven scrollen</string>
+    <string name="details">Details</string>
+    <string name="saved">Opgeslagen</string>
+    <string name="save_failed">Opslaan mislukt</string>
+    <string name="warning">Waarschuwing</string>
+    <string name="edit_number_before_call">Nummer bewerken voor oproep</string>
+
+    <!-- Search -->
+    <string name="search">Zoeken</string>
+    <string name="search_contacts">Contacten zoeken</string>
+    <string name="no_results">Geen resultaten</string>
+    <string name="no_contacts_found">Geen contacten gevonden</string>
+    <string name="no_calls_found">Geen oproepen gevonden</string>
+    <string name="call_query">%s bellen</string>
+    <string name="voice_input">Spraakinvoer</string>
+    <string name="filter_results">Resultaten filteren</string>
+    <string name="lookup">Opzoeken</string>
+
+    <!-- Billing -->
+    <string name="no_connection">Geen verbinding</string>
+    <string name="loading_price">Laden…</string>
+
+    <!-- Project support -->
+    <string name="project_support">Projectondersteuning</string>
+    <string name="project_support_summary">Koop de betaalde app om toekomstige ontwikkelingen en extra functies te ondersteunen</string>
+    <string name="project_support_description">
+        <![CDATA[
+        Wij geloven dat privacy gratis zou moeten zijn. Daarom zijn alle essentiële functies volledig van jou zonder een cent uit te geven.<br>
+        Als je van ons werk houdt, overweeg ons een koffie te kopen. Als dank krijg je:<br> <b>alle thema\'s, aangepaste kleuren, lettertypen en instellingen voor de achtergrond van het oproepscherm.</b><br>
+        Dit is geen premiumniveau. Het is een gebaar van dank. Jouw steun houdt Rill onafhankelijk, privé en advertentievrij.
+        ]]>
+    </string>
+    <string name="support_project_to_unlock">Ondersteun het project om te ontgrendelen</string>
+    <string name="restore_purchase">Aankoop herstellen</string>
+    <string name="continue_support">Doorgaan</string>
+    <string name="monthly">Maandelijks</string>
+    <string name="monthly_description">Flexibiliteit voor wie maandelijks wil bijdragen</string>
+    <string name="yearly">Jaarlijks</string>
+    <string name="yearly_description">Jaarlijkse ondersteuning voor \'s werelds beste bel-app</string>
+    <string name="lifetime">Levenslang</string>
+    <string name="lifetime_description">Betaal één keer en geniet levenslang van ultiem gemak bij al je oproepen</string>
+    <string name="most_flexible">Meest flexibel</string>
+    <string name="bast_value">Beste waarde</string>
+    <string name="pay_once">Eenmalig betalen</string>
+    <string name="support_development">Ontwikkeling ondersteunen</string>
+    <string name="support_all_options">Alle opties ondersteunen</string>
+    <string name="support_development_description1">Rill Phone is trots open-source en volledig gratis. Jouw steun helpt ons dat zo te houden.</string>
+    <string name="support_development_description2">Met een donatie ontgrendel je niet alleen functies — je investeert in privacy, transparantie en de toekomst van echt onafhankelijke ontwikkeling.</string>
+    <string name="support_development_description3">Elke bijdrage, hoe groot of klein ook, maakt een verschil.</string>
+    <string name="unlock_all_features">Alle functies ontgrendelen</string>
+    <string name="all_features_unlocked">✨ Alle functies ontgrendeld! Bedankt voor je steun!</string>
+    <string name="thank_you_for_your_support">Bedankt voor je steun! ❤️</string>
+    <string name="features_locked">Functies vergrendeld</string>
+    <string name="your_donation_ensures">Jouw donatie zorgt voor:</string>
+    <string name="your_donation_ensures_1">✅ Regelmatige updates en beveiligingspatches</string>
+    <string name="your_donation_ensures_2">✅ Nieuwe functies en verbeteringen</string>
+    <string name="your_donation_ensures_3">✅ Gratis toegang voor iedereen</string>
+    <string name="your_donation_ensures_4">✅ Open-source ontwikkeling</string>
+
+    <!-- About -->
+    <string name="about">Over</string>
+    <string name="rate_app">App beoordelen</string>
+    <string name="other_apps">Onze andere apps</string>
+    <string name="source_code">Broncode</string>
+    <string name="privacy_policy">Privacybeleid</string>
+    <string name="github_repository">GitHub-repository</string>
+    <string name="easter_egg_hello">Hallo!</string>
+    <string name="easter_egg_unlocked">App ontgrendeld</string>
+    <string name="theme_colors_title">Huidige themakleuren</string>
+    <string name="game_title">🏇 Paardenrace</string>
+    <string name="game_cycle_day">☀️ Dag</string>
+    <string name="game_cycle_sunset">🌅 Zonsondergang</string>
+    <string name="game_cycle_night">🌙 Nacht</string>
+    <string name="game_cycle_dawn">🌅 Dageraad</string>
+    <string name="game_over">💀 Game over!</string>
+    <string name="game_score_label">Score: %1$d</string>
+    <string name="game_replay">🔄 Opnieuw spelen</string>
+    <string name="game_exit">❌ Afsluiten</string>
+    <string name="game_jump">🦘 Springen!</string>
+    <string name="game_tap_jump_hint">Tik op SPRINGEN om obstakels te vermijden!</string>
+    <string name="rate_dialog_title">Beoordeel deze app</string>
+    <string name="rate_dialog_subtitle">Je feedback helpt ons te verbeteren!</string>
+    <string name="rate_star_description">Ster %1$d</string>
+    <string name="rate_label_terrible">Vreselijk</string>
+    <string name="rate_label_bad">Slecht</string>
+    <string name="rate_label_okay">Oké</string>
+    <string name="rate_label_good">Goed</string>
+    <string name="rate_label_excellent">Uitstekend! 🎉</string>
+    <string name="rate_label_tap_hint">Tik op een ster om te beoordelen</string>
+    <string name="rate_message_appreciate">We waarderen je feedback!</string>
+    <string name="rate_message_thank_you">Bedankt!</string>
+    <string name="rate_action_submit">Feedback verzenden</string>
+
+    <!-- Updates -->
+    <string name="updates">Updates</string>
+    <string name="check_for_updates">Controleren op updates</string>
+    <string name="check_for_updates_subtitle">Controleren of een nieuwe versie beschikbaar is</string>
+    <string name="auto_check_for_updates">Automatisch controleren op updates</string>
+    <string name="auto_check_for_updates_subtitle">Automatisch controleren op nieuwe versies bij het starten van de app</string>
+    <string name="checking_for_updates">Controleren op updates…</string>
+    <string name="up_to_date">Up-to-date</string>
+    <string name="up_to_date_subtitle">De app gebruikt de nieuwste versie %1$s.</string>
+    <string name="update_available">Update beschikbaar</string>
+    <string name="update_available_subtitle">Versie %1$s is beschikbaar.</string>
+    <string name="update_available_subtitle_dialog">Een nieuwere build van Rill Phone is klaar om te downloaden en te verkennen.</string>
+    <string name="download_update">Update downloaden?</string>
+    <string name="download_update_subtitle">Rill Phone v%1$s is beschikbaar (je hebt v%2$s). Het APK-bestand wordt gedownload naar je map Downloads.</string>
+    <string name="install_update">Update installeren?</string>
+    <string name="install_update_subtitle">Update v%1$s is al gedownload. Wil je deze nu installeren?</string>
+    <string name="download">Downloaden</string>
+    <string name="not_now">Niet nu</string>
+    <string name="downloading_update">Update downloaden</string>
+    <string name="please_wait">Even geduld…</string>
+    <string name="check_failed">Controle mislukt</string>
+    <string name="check_failed_subtitle">Kon niet controleren op updates. Probeer het later opnieuw.</string>
+    <string name="download_complete">Download voltooid</string>
+    <string name="download_complete_subtitle">De update naar versie %1$s is succesvol gedownload.</string>
+    <string name="open_downloads_folder_manually">Open de map Downloads handmatig</string>
+    <string name="try_again">Opnieuw proberen</string>
+    <string name="couldnt_check_for_updates">Kon niet controleren op updates</string>
+    <string name="couldnt_check_for_updates_subtitle">Kan de GitHub-releaseopslag niet bereiken. Controleer je verbinding.</string>
+    <string name="no_release_notes">Er zijn geen release-opmerkingen voor deze versie opgegeven.</string>
+    <string name="installed">Geïnstalleerd</string>
+    <string name="latest">Nieuwste</string>
+    <string name="later">Later</string>
+    <string name="view_update">Update bekijken</string>
+
+    <!-- Contributors -->
+    <string name="contributors">Bijdragers</string>
+    <string name="development_team">Ontwikkelteam</string>
+    <string name="origin_and_credits">Herkomst &amp; credits</string>
+
+    <!-- Settings -->
+    <string name="settings">Instellingen</string>
+    <string name="appearance">Weergave</string>
+    <string name="interface_settings">Interface</string>
+    <string name="interface_settings_subtitle">Thema\'s, kleuren en lay-out</string>
+    <string name="app_theme">App-thema</string>
+    <string name="theme_auto">Automatisch</string>
+    <string name="theme_light">Licht</string>
+    <string name="theme_dark">Donker</string>
+    <string name="theme_auto_black_white">Auto Z/W</string>
+    <string name="theme_white">Wit</string>
+    <string name="theme_black">Zwart</string>
+    <string name="custom_color">Aangepaste kleuren</string>
+    <string name="custom_color_subtitle">Kleurenschema op basis van een aangepaste kleur</string>
+    <string name="hex_color">Hex-kleur</string>
+    <string name="hex_color_subtitle">Voer een geldige 6-cijferige hex-code in</string>
+    <string name="font_size">Lettergrootte</string>
+    <string name="rounding_radius">Afrondingsradius</string>
+    <string name="app_icon">App-pictogram</string>
+    <string name="app_icon_subtitle">Kies het app-pictogram op je startscherm</string>
+    <string name="app_name_change">App-naam</string>
+    <string name="language">Taal</string>
+    <string name="visual_effects">Visuele effecten</string>
+    <string name="not_supported_on_this_device">Niet ondersteund op dit apparaat</string>
+    <string name="not_supported_on_this_device_subtitle">Vervaging en Liquid Glass vereisen Android 12 of hoger</string>
+    <string name="material_liquid_you_glass">Material Liquid You Glass</string>
+    <string name="material_liquid_you_glass_subtitle">Een liquid glass-effect toepassen</string>
+    <string name="material_blur_effects">Material-vervagingseffecten</string>
+    <string name="material_blur_effects_subtitle">Een achtergrondvervagingseffect toepassen</string>
+    <string name="blur_intensity">Vervagingsintensiteit</string>
+    <string name="liquid_glass_elements">Liquid Glass-elementen</string>
+    <string name="liquid_glass_elements_subtitle">Kies welke UI-elementen het liquid glass-effect gebruiken</string>
+    <string name="screen_corner_radius">Hoekradius van het scherm</string>
+    <string name="screen_corner_radius_description">Lijn de boog uit met de hoek van je scherm</string>
+    <string name="screen_corner_radius_subtitle">Hoekradius van het display om te matchen. Beïnvloedt hoe de onderbalk de afgeronde hoeken van je apparaat volgt</string>
+    <string name="blur_effect_elements">Vervagingseffect-elementen</string>
+    <string name="blur_effect_elements_subtitle">Kies welke UI-elementen het vervagingseffect gebruiken</string>
+    <string name="bottom_navigation_bar">Onderste navigatiebalk</string>
+    <string name="liquid_glass_bottom_navigation_bar">Het liquid glass-effect toepassen op de onderste navigatiebalk</string>
+    <string name="blur_effect_bottom_navigation_bar">Een vervagingseffect toepassen op de onderste navigatiebalk</string>
+    <string name="call_screen">Oproepscherm</string>
+    <string name="liquid_glass_call_screen">Het liquid glass-effect toepassen op het oproepscherm</string>
+    <string name="blur_effect_call_screen">Een vervagingseffect toepassen op het oproepscherm</string>
+    <string name="liquid_glass_dialpad">Het liquid glass-effect toepassen op het toetsenblok</string>
+    <string name="blur_effect_dialpad">Een vervagingseffect toepassen op het toetsenblok</string>
+    <string name="scroll_animation">Scroll-animatie</string>
+    <string name="scroll_animation_device">Fade-in-animatie voor lijstitems tijdens scrollen</string>
+    <string name="call_ui">Oproep-UI</string>
+    <string name="incoming_call_ui">Inkomende oproep-UI</string>
+    <string name="incoming_call_ui_subtitle">Kies hoe je inkomende oproepen beantwoordt</string>
+    <string name="incoming_call_ui_default_swipe">Standaard vegen</string>
+    <string name="incoming_call_ui_horizontal_swipe">Horizontaal vegen (Google)</string>
+    <string name="incoming_call_ui_buttons">Knoppen</string>
+    <string name="incoming_call_ui_slide_to_answer">Veeg om te antwoorden (iOS)</string>
+    <string name="incoming_call_ui_vertical_swipe">Verticaal vegen</string>
+    <string name="dialpad_animations">Toetsenblok-animaties</string>
+    <string name="dialpad_animations_subtitle">Animaties tonen bij het typen van cijfers</string>
+    <string name="hide_dialpad_letters">Toetsenblok-letters verbergen</string>
+    <string name="hide_voice_search">Spraakzoekopdracht verbergen</string>
+    <string name="hide_voice_search_subtitle">Verbergt de knop voor spraakzoekopdracht</string>
+    <string name="settings_contacts_shortcut_title">Contacten-snelkoppelingspictogram</string>
+    <string name="settings_contacts_shortcut_description">Voegt een apart \'Contacten\'-pictogram toe aan je startscherm dat direct het tabblad Contacten opent. Schakel uit om het te verbergen</string>
+
+    <!-- Font Settings screen -->
+    <string name="font_settings_title">Lettertype-instellingen</string>
+    <string name="font_settings_description">Kies het lettertype dat in de app wordt gebruikt en pas de tekstgrootte aan je voorkeur aan</string>
+    <string name="fonts_section_label">Lettertypen</string>
+    <!-- Custom font row -->
+    <string name="custom_font">Aangepast lettertype</string>
+    <string name="custom_font_subtitle">Tik om een .ttf-bestand te kiezen</string>
+    <string name="custom_font_loaded">Aangepast lettertype geladen</string>
+    <string name="custom_font_load_failed">Kan lettertypebestand niet laden: %1$s</string>
+    <string name="custom_font_pick_file">.ttf-bestand kiezen</string>
+    <string name="custom_font_delete">Aangepast lettertype verwijderen</string>
+    <!-- Font info / license dialog -->
+    <string name="font_info_content_description">Over &amp; licentie voor %1$s</string>
+    <string name="font_info_designer_label">ONTWERPER</string>
+    <string name="font_info_about_label">OVER</string>
+    <string name="font_info_license_label">LICENTIE</string>
+    <string name="font_info_show_license">Licentietekst tonen</string>
+    <string name="font_info_hide_license">Tekst verbergen</string>
+    <string name="font_info_view_upstream">Bekijken</string>
+    <string name="font_info_license_copied">Licentie gekopieerd naar klembord</string>
+
+    <string name="сaller_ui">Beller-UI</string>
+    <string name="сaller_ui_subtitle">Pas de lay-out en bedieningselementen van het oproepscherm aan</string>
+    <string name="end_call_button">Knop Oproep beëindigen</string>
+    <string name="customize_width">Breedte aanpassen</string>
+    <string name="customize_width_subtitle">Pas de breedte van de knop Oproep beëindigen aan</string>
+
+    <string name="avatars_settings">Avatar-instellingen</string>
+    <string name="avatars_settings_subtitle">Kleuren, kaders en meer aanpassen</string>
+    <string name="avatar_colors">Avatarkleuren</string>
+    <string name="colorful">Kleurrijk</string>
+    <string name="primary_color">Primaire kleur</string>
+    <string name="secondary_color">Secundaire kleur</string>
+    <string name="google_contacts_color">Google Contacten-kleur</string>
+    <string name="show_first_letter_in_avatar">Eerste letter in avatar tonen</string>
+    <string name="show_first_letter_in_avatar_subtitle">Toont letter wanneer afbeelding ontbreekt</string>
+    <string name="avatar_frame">Avatarkader</string>
+    <string name="avatar_frame_subtitle">Toon een rand rond de avatar</string>
+    <string name="show_picture_in_avatar">Afbeelding in avatar tonen</string>
+    <string name="show_picture_in_avatar_subtitle">Toont de contactfoto indien beschikbaar</string>
+
+    <string name="navigations">Navigatie</string>
+    <string name="navigations_subtitle">Tabbladen zichtbaarheid en stijl</string>
+    <string name="tab_sections">Tabbladsecties</string>
+    <string name="tab_sections_subtitle">Kies welke tabbladen zichtbaar zijn en sleep de greep om ze opnieuw te ordenen in de navigatiebalk</string>
+    <string name="navigation_style">Navigatiestijl</string>
+    <string name="pill_style_navigation">Pill-stijl navigatie</string>
+    <string name="pill_style_navigation_subtitle">Toon een zwevende navigatiebalk in pill-stijl in plaats van de standaard onderbalk</string>
+    <string name="icon_only_bottom_bar">Onderbalk met alleen pictogrammen</string>
+    <string name="icon_only_bottom_bar_subtitle">Verwijdert tekstlabels uit de navigatie</string>
+    <string name="startup_tab">Starttabblad</string>
+    <string name="startup_tab_subtitle">Kies welk tabblad opent wanneer de app start</string>
+    <string name="last_used">Laatst gebruikt</string>
+
+    <string name="calls_and_system">Oproepen &amp; systeem</string>
+    <string name="call_settings">Oproepinstellingen</string>
+    <string name="call_settings_subtitle">Accounts, sensor en zakmodus</string>
+    <string name="default_sim">Standaard SIM</string>
+    <string name="ask_first">Eerst vragen</string>
+    <string name="calling_accounts">Belaccounts</string>
+    <string name="system_settings">Systeeminstellingen</string>
+    <string name="call_behavior">Oproepgedrag</string>
+    <string name="proximity_sensor">Nabijheidssensor op de achtergrond</string>
+    <string name="proximity_sensor_subtitle">Scherm uitschakelen wanneer telefoon tijdens een gesprek bij het oor is</string>
+    <string name="proximity_sensor_disable_in_background_title">Nabijheidssensor op de achtergrond uitschakelen</string>
+    <string name="proximity_sensor_disable_in_background_subtitle">Schakel de nabijheidssensor uit wanneer het oproepscherm is geminimaliseerd</string>
+    <string name="pocket_mode_prevention">Zakmodus-preventie</string>
+    <string name="pocket_mode_prevention_subtitle">Voorkom onbedoeld beantwoorden/weigeren wanneer de telefoon in je zak zit</string>
+    <string name="floating_ongoing_call">Zwevende oproep</string>
+    <string name="floating_ongoing_call_subtitle">Toon een sleepbare zwevende bel tijdens oproepen. Vereist de machtiging \'Over andere apps weergeven\'</string>
+    <string name="direct_call_on_tap">Direct bellen bij tikken</string>
+    <string name="direct_call_on_tap_subtitle">Tik op een oproeplogboekitem om direct te bellen</string>
+    <string name="auto_speaker">Automatische luidspreker</string>
+    <string name="auto_speaker_subtitle">Automatisch overschakelen naar luidspreker wanneer de telefoon van het oor is, en terug naar de oorspeaker wanneer dichtbij</string>
+    <string name="fullscreen_calls">Volledig scherm-oproepen</string>
+    <string name="fullscreen_calls_subtitle">Inkomende oproepen worden altijd op volledig scherm weergegeven</string>
+    <string name="fullscreen_calls_off_subtitle">Inkomende oproepen worden waar mogelijk als melding weergegeven</string>
+    <string name="open_call_screen_from_notification">Oproepscherm openen na beantwoorden</string>
+    <string name="open_call_screen_from_notification_subtitle">Toon het oproepscherm wanneer je vanuit een melding antwoordt. Schakel uit om in de huidige app te blijven</string>
+    <string name="colorized_call_notification">Gekleurde oproepmeldingen</string>
+    <string name="colorized_call_notification_subtitle">Gebruikt de systeemaccentkleur als meldingsachtergrond. Schakel dit in als de knoppen van de oproepmelding moeilijk leesbaar zijn op je apparaat; schakel het uit als tekst en pictogrammen inconsistent lijken (bijv. zwarte tekst op een donkere knop)</string>
+
+    <!-- Speed dial -->
+    <string name="settings_speed_dial_title">Snelkiezen</string>
+    <string name="settings_speed_dial_enable">Snelkiezen inschakelen</string>
+    <string name="settings_speed_dial_enable_supporting">Houd een toets ingedrukt om het toegewezen nummer te bellen</string>
+    <string name="settings_speed_dial_assignments_header">Toewijzingen</string>
+    <string name="settings_speed_dial_not_assigned">Niet toegewezen</string>
+    <string name="settings_speed_dial_no_number">Geen nummer</string>
+    <string name="settings_speed_dial_open">Snelkiezen-instellingen openen?</string>
+
+    <!-- Call Log -->
+    <string name="settings_call_log_limit">Limiet recente oproepen</string>
+    <string name="settings_call_log_limit_supporting">Beperk het aantal geladen recente oproeplogboekitems om laadsnelheid en prestaties te verbeteren</string>
+    <string name="settings_call_log_limit_100">100 oproepen</string>
+    <string name="settings_call_log_limit_250">250 oproepen</string>
+    <string name="settings_call_log_limit_500">500 oproepen</string>
+    <string name="settings_call_log_limit_1000">1.000 oproepen</string>
+    <string name="settings_call_log_limit_unlimited">Onbeperkt</string>
+    <string name="settings_include_day_of_week">Weekdag tonen in datumkoppen</string>
+    <string name="settings_include_day_of_week_supporting">Voegt de weekdag toe aan datumkoppen in je recente oproepen</string>
+
+    <string name="quick_response">Snel antwoord</string>
+    <string name="quick_responses">Snelle antwoorden</string>
+    <string name="quick_responses_subtitle">Beheer vooraf ingestelde SMS-weigeringsantwoorden voor inkomende oproepen</string>
+    <string name="quick_responses_description">Tik tijdens een inkomende oproep op de berichtknop om te weigeren en een van deze vooraf ingestelde antwoorden via SMS te verzenden.</string>
+    <string name="add_response">Snel antwoord toevoegen</string>
+    <string name="edit_response">Snel antwoord bewerken</string>
+    <string name="default_quick_responses_1">Kan nu niet praten. Wat is er?</string>
+    <string name="default_quick_responses_2">Ik bel je zo terug.</string>
+    <string name="default_quick_responses_3">Ik bel je later terug.</string>
+    <string name="default_quick_responses_4">Kan nu niet praten. Bel me later?</string>
+    <string name="write_your_own">Schrijf je eigen…</string>
+    <string name="type_message">Typ een bericht</string>
+    <string name="canned_responses">Vooraf ingestelde antwoorden (%s)</string>
+    <string name="no_quick_responses_configured">Geen snelle antwoorden geconfigureerd</string>
+    <string name="reset_to_defaults">Resetten naar standaard</string>
+    <string name="reset_to_defaults_description">Oorspronkelijke vooraf ingestelde snelle antwoorden herstellen?</string>
+    <string name="decline_call_and_reply_to">Oproep weigeren en antwoorden aan %s</string>
+    <string name="send">Verzenden</string>
+
+    <string name="sound_and_vibration">Geluid &amp; trilling</string>
+    <string name="sound_and_vibration_subtitle">Beltonen, toetsenbloktonen en haptiek in de hele app</string>
+    <string name="tap_haptics">Tik-haptiek</string>
+    <string name="enable_tap_haptics">Tik-haptiek inschakelen</string>
+    <string name="haptics_intensity">Intensiteit</string>
+    <string name="haptics_soft">Zacht</string>
+    <string name="haptics_strong">Sterk</string>
+    <string name="haptics_custom">Aangepast</string>
+    <string name="preview_haptic">Haptiek voorbeeld</string>
+    <string name="ringtone_settings">Beltooninstellingen</string>
+    <string name="dialpad_tones">Toetsenbloktonen</string>
+    <string name="dialpad_tones_subtitle">Toetsenbloktoon die klinkt bij het indrukken van toetsen</string>
+    <string name="calls">Oproepen</string>
+    <string name="vibrate_on_answer">Trillen bij beantwoorden</string>
+    <string name="vibrate_on_answer_subtitle">Trillen wanneer de andere partij opneemt</string>
+    <string name="vibrate_on_hang_up">Trillen bij ophangen</string>
+    <string name="vibrate_on_hang_up_subtitle">Trillen wanneer de oproep eindigt</string>
+    <string name="haptics_across_app">Haptiek in de hele app</string>
+    <string name="scroll_haptics">Scroll-haptiek</string>
+    <string name="scroll_haptics_subtitle">Trillen bij scrollgebaren in de app</string>
+    <string name="haptic_interval">Haptiek-interval</string>
+    <string name="haptic_interval_value">1 per %.1f cm</string>
+    <string name="haptic_strength">Haptiek-sterkte</string>
+
+    <!-- Flash Notification on Call -->
+    <string name="flash_on_call">Flits bij oproep</string>
+    <string name="flash_on_call_subtitle">Cameraflitser laten knipperen bij inkomende oproepen</string>
+    <string name="flash_on_call_mode">Flitsmodus</string>
+    <string name="flash_mode_always">Altijd</string>
+    <string name="flash_mode_silent_vibrate">Alleen stil / trillen</string>
+
+    <string name="manage_blocked">Geblokkeerden beheren</string>
+    <string name="manage_blocked_subtitle">Beheer geblokkeerde oproepen en spam</string>
+    <string name="blocked_numbers">Geblokkeerde nummers</string>
+    <string name="blocked_numbers_system_info">Oproepen van nummers op de systeemblokkeerlijst worden door Android gefilterd voordat onze app ze ontvangt. We hebben geen controle over dit gedrag.</string>
+    <string name="blocking_notifications">Blokkeringsmeldingen</string>
+    <string name="blocking_notifications_subtitle">Toon een melding met lage prioriteit voor geblokkeerde oproepen</string>
+    <string name="block_method">Blokkeermethode</string>
+    <string name="block_method_subtitle">Hoe geblokkeerde oproepen worden afgehandeld</string>
+    <string name="decline_automatically">Automatisch weigeren</string>
+    <string name="ring_silently">Stil rinkelen</string>
+    <string name="log_visibility">Zichtbaarheid in logboek</string>
+    <string name="log_visibility_subtitle">Geblokkeerde oproepen in recente tonen of verbergen</string>
+    <string name="hide_from_logs">Verbergen uit logboeken</string>
+    <string name="show_in_logs">Tonen in logboeken</string>
+    <string name="blocked_size">Geblokkeerd: %s</string>
+    <string name="blocking_pattern_notifications">Patroongebaseerde oproepblokkeringsmeldingen</string>
+    <string name="blocking_pattern_notifications_subtitle">Toon een melding met lage prioriteit over geblokkeerde oproepen op basis van patroon</string>
+    <string name="add_blocked_number">Nummer of patroon toevoegen</string>
+    <string name="add_blocked_number_subtitle">Blokkeer een specifiek nummer of gebruik * als jokerteken</string>
+    <string name="blocked_pattern_label">Jokertekenpatroon</string>
+    <string name="system_blocked_numbers">Systeemblokkeerlijst</string>
+    <string name="system_blocked_numbers_subtitle">Open de instellingen van de OS-blokkeerlijst</string>
+    <string name="number_or_pattern">Nummer of patroon</string>
+    <string name="pattern_help_text">Gebruik * als jokerteken.\nVoorbeelden: +1800* (begint met), *1919 (eindigt met), *800* (bevat).</string>
+    <string name="unblock_number">Nummer deblokkeren</string>
+    <string name="unblock_number_confirm">%s uit de blokkeerlijst verwijderen?</string>
+    <string name="block_number_failed">Kan nummer niet blokkeren. Zorg ervoor dat RPhone is ingesteld als de standaard telefoon-app.</string>
+
+    <!-- Call Recorder -->
+    <string name="recording">Gespreksopname</string>
+    <string name="recordings">Opnamen</string>
+    <string name="call_recordings">Gespreksopnamen</string>
+    <string name="recording_notes">Notities bij opname</string>
+    <string name="add_recording_notes">Notities toevoegen aan deze opname…</string>
+    <string name="settings_call_recording">Instellingen voor gespreksopname</string>
+    <string name="settings_call_recording_title">Gespreksopname</string>
+    <string name="settings_call_recording_subtitle">Stel automatische gespreksopname, audioformaat en waar opnamen worden opgeslagen in</string>
+    <string name="settings_enable_call_recording_title">Gespreksopname inschakelen</string>
+    <string name="settings_enable_call_recording_on">Gespreksopname is actief. Schakel uit om alle gespreksmonitoring volledig te stoppen</string>
+    <string name="settings_enable_call_recording_off">Uit — gesprekken worden niet gecontroleerd of opgenomen</string>
+    <string name="settings_auto_delete_title">Automatisch verwijderen</string>
+    <string name="settings_auto_delete_with_respect_to_time_title">Automatisch verwijderen op basis van tijd</string>
+    <string name="settings_auto_delete_with_respect_to_time_subtitle">Opnamen verwijderen ouder dan:</string>
+    <string name="settings_auto_delete_with_respect_to_time_description">Opnamen ouder dan %1$s %2$s worden verwijderd bij de volgende keer dat de app wordt geopend</string>
+    <string name="settings_auto_delete_with_respect_to_space_title">Automatisch verwijderen op basis van ruimte</string>
+    <string name="settings_auto_delete_with_respect_to_space_subtitle">Oudste opnamen verwijderen wanneer de map groter is dan:</string>
+    <string name="settings_auto_delete_with_respect_to_space_description">Oudste opnamen worden verwijderd wanneer de map groter is dan %1$s %2$s</string>
+    <string name="recording_info_type">Type</string>
+    <string name="recording_info_merged_call">Samengevoegd gesprek (2 personen)</string>
+    <string name="recording_info_multi_party_call">Gesprek met meerdere deelnemers</string>
+    <string name="recording_info_contact_1">Contact 1</string>
+    <string name="recording_info_number_1">Nummer 1</string>
+    <string name="recording_info_contact_2">Contact 2</string>
+    <string name="recording_info_number_2">Nummer 2</string>
+    <string name="size">Grootte</string>
+    <string name="newest_first">Nieuwste eerst</string>
+    <string name="oldest_first">Oudste eerst</string>
+    <string name="name_a_z">Naam A → Z</string>
+    <string name="name_z_a">Naam Z → A</string>
+    <string name="date">Datum</string>
+    <string name="direction">Richting</string>
+    <string name="time">Tijd</string>
+    <string name="duration">Duur</string>
+    <string name="format">Formaat</string>
+    <string name="favorite">Favoriet</string>
+    <string name="yes">Ja</string>
+    <string name="no">Nee</string>
+    <string name="call_recording_disabled_banner_title">Gespreksopname is uitgeschakeld</string>
+    <string name="call_recording_disabled_banner_subtitle">Gesprekken worden niet gecontroleerd of opgenomen. Tik om in te schakelen in Instellingen.</string>
+    <string name="no_recordings_yet">Nog geen opnamen</string>
+    <string name="no_recordings_yet_description">Opnamen verschijnen hier zodra gesprekken zijn opgenomen</string>
+    <string name="no_favorites_recordings_yet_description">Markeer de gespreksopname met een hart om deze hier toe te voegen</string>
+    <string name="recording_play">Afspelen</string>
+    <string name="recording_pause">Pauzeren</string>
+    <string name="recording_seek_back">Terug</string>
+    <string name="recording_seek_forward">Vooruit</string>
+    <string name="recording_selected">Geselecteerd</string>
+    <string name="recording_share">Opname delen</string>
+    <string name="recording_share_multiple">Opnamen delen</string>
+    <string name="recording_delete_dialog_title">Opname verwijderen?</string>
+    <string name="recording_delete_dialog_message">De opname van %1$s wordt permanent verwijderd. Deze actie kan niet ongedaan worden gemaakt.</string>
+    <string name="recording_multi_call_one_on_hold">1 actief, 1 in de wacht • %1$s &amp; %2$s</string>
+    <string name="recording_multi_call_two_connected">2 gesprekken verbonden</string>
+    <string name="setup_progress">Voortgang instellingen</string>
+    <string name="recording_banner_shizuku_not_installed_title">Shizuku is niet geïnstalleerd</string>
+    <string name="recording_banner_shizuku_not_installed_subtitle">Tik om Shizuku te installeren</string>
+    <string name="recording_banner_shizuku_not_installed_warning">Installatie van Shizuku vereist</string>
+    <string name="recording_banner_shizuku_not_installed_description">Android beperkt het opnemen van de audio van de externe gesprekspartner. Shizuku biedt verhoogde ADB-toegang om heldere tweerichtingsgespreksaudio op te nemen zonder root.</string>
+    <string name="call_recording_play_restriction_title">Gespreksopname is niet beschikbaar in deze build</string>
+    <string name="call_recording_play_restriction_body">Het Google Play-beleid staat apps niet toe telefoongesprekken op te nemen via de Accessibility API. Deze versie van Rill Phone wordt via Google Play gedistribueerd, dus gespreksopname is niet inbegrepen. Je kunt de broncode en builds bekijken op GitHub.</string>
+    <string name="call_recording_play_restriction_action">Bekijken op GitHub</string>
+    <string name="recording_banner_shizuku_not_running_title">Shizuku wordt niet uitgevoerd</string>
+    <string name="recording_banner_shizuku_not_running_subtitle">Tik om Shizuku te openen en de service te activeren (vereist ADB of root)</string>
+    <string name="recording_banner_shizuku_no_permission_title">Toestemming vereist</string>
+    <string name="recording_banner_shizuku_no_permission_subtitle">Tik om Shizuku toegang tot deze app te geven</string>
+
+    <!-- Spam Protection -->
+    <string name="spam_protection">Spambeveiliging</string>
+    <string name="spam_protection_subtitle">Spamdetectie op het apparaat, STIR/SHAKEN &amp; offline blokkeerlijsten</string>
+    <string name="spam_enable_protection">Spambeveiliging inschakelen</string>
+    <string name="spam_enable_protection_subtitle">Screen inkomende oproepen lokaal zonder gegevens naar een server te sturen</string>
+    <string name="spam_privacy_badge_title">100% privacy op het apparaat</string>
+    <string name="spam_privacy_badge_subtitle">Alle spamcontroles worden lokaal op je apparaat uitgevoerd. Telefoonnummers en oproeplogboeken verlaten nooit je telefoon.</string>
+    <string name="spam_screening_role_title">Systeemoproepenscreening inschakelen</string>
+    <string name="spam_screening_role_subtitle">Verleen de rol \'Beller-ID &amp; spambeveiliging\' zodat Rill Phone oproepen kan screenen voordat ze overgaan</string>
+    <string name="spam_screening_role_active">Systeemoproepenscreening actief</string>
+    <string name="spam_screening_role_active_subtitle">Inkomende oproepen worden door Rill Phone gescreend voordat ze overgaan</string>
+    <string name="spam_screening_grant_action">Inschakelen</string>
+    <string name="spam_action_mode">Wanneer spam wordt gedetecteerd</string>
+    <string name="spam_action_mode_subtitle">Kies hoe vermoedelijke spamoproepen worden afgehandeld</string>
+    <string name="spam_action_warn">Waarschuwen op oproepscherm</string>
+    <string name="spam_action_silence">Automatisch dempen</string>
+    <string name="spam_action_decline">Automatisch weigeren</string>
+    <string name="spam_detection_rules">Detectieregels</string>
+    <string name="spam_silence_unknown">Onbekende bellers dempen</string>
+    <string name="spam_silence_unknown_subtitle">Oproepen van nummers die niet in je contacten zijn opgeslagen dempen</string>
+    <string name="spam_block_private">Privé- &amp; verborgen nummers filteren</string>
+    <string name="spam_block_private_subtitle">Oproepen met verborgen beller-ID dempen of weigeren</string>
+    <string name="spam_stir_shaken">Beller-ID-spoofingcontrole</string>
+    <string name="spam_stir_shaken_subtitle">Markeer oproepen die de STIR/SHAKEN-verificatie van de provider niet doorstaan (Android 11+)</string>
+    <string name="spam_burst_protection">Bescherming tegen snelle herhaalde oproepen</string>
+    <string name="spam_burst_protection_subtitle">Markeer onbekende nummers die binnen korte tijd herhaaldelijk bellen</string>
+    <string name="spam_neighbor_spoofing">Detectie van buurspoofing</string>
+    <string name="spam_neighbor_spoofing_subtitle">Waarschuw wanneer een onbekende beller je lokale netnummer nabootst</string>
+    <string name="spam_notifications">Spammeldingen</string>
+    <string name="spam_notifications_subtitle">Toon een melding met lage prioriteit wanneer een spamoproep wordt gefilterd</string>
+    <string name="spam_database_section">Lokale spammlijst</string>
+    <string name="spam_add_number">Spamnummer melden</string>
+    <string name="spam_add_number_subtitle">Voeg een nummer toe aan je lokale spammlijst</string>
+    <string name="spam_view_list">Lokale spammlijst (%d)</string>
+    <string name="spam_view_list_empty">Geen nummers in lokale spammlijst</string>
+    <string name="spam_view_list_subtitle">Bekijk of verwijder gemelde en geïmporteerde spamnummers</string>
+    <string name="spam_import_blocklist">Offline blokkeerlijst importeren</string>
+    <string name="spam_import_blocklist_subtitle">Laad nummers uit een lokaal CSV- of TXT-bestand</string>
+    <string name="spam_export_blocklist">Spammlijst exporteren</string>
+    <string name="spam_export_blocklist_subtitle">Sla je lokale spamdatabase op als CSV-bestand</string>
+    <string name="spam_manage_blocked_link">Geblokkeerde nummers &amp; jokertekenpatronen</string>
+    <string name="spam_manage_blocked_link_subtitle">Beheer exacte blokkades en jokertekenregels</string>
+    <string name="spam_category_label">Categorie</string>
+    <string name="spam_category_spam">Spam</string>
+    <string name="spam_category_not_spam">Geen spam</string>
+    <string name="spam_category_telemarketer">Telemarketing</string>
+    <string name="spam_category_scam">Oplichting / fraude</string>
+    <string name="spam_category_robocall">Automatische oproep</string>
+    <string name="spam_category_spoofed">Waarschijnlijk gespoofd</string>
+    <string name="spam_category_private">Privénummer</string>
+    <string name="spam_category_unknown">Onbekende beller</string>
+    <string name="spam_category_reported">Door gebruiker gemeld</string>
+    <string name="spam_also_block_system">Ook toevoegen aan systeemblokkeerlijst</string>
+    <string name="spam_report_action">Als spam melden</string>
+    <string name="spam_reported_toast">%s als spam gemeld</string>
+    <string name="spam_invalid_number_toast">Voer een geldig telefoonnummer in</string>
+    <string name="spam_import_success">%1$d nummers geïmporteerd (%2$d overgeslagen)</string>
+    <string name="spam_import_empty">Geen geldige nummers gevonden in bestand</string>
+    <string name="spam_export_success">Spammlijst geëxporteerd</string>
+    <string name="spam_export_empty">Lokale spammlijst is leeg</string>
+    <string name="spam_add_confirm">%s toevoegen aan je lokale spammlijst?</string>
+    <string name="spam_remove_confirm">%s verwijderen uit je lokale spammlijst?</string>
+    <string name="spam_clear_imported">Geïmporteerde blokkeerlijsten wissen</string>
+    <string name="spam_clear_imported_confirm">Alle nummers verwijderen die via geïmporteerde blokkeerlijstbestanden zijn toegevoegd?</string>
+    <string name="spam_badge_suspected">Vermoedelijke spam</string>
+    <string name="spam_badge_spoofed">Niet geverifieerd / waarschijnlijk gespoofd</string>
+    <string name="spam_badge_verified">Geverifieerde beller</string>
+    <string name="notif_spam_call_title">Spamoproep gefilterd</string>
+    <string name="notif_spam_call_text">%1$s (%2$s)</string>
+
+    <string name="authentication">Authenticatie</string>
+    <string name="authentication_method">Authenticatiemethode</string>
+    <string name="system_biometrics">Systeembiometrie</string>
+    <string name="system_biometrics_subtitle">Vingerafdruk, gezichtsontgrendeling of apparaatreferenties</string>
+    <string name="system_biometrics_not_available">Niet beschikbaar op dit apparaat</string>
+    <string name="custom_biometrics">Aangepaste biometrie</string>
+    <string name="custom_pin">Aangepaste pincode</string>
+    <string name="custom_password">Aangepast wachtwoord</string>
+    <string name="pin">Pincode</string>
+    <string name="pin_subtitle">Stel een numerieke pincode in</string>
+    <string name="password">Wachtwoord</string>
+    <string name="password_subtitle">Stel een aangepast alfanumeriek wachtwoord in</string>
+    <string name="remove_biometric">Biometrische vergrendeling verwijderen</string>
+    <string name="not_configured">Niet geconfigureerd</string>
+    <string name="lock_app_on_open">App vergrendelen bij openen</string>
+    <string name="lock_app_on_open_subtitle">Authenticatie vereisen bij openen van de app</string>
+    <string name="lock_call_actions">Oproepacties vergrendelen</string>
+    <string name="lock_call_actions_subtitle">Authenticatie vereisen om inkomende oproepen te beantwoorden of te weigeren</string>
+    <string name="lock_scope">Bereik van oproepvergrendeling</string>
+    <string name="all_calls">Alle oproepen</string>
+    <string name="all_calls_subtitle">Biometrie vereist voor elke inkomende oproep</string>
+    <string name="blacklist">Zwarte lijst</string>
+    <string name="blacklist_count">Contacten voor wie authenticatie bij beantwoorden is ingeschakeld: %s</string>
+    <string name="blacklist_subtitle">Kies contacten die biometrie vereisen om te beantwoorden</string>
+    <string name="whitelist">Witte lijst</string>
+    <string name="whitelist_count">Contacten voor wie authenticatie bij beantwoorden is uitgeschakeld: %s</string>
+    <string name="whitelist_subtitle">Kies contacten om de biometrische vergrendeling over te slaan</string>
+    <string name="select_contacts">Contacten selecteren</string>
+    <string name="set_pin">Pincode instellen</string>
+    <string name="set_pin_subtitle">Voer een 4-cijferige pincode in</string>
+    <string name="enter_pin">Pincode invoeren</string>
+    <string name="confirm_pin">Pincode bevestigen</string>
+    <string name="confirm_pin_subtitle">Voer je pincode opnieuw in om te bevestigen</string>
+    <string name="incorrect_pin">Onjuiste pincode. Probeer het opnieuw.</string>
+    <string name="pin_dont_match">Pincodes komen niet overeen. Begin opnieuw.</string>
+    <string name="set_password">Wachtwoord instellen</string>
+    <string name="set_password_subtitle">Voer een willekeurig wachtwoord in. Letters, cijfers en speciale tekens worden ondersteund.</string>
+    <string name="enter_password">Wachtwoord invoeren</string>
+    <string name="confirm_password">Wachtwoord bevestigen</string>
+    <string name="incorrect_password">Onjuist wachtwoord</string>
+    <string name="incorrect_password_subtitle">Wachtwoord moet minimaal 4 tekens bevatten</string>
+    <string name="password_dont_match">Wachtwoorden komen niet overeen</string>
+    <string name="lock_on_minimize">Vergrendelen bij minimaliseren</string>
+    <string name="lock_on_minimize_subtitle">Als dit is uitgeschakeld, wordt de app alleen beëindigd wanneer deze volledig uit het geheugen is verwijderd</string>
+    <string name="verify_your_identity_to_continue">Verifieer je identiteit om door te gaan</string>
+    <string name="verify_your_identity_to_access_call">Verifieer je identiteit om toegang te krijgen tot deze oproep</string>
+    <string name="lock_timeout">Vergrendelingstime-out</string>
+    <string name="immediately_on_exit">Onmiddellijk bij verlaten</string>
+    <string name="after_1_minute">Na 1 minuut</string>
+    <string name="after_5_minutes">Na 5 minuten</string>
+    <string name="after_15_minutes">Na 15 minuten</string>
+    <string name="after_30_minutes">Na 30 minuten</string>
+
+    <string name="manage_contacts">Contacten beheren</string>
+    <string name="manage_contacts_subtitle">Privécontacten, accounts om te tonen en je lijst opschonen</string>
+    <string name="display">Weergave</string>
+    <string name="sort_by">Sorteren op</string>
+    <string name="name_format">Naamformaat</string>
+    <string name="first_name_first">Voornaam eerst</string>
+    <string name="last_name_first">Achternaam eerst</string>
+    <string name="merge_and_fix">Samenvoegen &amp; repareren</string>
+    <string name="standardize">Standaardiseren</string>
+    <string name="standardize_phone_numbers">Telefoonnummers standaardiseren</string>
+    <string name="standardize_phone_numbers_subtitle">Spaties en speciale tekens uit telefoonnummers verwijderen</string>
+    <string name="total_contacts">Totaal aantal contacten</string>
+    <string name="contacts_with_changes">Contacten met wijzigingen</string>
+    <string name="numbers_to_standardize">Nummers om te standaardiseren</string>
+    <string name="all_numbers_are_already_standardized">✅ Alle nummers zijn al gestandaardiseerd!</string>
+    <string name="examples_of_changes">Voorbeelden van wijzigingen:</string>
+    <string name="and_more">En %s meer…</string>
+
+    <string name="contacts_trash_title">Prullenbak</string>
+    <string name="contacts_trash_empty_title">Prullenbak is leeg</string>
+    <string name="contacts_trash_empty_desc">Contacten die zijn verwijderd met de prullenbak ingeschakeld, verschijnen hier 30 dagen voordat ze permanent worden verwijderd.</string>
+    <string name="contacts_trash_header_hint">Items in de prullenbak worden na 30 dagen permanent verwijderd</string>
+    <string name="contacts_trash_restore_action">Herstellen</string>
+    <string name="contacts_trash_delete_action">Permanent verwijderen</string>
+    <string name="contacts_trash_delete_action_subtitle">“%1$s” permanent verwijderen? Deze actie kan niet ongedaan worden gemaakt.</string>
+    <string name="contacts_trash_empty_all">Prullenbak legen</string>
+    <string name="contacts_trash_empty_all_confirm_title">Prullenbak legen?</string>
+    <string name="contacts_trash_empty_all_confirm_msg">Alle %1$d contacten in de prullenbak worden permanent verwijderd. Deze actie kan niet ongedaan worden gemaakt.</string>
+    <string name="contacts_trash_restored_toast">%1$s hersteld</string>
+    <string name="contacts_trash_days_left">Nog %1$s dagen</string>
+    <string name="settings_contacts_trash_title">Prullenbak voor verwijderde contacten</string>
+    <string name="settings_contacts_trash_supporting">Bewaar verwijderde contacten 30 dagen in de prullenbak voordat je ze permanent verwijdert</string>
+    <string name="settings_contacts_trash_view_supporting">Bekijk en herstel verwijderde contacten (%1$d in prullenbak)</string>
+    <string name="trash_contact">Naar prullenbak verplaatsen</string>
+    <string name="trash_contact_subtitle">Weet je zeker dat je dit contact naar de prullenbak wilt verplaatsen? Het kan binnen 30 dagen worden hersteld.</string>
+    <string name="trash_contacts_subtitle">Weet je zeker dat je %s geselecteerde contacten naar de prullenbak wilt verplaatsen? Ze kunnen binnen 30 dagen worden hersteld.</string>
+
+    <string name="merging_contacts">Contacten samenvoegen</string>
+    <string name="merging_contacts_subtitle">Dubbele contacten vinden en samenvoegen</string>
+    <string name="merging_contacts_description">Samengevoegde contacten zijn meerdere items uit verschillende accounts die aan elkaar zijn gekoppeld. Je kunt elke bron afzonderlijk bewerken of de koppeling verbreken.</string>
+    <string name="no_duplicates_found">Geen duplicaten gevonden</string>
+    <string name="duplicates_in">Duplicaten in: %s</string>
+    <string name="merge_duplicates">Duplicaten samenvoegen (%s contacten)</string>
+
+    <string name="unmerging_contacts">Contacten ontkoppelen</string>
+    <string name="unmerging_contacts_subtitle">Samengevoegde contacten vinden en ontkoppelen</string>
+    <string name="unmerging_contacts_description">Contactinformatie is afkomstig uit meerdere bronnen. Selecteer er één om te bewerken, of ontkoppel alles om ze als afzonderlijke contacten te hebben.</string>
+    <string name="no_merged_contacts_found">Geen samengevoegde contacten gevonden</string>
+    <string name="merged_from_sources">Samengevoegd uit %s bronnen</string>
+    <string name="unlink">Ontkoppelen</string>
+    <string name="warning_cannot_be_undone">⚠️ Deze actie kan niet ongedaan worden gemaakt.</string>
+
+    <string name="managing_contact_sources">Contactbronnen beheren</string>
+    <string name="managing_contact_sources_subtitle">Kies welke accounts je in je lijst toont</string>
+    <string name="managing_contact_sources_description">Selecteer welke accounts zichtbaar moeten zijn in je contactenlijst. Als je een account deselecteert, worden de contacten verborgen maar niet verwijderd.</string>
+    <string name="contact_sources">Contactbronnen</string>
+    <string name="contacts_stored_on_app">Contacten opgeslagen in app</string>
+    <string name="contacts_stored_on_device">Contacten opgeslagen op apparaat</string>
+
+    <string name="private_contacts">Privécontacten</string>
+    <string name="private_contacts_subtitle">Beheer je versleutelde lokale contacten</string>
+
+    <!-- Voicemail -->
+    <string name="settings_voicemail_title">Voicemail</string>
+
+    <!-- Call -->
+    <string name="call_failed_airplane_mode">Kan niet bellen terwijl vliegtuigmodus aan staat</string>
+    <string name="call_failed_no_network">Oproep mislukt: mobiel netwerk niet beschikbaar</string>
+    <string name="call_failed_restricted">Oproep mislukt: oproep is beperkt</string>
+    <string name="call_failed_generic">Oproep kon niet worden voltooid</string>
+    <string name="no_valid_app_found">Geen geschikte app gevonden</string>
+    <string name="video_call">Videogesprek</string>
+    <string name="voice_call">Spraakgesprek</string>
+    <string name="call">Oproep</string>
+    <string name="incoming">Inkomend</string>
+    <string name="outgoing">Uitgaand</string>
+    <string name="missed">Gemist</string>
+    <string name="rejected">Geweigerd</string>
+    <string name="blocked">Geblokkeerd</string>
+    <string name="answer">Beantwoorden</string>
+    <string name="decline">Weigeren</string>
+    <string name="answer_and_decline">Beantwoorden &amp; andere oproep beëindigen</string>
+    <string name="end_call">Oproep beëindigen</string>
+    <string name="back_to_call">Terug naar oproep</string>
+    <string name="keypad">Toetsenblok</string>
+    <string name="mute">Dempen</string>
+    <string name="unmute">Dempen opheffen</string>
+    <string name="audio_route_speaker">Luidspreker</string>
+    <string name="audio_route_handset">Hoorn</string>
+    <string name="audio_route_headset">Headset</string>
+    <string name="audio_route_bluetooth">Bluetooth</string>
+    <string name="audio_route_bluetooth_short">BT</string>
+    <string name="audio_output_title">Audio-uitvoer</string>
+    <string name="add_call">Oproep toevoegen</string>
+    <string name="resume">Hervatten</string>
+    <string name="swap">Wisselen</string>
+    <string name="merge">Samenvoegen</string>
+    <string name="manage">Beheren</string>
+    <string name="conference">Conferentie</string>
+    <string name="more">Meer</string>
+    <string name="hold">In de wacht</string>
+    <string name="call_status_on_hold">In de wacht</string>
+    <string name="call_status_ended">Oproep beëindigd</string>
+    <string name="call_status_calling">Bellen…</string>
+    <string name="call_status_incoming">Inkomende oproep</string>
+    <string name="call_status_connecting">Verbinden…</string>
+    <string name="slide_to_answer">veeg om te antwoorden</string>
+    <string name="swipe_up_to_answer">Veeg omhoog om te antwoorden</string>
+    <string name="swipe_down_to_reject">Veeg omlaag om te weigeren</string>
+
+    <!-- Recents -->
+    <string name="recents">Recent</string>
+    <string name="home_tab">Start</string>
+    <string name="call_history">Oproepgeschiedenis</string>
+    <string name="history_with">Geschiedenis met %s</string>
+    <string name="no_call_history_found">Geen oproepgeschiedenis gevonden</string>
+    <string name="delete_call_logs">Oproeplogboeken verwijderen</string>
+    <string name="delete_call_logs_selected">Weet je zeker dat je %s geselecteerde oproeplogboeken wilt verwijderen?</string>
+    <string name="deleted_from_call_log">Verwijderd uit oproeplogboek</string>
+    <string name="could_not_delete">Kon niet verwijderen</string>
+    <string name="clear_all_filtered_logs">Alle gefilterde logboeken wissen</string>
+    <string name="clear_all_filtered_logs_selected">Dit verwijdert alle weergegeven oproepgeschiedenis. Deze actie kan niet ongedaan worden gemaakt.</string>
+
+    <!-- Blocking -->
+    <string name="action_block">Blokkeren</string>
+    <string name="action_unblock">Deblokkeren</string>
+    <string name="action_block_number">Nummer blokkeren</string>
+    <string name="action_unblock_number">Nummer deblokkeren</string>
+    <string name="contact_block">Contact blokkeren</string>
+    <string name="contact_block_supporting">Blokkeer inkomende oproepen en berichten van dit contact</string>
+    <string name="contact_unblock">Contact deblokkeren</string>
+    <string name="contact_unblock_supporting">Sta weer oproepen en berichten van dit contact toe</string>
+    <string name="call_log_block_title">Nummers blokkeren?</string>
+    <string name="call_log_block_message">Oproepen van de %1$d geselecteerde items worden geblokkeerd.</string>
+
+    <!-- Contact call screen background -->
+    <string name="contact_call_background">Oproepschermachtergrond</string>
+    <string name="contact_call_background_set">Aangepaste afbeelding geselecteerd</string>
+    <string name="contact_call_background_none">Standaardachtergrond gebruiken</string>
+    <string name="contact_call_background_choose">Kies een afbeelding</string>
+    <string name="contact_call_background_change">Afbeelding wijzigen</string>
+    <string name="contact_call_background_remove">Achtergrond verwijderen</string>
+    <string name="contact_call_background_saving">Afbeelding opslaan…</string>
+    <string name="contact_call_background_error">Kon die afbeelding niet opslaan</string>
+    <string name="contact_call_background_no_target">Sla het nummer eerst op als contact</string>
+    <string name="contact_call_background_preview">Voorbeeld van oproepschermachtergrond</string>
+    <string name="settings_call_default_background">Standaard oproepachtergrond</string>
+    <string name="settings_call_default_background_set">Bij elke oproep wordt een aangepaste afbeelding getoond</string>
+    <string name="settings_call_default_background_none">Niet ingesteld — oproepen gebruiken het app-thema</string>
+    <string name="settings_interface_hide_avatar_with_bg">Profielfoto verbergen bij standaardachtergrond</string>
+    <string name="settings_interface_hide_avatar_with_bg_supporting">Aangepaste oproepachtergronden verbergen altijd de beller-avatar. Deze instelling geldt alleen voor de standaardachtergrond</string>
+    <string name="calling_card_customize_title">Aanpassen</string>
+    <string name="calling_card_next">Volgende</string>
+    <string name="calling_card_no_photo">Geen foto geselecteerd</string>
+    <string name="calling_card_photo_preview">Geselecteerde calling card-foto</string>
+    <string name="calling_card_action_camera">Camera</string>
+    <string name="calling_card_action_gallery">Galerij</string>
+    <string name="calling_card_action_google_photos">Google Foto\'s</string>
+    <string name="calling_card_action_remove">Verwijderen</string>
+    <string name="calling_card_camera_unavailable">Er is geen camera-app beschikbaar op dit apparaat.</string>
+    <string name="calling_card_camera_failed">Kon die foto niet opslaan. Probeer het opnieuw.</string>
+    <string name="calling_card_image_unreadable">Die afbeelding kon niet worden geopend. Kies een andere.</string>
+    <string name="calling_card_google_photos_not_installed">Google Foto\'s is niet geïnstalleerd.</string>
+    <string name="calling_card_google_photos_use_gallery">Galerij gebruiken</string>
+    <string name="calling_card_color_default">Thema</string>
+    <string name="calling_card_style_customized">Aangepast lettertype en tekstkleur</string>
+    <string name="calling_card_font_system">Standaard</string>
+    <string name="calling_card_overrides_title">Oproepachtergronden &amp; stijlen</string>
+    <string name="calling_card_overrides_subtitle">Beheer achtergronden en stijlen voor contacten en nummers</string>
+    <string name="calling_card_overrides_numbers">Nummers</string>
+    <string name="calling_card_overrides_empty">Nog geen aangepaste achtergronden of stijlen</string>
+    <string name="calling_card_override_badge_background">Achtergrond</string>
+    <string name="calling_card_override_badge_style">Stijl</string>
+    <string name="calling_card_override_deleted">Aanpassing verwijderd</string>
+    <string name="calling_card_override_saved">Aanpassing opgeslagen</string>
+    <string name="calling_card_override_save_failed">Kon de achtergrond niet opslaan</string>
+    <string name="calling_card_override_unknown_contact">Contact #%1$s</string>
+    <string name="calling_card_sync_warning_message">Het uiterlijk van het oproepscherm wordt alleen in deze app opgeslagen. Het wordt niet gesynchroniseerd met Google Contacten of andere adresboeken, omdat ze er geen veld voor hebben. Wijzigingen hier beïnvloeden alleen oproepen in deze app. Om deze instellingen en achtergrondafbeeldingen naar een ander apparaat te verplaatsen, gebruik je Back-up &amp; herstel.</string>
+    <string name="calling_card_zoom_hint">Knijp om te zoomen, sleep om te verplaatsen</string>
+    <string name="calling_card_reset_framing">Kadrering resetten</string>
+
+    <!-- Shortcuts -->
+    <string name="add_to_home_screen">Toevoegen aan startscherm</string>
+    <string name="shortcut_view_contact_subtitle">Snelkoppeling opent de infopagina van dit contact</string>
+    <string name="shortcut_call_subtitle">Snelkoppeling belt dit contact direct</string>
+    <string name="shortcut_save_number">Sla dit nummer eerst op in je contacten</string>
+
+    <!-- Contacts -->
+    <string name="contacts">Contacten</string>
+    <string name="view_contact">Contact bekijken</string>
+    <string name="view_contacts">Contacten bekijken</string>
+    <string name="contacts_settings">Contactinstellingen</string>
+    <string name="create_contact">Contact aanmaken</string>
+    <string name="add_contact">Contact toevoegen</string>
+    <string name="add_to_contact">Aan contact toevoegen</string>
+    <string name="edit_contact">Contact bewerken</string>
+    <string name="contact_info">Contactinformatie</string>
+    <string name="favorites">Favorieten</string>
+    <string name="message">Bericht</string>
+    <string name="video">Video</string>
+    <string name="email">E-mail</string>
+    <string name="default_number">Standaard</string>
+    <string name="recent_number">Recent</string>
+    <string name="recent_activity">Recente activiteit</string>
+    <string name="add_to_favorites">Toevoegen aan favorieten</string>
+    <string name="remove_from_favorites">Verwijderen uit favorieten</string>
+    <string name="no_favorites_yet">Nog geen favorieten</string>
+    <string name="no_favorites_yet_subtitle">Markeer een contact met een ster om het hier toe te voegen</string>
+    <string name="move_contact">Contact verplaatsen</string>
+    <string name="move_to_another_account">Naar een ander account verplaatsen</string>
+    <string name="move_to_device_storage">Naar apparaatopslag verplaatsen</string>
+    <string name="contact_moved_successfully">Contact succesvol verplaatst</string>
+    <string name="save_to_account">Opslaan in account</string>
+    <string name="show_full_history">Volledige geschiedenis tonen</string>
+    <string name="contact_qr">Contact-QR</string>
+    <string name="tap_phone_to_share_NFC">Tik op telefoon om te delen via NFC</string>
+    <string name="nfc_is_turned_off">NFC is uitgeschakeld</string>
+    <string name="phone_number">Telefoonnummer</string>
+    <string name="name">Naam</string>
+    <string name="prefix">Voorvoegsel</string>
+    <string name="prefix_description">Dhr., mevr., dr., enz.</string>
+    <string name="first_name">Voornaam</string>
+    <string name="middle_name">Tweede naam</string>
+    <string name="middle_name_description">Tweede naam of initiaal</string>
+    <string name="last_name">Achternaam</string>
+    <string name="suffix">Achtervoegsel</string>
+    <string name="suffix_description">Jr., sr., III, enz.</string>
+    <string name="nickname">Bijnaam</string>
+    <string name="nickname_description">Korte naam of alias</string>
+    <string name="company">Bedrijf</string>
+    <string name="job_title">Functietitel</string>
+    <string name="job_title_description">Positie bij het bedrijf</string>
+    <string name="add_field">Veld toevoegen</string>
+    <string name="add_phone">Telefoon toevoegen</string>
+    <string name="add_email">E-mail toevoegen</string>
+    <string name="add_event">Gebeurtenis toevoegen</string>
+    <string name="add_address">Adres toevoegen</string>
+    <string name="add_note">Notitie toevoegen</string>
+    <string name="add_photo">Foto toevoegen</string>
+    <string name="contact_ringtone">Contactbeltoon</string>
+    <string name="unsaved_changes">Niet-opgeslagen wijzigingen</string>
+    <string name="unsaved_changes_subtitle">Wil je je wijzigingen opslaan voordat je weggaat?</string>
+    <string name="ringtone_custom">Aangepast</string>
+    <plurals name="contacts_count">
+        <item quantity="one">%d contact</item>
+        <item quantity="other">%d contacten</item>
+    </plurals>
+    <plurals name="add_to_favorites_confirmation">
+        <item quantity="one">%d contact aan favorieten toevoegen?</item>
+        <item quantity="other">%d contacten aan favorieten toevoegen?</item>
+    </plurals>
+    <plurals name="remove_from_favorites_confirmation">
+        <item quantity="one">%d contact uit favorieten verwijderen?</item>
+        <item quantity="other">%d contacten uit favorieten verwijderen?</item>
+    </plurals>
+    <string name="view_only">Alleen bekijken</string>
+    <string name="no_contact_details">Geen contactgegevens</string>
+
+    <!-- Permission -->
+    <string name="allow">Toestaan</string>
+    <string name="call_history_permission">Rill Phone heeft toegang nodig tot je oproeplogboeken om je recente activiteit en gemiste oproepen te tonen.</string>
+    <string name="contacts_permission">Contactmachtiging vereist</string>
+    <string name="contacts_permission_description">Om je contacten te bekijken, sta contactmachtiging toe.</string>
+    <string name="search_contacts_permission_description">Om je contacten te doorzoeken en inkomende oproepen te identificeren, sta contactmachtiging toe.</string>
+    <string name="save_local_blocked_by_system">Kan een lokaal contact niet opslaan: het standaard systeemaccount voor nieuwe contacten is ingesteld op een cloudaccount. Wijzig dit in de systeeminstellingen of kies een ander account.</string>
+    <string name="fsi_banner_title">Volledig scherm-oproepen zijn beperkt</string>
+    <string name="fsi_banner_message">Inkomende oproepen worden mogelijk niet correct weergegeven op het vergrendelscherm. Sta volledig scherm-meldingen toe zodat oproepen correct verschijnen wanneer het scherm is vergrendeld.</string>
+
+    <!-- Default -->
+    <string name="default_phone_number_cleared">Standaardtelefoonnummer gewist</string>
+    <string name="set_as_default">Als standaard instellen</string>
+    <string name="clear_default">Standaard wissen</string>
+    <string name="default_phone_set">%s als standaard ingesteld</string>
+    <string name="default_dialer_title">Rill Phone als standaard instellen</string>
+    <string name="default_dialer_subtitle">Rill Phone kan alleen oproepen starten en ontvangen als het je standaard telefoon-app is</string>
+    <string name="default_dialer_warning">De app kan niet functioneren zonder deze machtiging. Probeer het opnieuw.</string>
+
+    <!-- Call notes -->
+    <string name="notes">Notities</string>
+    <string name="notes_contact">Notities</string>
+    <string name="call_notes">Oproepnotities</string>
+    <string name="about_call_notes">Over oproepnotities</string>
+    <string name="about_call_notes_subtitle">Snelle notities die je tijdens een oproep maakt. Ze worden lokaal opgeslagen in de bestanden van de app, gekoppeld aan het telefoonnummer (niet gesynchroniseerd met Google Contacten en anderen). Elk nummer heeft zijn eigen privénotitie, die alleen toegankelijk is via het oproeplogboek in de contactgegevens binnen de app of via het tabblad \'Oproepnotities\'.</string>
+    <string name="type_your_note">Typ je notitie…</string>
+    <string name="no_notes_yet">Nog geen notities</string>
+    <string name="no_notes_yet_subtitle">Notities gemaakt tijdens oproepen verschijnen hier</string>
+    <string name="delete_notes">Notities verwijderen</string>
+    <string name="delete_notes_subtitle">Weet je zeker dat je %s geselecteerde notities wilt verwijderen?</string>
+    <string name="delete_note">Notitie verwijderen</string>
+    <string name="delete_note_subtitle">Notitie voor %s verwijderen?"</string>
+
+    <!-- Times -->
+    <string name="just_now">Zojuist</string>
+    <string name="yesterday">Gisteren</string>
+    <string name="today">Vandaag</string>
+    <string name="seconds_letter">%ds</string>
+    <string name="minutes_letter">%dm</string>
+    <string name="hours_letter">%du</string>
+    <string name="days_letter">%dd</string>
+
+    <!-- Phone numbers -->
+    <string name="no_label">Geen label</string>
+    <string name="custom_label">Aangepast label</string>
+    <string name="change_label">Label wijzigen</string>
+    <string name="mobile">Mobiel</string>
+    <string name="main_number">Hoofdnummer</string>
+    <string name="home">Thuis</string>
+    <string name="work">Werk</string>
+    <string name="work_fax">Werkfax</string>
+    <string name="home_fax">Thuisfax</string>
+    <string name="pager">Pieper</string>
+    <string name="other">Overig</string>
+    <string name="send_whatsapp">Verzenden via WhatsApp</string>
+
+    <!-- Events -->
+    <string name="other_information">Overige informatie</string>
+    <string name="birthday">Verjaardag</string>
+    <string name="anniversary">Jubileum</string>
+
+    <!-- Dialpad -->
+    <string name="add_pause">2 sec. pauze toevoegen</string>
+    <string name="add_wait">Wachttijd toevoegen</string>
+    <string name="suggested">Voorgesteld</string>
+
+    <!-- Onboarding -->
+    <string name="skip">Overslaan</string>
+    <string name="page_title_one">Privé door ontwerp</string>
+    <string name="page_subtitle_one">Je contacten blijven op je apparaat. We uploaden, volgen of delen je gegevens nooit met iemand. Nooit.</string>
+    <string name="page_title_two">Open source &amp; transparant</string>
+    <string name="page_subtitle_two">Nul telemetrie. Nul advertenties. Nul tracking. Volledige controle over je communicatie.</string>
+    <string name="page_title_three">Snel &amp; betrouwbaar</string>
+    <string name="page_subtitle_three">Directe T9-zoekopdracht, vloeiende animaties en bliksemsnel bellen. Gewoon een telefoon-app die werkt.</string>
+    <string name="page_title_warning">In ontwikkeling</string>
+    <string name="page_subtitle_warning">Deze app is nog in ontwikkeling. Sommige functies werken mogelijk niet zoals verwacht. Gebruik met voorzichtigheid en meld eventuele problemen die je tegenkomt.</string>
+
+    <!-- Call notifications (CallService) -->
+    <string name="notif_channel_blocked_calls_silent">Geblokkeerde oproepen (stil)</string>
+    <string name="notif_channel_locked_screen_incoming_calls">Oproepmelding op vergrendeld scherm</string>
+    <string name="notif_channel_silent_in_call">Stil tijdens oproep</string>
+    <string name="notif_channel_outgoing_calls">Uitgaande oproepen</string>
+    <string name="notif_channel_incoming_calls">Inkomende oproepen</string>
+    <string name="notif_channel_fullscreen_incoming_calls">Inkomende oproepen op volledig scherm</string>
+    <string name="notif_channel_missed_calls">Gemiste oproepen</string>
+    <string name="notif_blocked_call_title">Geblokkeerde oproep</string>
+    <string name="notif_blocked_call_text">Geblokkeerde oproep van %1$s</string>
+    <string name="notif_missed_call_title">Gemiste oproep</string>
+    <string name="notif_missed_call_text">Gemiste oproep van %1$s om %2$s</string>
+    <string name="notif_via_sim">via %1$s</string>
+    <string name="notif_active_call">Actieve oproep</string>
+    <string name="notif_call_back">Terugbellen</string>
+
+    <!-- Backup & Restore -->
+    <string name="backup_and_restore">Back-up &amp; herstel</string>
+    <string name="backup_and_restore_supporting">Sla app-instellingen, oproepachtergronden, contacten en oproeplogboeken op in een bestand</string>
+
+    <!-- Backup screen: tabs -->
+    <string name="create_backup">Back-up maken</string>
+    <string name="restore_backup">Back-up herstellen</string>
+
+    <!-- Backup screen: create tab -->
+    <string name="select_data_to_backup">Selecteer gegevens om op te nemen in je back-upbestand</string>
+    <string name="backup_settings_supporting">App-voorkeuren, inclusief aangepaste lettertypen (het uiterlijk van het oproepscherm wordt apart geback-upt)</string>
+    <string name="backup_contacts_supporting">Apparaat- en lokale contactenlijst</string>
+    <string name="backup_private_contacts_supporting">Privécontacten die alleen in deze app zijn opgeslagen (niet in het systeemadresboek)</string>
+    <string name="backup_call_backgrounds_title">Uiterlijk van oproepscherm</string>
+    <string name="backup_call_backgrounds_supporting">Contactachtergronden en -stijlen (lettertype, kleur, vervaging), het standaarduiterlijk van het oproepscherm en alle achtergrondafbeeldingsbestanden</string>
+    <string name="backup_call_logs_supporting">Oproepgeschiedenis en logboeken van het apparaat</string>
+    <string name="backup_call_notes_supporting">Contactnotities en algemene zelfstandige notities</string>
+    <string name="backup_recordings_supporting">Audio-opnamen, favorieten, notities en voorkeuren van de recorder</string>
+    <string name="backup_share_button">Back-up delen</string>
+    <string name="backup_save_button">Back-up opslaan</string>
+    <string name="backup_auto_backup_title">Automatische back-up</string>
+    <string name="backup_auto_backup_enabled">Ingeschakeld · Automatische back-ups gepland</string>
+    <string name="backup_auto_backup_disabled">Uitgeschakeld · Automatische back-ups configureren</string>
+
+    <!-- Auto backup screen: main -->
+    <string name="auto_backup_settings_title">Instellingen automatische back-up</string>
+    <string name="auto_backup_enabled_supporting">Automatische back-up is ingeschakeld</string>
+    <string name="auto_backup_disabled_supporting">Schakel in om automatische back-ups van je gegevens te maken</string>
+
+    <!-- Auto backup screen: folder -->
+    <string name="auto_backup_folder_title">Back-upmap</string>
+    <string name="auto_backup_folder_none">Geen map geselecteerd</string>
+    <string name="auto_backup_folder_none_hint">Geen map geselecteerd · Tik om een back-upmap te selecteren</string>
+
+    <!-- Auto backup screen: what to backup -->
+    <string name="auto_backup_what_title">Wat back-uppen</string>
+    <string name="auto_backup_what_summary_none">Niets geselecteerd</string>
+
+    <!-- Auto backup screen: interval -->
+    <string name="auto_backup_every_title">Back-up elke:</string>
+    <string name="auto_backup_interval_value_label">Waarde</string>
+    <plurals name="auto_backup_unit_minutes">
+        <item quantity="one">Minuut</item>
+        <item quantity="other">Minuten</item>
+    </plurals>
+    <plurals name="auto_backup_unit_hours">
+        <item quantity="one">Uur</item>
+        <item quantity="other">Uren</item>
+    </plurals>
+    <plurals name="auto_backup_unit_days">
+        <item quantity="one">Dag</item>
+        <item quantity="other">Dagen</item>
+    </plurals>
+
+    <!-- Auto backup screen: auto delete section -->
+    <string name="auto_backup_delete_section">Back-ups automatisch verwijderen</string>
+    <string name="auto_backup_delete_by_time_title">Back-ups automatisch verwijderen op leeftijd</string>
+    <string name="auto_backup_delete_by_time_supporting">Back-ups verwijderen ouder dan:</string>
+    <string name="auto_backup_delete_amount_label">Hoeveelheid</string>
+    <string name="auto_backup_delete_by_count_title">Back-ups automatisch verwijderen op aantal</string>
+    <string name="auto_backup_delete_by_count_supporting">Maximaal aantal back-ups om te bewaren:</string>
+    <string name="auto_backup_delete_count_label">Aantal</string>
+
+    <!-- Backup screen: restore tab -->
+    <string name="restore_select_file_hint">Selecteer een .rphone back-upbestand uit je opslag</string>
+    <string name="restore_no_file_selected">Geen back-upbestand geselecteerd</string>
+    <string name="restore_tap_to_choose">Tik om een back-upbestand te kiezen om te herstellen</string>
+    <string name="restore_tap_to_choose_another">Tik om een ander back-upbestand te kiezen om te herstellen</string>
+    <string name="restore_file_size">%1$d KB</string>
+    <string name="restore_select_items_hint">Selecteer items om te herstellen uit dit bestand</string>
+    <string name="restore_not_in_backup">Niet aanwezig in deze back-up</string>
+    <string name="restore_selected_button">Geselecteerde herstellen</string>
+    <string name="restore_backup_version">Back-upversie: %1$d</string>
+    <string name="restore_backup_created_at">Gemaakt: %1$s</string>
+    <string name="restore_backup_newer_version_warning">Deze back-up is gemaakt door een nieuwere app-versie (back-up v%1$d, app v%2$d). Sommige gegevens worden mogelijk niet correct hersteld.</string>
+
+    <!-- Backup screen: dialogs -->
+    <string name="backup_creating_title">Back-up maken…</string>
+    <string name="backup_creating_message">Even geduld terwijl je back-uparchief wordt gemaakt.</string>
+    <string name="backup_restoring_title">Back-up herstellen…</string>
+    <string name="backup_restoring_message">Even geduld terwijl je geselecteerde gegevens worden hersteld.</string>
+    <string name="backup_success_title">Back-up gemaakt</string>
+    <string name="backup_success_message">Je back-upbestand is succesvol gemaakt:\n%1$s</string>
+    <string name="restore_success_title">Herstel voltooid</string>
+    <string name="restore_success_message">Je gegevens en instellingen zijn succesvol hersteld. Het wordt aanbevolen de app opnieuw te starten om alle visuele wijzigingen toe te passen.</string>
+    <string name="backup_error_title">Bewerking mislukt</string>
+    <string name="backup_error_save">Back-up opslaan mislukt</string>
+    <string name="backup_error_create">Back-up maken mislukt</string>
+    <string name="backup_error_restore">Herstel mislukt</string>
+    <string name="backup_error_read_file">Back-upbestand lezen mislukt</string>
+    <string name="backup_error_unknown">Onbekende fout tijdens herstel</string>
+
+    <!-- Backup encryption -->
+    <string name="backup_encryption_section">Back-upversleuteling</string>
+    <string name="backup_encryption_title">Versleuteling</string>
+    <string name="backup_encryption_mode_none">Uit (niet versleuteld)</string>
+    <string name="backup_encryption_mode_none_supporting">Standaard .rphone-archief zonder versleuteling</string>
+    <string name="backup_encryption_mode_passphrase">Wachtwoordzin (draagbaar)</string>
+    <string name="backup_encryption_mode_passphrase_supporting">AES-256-GCM met wachtwoord. Herstel op elk apparaat.</string>
+    <string name="backup_encryption_mode_keystore">Apparaatvergrendeling (Keystore)</string>
+    <string name="backup_encryption_mode_keystore_supporting">Hardware-ondersteunde sleutel ontgrendeld door biometrie of schermvergrendeling. Alleen herstellen op dit apparaat, zolang de app niet is verwijderd, opnieuw geïnstalleerd of de gegevens zijn gewist.</string>
+    <string name="backup_encryption_mode_keystore_unavailable">Stel een schermvergrendeling in (pincode, patroon, wachtwoord of biometrie) in Android-instellingen om apparaatvergrendelingsversleuteling te gebruiken.</string>
+    <string name="backup_encryption_passphrase_hint">Beveiligd met AES-256-GCM. Je voert een wachtwoordzin in bij het opslaan en kunt deze back-up op elk apparaat herstellen.</string>
+    <string name="backup_encryption_keystore_hint">Beveiligd met de hardware-ondersteunde Android Keystore van dit apparaat. De sleutel kan niet worden gekopieerd of overgedragen. Deze back-up kan alleen op dit apparaat worden hersteld, en alleen zolang de app niet is verwijderd, opnieuw geïnstalleerd of de gegevens zijn gewist. De app bijwerken heeft geen invloed op herstel. De back-up wordt onherstelbaar na het wisselen van apparaat, fabrieksreset, verwijderen of opnieuw installeren van de app, of het wissen van de app-gegevens.</string>
+    <string name="backup_encryption_change_passphrase">Wachtwoordzin wijzigen</string>
+    <string name="backup_encryption_change_passphrase_supporting">Werk de wachtwoordzin bij die wordt gebruikt voor geplande automatische back-ups</string>
+    <string name="backup_encryption_passphrase_not_set">Wachtwoordzin niet ingesteld · Tik om te configureren</string>
+    <string name="backup_passphrase_set_title">Back-upwachtwoordzin instellen</string>
+    <string name="backup_passphrase_set_supporting">Versleutelt je back-up met AES-256-GCM. Als je deze wachtwoordzin vergeet, kan de back-up niet worden hersteld.</string>
+    <string name="backup_passphrase_label">Wachtwoordzin</string>
+    <string name="backup_passphrase_confirm_label">Wachtwoordzin bevestigen</string>
+    <string name="backup_passphrase_show">Wachtwoordzin tonen</string>
+    <string name="backup_passphrase_hide">Wachtwoordzin verbergen</string>
+    <string name="backup_passphrase_error_short">Wachtwoordzin moet minimaal 6 tekens bevatten</string>
+    <string name="backup_passphrase_error_mismatch">Wachtwoordzinnen komen niet overeen</string>
+    <string name="backup_passphrase_enter_title">Versleutelde back-up ontgrendelen</string>
+    <string name="backup_passphrase_enter_supporting">Voer de wachtwoordzin in die is gebruikt om dit back-upbestand te versleutelen.</string>
+    <string name="backup_passphrase_unlock_button">Ontgrendelen</string>
+    <string name="backup_passphrase_incorrect">Onjuiste wachtwoordzin. Probeer het opnieuw.</string>
+    <string name="backup_keystore_prompt_title">Versleutelde back-up ontgrendelen</string>
+    <string name="backup_keystore_prompt_subtitle">Authenticeer om deze apparaatvergrendelingsback-up te ontsleutelen</string>
+    <string name="backup_keystore_wrong_device_title">Vergrendeld aan een ander apparaat</string>
+    <string name="backup_keystore_wrong_device_message">Deze back-up is versleuteld met de hardwaresleutel van een ander apparaat of een eerdere app-installatie en kan hier niet worden ontsleuteld.</string>
+    <string name="backup_encrypted_locked_passphrase">Versleuteld met wachtwoordzin · Tik op Ontgrendelen om te inspecteren en herstellen</string>
+    <string name="backup_encrypted_locked_keystore">Versleuteld met apparaatvergrendeling · Authenticeer om te inspecteren en herstellen</string>
+    <string name="backup_encrypted_badge_passphrase">Versleuteld · Wachtwoordzin (AES-256-GCM)</string>
+    <string name="backup_encrypted_badge_keystore">Versleuteld · Apparaatvergrendeling (Keystore)</string>
+    <string name="backup_unlocking_title">Back-up ontgrendelen…</string>
+    <string name="backup_unlocking_message">Versleutelingssleutel afleiden en back-upintegriteit verifiëren.</string>
+    <string name="backup_error_invalid_file">Dit bestand is geen geldige of ondersteunde RPhone-back-up.</string>
+    <string name="backup_error_keystore_unavailable">Apparaatvergrendelingsversleuteling vereist een schermvergrendeling (pincode, patroon, wachtwoord of biometrie) die op dit apparaat is geconfigureerd.</string>
+    <string name="backup_error_passphrase_save_failed">Kon de automatische back-upwachtwoordzin niet veilig opslaan.</string>
+
+    <!-- Pocket Mode -->
+    <string name="pocket_mode_active">Zakmodus actief</string>
+    <string name="pocket_mode_active_description">Aanrakingen op het scherm zijn vergrendeld om onbedoelde aanrakingen in je zak te voorkomen.</string>
+    <string name="pocket_mode_dismiss">Aanraakbeveiliging uitschakelen</string>
+
+    <!-- Call Analytics -->
+    <string name="settings_call_analytics_title">Oproepanalyses</string>
+    <string name="settings_call_analytics_supporting">Volg oproepstatistieken, gesprekstijdstatistieken, piekuren en inzichten over frequente contacten</string>
+    <string name="call_analytics_disabled_title">Oproepanalyses uitgeschakeld</string>
+    <string name="call_analytics_disabled_desc">Oproepanalyses en gesprekstijdregistratie zijn momenteel uitgeschakeld. Schakel deze optie in om gesprekstijd, piekuren en contactinzichten te berekenen.</string>
+    <string name="call_analytics_enable_action">Analyses inschakelen</string>
+    <string name="this_week">Deze week</string>
+    <string name="this_month">Deze maand</string>
+    <string name="all_time">Altijd</string>
+    <string name="total_talk_time">Totale gesprekstijd</string>
+    <string name="total_calls">Totaal aantal oproepen</string>
+    <string name="avg_duration">Gem. duur</string>
+    <string name="call_volume">Oproepvolume</string>
+    <string name="call_breakdown">Oproepuitsplitsing</string>
+    <string name="sim_usage_breakdown">SIM-gebruiksuitsplitsing</string>
+    <string name="most_talked_persons">Meest gesproken personen</string>
+    <string name="no_call_records_this_period">Geen oproeplogboeken gevonden voor deze periode</string>
+    <string name="total_calls_in_number">%1$s oproepen (in: %2$s, uit: %3$s, gemist: %4$s)</string>
+
+    <!-- Busy Mode -->
+    <string name="busy_mode">Bezetmodus</string>
+    <string name="busy_duration_title">Bezet-modus inschakelen</string>
+    <string name="busy_half_hour">Voor 30 minuten</string>
+    <string name="busy_one_hour">Voor 1 uur</string>
+    <string name="busy_two_hours">Voor 2 uur</string>
+    <string name="busy_indefinite">Totdat ik het uitzet</string>
+    <string name="busy_active">Bezet-modus is aan</string>
+    <string name="busy_until">Bezet tot %1$s</string>
+    <string name="busy_turn_on">Inschakelen</string>
+    <string name="busy_turn_off">Uitzetten</string>
+    <string name="busy_mode_subtitle">Automatisch oproepen weigeren en een automatisch SMS-antwoord sturen. Schakelbaar via Snelle instellingen</string>
+    <string name="busy_mode_message">Automatisch antwoordbericht</string>
+    <string name="busy_mode_message_subtitle">Bericht dat automatisch wordt verzonden wanneer Bezetmodus een oproep weigert</string>
+    <string name="busy_mode_default_message">Ik ben nu bezet, bel me later</string>
+    <string name="busy_mode_call_rejected_toast">Oproep geweigerd (bezetmodus).</string>
+    <string name="busy_mode_call_rejected_sent_sms_toast">Oproep geweigerd (bezetmodus). SMS verzonden.</string>
+    <string name="edit_busy_message">Bezetmodus-bericht bewerken</string>
+    <string name="busy_mode_permission_required">Verleen toestemming om SMS-berichten te verzenden in de app-instellingen</string>
+    <string name="busy_mode_exceptions">Uitzonderingen</string>
+    <string name="busy_mode_exceptions_subtitle">Sta geselecteerde contacten en telefoonnummers toe normaal te rinkelen terwijl Bezetmodus aan staat</string>
+    <string name="busy_mode_exceptions_none">Geen uitzonderingen</string>
+    <plurals name="busy_mode_exceptions_count">
+        <item quantity="one">%d uitzondering</item>
+        <item quantity="other">%d uitzonderingen</item>
+    </plurals>
+    <string name="busy_mode_exceptions_select_contacts">Opgeslagen contacten selecteren</string>
+    <string name="busy_mode_exceptions_select_contacts_subtitle">Kies een of meer opgeslagen contacten die Bezetmodus mogen omzeilen</string>
+    <string name="busy_mode_exceptions_add_number">Telefoonnummer toevoegen</string>
+    <string name="busy_mode_exceptions_add_number_subtitle">Voer handmatig een telefoonnummer in om Bezetmodus te omzeilen</string>
+    <string name="busy_mode_exceptions_saved_contacts_section">Opgeslagen contacten</string>
+    <string name="busy_mode_exceptions_manual_numbers_section">Handmatig toegevoegde nummers</string>
+    <string name="busy_mode_exceptions_empty_title">Geen Bezetmodus-uitzonderingen</string>
+    <string name="busy_mode_exceptions_empty_description">Geselecteerde contacten en handmatig toegevoegde nummers rinkelen normaal wanneer Bezetmodus is ingeschakeld. Geblokkeerde nummers blijven altijd geblokkeerd.</string>
+    <string name="busy_mode_exceptions_invalid_number">Voer een geldig telefoonnummer in</string>
+    <string name="busy_mode_exceptions_duplicate_number">Dit telefoonnummer staat al in je uitzonderingen</string>
+    <string name="busy_mode_exceptions_contacts_permission_required">Sta contactmachtiging toe om opgeslagen contacten te selecteren</string>
+    <string name="busy_mode_exceptions_remove_action">Uitzondering verwijderen</string>
+
+    <!-- Caller UI: Hide Saved Contact Phone Numbers -->
+    <string name="hide_saved_contact_numbers">Telefoonnummers van opgeslagen contacten verbergen</string>
+    <string name="hide_saved_contact_numbers_subtitle">Toon alleen de contactnaam tijdens oproepen en in de zwevende oproepbel. Onbekende bellers tonen nog steeds nummers</string>
+
+    <!-- Avatar Cropping -->
+    <string name="crop_avatar_title">Bijsnijden &amp; roteren</string>
+    <string name="action_crop">Bijsnijden</string>
+    <string name="action_rotate">Roteren</string>
+
+    <!-- Swipe Actions and Tap -->
+    <string name="settings_swipe_and_taps_title">Vegen &amp; tikken</string>
+    <string name="settings_swipe_and_taps_supporting">Stel in wat er gebeurt wanneer je veegt of tikt</string>
+    <string name="settings_swipe_actions_enable">Veeggebaren inschakelen</string>
+    <string name="settings_swipe_actions_enable_supporting">Veeg naar links of rechts op de items in de lijst om acties te activeren</string>
+    <string name="settings_swipe_right_action">Acties bij naar rechts vegen</string>
+    <string name="settings_swipe_right_action_second">Secundaire actie voor naar rechts vegen</string>
+    <string name="settings_swipe_left_action">Acties bij naar links vegen</string>
+    <string name="settings_swipe_left_action_second">Secundaire actie voor naar links vegen</string>
+    <string name="settings_swipe_actions_reset">Veegacties resetten</string>
+    <string name="swipe_action_none">Geen</string>
+    <string name="swipe_action_copy_number">Nummer kopiëren</string>
+
+    <!-- After-Call Screen & Auto-Redial -->
+    <string name="after_call_section_title">Scherm na oproep</string>
+    <string name="after_call_enable_title">Scherm na oproep tonen</string>
+    <string name="after_call_enable_subtitle">Toon een samenvattingspagina met snelle acties en automatisch herbelelen wanneer een oproep eindigt</string>
+    <string name="after_call_auto_close_title">Vertraging automatisch sluiten</string>
+    <string name="after_call_auto_close_subtitle">Sluit automatisch tenzij je met het scherm interacteert</string>
+    <string name="after_call_auto_close_never">Nooit (handmatig sluiten)</string>
+    <string name="after_call_seconds_option">%d seconden</string>
+    <string name="after_call_auto_redial_auto_start_title">Automatisch herbelelen starten bij geen antwoord</string>
+    <string name="after_call_auto_redial_auto_start_subtitle">Start automatisch de herbelingsaftelling wanneer een uitgaande oproep onbeantwoord blijft</string>
+    <string name="after_call_redial_attempts_title">Max. herbelpogingen</string>
+    <string name="after_call_redial_attempts_option">%d pogingen</string>
+    <string name="after_call_redial_delay_title">Vertraging tussen herbelpogingen</string>
+
+    <string name="after_call_outcome_no_answer">Geen antwoord</string>
+    <string name="after_call_outcome_busy">Lijn bezet</string>
+    <string name="after_call_outcome_declined">Oproep geweigerd</string>
+    <string name="after_call_outcome_failed">Oproep mislukt</string>
+    <string name="after_call_outcome_canceled">Oproep geannuleerd</string>
+    <string name="after_call_closing_in">Sluit over %ds</string>
+
+    <string name="after_call_auto_redial_title">Automatisch herbelelen</string>
+    <string name="after_call_auto_redial_idle_subtitle">Probeer tot %1$d keer elke %2$ds tot er wordt opgenomen</string>
+    <string name="after_call_auto_redial_start">Automatisch herbelelen starten</string>
+    <string name="after_call_auto_redial_countdown">Herbelelen over %1$ds · Poging %2$d van %3$d</string>
+    <string name="after_call_auto_redial_dialing">Poging %1$d van %2$d…</string>
+    <string name="after_call_auto_redial_completed">Geen antwoord na %d pogingen</string>
+    <string name="after_call_auto_redial_call_now">Nu bellen</string>
+    <string name="after_call_action_contact">Contact</string>
+
+    <string name="after_call_note_placeholder">Voeg een snelle notitie toe voor deze oproep…</string>
+    <string name="after_call_note_saved">Notitie opgeslagen</string>
+    <string name="after_call_block_confirm_title">Nummer blokkeren?</string>
+    <string name="after_call_block_confirm_message">Oproepen en berichten van %s blokkeren?</string>
+    <string name="after_call_number_blocked_toast">Nummer geblokkeerd</string>
+    <string name="after_call_number_unblocked_toast">Nummer gedeblokkeerd</string>
+</resources>

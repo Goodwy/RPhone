@@ -53,13 +53,13 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
-import dev.goodwy.rphone.R
-import dev.goodwy.rphone.controller.util.PreferenceManager
+import dev.goodwy.core.R
+import dev.goodwy.core.controller.util.PreferenceManager
+import dev.goodwy.core.view.components.RillAvatar
+import dev.goodwy.core.view.theme.Rill4Theme
 import dev.goodwy.rphone.controller.util.forceLtr
 import dev.goodwy.rphone.controller.util.shouldShowCallPhoneNumber
-import dev.goodwy.rphone.view.components.RillAvatar
 import dev.goodwy.rphone.view.theme.MyColors.dialpadKeyColor
-import dev.goodwy.rphone.view.theme.Rill4Theme
 import dev.goodwy.rphone.view.theme.color_call_button
 import dev.goodwy.rphone.view.theme.color_call_end
 import dev.goodwy.rphone.modal.`interface`.ICallRepository

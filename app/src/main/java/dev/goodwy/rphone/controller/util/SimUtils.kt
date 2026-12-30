@@ -11,6 +11,7 @@ import android.telephony.PhoneNumberUtils
 import android.telephony.TelephonyManager
 import androidx.annotation.RequiresPermission
 import androidx.core.content.ContextCompat
+import dev.goodwy.core.controller.util.PreferenceManager
 
 /** Returns true if the device currently has 2 or more call-capable SIMs (dual/multi-SIM). */
 fun hasDualSim(context: Context): Boolean {

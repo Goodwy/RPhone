@@ -1,0 +1,1218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" dir="rtl">
+    <string name="app_launcher_name">تلفن</string>
+
+    <string name="widget_description">تماس‌های اخیر با شماره‌گیری سریع</string>
+    <string name="copy" tools:ignore="PrivateResource">کپی</string>
+    <string name="copy_path">کپی مسیر</string>
+    <string name="paste">چسباندن</string>
+    <string name="delete">حذف</string>
+    <string name="delete_contact">حذف مخاطب</string>
+    <string name="delete_contact_subtitle">آیا مطمئن هستید که می‌خواهید این مخاطب را حذف کنید؟ این عمل قابل بازگشت نیست.</string>
+    <string name="delete_contacts">حذف مخاطبان</string>
+    <string name="delete_contacts_subtitle">آیا مطمئن هستید که می‌خواهید %s مخاطب انتخاب شده را حذف کنید؟ این عمل قابل بازگشت نیست.</string>
+    <string name="selected_items">%s انتخاب شده</string>
+    <string name="select">انتخاب</string>
+    <string name="select_all">انتخاب همه</string>
+    <string name="deselect_all">لغو انتخاب همه</string>
+    <string name="plus_more">%1$s (+%2$s مورد دیگر)</string>
+    <string name="backspace">حذف</string>
+    <string name="back">بازگشت</string>
+    <string name="edit">ویرایش</string>
+    <string name="done">انجام شد</string>
+    <string name="ok">تأیید</string>
+    <string name="on">روشن</string>
+    <string name="off">خاموش</string>
+    <string name="cancel">لغو</string>
+    <string name="open">باز کردن</string>
+    <string name="save">ذخیره</string>
+    <string name="confirm">تأیید</string>
+    <string name="close">بستن</string>
+    <string name="clear">پاک کردن</string>
+    <string name="share">اشتراک‌گذاری</string>
+    <string name="share_subtitle">ارسال اطلاعات مخاطب به دیگران</string>
+    <string name="use">استفاده</string>
+    <string name="connect_via_social">اتصال از طریق شبکه‌های اجتماعی</string>
+    <string name="import_text">واردات</string>
+    <string name="export_text">صادرات</string>
+    <string name="call_is_ongoing">تماس در حال انجام است — برای بازگشت ضربه بزنید</string>
+    <string name="filter_all">همه</string>
+    <string name="filter_missed">از دست رفته</string>
+    <string name="filter_incoming">ورودی</string>
+    <string name="filter_outgoing">خروجی</string>
+    <string name="filter_rejected">رد شده</string>
+    <string name="sim_picker_title">انتخاب سیم‌کارت</string>
+    <string name="label_unknown_number">شماره ناشناس</string>
+    <string name="reset">بازنشانی</string>
+    <string name="add">افزودن</string>
+    <string name="use_number">استفاده از شماره: %s</string>
+    <string name="scroll_to_top">پیمایش به بالا</string>
+    <string name="details">جزئیات</string>
+    <string name="saved">ذخیره شد</string>
+    <string name="save_failed">ذخیره ناموفق بود</string>
+    <string name="warning">هشدار</string>
+    <string name="edit_number_before_call">ویرایش شماره قبل از تماس</string>
+
+    <!-- Search -->
+    <string name="search">جستجو</string>
+    <string name="search_contacts">جستجوی مخاطبان</string>
+    <string name="no_results">نتیجه‌ای یافت نشد</string>
+    <string name="no_contacts_found">مخاطبی یافت نشد</string>
+    <string name="no_calls_found">هیچ تماسی یافت نشد</string>
+    <string name="call_query">تماس با %s</string>
+    <string name="voice_input">ورودی صوتی</string>
+    <string name="filter_results">فیلتر نتایج</string>
+    <string name="lookup">جستجو</string>
+
+    <!-- Billing -->
+    <string name="no_connection">بدون اتصال</string>
+    <string name="loading_price">در حال بارگذاری…</string>
+
+    <!-- Project support -->
+    <string name="project_support">حمایت از پروژه</string>
+    <string name="project_support_summary">برای حمایت از توسعه‌های آینده و ویژگی‌های اضافی، برنامه پولی را دریافت کنید</string>
+    <string name="project_support_description">
+        <![CDATA[
+        ما معتقدیم که حریم خصوصی باید رایگان باشد. به همین دلیل تمام ویژگی‌های ضروری به طور کامل در اختیار شماست بدون اینکه یک ریال هزینه کنید.<br>
+        اگر از آنچه می‌سازیم لذت می‌برید، به ما یک قهوه تعارف کنید. به عنوان تشکر، دریافت می‌کنید:<br> <b>همه تم‌ها، رنگ‌های سفارشی و فونت‌های سفارشی.</b><br>
+        این یک سطح حق اشتراک نیست. این یک ژست تشکر است. حمایت شما Rill را مستقل، خصوصی و بدون تبلیغات نگه می‌دارد.
+        ]]>
+    </string>
+    <string name="support_project_to_unlock">برای باز کردن قفل از پروژه حمایت کنید</string>
+    <string name="restore_purchase">بازگرداندن خرید</string>
+    <string name="continue_support">ادامه</string>
+    <string name="monthly">ماهانه</string>
+    <string name="monthly_description">انعطاف‌پذیری برای کسانی که می‌خواهند کمک‌های ماهانه داشته باشند</string>
+    <string name="yearly">سالانه</string>
+    <string name="yearly_description">حمایت سالانه از بهترین برنامه تماس در جهان</string>
+    <string name="lifetime">مادام‌العمر</string>
+    <string name="lifetime_description">یک بار پرداخت کنید و از راحتی نهایی در تمام تماس‌های خود برای همیشه لذت ببرید</string>
+    <string name="most_flexible">انعطاف‌پذیرترین</string>
+    <string name="bast_value">بهترین ارزش</string>
+    <string name="pay_once">یک بار پرداخت</string>
+    <string name="support_development">حمایت از توسعه</string>
+    <string name="support_all_options">حمایت از همه گزینه‌ها</string>
+    <string name="support_development_description1">Rill Phone با افتخار منبع باز و کاملاً رایگان است. حمایت شما به ما کمک می‌کند که آن را به همین شکل نگه داریم.</string>
+    <string name="support_development_description2">با کمک مالی، شما فقط ویژگی‌ها را باز نمی‌کنید — در حریم خصوصی، شفافیت و آینده توسعه واقعاً مستقل سرمایه‌گذاری می‌کنید.</string>
+    <string name="support_development_description3">هر کمک، صرف نظر از اندازه، تفاوت ایجاد می‌کند.</string>
+    <string name="unlock_all_features">باز کردن همه ویژگی‌ها</string>
+    <string name="all_features_unlocked">✨ همه ویژگی‌ها باز شد! از حمایت شما متشکریم!</string>
+    <string name="thank_you_for_your_support">از حمایت شما متشکریم! ❤️</string>
+    <string name="features_locked">ویژگی‌ها قفل هستند</string>
+    <string name="your_donation_ensures">کمک مالی شما تضمین می‌کند:</string>
+    <string name="your_donation_ensures_1">✅ به‌روزرسانی‌های منظم و وصله‌های امنیتی</string>
+    <string name="your_donation_ensures_2">✅ ویژگی‌ها و بهبودهای جدید</string>
+    <string name="your_donation_ensures_3">✅ دسترسی رایگان برای همه</string>
+    <string name="your_donation_ensures_4">✅ توسعه منبع باز</string>
+
+    <!-- About -->
+    <string name="about">درباره</string>
+    <string name="rate_app">امتیاز دادن به برنامه</string>
+    <string name="other_apps">سایر برنامه‌های ما</string>
+    <string name="source_code">کد منبع</string>
+    <string name="privacy_policy">سیاست حریم خصوصی</string>
+    <string name="github_repository">مخزن GitHub</string>
+    <string name="easter_egg_hello">سلام!</string>
+    <string name="easter_egg_unlocked">برنامه باز شد</string>
+    <string name="theme_colors_title">رنگ‌های فعلی پوسته</string>
+    <string name="game_title">🏇 مسابقه اسب‌دوانی</string>
+    <string name="game_cycle_day">☀️ روز</string>
+    <string name="game_cycle_sunset">🌅 غروب</string>
+    <string name="game_cycle_night">🌙 شب</string>
+    <string name="game_cycle_dawn">🌅 سحر</string>
+    <string name="game_over">💀 بازی تمام شد!</string>
+    <string name="game_score_label">امتیاز: %1$d</string>
+    <string name="game_replay">🔄 بازی مجدد</string>
+    <string name="game_exit">❌ خروج</string>
+    <string name="game_jump">🦘 پرش!</string>
+    <string name="game_tap_jump_hint">برای جلوگیری از موانع، پرش را بزنید!</string>
+    <string name="rate_dialog_title">به این برنامه امتیاز دهید</string>
+    <string name="rate_dialog_subtitle">بازخورد شما به ما در بهبود کمک می‌کند!</string>
+    <string name="rate_star_description">ستاره %1$d</string>
+    <string name="rate_label_terrible">افتضاح</string>
+    <string name="rate_label_bad">بد</string>
+    <string name="rate_label_okay">متوسط</string>
+    <string name="rate_label_good">خوب</string>
+    <string name="rate_label_excellent">عالی! 🎉</string>
+    <string name="rate_label_tap_hint">برای امتیاز دادن روی ستاره ضربه بزنید</string>
+    <string name="rate_message_appreciate">از بازخورد شما سپاسگزاریم!</string>
+    <string name="rate_message_thank_you">متشکریم!</string>
+    <string name="rate_action_submit">ارسال بازخورد</string>
+
+    <!-- Updates -->
+    <string name="updates">به‌روزرسانی‌ها</string>
+    <string name="check_for_updates">بررسی به‌روزرسانی‌ها</string>
+    <string name="check_for_updates_subtitle">بررسی کنید که آیا نسخه جدیدی موجود است</string>
+    <string name="auto_check_for_updates">بررسی خودکار به‌روزرسانی‌ها</string>
+    <string name="auto_check_for_updates_subtitle">هنگام اجرای برنامه به‌طور خودکار نسخه‌های جدید را بررسی کنید</string>
+    <string name="checking_for_updates">در حال بررسی به‌روزرسانی‌ها…</string>
+    <string name="up_to_date">به‌روز</string>
+    <string name="up_to_date_subtitle">برنامه آخرین نسخه %1$s را اجرا می‌کند.</string>
+    <string name="update_available">به‌روزرسانی موجود است</string>
+    <string name="update_available_subtitle">نسخه %1$s موجود است.</string>
+    <string name="update_available_subtitle_dialog">نسخه جدیدتری از Rill Phone آماده دانلود و کاوش است.</string>
+    <string name="download_update">به‌روزرسانی دانلود شود؟</string>
+    <string name="download_update_subtitle">Rill Phone v%1$s موجود است (شما v%2$s را دارید). فایل APK در پوشه Downloads شما دانلود می‌شود.</string>
+    <string name="install_update">به‌روزرسانی نصب شود؟</string>
+    <string name="install_update_subtitle">به‌روزرسانی v%1$s قبلاً دانلود شده است. آیا می‌خواهید آن را اکنون نصب کنید؟</string>
+    <string name="download">دانلود</string>
+    <string name="not_now">اکنون نه</string>
+    <string name="downloading_update">در حال دانلود به‌روزرسانی</string>
+    <string name="please_wait">لطفاً صبر کنید…</string>
+    <string name="check_failed">بررسی ناموفق بود</string>
+    <string name="check_failed_subtitle">امکان بررسی به‌روزرسانی‌ها وجود نداشت. لطفاً بعداً دوباره تلاش کنید.</string>
+    <string name="download_complete">دانلود کامل شد</string>
+    <string name="download_complete_subtitle">به‌روزرسانی به نسخه %1$s با موفقیت دانلود شد.</string>
+    <string name="open_downloads_folder_manually">پوشه Downloads را به‌صورت دستی باز کنید</string>
+    <string name="try_again">دوباره تلاش کنید</string>
+    <string name="couldnt_check_for_updates">امکان بررسی به‌روزرسانی‌ها وجود نداشت</string>
+    <string name="couldnt_check_for_updates_subtitle">امکان دسترسی به مخزن انتشار GitHub وجود ندارد. لطفاً اتصال خود را بررسی کنید.</string>
+    <string name="no_release_notes">هیچ یادداشت انتشاری برای این نسخه ارائه نشده است.</string>
+    <string name="installed">نصب شده</string>
+    <string name="latest">جدیدترین</string>
+    <string name="later">بعداً</string>
+    <string name="view_update">مشاهده به‌روزرسانی</string>
+
+    <!-- Contributors -->
+    <string name="contributors">همکاران</string>
+    <string name="development_team">تیم توسعه</string>
+    <string name="origin_and_credits">منشأ و قدردانی‌ها</string>
+
+    <!-- Settings -->
+    <string name="settings">تنظیمات</string>
+    <string name="appearance">ظاهر</string>
+    <string name="interface_settings">رابط کاربری</string>
+    <string name="interface_settings_subtitle">تم‌ها، رنگ‌ها و چیدمان</string>
+    <string name="app_theme">تم برنامه</string>
+    <string name="theme_auto">خودکار</string>
+    <string name="theme_light">روشن</string>
+    <string name="theme_dark">تاریک</string>
+    <string name="theme_auto_black_white">خودکار سیاه/سفید</string>
+    <string name="theme_white">سفید</string>
+    <string name="theme_black">سیاه</string>
+    <string name="custom_color">رنگ‌های سفارشی</string>
+    <string name="custom_color_subtitle">طرح رنگی بر اساس رنگ سفارشی</string>
+    <string name="hex_color">رنگ هگزادسیمال</string>
+    <string name="hex_color_subtitle">یک کد هگزادسیمال معتبر 6 رقمی وارد کنید</string>
+    <string name="font_size">اندازه قلم</string>
+    <string name="rounding_radius">شعاع گرد کردن</string>
+    <string name="app_icon">نماد برنامه</string>
+    <string name="app_icon_subtitle">نماد برنامه را که در صفحه اصلی نمایش داده می‌شود انتخاب کنید</string>
+    <string name="app_name_change">نام برنامه</string>
+    <string name="language">زبان</string>
+    <string name="visual_effects">جلوه‌های بصری</string>
+    <string name="not_supported_on_this_device">در این دستگاه پشتیبانی نمی‌شود</string>
+    <string name="not_supported_on_this_device_subtitle">محو و شیشه مایع نیاز به Android 12 یا بالاتر دارد</string>
+    <string name="material_liquid_you_glass">شیشه مایع Material You</string>
+    <string name="material_liquid_you_glass_subtitle">اعمال جلوه شیشه مایع</string>
+    <string name="material_blur_effects">جلوه‌های محو Material</string>
+    <string name="material_blur_effects_subtitle">اعمال جلوه محو پس‌زمینه</string>
+    <string name="blur_intensity">شدت محو</string>
+    <string name="liquid_glass_elements">عناصر شیشه مایع</string>
+    <string name="liquid_glass_elements_subtitle">انتخاب کنید کدام عناصر رابط کاربری از جلوه شیشه مایع استفاده کنند</string>
+    <string name="screen_corner_radius">شعاع گوشه‌های صفحه</string>
+    <string name="screen_corner_radius_description">قوس را با گوشه صفحه‌تان هم‌تراز کنید</string>
+    <string name="screen_corner_radius_subtitle">شعاع گوشه‌های نمایشگر برای تطبیق. بر نحوه دنبال کردن گوشه‌های گرد دستگاه توسط نوار پایین تأثیر می‌گذارد</string>
+    <string name="blur_effect_elements">عناصر جلوه محو</string>
+    <string name="blur_effect_elements_subtitle">انتخاب کنید کدام عناصر رابط کاربری از جلوه محو استفاده کنند</string>
+    <string name="bottom_navigation_bar">نوار ناوبری پایین</string>
+    <string name="liquid_glass_bottom_navigation_bar">اعمال جلوه شیشه مایع به نوار ناوبری پایین</string>
+    <string name="blur_effect_bottom_navigation_bar">اعمال جلوه محو به نوار ناوبری پایین</string>
+    <string name="call_screen">صفحه تماس</string>
+    <string name="liquid_glass_call_screen">اعمال جلوه شیشه مایع به صفحه تماس</string>
+    <string name="blur_effect_call_screen">اعمال جلوه محو به صفحه تماس</string>
+    <string name="liquid_glass_dialpad">اعمال جلوه شیشه مایع به صفحه کلید</string>
+    <string name="blur_effect_dialpad">اعمال جلوه محو به صفحه کلید</string>
+    <string name="scroll_animation">انیمیشن اسکرول</string>
+    <string name="scroll_animation_device">انیمیشن ظاهر شدن برای آیتم‌های لیست هنگام اسکرول</string>
+    <string name="call_ui">رابط کاربری تماس</string>
+    <string name="incoming_call_ui">رابط کاربری تماس ورودی</string>
+    <string name="incoming_call_ui_subtitle">نحوه پاسخ دادن به تماس‌های ورودی را انتخاب کنید</string>
+    <string name="incoming_call_ui_default_swipe">کشیدن پیش‌فرض</string>
+    <string name="incoming_call_ui_horizontal_swipe">کشیدن افقی</string>
+    <string name="incoming_call_ui_buttons">دکمه‌ها</string>
+    <string name="incoming_call_ui_slide_to_answer">برای پاسخ بکشید (iOS)</string>
+    <string name="incoming_call_ui_vertical_swipe">کشیدن عمودی</string>
+    <string name="dialpad_animations">انیمیشن‌های صفحه کلید</string>
+    <string name="dialpad_animations_subtitle">نمایش انیمیشن‌ها هنگام تایپ اعداد</string>
+    <string name="hide_dialpad_letters">پنهان کردن حروف روی صفحه کلید</string>
+    <string name="hide_voice_search">پنهان کردن جستجوی صوتی</string>
+    <string name="hide_voice_search_subtitle">دکمه جستجوی صوتی را پنهان می‌کند</string>
+    <string name="settings_contacts_shortcut_title">نماد میان‌بر مخاطبان</string>
+    <string name="settings_contacts_shortcut_description">یک نماد «مخاطبان» جداگانه به صفحه اصلی شما اضافه می‌کند که مستقیماً زبانه مخاطبان را باز می‌کند. برای پنهان کردن آن، خاموش کنید</string>
+
+    <!-- Font Settings screen -->
+    <string name="font_settings_title">تنظیمات قلم</string>
+    <string name="font_settings_description">قلم مورد استفاده در برنامه را انتخاب کنید و اندازه متن را مطابق سلیقه خود تنظیم کنید</string>
+    <string name="fonts_section_label">قلم‌ها</string>
+    <!-- Custom font row -->
+    <string name="custom_font">قلم سفارشی</string>
+    <string name="custom_font_subtitle">برای انتخاب فایل .ttf ضربه بزنید</string>
+    <string name="custom_font_loaded">قلم سفارشی بارگذاری شد</string>
+    <string name="custom_font_load_failed">بارگذاری فایل قلم ناموفق بود: %1$s</string>
+    <string name="custom_font_pick_file">انتخاب فایل .ttf</string>
+    <string name="custom_font_delete">حذف قلم سفارشی</string>
+    <!-- Font info / license dialog -->
+    <string name="font_info_content_description">درباره &amp; مجوز %1$s</string>
+    <string name="font_info_designer_label">طراح</string>
+    <string name="font_info_about_label">درباره</string>
+    <string name="font_info_license_label">مجوز</string>
+    <string name="font_info_show_license">نمایش متن مجوز</string>
+    <string name="font_info_hide_license">پنهان کردن متن</string>
+    <string name="font_info_view_upstream">مشاهده</string>
+    <string name="font_info_license_copied">مجوز در کلیپ‌بورد کپی شد</string>
+
+    <string name="avatars_settings">تنظیمات آواتار</string>
+    <string name="avatars_settings_subtitle">سفارشی‌سازی رنگ‌ها، قاب‌ها و موارد بیشتر</string>
+    <string name="avatar_colors">رنگ‌های آواتار</string>
+    <string name="colorful">رنگی</string>
+    <string name="primary_color">رنگ اصلی</string>
+    <string name="secondary_color">رنگ فرعی</string>
+    <string name="google_contacts_color">رنگ مخاطبان Google</string>
+    <string name="show_first_letter_in_avatar">نمایش حرف اول در آواتار</string>
+    <string name="show_first_letter_in_avatar_subtitle">در صورت نداشتن تصویر، حرف را نمایش می‌دهد</string>
+    <string name="avatar_frame">قاب آواتار</string>
+    <string name="avatar_frame_subtitle">نمایش حاشیه در اطراف آواتار</string>
+    <string name="show_picture_in_avatar">نمایش تصویر در آواتار</string>
+    <string name="show_picture_in_avatar_subtitle">در صورت وجود، عکس مخاطب را نمایش می‌دهد</string>
+
+    <string name="сaller_ui">رابط کاربری تماس گیرنده</string>
+    <string name="сaller_ui_subtitle">سفارشی‌سازی صفحه تماس و کنترل‌ها</string>
+    <string name="end_call_button">دکمه پایان تماس</string>
+    <string name="customize_width">سفارشی‌سازی عرض</string>
+    <string name="customize_width_subtitle">تنظیم عرض دکمه پایان تماس</string>
+
+    <string name="navigations">ناوبری</string>
+    <string name="navigations_subtitle">قابلیت مشاهده و سبک برگه‌ها</string>
+    <string name="tab_sections">بخش‌های برگه</string>
+    <string name="tab_sections_subtitle">انتخاب کنید کدام برگه‌ها قابل مشاهده هستند، و دسته را بکشید تا آنها را در نوار ناوبری مرتب کنید</string>
+    <string name="navigation_style">سبک ناوبری</string>
+    <string name="pill_style_navigation">ناوبری به سبک قرص</string>
+    <string name="pill_style_navigation_subtitle">نمایش نوار ناوبری شناور به سبک قرص به جای نوار پایینی استاندارد</string>
+    <string name="icon_only_bottom_bar">نوار پایینی فقط با آیکون</string>
+    <string name="icon_only_bottom_bar_subtitle">برچسب‌های متنی را از ناوبری حذف می‌کند</string>
+    <string name="startup_tab">زبانه شروع</string>
+    <string name="startup_tab_subtitle">انتخاب کنید هنگام اجرای برنامه کدام زبانه باز شود</string>
+    <string name="last_used">آخرین استفاده‌شده</string>
+
+    <string name="calls_and_system">تماس‌ها و سیستم</string>
+    <string name="call_settings">تنظیمات تماس</string>
+    <string name="call_settings_subtitle">حساب‌ها، سنسور و حالت جیب</string>
+    <string name="default_sim">سیم‌کارت پیش‌فرض</string>
+    <string name="ask_first">ابتدا بپرس</string>
+    <string name="calling_accounts">حساب‌های تماس</string>
+    <string name="system_settings">تنظیمات سیستم</string>
+    <string name="call_behavior">رفتار تماس</string>
+    <string name="proximity_sensor">سنسور مجاورت در پس‌زمینه</string>
+    <string name="proximity_sensor_subtitle">خاموش کردن صفحه هنگام نزدیک بودن گوشی به گوش در طول تماس</string>
+    <string name="proximity_sensor_disable_in_background_title">غیرفعال کردن سنسور مجاورت در پس‌زمینه</string>
+    <string name="proximity_sensor_disable_in_background_subtitle">خاموش کردن سنسور مجاورت وقتی صفحه تماس کوچک شده است</string>
+    <string name="pocket_mode_prevention">حالت جیب</string>
+    <string name="pocket_mode_prevention_subtitle">جلوگیری از پاسخ/رد تصادفی زمانی که گوشی در جیب است</string>
+    <string name="floating_ongoing_call">حباب تماس شناور</string>
+    <string name="floating_ongoing_call_subtitle">نمایش حباب شناور قابل کشیدن در طول تماس‌ها. نیاز به مجوز \'نمایش روی سایر برنامه‌ها\' دارد</string>
+    <string name="direct_call_on_tap">تماس مستقیم با ضربه</string>
+    <string name="direct_call_on_tap_subtitle">برای تماس مستقیم، روی یک ورودی لاگ تماس ضربه بزنید</string>
+    <string name="auto_speaker">بلندگوی خودکار</string>
+    <string name="auto_speaker_subtitle">به طور خودکار به بلندگو تغییر دهید زمانی که گوشی از گوش دور است، و زمانی که نزدیک است به گوشی برگردید</string>
+    <string name="fullscreen_calls">تماس‌های تمام صفحه</string>
+    <string name="fullscreen_calls_subtitle">تماس‌های ورودی همیشه در حالت تمام صفحه نمایش داده می‌شوند</string>
+    <string name="fullscreen_calls_off_subtitle">تماس‌های ورودی در صورت امکان به‌صورت اعلان نمایش داده می‌شوند</string>
+    <string name="open_call_screen_from_notification">باز کردن صفحه تماس پس از پاسخ</string>
+    <string name="open_call_screen_from_notification_subtitle">نمایش صفحه تماس هنگام پاسخ دادن از اعلان. برای ماندن در برنامه فعلی خاموش کنید</string>
+    <string name="colorized_call_notification">اعلان‌های تماس رنگی</string>
+    <string name="colorized_call_notification_subtitle">از رنگ تأکید سیستم به‌عنوان پس‌زمینه اعلان استفاده می‌کند. اگر دکمه‌های اعلان تماس روی دستگاه شما به‌سختی خوانده می‌شوند این گزینه را فعال کنید؛ اگر متن و آیکون‌ها ناسازگار به نظر می‌رسند (مثلاً متن سیاه روی دکمه تیره) آن را غیرفعال کنید</string>
+
+    <!-- Speed dial -->
+    <string name="settings_speed_dial_title">شماره‌گیری سریع</string>
+    <string name="settings_speed_dial_enable">فعال‌سازی شماره‌گیری سریع</string>
+    <string name="settings_speed_dial_enable_supporting">برای تماس با شماره تخصیص‌یافته، یک کلید را طولانی فشار دهید</string>
+    <string name="settings_speed_dial_assignments_header">تخصیص‌ها</string>
+    <string name="settings_speed_dial_not_assigned">تخصیص نیافته</string>
+    <string name="settings_speed_dial_no_number">بدون شماره</string>
+    <string name="settings_speed_dial_open">تنظیمات شماره‌گیری سریع باز شود؟</string>
+
+    <!-- Call Log -->
+    <string name="settings_call_log_limit">محدودیت تماس‌های اخیر</string>
+    <string name="settings_call_log_limit_supporting">تعداد ورودی‌های لاگ تماس اخیر بارگذاری‌شده را محدود کنید تا سرعت بارگذاری و عملکرد بهبود یابد</string>
+    <string name="settings_call_log_limit_100">۱۰۰ تماس</string>
+    <string name="settings_call_log_limit_250">۲۵۰ تماس</string>
+    <string name="settings_call_log_limit_500">۵۰۰ تماس</string>
+    <string name="settings_call_log_limit_1000">۱٬۰۰۰ تماس</string>
+    <string name="settings_call_log_limit_unlimited">نامحدود</string>
+    <string name="settings_include_day_of_week">نمایش روز هفته در سرصفحه‌های تاریخ</string>
+    <string name="settings_include_day_of_week_supporting">روز هفته را به سرصفحه‌های تاریخ در تماس‌های اخیر شما اضافه می‌کند</string>
+
+    <string name="quick_response">پاسخ سریع</string>
+    <string name="quick_responses">پاسخ‌های سریع</string>
+    <string name="quick_responses_subtitle">مدیریت پاسخ‌های SMS آماده رد تماس برای تماس‌های ورودی</string>
+    <string name="quick_responses_description">در حین تماس ورودی روی دکمه پیام ضربه بزنید تا تماس را رد کرده و یکی از این پاسخ‌های آماده را از طریق SMS ارسال کنید.</string>
+    <string name="add_response">افزودن پاسخ سریع</string>
+    <string name="edit_response">ویرایش پاسخ سریع</string>
+    <string name="default_quick_responses_1">الان نمی‌توانم صحبت کنم. چه خبر؟</string>
+    <string name="default_quick_responses_2">بلافاصله تماس می‌گیرم.</string>
+    <string name="default_quick_responses_3">بعداً تماس می‌گیرم.</string>
+    <string name="default_quick_responses_4">الان نمی‌توانم صحبت کنم. بعداً تماس بگیرید؟</string>
+    <string name="write_your_own">پاسخ خود را بنویسید…</string>
+    <string name="type_message">پیامی بنویسید</string>
+    <string name="canned_responses">پاسخ‌های آماده (%s)</string>
+    <string name="no_quick_responses_configured">هیچ پاسخ سریعی پیکربندی نشده است</string>
+    <string name="reset_to_defaults">بازنشانی به پیش‌فرض</string>
+    <string name="reset_to_defaults_description">پاسخ‌های سریع پیش‌فرض اصلی بازیابی شوند؟</string>
+    <string name="decline_call_and_reply_to">رد تماس و پاسخ به %s</string>
+    <string name="send">ارسال</string>
+
+    <string name="sound_and_vibration">صدا و لرزش</string>
+    <string name="sound_and_vibration_subtitle">زنگ‌ها، صداهای صفحه کلید و بازخورد لمسی در سراسر برنامه</string>
+    <string name="tap_haptics">بازخورد لمسی ضربه</string>
+    <string name="enable_tap_haptics">فعال‌سازی بازخورد لمسی ضربه</string>
+    <string name="haptics_intensity">شدت</string>
+    <string name="haptics_soft">نرم</string>
+    <string name="haptics_strong">قوی</string>
+    <string name="haptics_custom">سفارشی</string>
+    <string name="preview_haptic">پیش‌نمایش بازخورد لمسی</string>
+    <string name="ringtone_settings">تنظیمات زنگ</string>
+    <string name="dialpad_tones">صداهای صفحه کلید</string>
+    <string name="dialpad_tones_subtitle">صدای صفحه کلید که هنگام فشار دادن کلیدها پخش می‌شود</string>
+    <string name="calls">تماس‌ها</string>
+    <string name="vibrate_on_answer">لرزش هنگام پاسخ</string>
+    <string name="vibrate_on_answer_subtitle">زمانی که طرف مقابل پاسخ می‌دهد لرزش داشته باشد</string>
+    <string name="vibrate_on_hang_up">لرزش هنگام پایان تماس</string>
+    <string name="vibrate_on_hang_up_subtitle">زمانی که تماس پایان می‌یابد لرزش داشته باشد</string>
+    <string name="haptics_across_app">بازخورد لمسی در سراسر برنامه</string>
+    <string name="scroll_haptics">بازخورد لمسی اسکرول</string>
+    <string name="scroll_haptics_subtitle">لرزش هنگام حرکات اسکرول در برنامه</string>
+    <string name="haptic_interval">فاصله بازخورد لمسی</string>
+    <string name="haptic_interval_value">1 در هر %.1f سانتی‌متر</string>
+    <string name="haptic_strength">قدرت بازخورد لمسی</string>
+
+    <!-- Flash Notification on Call -->
+    <string name="flash_on_call">فلاش هنگام تماس</string>
+    <string name="flash_on_call_subtitle">چشمک زدن فلاش دوربین در تماس‌های ورودی</string>
+    <string name="flash_on_call_mode">حالت فلاش</string>
+    <string name="flash_mode_always">همیشه</string>
+    <string name="flash_mode_silent_vibrate">فقط بی‌صدا / لرزش</string>
+
+    <string name="manage_blocked">مدیریت مسدود شده‌ها</string>
+    <string name="manage_blocked_subtitle">مدیریت تماس‌های مسدود شده و هرزنامه</string>
+    <string name="blocked_numbers">شماره‌های مسدود شده</string>
+    <string name="blocked_numbers_system_info">تماس‌های شماره‌های موجود در لیست مسدودسازی سیستم توسط Android قبل از رسیدن به برنامه ما فیلتر می‌شوند. ما هیچ کنترلی بر این رفتار نداریم.</string>
+    <string name="blocking_notifications">اعلان‌های مسدودسازی</string>
+    <string name="blocking_notifications_subtitle">نمایش هشدار با اولویت پایین برای تماس‌های مسدود شده</string>
+    <string name="block_method">روش مسدود کردن</string>
+    <string name="block_method_subtitle">نحوه برخورد با تماس‌های مسدود شده</string>
+    <string name="decline_automatically">رد خودکار</string>
+    <string name="ring_silently">زنگ بی‌صدا</string>
+    <string name="log_visibility">قابلیت مشاهده در لاگ</string>
+    <string name="log_visibility_subtitle">نمایش یا پنهان کردن تماس‌های مسدود شده در اخیر</string>
+    <string name="hide_from_logs">پنهان از لاگ‌ها</string>
+    <string name="show_in_logs">نمایش در لاگ‌ها</string>
+    <string name="blocked_size">مسدود شده: %s</string>
+    <string name="blocking_pattern_notifications">اعلان‌های مسدودسازی تماس بر اساس الگو</string>
+    <string name="blocking_pattern_notifications_subtitle">نمایش اعلان با اولویت پایین درباره تماس‌های مسدودشده بر اساس الگو</string>
+    <string name="add_blocked_number">افزودن شماره یا الگو</string>
+    <string name="add_blocked_number_subtitle">یک شماره خاص را مسدود کنید یا از * به عنوان نویسه عام استفاده کنید</string>
+    <string name="blocked_pattern_label">الگو با نویسه عام</string>
+    <string name="system_blocked_numbers">لیست مسدودسازی سیستم</string>
+    <string name="system_blocked_numbers_subtitle">باز کردن تنظیمات لیست مسدودسازی سیستم‌عامل</string>
+    <string name="number_or_pattern">شماره یا الگو</string>
+    <string name="pattern_help_text">از * به عنوان نویسه عام استفاده کنید.\nمثال‌ها: +1800* (شروع می‌شود با), *1919 (پایان می‌یابد با), *800* (شامل).</string>
+    <string name="unblock_number">رفع مسدودیت شماره</string>
+    <string name="unblock_number_confirm">حذف %s از لیست مسدودسازی؟</string>
+    <string name="block_number_failed">مسدود کردن شماره ممکن نشد. مطمئن شوید RPhone به عنوان برنامه تلفن پیش‌فرض تنظیم شده است.</string>
+
+    <!-- Call Recorder -->
+    <string name="recording">ضبط تماس</string>
+    <string name="recordings">ضبط‌ها</string>
+    <string name="call_recordings">ضبط تماس‌ها</string>
+    <string name="recording_notes">یادداشت‌های ضبط</string>
+    <string name="add_recording_notes">افزودن یادداشت درباره این ضبط…</string>
+    <string name="settings_call_recording">تنظیمات ضبط تماس</string>
+    <string name="settings_call_recording_title">ضبط تماس</string>
+    <string name="settings_call_recording_subtitle">ضبط خودکار تماس، قالب صدا و محل ذخیره ضبط‌ها را تنظیم کنید</string>
+    <string name="settings_enable_call_recording_title">فعال کردن ضبط تماس</string>
+    <string name="settings_enable_call_recording_on">ضبط تماس فعال است. برای توقف کامل نظارت بر تماس‌ها آن را خاموش کنید</string>
+    <string name="settings_enable_call_recording_off">خاموش — تماس‌ها نظارت یا ضبط نمی‌شوند</string>
+    <string name="settings_auto_delete_title">حذف خودکار</string>
+    <string name="settings_auto_delete_with_respect_to_time_title">حذف خودکار بر اساس زمان</string>
+    <string name="settings_auto_delete_with_respect_to_time_subtitle">حذف ضبط‌های قدیمی‌تر از:</string>
+    <string name="settings_auto_delete_with_respect_to_time_description">ضبط‌های قدیمی‌تر از %1$s %2$s در دفعه بعدی باز شدن برنامه حذف می‌شوند</string>
+    <string name="settings_auto_delete_with_respect_to_space_title">حذف خودکار بر اساس فضا</string>
+    <string name="settings_auto_delete_with_respect_to_space_subtitle">حذف قدیمی‌ترین ضبط‌ها وقتی پوشه بیش از:</string>
+    <string name="settings_auto_delete_with_respect_to_space_description">قدیمی‌ترین ضبط‌ها وقتی پوشه بیش از %1$s %2$s شود حذف می‌شوند</string>
+    <string name="recording_info_type">نوع</string>
+    <string name="recording_info_merged_call">تماس ادغام‌شده (2 نفر)</string>
+    <string name="recording_info_multi_party_call">تماس چندنفره</string>
+    <string name="recording_info_contact_1">مخاطب 1</string>
+    <string name="recording_info_number_1">شماره 1</string>
+    <string name="recording_info_contact_2">مخاطب 2</string>
+    <string name="recording_info_number_2">شماره 2</string>
+    <string name="size">اندازه</string>
+    <string name="newest_first">جدیدترین اول</string>
+    <string name="oldest_first">قدیمی‌ترین اول</string>
+    <string name="name_a_z">نام A → Z</string>
+    <string name="name_z_a">نام Z → A</string>
+    <string name="date">تاریخ</string>
+    <string name="direction">جهت</string>
+    <string name="time">زمان</string>
+    <string name="duration">مدت</string>
+    <string name="format">قالب</string>
+    <string name="favorite">مورد علاقه</string>
+    <string name="yes">بله</string>
+    <string name="no">خیر</string>
+    <string name="call_recording_disabled_banner_title">ضبط تماس خاموش است</string>
+    <string name="call_recording_disabled_banner_subtitle">تماس‌ها نظارت یا ضبط نمی‌شوند. برای فعال کردن در تنظیمات ضربه بزنید.</string>
+    <string name="no_recordings_yet">هنوز ضبطی وجود ندارد</string>
+    <string name="no_recordings_yet_description">ضبط‌ها به محض ضبط تماس‌ها در اینجا نمایش داده می‌شوند</string>
+    <string name="no_favorites_recordings_yet_description">ضبط تماس را با یک قلب علامت بزنید تا به اینجا اضافه شود</string>
+    <string name="recording_play">پخش</string>
+    <string name="recording_pause">مکث</string>
+    <string name="recording_seek_back">عقب</string>
+    <string name="recording_seek_forward">جلو</string>
+    <string name="recording_selected">انتخاب‌شده</string>
+    <string name="recording_share">اشتراک‌گذاری ضبط</string>
+    <string name="recording_share_multiple">اشتراک‌گذاری ضبط‌ها</string>
+    <string name="recording_delete_dialog_title">حذف ضبط؟</string>
+    <string name="recording_delete_dialog_message">ضبط %1$s برای همیشه حذف می‌شود. این عمل قابل بازگشت نیست.</string>
+    <string name="recording_multi_call_one_on_hold">1 فعال، 1 در انتظار • %1$s و %2$s</string>
+    <string name="recording_multi_call_two_connected">2 تماس متصل</string>
+    <string name="setup_progress">پیشرفت تنظیم</string>
+    <string name="recording_banner_shizuku_not_installed_title">Shizuku نصب نشده است</string>
+    <string name="recording_banner_shizuku_not_installed_subtitle">برای نصب Shizuku ضربه بزنید</string>
+    <string name="recording_banner_shizuku_not_installed_warning">نصب Shizuku لازم است</string>
+    <string name="recording_banner_shizuku_not_installed_description">Android ضبط صدای طرف مقابل را محدود می‌کند. Shizuku دسترسی ارتقایافته ADB را برای ضبط صدای تماس دوطرفه واضح بدون root فراهم می‌کند.</string>
+    <string name="call_recording_play_restriction_title">ضبط تماس در این نسخه در دسترس نیست</string>
+    <string name="call_recording_play_restriction_body">سیاست Google Play به برنامه‌ها اجازه نمی‌دهد تماس‌های تلفنی را با Accessibility API ضبط کنند. این نسخه از Rill Phone از طریق Google Play توزیع می‌شود، بنابراین ضبط تماس شامل آن نیست. می‌توانید کد منبع و نسخه‌ها را در GitHub مشاهده کنید.</string>
+    <string name="call_recording_play_restriction_action">مشاهده در GitHub</string>
+    <string name="recording_banner_shizuku_not_running_title">Shizuku در حال اجرا نیست</string>
+    <string name="recording_banner_shizuku_not_running_subtitle">برای باز کردن Shizuku و فعال‌سازی سرویس ضربه بزنید (به ADB یا root نیاز دارد)</string>
+    <string name="recording_banner_shizuku_no_permission_title">مجوز لازم است</string>
+    <string name="recording_banner_shizuku_no_permission_subtitle">برای اعطای دسترسی Shizuku به این برنامه ضربه بزنید</string>
+
+    <!-- Spam Protection -->
+    <string name="spam_protection">محافظت در برابر هرزنامه</string>
+    <string name="spam_protection_subtitle">تشخیص هرزنامه روی دستگاه، STIR/SHAKEN و لیست‌های مسدودسازی آفلاین</string>
+    <string name="spam_enable_protection">فعال‌سازی محافظت در برابر هرزنامه</string>
+    <string name="spam_enable_protection_subtitle">بررسی تماس‌های ورودی به‌صورت محلی بدون ارسال داده به هیچ سروری</string>
+    <string name="spam_privacy_badge_title">حریم خصوصی ۱۰۰٪ روی دستگاه</string>
+    <string name="spam_privacy_badge_subtitle">همه بررسی‌های هرزنامه به‌صورت محلی روی دستگاه شما اجرا می‌شوند. شماره‌های تلفن و لاگ‌های تماس هرگز گوشی شما را ترک نمی‌کنند.</string>
+    <string name="spam_screening_role_title">فعال‌سازی بررسی تماس سیستمی</string>
+    <string name="spam_screening_role_subtitle">نقش «شناسه تماس‌گیرنده و محافظت در برابر هرزنامه» را اعطا کنید تا Rill Phone بتواند تماس‌ها را قبل از زنگ خوردن بررسی کند</string>
+    <string name="spam_screening_role_active">بررسی تماس سیستمی فعال است</string>
+    <string name="spam_screening_role_active_subtitle">تماس‌های ورودی قبل از زنگ خوردن توسط Rill Phone بررسی می‌شوند</string>
+    <string name="spam_screening_grant_action">فعال‌سازی</string>
+    <string name="spam_action_mode">وقتی هرزنامه تشخیص داده می‌شود</string>
+    <string name="spam_action_mode_subtitle">انتخاب کنید تماس‌های مشکوک به هرزنامه چگونه مدیریت شوند</string>
+    <string name="spam_action_warn">هشدار روی صفحه تماس</string>
+    <string name="spam_action_silence">بی‌صدا کردن خودکار</string>
+    <string name="spam_action_decline">رد خودکار</string>
+    <string name="spam_detection_rules">قواعد تشخیص</string>
+    <string name="spam_silence_unknown">بی‌صدا کردن تماس‌گیرندگان ناشناس</string>
+    <string name="spam_silence_unknown_subtitle">بی‌صدا کردن تماس‌های شماره‌هایی که در مخاطبان شما ذخیره نشده‌اند</string>
+    <string name="spam_block_private">فیلتر شماره‌های خصوصی و مخفی</string>
+    <string name="spam_block_private_subtitle">بی‌صدا کردن یا رد تماس‌های با شناسه تماس‌گیرنده مخفی</string>
+    <string name="spam_stir_shaken">بررسی جعل شناسه تماس‌گیرنده</string>
+    <string name="spam_stir_shaken_subtitle">علامت‌گذاری تماس‌هایی که در تأیید STIR/SHAKEN اپراتور شکست می‌خورند (Android 11+)</string>
+    <string name="spam_burst_protection">محافظت در برابر تماس‌های تکراری سریع</string>
+    <string name="spam_burst_protection_subtitle">علامت‌گذاری شماره‌های ناشناسی که در مدت کوتاه مکرراً تماس می‌گیرند</string>
+    <string name="spam_neighbor_spoofing">تشخیص جعل شماره‌های همسایه</string>
+    <string name="spam_neighbor_spoofing_subtitle">هشدار وقتی تماس‌گیرنده ناشناس پیشوند منطقه محلی شما را تقلید می‌کند</string>
+    <string name="spam_notifications">اعلان‌های هرزنامه</string>
+    <string name="spam_notifications_subtitle">نمایش اعلان با اولویت پایین هنگام فیلتر شدن تماس هرزنامه</string>
+    <string name="spam_database_section">لیست هرزنامه محلی</string>
+    <string name="spam_add_number">گزارش شماره هرزنامه</string>
+    <string name="spam_add_number_subtitle">افزودن شماره به لیست هرزنامه محلی شما</string>
+    <string name="spam_view_list">لیست هرزنامه محلی (%d)</string>
+    <string name="spam_view_list_empty">هیچ شماره‌ای در لیست هرزنامه محلی وجود ندارد</string>
+    <string name="spam_view_list_subtitle">بررسی یا حذف شماره‌های هرزنامه گزارش‌شده و واردشده</string>
+    <string name="spam_import_blocklist">واردات لیست مسدودسازی آفلاین</string>
+    <string name="spam_import_blocklist_subtitle">بارگذاری شماره‌ها از فایل CSV یا TXT محلی</string>
+    <string name="spam_export_blocklist">صادرات لیست هرزنامه</string>
+    <string name="spam_export_blocklist_subtitle">ذخیره پایگاه داده هرزنامه محلی به‌صورت فایل CSV</string>
+    <string name="spam_manage_blocked_link">شماره‌های مسدودشده و الگوهای نویسه عام</string>
+    <string name="spam_manage_blocked_link_subtitle">مدیریت مسدودسازی‌های دقیق و قواعد نویسه عام</string>
+    <string name="spam_category_label">دسته‌بندی</string>
+    <string name="spam_category_spam">هرزنامه</string>
+    <string name="spam_category_not_spam">هرزنامه نیست</string>
+    <string name="spam_category_telemarketer">بازاریابی تلفنی</string>
+    <string name="spam_category_scam">کلاهبرداری / Fraud</string>
+    <string name="spam_category_robocall">تماس خودکار</string>
+    <string name="spam_category_spoofed">احتمالاً جعلی</string>
+    <string name="spam_category_private">شماره خصوصی</string>
+    <string name="spam_category_unknown">تماس‌گیرنده ناشناس</string>
+    <string name="spam_category_reported">گزارش‌شده توسط کاربر</string>
+    <string name="spam_also_block_system">افزودن به لیست مسدودسازی سیستم نیز</string>
+    <string name="spam_report_action">گزارش به‌عنوان هرزنامه</string>
+    <string name="spam_reported_toast">%s به‌عنوان هرزنامه گزارش شد</string>
+    <string name="spam_invalid_number_toast">یک شماره تلفن معتبر وارد کنید</string>
+    <string name="spam_import_success">%1$d شماره وارد شد (%2$d رد شد)</string>
+    <string name="spam_import_empty">هیچ شماره معتبری در فایل یافت نشد</string>
+    <string name="spam_export_success">لیست هرزنامه صادر شد</string>
+    <string name="spam_export_empty">لیست هرزنامه محلی خالی است</string>
+    <string name="spam_add_confirm">%s به لیست هرزنامه محلی شما اضافه شود؟</string>
+    <string name="spam_remove_confirm">%s از لیست هرزنامه محلی شما حذف شود؟</string>
+    <string name="spam_clear_imported">پاک کردن لیست‌های مسدودسازی واردشده</string>
+    <string name="spam_clear_imported_confirm">همه شماره‌های افزوده‌شده از طریق فایل‌های لیست مسدودسازی واردشده حذف شوند؟</string>
+    <string name="spam_badge_suspected">هرزنامه مشکوک</string>
+    <string name="spam_badge_spoofed">تأییدنشده / احتمالاً جعلی</string>
+    <string name="spam_badge_verified">تماس‌گیرنده تأییدشده</string>
+    <string name="notif_spam_call_title">تماس هرزنامه فیلتر شد</string>
+    <string name="notif_spam_call_text">%1$s (%2$s)</string>
+
+    <string name="authentication">احراز هویت</string>
+    <string name="authentication_method">روش احراز هویت</string>
+    <string name="system_biometrics">بیومتریک سیستم</string>
+    <string name="system_biometrics_subtitle">اثر انگشت، باز کردن قفل با چهره، یا اطلاعات ورود دستگاه</string>
+    <string name="system_biometrics_not_available">در این دستگاه در دسترس نیست</string>
+    <string name="custom_biometrics">بیومتریک سفارشی</string>
+    <string name="custom_pin">PIN سفارشی</string>
+    <string name="custom_password">رمز عبور سفارشی</string>
+    <string name="pin">PIN</string>
+    <string name="pin_subtitle">تنظیم PIN عددی</string>
+    <string name="password">رمز عبور</string>
+    <string name="password_subtitle">تنظیم رمز عبور الفبایی-عددی سفارشی</string>
+    <string name="remove_biometric">حذف قفل بیومتریک</string>
+    <string name="not_configured">پیکربندی نشده</string>
+    <string name="lock_app_on_open">قفل برنامه هنگام باز شدن</string>
+    <string name="lock_app_on_open_subtitle">هنگام باز کردن برنامه نیاز به احراز هویت دارد</string>
+    <string name="lock_call_actions">قفل اقدامات تماس</string>
+    <string name="lock_call_actions_subtitle">برای پاسخ یا رد تماس‌های ورودی نیاز به احراز هویت دارد</string>
+    <string name="lock_scope">دامنه قفل تماس</string>
+    <string name="all_calls">همه تماس‌ها</string>
+    <string name="all_calls_subtitle">بیومتریک برای هر تماس ورودی لازم است</string>
+    <string name="blacklist">لیست سیاه</string>
+    <string name="blacklist_count">مخاطبانی که احراز هویت پاسخ برای آنها فعال است: %s</string>
+    <string name="blacklist_subtitle">مخاطبانی را انتخاب کنید که برای پاسخ به بیومتریک نیاز دارند</string>
+    <string name="whitelist">لیست سفید</string>
+    <string name="whitelist_count">مخاطبانی که احراز هویت پاسخ برای آنها غیرفعال است: %s</string>
+    <string name="whitelist_subtitle">مخاطبانی را انتخاب کنید تا قفل بیومتریک را رد کنند</string>
+    <string name="select_contacts">انتخاب مخاطبان</string>
+    <string name="set_pin">تنظیم PIN</string>
+    <string name="set_pin_subtitle">یک PIN 4 رقمی وارد کنید</string>
+    <string name="enter_pin">وارد کردن PIN</string>
+    <string name="confirm_pin">تأیید PIN</string>
+    <string name="confirm_pin_subtitle">برای تأیید، PIN خود را دوباره وارد کنید</string>
+    <string name="incorrect_pin">PIN نادرست است. لطفاً دوباره تلاش کنید.</string>
+    <string name="pin_dont_match">PINها مطابقت ندارند. لطفاً دوباره شروع کنید.</string>
+    <string name="set_password">تنظیم رمز عبور</string>
+    <string name="set_password_subtitle">هر رمز عبوری را وارد کنید. از حروف، اعداد و کاراکترهای خاص پشتیبانی می‌کند.</string>
+    <string name="enter_password">وارد کردن رمز عبور</string>
+    <string name="confirm_password">تأیید رمز عبور</string>
+    <string name="incorrect_password">رمز عبور نادرست است</string>
+    <string name="incorrect_password_subtitle">رمز عبور باید حداقل 4 کاراکتر باشد</string>
+    <string name="password_dont_match">رمزهای عبور مطابقت ندارند</string>
+    <string name="lock_on_minimize">قفل هنگام کوچک‌سازی</string>
+    <string name="lock_on_minimize_subtitle">اگر این گزینه خاموش باشد، برنامه فقط زمانی پایان می‌یابد که به طور کامل از حافظه تخلیه شود</string>
+    <string name="verify_your_identity_to_continue">برای ادامه هویت خود را تأیید کنید</string>
+    <string name="verify_your_identity_to_access_call">برای دسترسی به این تماس هویت خود را تأیید کنید</string>
+    <string name="lock_timeout">مهلت قفل</string>
+    <string name="immediately_on_exit">بلافاصله هنگام خروج</string>
+    <string name="after_1_minute">بعد از ۱ دقیقه</string>
+    <string name="after_5_minutes">بعد از ۵ دقیقه</string>
+    <string name="after_15_minutes">بعد از ۱۵ دقیقه</string>
+    <string name="after_30_minutes">بعد از ۳۰ دقیقه</string>
+
+    <string name="manage_contacts">مدیریت مخاطبان</string>
+    <string name="manage_contacts_subtitle">مخاطبان خصوصی، حساب‌های نمایش داده شده، و پاک کردن لیست شما</string>
+    <string name="display">نمایش</string>
+    <string name="sort_by">مرتب‌سازی بر اساس</string>
+    <string name="name_format">قالب نام</string>
+    <string name="first_name_first">ابتدا نام</string>
+    <string name="last_name_first">ابتدا نام خانوادگی</string>
+    <string name="merge_and_fix">ادغام و رفع</string>
+    <string name="standardize">استانداردسازی</string>
+    <string name="standardize_phone_numbers">استانداردسازی شماره تلفن‌ها</string>
+    <string name="standardize_phone_numbers_subtitle">حذف فاصله‌ها و کاراکترهای خاص از شماره تلفن‌ها</string>
+    <string name="total_contacts">کل مخاطبان</string>
+    <string name="contacts_with_changes">مخاطبان با تغییرات</string>
+    <string name="numbers_to_standardize">شماره‌های قابل استانداردسازی</string>
+    <string name="all_numbers_are_already_standardized">✅ همه شماره‌ها قبلاً استاندارد شده‌اند!</string>
+    <string name="examples_of_changes">نمونه‌هایی از تغییرات:</string>
+    <string name="and_more">و %s بیشتر…</string>
+
+    <string name="contacts_trash_title">سطل زباله</string>
+    <string name="contacts_trash_empty_title">سطل زباله خالی است</string>
+    <string name="contacts_trash_empty_desc">مخاطبانی که با فعال بودن سطل زباله حذف شده‌اند، به مدت ۳۰ روز در اینجا نمایش داده می‌شوند و سپس برای همیشه حذف می‌شوند.</string>
+    <string name="contacts_trash_header_hint">موارد موجود در سطل زباله پس از ۳۰ روز برای همیشه حذف می‌شوند</string>
+    <string name="contacts_trash_restore_action">بازیابی</string>
+    <string name="contacts_trash_delete_action">حذف برای همیشه</string>
+    <string name="contacts_trash_delete_action_subtitle">«%1$s» برای همیشه حذف شود؟ این عمل قابل بازگشت نیست.</string>
+    <string name="contacts_trash_empty_all">خالی کردن سطل زباله</string>
+    <string name="contacts_trash_empty_all_confirm_title">سطل زباله خالی شود؟</string>
+    <string name="contacts_trash_empty_all_confirm_msg">همه %1$d مخاطب موجود در سطل زباله برای همیشه حذف خواهند شد. این عمل قابل بازگشت نیست.</string>
+    <string name="contacts_trash_restored_toast">%1$s بازیابی شد</string>
+    <string name="contacts_trash_days_left">%1$s روز باقی مانده</string>
+    <string name="settings_contacts_trash_title">سطل زباله برای مخاطبان حذف‌شده</string>
+    <string name="settings_contacts_trash_supporting">نگهداری مخاطبان حذف‌شده در سطل زباله به مدت ۳۰ روز قبل از حذف برای همیشه</string>
+    <string name="settings_contacts_trash_view_supporting">مشاهده و بازیابی مخاطبان حذف‌شده (%1$d در سطل زباله)</string>
+    <string name="trash_contact">انتقال به سطل زباله</string>
+    <string name="trash_contact_subtitle">این مخاطب به سطل زباله منتقل شود؟ می‌توان آن را تا ۳۰ روز بازیابی کرد.</string>
+    <string name="trash_contacts_subtitle">%s مخاطب انتخاب‌شده به سطل زباله منتقل شوند؟ می‌توان آنها را تا ۳۰ روز بازیابی کرد.</string>
+
+    <string name="merging_contacts">ادغام مخاطبان</string>
+    <string name="merging_contacts_subtitle">یافتن و ادغام مخاطبان تکراری</string>
+    <string name="merging_contacts_description">مخاطبان ادغام شده ورودی‌های متعددی از حساب‌های مختلف هستند که در یکی پیوند شده‌اند. می‌توانید هر منبع را جداگانه ویرایش کنید یا آنها را از هم جدا کنید.</string>
+    <string name="no_duplicates_found">تکراری یافت نشد</string>
+    <string name="duplicates_in">تکراری در: %s</string>
+    <string name="merge_duplicates">ادغام تکراری‌ها (%s مخاطب)</string>
+
+    <string name="unmerging_contacts">جدا کردن مخاطبان</string>
+    <string name="unmerging_contacts_subtitle">یافتن و جدا کردن مخاطبان ادغام شده</string>
+    <string name="unmerging_contacts_description">اطلاعات مخاطب از چندین منبع است. یکی را برای ویرایش انتخاب کنید، یا همه را جدا کنید تا به عنوان مخاطبان جداگانه داشته باشید.</string>
+    <string name="no_merged_contacts_found">مخاطب ادغام شده‌ای یافت نشد</string>
+    <string name="merged_from_sources">ادغام شده از %s منبع</string>
+    <string name="unlink">جدا کردن</string>
+    <string name="warning_cannot_be_undone">⚠️ این عمل قابل بازگشت نیست.</string>
+
+    <string name="managing_contact_sources">مدیریت منابع مخاطبان</string>
+    <string name="managing_contact_sources_subtitle">انتخاب کنید کدام حساب‌ها در لیست شما نمایش داده شوند</string>
+    <string name="managing_contact_sources_description">انتخاب کنید کدام حساب‌ها باید در لیست مخاطبان شما قابل مشاهده باشند. لغو انتخاب یک حساب، مخاطبان آن را پنهان می‌کند اما آنها را حذف نمی‌کند.</string>
+    <string name="contact_sources">منابع مخاطبان</string>
+    <string name="contacts_stored_on_app">مخاطبان ذخیره شده در برنامه</string>
+    <string name="contacts_stored_on_device">مخاطبان ذخیره شده در دستگاه</string>
+
+    <string name="private_contacts">مخاطبان خصوصی</string>
+    <string name="private_contacts_subtitle">مدیریت مخاطبان محلی رمزگذاری شده شما</string>
+
+    <!-- Voicemail -->
+    <string name="settings_voicemail_title">پیام صوتی</string>
+
+    <!-- Call -->
+    <string name="call_failed_airplane_mode">در حالت پرواز نمی‌توان تماس برقرار کرد</string>
+    <string name="call_failed_no_network">تماس ناموفق: شبکه تلفن همراه در دسترس نیست</string>
+    <string name="call_failed_restricted">تماس ناموفق: تماس محدود شده است</string>
+    <string name="call_failed_generic">تماس تکمیل نشد</string>
+    <string name="no_valid_app_found">هیچ برنامه معتبری یافت نشد</string>
+    <string name="video_call">تماس تصویری</string>
+    <string name="voice_call">تماس صوتی</string>
+    <string name="call">تماس</string>
+    <string name="incoming">ورودی</string>
+    <string name="outgoing">خروجی</string>
+    <string name="missed">از دست رفته</string>
+    <string name="rejected">رد شده</string>
+    <string name="blocked">مسدود شده</string>
+    <string name="answer">پاسخ</string>
+    <string name="decline">رد</string>
+    <string name="answer_and_decline">پاسخ و پایان تماس دیگر</string>
+    <string name="end_call">پایان تماس</string>
+    <string name="back_to_call">بازگشت به تماس</string>
+    <string name="keypad">صفحه کلید</string>
+    <string name="mute">بی‌صدا</string>
+    <string name="unmute">رفع بی‌صدایی</string>
+    <string name="audio_route_speaker">بلندگو</string>
+    <string name="audio_route_handset">گوشی</string>
+    <string name="audio_route_headset">هدفون</string>
+    <string name="audio_route_bluetooth">بلوتوث</string>
+    <string name="audio_route_bluetooth_short">BT</string>
+    <string name="audio_output_title">خروجی صدا</string>
+    <string name="add_call">افزودن تماس</string>
+    <string name="resume">ادامه</string>
+    <string name="swap">تعویض</string>
+    <string name="merge">ادغام</string>
+    <string name="manage">مدیریت</string>
+    <string name="conference">کنفرانس</string>
+    <string name="more">بیشتر</string>
+    <string name="hold">مکث</string>
+    <string name="call_status_on_hold">در حالت مکث</string>
+    <string name="call_status_ended">تماس پایان یافت</string>
+    <string name="call_status_calling">در حال برقراری تماس…</string>
+    <string name="call_status_incoming">تماس ورودی</string>
+    <string name="call_status_connecting">در حال اتصال…</string>
+    <string name="slide_to_answer">برای پاسخ بکشید</string>
+    <string name="swipe_up_to_answer">برای پاسخ به بالا بکشید</string>
+    <string name="swipe_down_to_reject">برای رد به پایین بکشید</string>
+
+    <!-- Recents -->
+    <string name="recents">اخیر</string>
+    <string name="home_tab">خانه</string>
+    <string name="call_history">تاریخچه تماس‌ها</string>
+    <string name="history_with">تاریخچه با %s</string>
+    <string name="no_call_history_found">تاریخچه تماسی یافت نشد</string>
+    <string name="delete_call_logs">حذف لاگ‌های تماس</string>
+    <string name="delete_call_logs_selected">آیا مطمئن هستید که می‌خواهید %s لاگ تماس انتخاب شده را حذف کنید؟</string>
+    <string name="deleted_from_call_log">از لاگ تماس حذف شد</string>
+    <string name="could_not_delete">قابل حذف نبود</string>
+    <string name="clear_all_filtered_logs">پاک کردن همه لاگ‌های فیلتر شده</string>
+    <string name="clear_all_filtered_logs_selected">این کار تمام تاریخچه تماس نمایش داده شده را حذف می‌کند. این عمل قابل بازگشت نیست.</string>
+
+    <string name="action_block">مسدود کردن</string>
+    <string name="action_unblock">رفع مسدودیت</string>
+    <string name="action_block_number">مسدود کردن شماره</string>
+    <string name="action_unblock_number">رفع مسدودیت شماره</string>
+    <string name="contact_block">مسدود کردن مخاطب</string>
+    <string name="contact_block_supporting">مسدود کردن تماس‌های ورودی و پیام‌های این مخاطب</string>
+    <string name="contact_unblock">رفع مسدودیت مخاطب</string>
+    <string name="contact_unblock_supporting">اجازه مجدد تماس‌ها و پیام‌های این مخاطب</string>
+    <string name="call_log_block_title">مسدود کردن شماره‌ها؟</string>
+    <string name="call_log_block_message">تماس‌های %1$d ورودی انتخاب شده مسدود خواهند شد.</string>
+
+    <string name="contact_call_background">پس‌زمینه صفحه تماس</string>
+    <string name="contact_call_background_set">تصویر سفارشی انتخاب شد</string>
+    <string name="contact_call_background_none">استفاده از پس‌زمینه پیش‌فرض</string>
+    <string name="contact_call_background_choose">انتخاب تصویر</string>
+    <string name="contact_call_background_change">تغییر تصویر</string>
+    <string name="contact_call_background_remove">حذف پس‌زمینه</string>
+    <string name="contact_call_background_saving">در حال ذخیره تصویر…</string>
+    <string name="contact_call_background_error">این تصویر ذخیره نشد</string>
+    <string name="contact_call_background_no_target">ابتدا شماره را به عنوان مخاطب ذخیره کنید</string>
+    <string name="contact_call_background_preview">پیش‌نمایش پس‌زمینه صفحه تماس</string>
+    <string name="settings_call_default_background">پس‌زمینه پیش‌فرض تماس</string>
+    <string name="settings_call_default_background_set">یک تصویر سفارشی در هر تماس نمایش داده می‌شود</string>
+    <string name="settings_call_default_background_none">تنظیم نشده — تماس‌ها از تم برنامه استفاده می‌کنند</string>
+    <string name="settings_interface_hide_avatar_with_bg">پنهان کردن تصویر پروفایل با پس‌زمینه پیش‌فرض</string>
+    <string name="settings_interface_hide_avatar_with_bg_supporting">پس‌زمینه‌های سفارشی تماس همیشه آواتار تماس‌گیرنده را پنهان می‌کنند. این تنظیم فقط برای پس‌زمینه پیش‌فرض اعمال می‌شود</string>
+    <string name="calling_card_customize_title">سفارشی‌سازی</string>
+    <string name="calling_card_next">بعدی</string>
+    <string name="calling_card_no_photo">هیچ عکسی انتخاب نشده</string>
+    <string name="calling_card_photo_preview">عکس انتخاب‌شده برای صفحه تماس</string>
+    <string name="calling_card_action_camera">دوربین</string>
+    <string name="calling_card_action_gallery">گالری</string>
+    <string name="calling_card_action_google_photos">Google Photos</string>
+    <string name="calling_card_action_remove">حذف</string>
+    <string name="calling_card_camera_unavailable">هیچ برنامه دوربینی روی این دستگاه موجود نیست.</string>
+    <string name="calling_card_camera_failed">ذخیره آن عکس ممکن نشد. دوباره تلاش کنید.</string>
+    <string name="calling_card_image_unreadable">آن تصویر باز نشد. تصویر دیگری انتخاب کنید.</string>
+    <string name="calling_card_google_photos_not_installed">Google Photos نصب نیست.</string>
+    <string name="calling_card_google_photos_use_gallery">استفاده از گالری</string>
+    <string name="calling_card_color_default">تم</string>
+    <string name="calling_card_style_customized">قلم و رنگ متن سفارشی</string>
+    <string name="calling_card_font_system">پیش‌فرض</string>
+    <string name="calling_card_overrides_title">پس‌زمینه‌ها و سبک‌های تماس</string>
+    <string name="calling_card_overrides_subtitle">مدیریت پس‌زمینه‌ها و سبک‌ها برای مخاطبان و شماره‌ها</string>
+    <string name="calling_card_overrides_numbers">شماره‌ها</string>
+    <string name="calling_card_overrides_empty">هنوز پس‌زمینه یا سبک سفارشی وجود ندارد</string>
+    <string name="calling_card_override_badge_background">پس‌زمینه</string>
+    <string name="calling_card_override_badge_style">سبک</string>
+    <string name="calling_card_override_deleted">سفارشی‌سازی حذف شد</string>
+    <string name="calling_card_override_saved">سفارشی‌سازی ذخیره شد</string>
+    <string name="calling_card_override_save_failed">ذخیره پس‌زمینه ممکن نشد</string>
+    <string name="calling_card_override_unknown_contact">مخاطب #%1$s</string>
+    <string name="calling_card_sync_warning_message">ظاهر صفحه تماس فقط در این برنامه ذخیره می‌شود. با مخاطبان Google یا دفترچه‌های آدرس دیگر همگام‌سازی نمی‌شود، زیرا آنها فیلدی برای آن ندارند. تغییرات اینجا فقط بر تماس‌های این برنامه تأثیر می‌گذارد. برای انتقال این تنظیمات و تصاویر پس‌زمینه به دستگاه دیگر، از پشتیبان‌گیری و بازیابی استفاده کنید.</string>
+    <string name="calling_card_zoom_hint">برای بزرگ‌نمایی دو انگشت را جمع کنید، برای جابه‌جایی بکشید</string>
+    <string name="calling_card_reset_framing">بازنشانی کادربندی</string>
+
+    <!-- Shortcuts -->
+    <string name="add_to_home_screen">افزودن به صفحه اصلی</string>
+    <string name="shortcut_view_contact_subtitle">میان‌بر صفحه اطلاعات این مخاطب را باز می‌کند</string>
+    <string name="shortcut_call_subtitle">میان‌بر بلافاصله با این مخاطب تماس می‌گیرد</string>
+    <string name="shortcut_save_number">ابتدا این شماره را در مخاطبان خود ذخیره کنید</string>
+
+    <!-- Contacts -->
+    <string name="contacts">مخاطبان</string>
+    <string name="view_contact">مشاهده مخاطب</string>
+    <string name="view_contacts">مشاهده مخاطبان</string>
+    <string name="contacts_settings">تنظیمات مخاطبان</string>
+    <string name="create_contact">ایجاد مخاطب</string>
+    <string name="add_contact">افزودن مخاطب</string>
+    <string name="add_to_contact">افزودن به مخاطب</string>
+    <string name="edit_contact">ویرایش مخاطب</string>
+    <string name="contact_info">اطلاعات مخاطب</string>
+    <string name="favorites">محبوب‌ها</string>
+    <string name="message">پیام</string>
+    <string name="video">ویدئو</string>
+    <string name="email">ایمیل</string>
+    <string name="default_number">پیش‌فرض</string>
+    <string name="recent_number">اخیر</string>
+    <string name="recent_activity">فعالیت اخیر</string>
+    <string name="add_to_favorites">افزودن به محبوب‌ها</string>
+    <string name="remove_from_favorites">حذف از محبوب‌ها</string>
+    <string name="no_favorites_yet">هنوز محبوبی وجود ندارد</string>
+    <string name="no_favorites_yet_subtitle">برای افزودن مخاطب به اینجا، آن را ستاره‌دار کنید</string>
+    <string name="move_contact">انتقال مخاطب</string>
+    <string name="move_to_another_account">انتقال به حساب دیگر</string>
+    <string name="move_to_device_storage">انتقال به حافظه دستگاه</string>
+    <string name="contact_moved_successfully">مخاطب با موفقیت انتقال یافت</string>
+    <string name="save_to_account">ذخیره در حساب</string>
+    <string name="show_full_history">نمایش تاریخچه کامل</string>
+    <string name="contact_qr">کیوآر مخاطب</string>
+    <string name="tap_phone_to_share_NFC">برای اشتراک‌گذاری از طریق NFC روی گوشی ضربه بزنید</string>
+    <string name="nfc_is_turned_off">NFC خاموش است</string>
+    <string name="phone_number">شماره تلفن</string>
+    <string name="name">نام</string>
+    <string name="prefix">پیشوند</string>
+    <string name="prefix_description">آقا، خانم، دکتر، و غیره</string>
+    <string name="first_name">نام</string>
+    <string name="middle_name">نام وسط</string>
+    <string name="middle_name_description">نام وسط یا حرف اول</string>
+    <string name="last_name">نام خانوادگی</string>
+    <string name="suffix">پسوند</string>
+    <string name="suffix_description">جونیور، سینیور، III، و غیره</string>
+    <string name="nickname">لقب</string>
+    <string name="nickname_description">نام کوتاه یا نام مستعار</string>
+    <string name="company">شرکت</string>
+    <string name="job_title">عنوان شغلی</string>
+    <string name="job_title_description">موقعیت در شرکت</string>
+    <string name="add_field">افزودن فیلد</string>
+    <string name="add_phone">افزودن تلفن</string>
+    <string name="add_email">افزودن ایمیل</string>
+    <string name="add_event">افزودن رویداد</string>
+    <string name="add_address">افزودن آدرس</string>
+    <string name="add_note">افزودن یادداشت</string>
+    <string name="add_photo">افزودن عکس</string>
+    <string name="contact_ringtone">زنگ مخاطب</string>
+    <string name="unsaved_changes">تغییرات ذخیره نشده</string>
+    <string name="unsaved_changes_subtitle">آیا می‌خواهید قبل از خروج تغییرات خود را ذخیره کنید؟</string>
+    <string name="ringtone_custom">سفارشی</string>
+    <plurals name="contacts_count">
+        <item quantity="one">%d مخاطب</item>
+        <item quantity="other">%d مخاطب</item>
+    </plurals>
+    <plurals name="add_to_favorites_confirmation">
+        <item quantity="one">افزودن %d مخاطب به محبوب‌ها؟</item>
+        <item quantity="other">افزودن %d مخاطب به محبوب‌ها؟</item>
+    </plurals>
+    <plurals name="remove_from_favorites_confirmation">
+        <item quantity="one">حذف %d مخاطب از محبوب‌ها؟</item>
+        <item quantity="other">حذف %d مخاطب از محبوب‌ها؟</item>
+    </plurals>
+    <string name="view_only">فقط مشاهده</string>
+    <string name="no_contact_details">بدون جزئیات تماس</string>
+
+    <!-- Permission -->
+    <string name="allow">اجازه</string>
+    <string name="call_history_permission">Rill Phone برای نمایش فعالیت اخیر و تماس‌های از دست رفته شما به لاگ‌های تماس شما نیاز دارد.</string>
+    <string name="contacts_permission">مجوز مخاطبان لازم است</string>
+    <string name="contacts_permission_description">برای مشاهده مخاطبان خود، به مخاطبان اجازه دسترسی دهید.</string>
+    <string name="search_contacts_permission_description">برای جستجوی مخاطبان و شناسایی تماس‌های ورودی، به مخاطبان اجازه دسترسی دهید.</string>
+    <string name="save_local_blocked_by_system">امکان ذخیره مخاطب محلی وجود ندارد: حساب پیش‌فرض سیستم برای مخاطبان جدید روی یک حساب ابری تنظیم شده است. آن را در تنظیمات سیستم تغییر دهید یا حساب دیگری انتخاب کنید.</string>
+    <string name="fsi_banner_title">تماس‌های تمام‌صفحه محدود هستند</string>
+    <string name="fsi_banner_message">ممکن است تماس‌های ورودی به‌درستی روی صفحه قفل نمایش داده نشوند. برای اینکه تماس‌ها هنگام قفل بودن صفحه به‌درستی نمایش داده شوند، اعلان‌های تمام‌صفحه را مجاز کنید.</string>
+
+    <!-- Default Dialer -->
+    <string name="default_phone_number_cleared">شماره تلفن پیش‌فرض پاک شد</string>
+    <string name="set_as_default">تنظیم به عنوان پیش‌فرض</string>
+    <string name="clear_default">پاک کردن پیش‌فرض</string>
+    <string name="default_phone_set">%s به عنوان پیش‌فرض تنظیم شد</string>
+    <string name="default_dialer_title">تنظیم Rill Phone به عنوان پیش‌فرض</string>
+    <string name="default_dialer_subtitle">Rill Phone فقط در صورتی می‌تواند تماس‌ها را شروع و دریافت کند که برنامه تلفن پیش‌فرض شما باشد</string>
+    <string name="default_dialer_warning">برنامه بدون این مجوز نمی‌تواند کار کند. لطفاً دوباره تلاش کنید.</string>
+
+    <!-- Call notes -->
+    <string name="notes">یادداشت‌ها</string>
+    <string name="notes_contact">توضیحات</string>
+    <string name="call_notes">یادداشت‌های تماس</string>
+    <string name="about_call_notes">درباره یادداشت‌های تماس</string>
+    <string name="about_call_notes_subtitle">یادداشت‌های سریعی که در طول تماس می‌نویسید. آنها به صورت محلی در فایل‌های برنامه ذخیره می‌شوند و به شماره تلفن متصل می‌شوند (با مخاطبان Google و دیگران همگام‌سازی نمی‌شوند). هر شماره یادداشت خصوصی خود را دارد که فقط از لاگ تماس در جزئیات مخاطب در داخل برنامه یا از برگه \"یادداشت‌های تماس\" قابل دسترسی است.</string>
+    <string name="type_your_note">یادداشت خود را تایپ کنید…</string>
+    <string name="no_notes_yet">هنوز یادداشتی وجود ندارد</string>
+    <string name="no_notes_yet_subtitle">یادداشت‌های نوشته شده در طول تماس‌ها در اینجا ظاهر می‌شوند</string>
+    <string name="delete_notes">حذف یادداشت‌ها</string>
+    <string name="delete_notes_subtitle">آیا مطمئن هستید که می‌خواهید %s یادداشت انتخاب شده را حذف کنید؟</string>
+    <string name="delete_note">حذف یادداشت</string>
+    <string name="delete_note_subtitle">حذف یادداشت برای %s؟"</string>
+
+    <!-- Times -->
+    <string name="just_now">همین الان</string>
+    <string name="yesterday">دیروز</string>
+    <string name="today">امروز</string>
+    <string name="seconds_letter">%dث</string>
+    <string name="minutes_letter">%dد</string>
+    <string name="hours_letter">%dس</string>
+    <string name="days_letter">%dر</string>
+
+    <!-- Phone numbers -->
+    <string name="no_label">بدون برچسب</string>
+    <string name="custom_label">برچسب سفارشی</string>
+    <string name="change_label">تغییر برچسب</string>
+    <string name="mobile">همراه</string>
+    <string name="main_number">اصلی</string>
+    <string name="home">خانه</string>
+    <string name="work">کار</string>
+    <string name="work_fax">فکس کار</string>
+    <string name="home_fax">فکس خانه</string>
+    <string name="pager">پیجر</string>
+    <string name="other">سایر</string>
+    <string name="send_whatsapp">ارسال از طریق WhatsApp</string>
+
+    <!-- Events -->
+    <string name="other_information">اطلاعات دیگر</string>
+    <string name="birthday">تولد</string>
+    <string name="anniversary">سالگرد</string>
+
+    <!-- Dialpad -->
+    <string name="add_pause">افزودن مکث 2 ثانیه‌ای</string>
+    <string name="add_wait">افزودن انتظار</string>
+    <string name="suggested">پیشنهادی</string>
+
+    <!-- Onboarding -->
+    <string name="skip">رد شدن</string>
+    <string name="page_title_one">خصوصی با طراحی</string>
+    <string name="page_subtitle_one">مخاطبان شما در دستگاه شما باقی می‌مانند. ما هرگز داده‌های شما را آپلود، ردیابی یا با کسی به اشتراک نمی‌گذاریم. هرگز.</string>
+    <string name="page_title_two">منبع باز و شفاف</string>
+    <string name="page_subtitle_two">بدون تلمتری. بدون تبلیغات. بدون ردیابی. کنترل کامل بر ارتباطات شما.</string>
+    <string name="page_title_three">سریع و قابل اعتماد</string>
+    <string name="page_subtitle_three">جستجوی فوری T9، انیمیشن‌های روان، و تماس‌های فوق‌العاده سریع. فقط یک برنامه تلفن که کار می‌کند.</string>
+    <string name="page_title_warning">در حال توسعه</string>
+    <string name="page_subtitle_warning">این برنامه هنوز در حال توسعه است. برخی از ویژگی‌ها ممکن است مطابق انتظار کار نکنند. لطفاً با احتیاط استفاده کنید و هر گونه مشکلی را گزارش دهید.</string>
+
+    <!-- Call notifications (CallService) -->
+    <string name="notif_channel_blocked_calls_silent">تماس‌های مسدودشده (بی‌صدا)</string>
+    <string name="notif_channel_locked_screen_incoming_calls">اعلان تماس روی صفحه قفل‌شده</string>
+    <string name="notif_channel_silent_in_call">بی‌صدا در حین تماس</string>
+    <string name="notif_channel_outgoing_calls">تماس‌های خروجی</string>
+    <string name="notif_channel_incoming_calls">تماس‌های ورودی</string>
+    <string name="notif_channel_fullscreen_incoming_calls">تماس‌های ورودی (تمام صفحه)</string>
+    <string name="notif_channel_missed_calls">تماس‌های از دست رفته</string>
+    <string name="notif_blocked_call_title">تماس مسدود شده</string>
+    <string name="notif_blocked_call_text">تماس مسدود شده از %1$s</string>
+    <string name="notif_missed_call_title">تماس از دست رفته</string>
+    <string name="notif_missed_call_text">تماس از دست رفته از %1$s در %2$s</string>
+    <string name="notif_via_sim">از طریق %1$s</string>
+    <string name="notif_active_call">تماس فعال</string>
+    <string name="notif_call_back">بازگشت به تماس</string>
+
+    <!-- Backup & Restore -->
+    <string name="backup_and_restore">پشتیبان‌گیری و بازیابی</string>
+    <string name="backup_and_restore_supporting">تنظیمات برنامه، پس‌زمینه‌های تماس، مخاطبان و لاگ‌های تماس را در یک فایل ذخیره کنید</string>
+
+    <!-- Backup screen: tabs -->
+    <string name="create_backup">ایجاد پشتیبان</string>
+    <string name="restore_backup">بازیابی پشتیبان</string>
+
+    <!-- Backup screen: create tab -->
+    <string name="select_data_to_backup">داده‌هایی را که می‌خواهید در فایل پشتیبان قرار گیرند انتخاب کنید</string>
+    <string name="backup_settings_supporting">تنظیمات برنامه، شامل قلم‌های سفارشی (ظاهر صفحه تماس به‌طور جداگانه پشتیبان‌گیری می‌شود)</string>
+    <string name="backup_contacts_supporting">فهرست مخاطبان دستگاه و مخاطبان محلی</string>
+    <string name="backup_private_contacts_supporting">مخاطبان خصوصی که فقط در این برنامه ذخیره شده‌اند (نه در دفترچه آدرس سیستم)</string>
+    <string name="backup_call_backgrounds_title">ظاهر صفحه تماس</string>
+    <string name="backup_call_backgrounds_supporting">پس‌زمینه‌ها و سبک‌های مخاطبان (قلم، رنگ، محو)، ظاهر پیش‌فرض صفحه تماس و همه فایل‌های تصویر پس‌زمینه</string>
+    <string name="backup_call_logs_supporting">تاریخچه و لاگ‌های تماس دستگاه</string>
+    <string name="backup_call_notes_supporting">یادداشت‌های مخاطبان و یادداشت‌های مستقل عمومی</string>
+    <string name="backup_recordings_supporting">ضبط‌های صوتی، موردعلاقه‌ها، یادداشت‌ها و ترجیحات ضبط‌کننده</string>
+    <string name="backup_share_button">اشتراک‌گذاری پشتیبان</string>
+    <string name="backup_save_button">ذخیره پشتیبان</string>
+    <string name="backup_auto_backup_title">پشتیبان‌گیری خودکار</string>
+    <string name="backup_auto_backup_enabled">فعال · پشتیبان‌گیری‌های خودکار زمان‌بندی شده</string>
+    <string name="backup_auto_backup_disabled">غیرفعال · پیکربندی پشتیبان‌گیری خودکار</string>
+
+    <!-- Auto backup screen: main -->
+    <string name="auto_backup_settings_title">تنظیمات پشتیبان‌گیری خودکار</string>
+    <string name="auto_backup_enabled_supporting">پشتیبان‌گیری خودکار روشن است</string>
+    <string name="auto_backup_disabled_supporting">برای ایجاد پشتیبان‌های خودکار از داده‌های خود فعال کنید</string>
+
+    <!-- Auto backup screen: folder -->
+    <string name="auto_backup_folder_title">پوشه پشتیبان</string>
+    <string name="auto_backup_folder_none">هیچ پوشه‌ای انتخاب نشده</string>
+    <string name="auto_backup_folder_none_hint">هیچ پوشه‌ای انتخاب نشده • برای انتخاب پوشه پشتیبان ضربه بزنید</string>
+
+    <!-- Auto backup screen: what to backup -->
+    <string name="auto_backup_what_title">چه چیزی پشتیبان‌گیری شود</string>
+    <string name="auto_backup_what_summary_none">هیچ‌چیز انتخاب نشده</string>
+
+    <!-- Auto backup screen: interval -->
+    <string name="auto_backup_every_title">پشتیبان‌گیری هر:</string>
+    <string name="auto_backup_interval_value_label">مقدار</string>
+    <plurals name="auto_backup_unit_minutes">
+        <item quantity="one">دقیقه</item>
+        <item quantity="other">دقیقه</item>
+    </plurals>
+    <plurals name="auto_backup_unit_hours">
+        <item quantity="one">ساعت</item>
+        <item quantity="other">ساعت</item>
+    </plurals>
+    <plurals name="auto_backup_unit_days">
+        <item quantity="one">روز</item>
+        <item quantity="other">روز</item>
+    </plurals>
+
+    <!-- Auto backup screen: auto delete section -->
+    <string name="auto_backup_delete_section">حذف خودکار پشتیبان‌ها</string>
+    <string name="auto_backup_delete_by_time_title">حذف خودکار پشتیبان‌ها بر اساس سن</string>
+    <string name="auto_backup_delete_by_time_supporting">حذف پشتیبان‌های قدیمی‌تر از:</string>
+    <string name="auto_backup_delete_amount_label">مقدار</string>
+    <string name="auto_backup_delete_by_count_title">حذف خودکار پشتیبان‌ها بر اساس تعداد</string>
+    <string name="auto_backup_delete_by_count_supporting">حداکثر تعداد پشتیبان برای نگهداری:</string>
+    <string name="auto_backup_delete_count_label">تعداد</string>
+
+    <!-- Backup screen: restore tab -->
+    <string name="restore_select_file_hint">یک فایل پشتیبان .rphone از حافظه خود انتخاب کنید</string>
+    <string name="restore_no_file_selected">هیچ فایل پشتیبانی انتخاب نشده</string>
+    <string name="restore_tap_to_choose">برای انتخاب فایل پشتیبان جهت بازیابی ضربه بزنید</string>
+    <string name="restore_tap_to_choose_another">برای انتخاب فایل پشتیبان دیگر جهت بازیابی ضربه بزنید</string>
+    <string name="restore_file_size">%1$d کیلوبایت</string>
+    <string name="restore_select_items_hint">موارد قابل بازیابی از این فایل را انتخاب کنید</string>
+    <string name="restore_not_in_backup">در این پشتیبان موجود نیست</string>
+    <string name="restore_selected_button">بازیابی موارد انتخاب‌شده</string>
+    <string name="restore_backup_version">نسخه پشتیبان: %1$d</string>
+    <string name="restore_backup_created_at">ایجاد شده: %1$s</string>
+    <string name="restore_backup_newer_version_warning">این پشتیبان توسط نسخه جدیدتری از برنامه ایجاد شده است (پشتیبان v%1$d، برنامه v%2$d). برخی داده‌ها ممکن است به‌درستی بازیابی نشوند.</string>
+
+    <!-- Backup screen: dialogs -->
+    <string name="backup_creating_title">در حال ایجاد پشتیبان…</string>
+    <string name="backup_creating_message">لطفاً تا ایجاد آرشیو پشتیبان صبر کنید.</string>
+    <string name="backup_restoring_title">در حال بازیابی پشتیبان…</string>
+    <string name="backup_restoring_message">لطفاً تا بازیابی داده‌های انتخاب‌شده صبر کنید.</string>
+    <string name="backup_success_title">پشتیبان ایجاد شد</string>
+    <string name="backup_success_message">فایل پشتیبان شما با موفقیت ایجاد شد:\n%1$s</string>
+    <string name="restore_success_title">بازیابی کامل شد</string>
+    <string name="restore_success_message">داده‌ها و تنظیمات شما با موفقیت بازیابی شدند. توصیه می‌شود برنامه را مجدداً راه‌اندازی کنید تا همه تغییرات ظاهری اعمال شوند.</string>
+    <string name="backup_error_title">عملیات ناموفق</string>
+    <string name="backup_error_save">ذخیره پشتیبان ناموفق بود</string>
+    <string name="backup_error_create">ایجاد پشتیبان ناموفق بود</string>
+    <string name="backup_error_restore">بازیابی ناموفق بود</string>
+    <string name="backup_error_read_file">خواندن فایل پشتیبان ناموفق بود</string>
+    <string name="backup_error_unknown">خطای ناشناخته در حین بازیابی</string>
+
+    <!-- Backup encryption -->
+    <string name="backup_encryption_section">رمزگذاری پشتیبان‌ها</string>
+    <string name="backup_encryption_title">رمزگذاری</string>
+    <string name="backup_encryption_mode_none">خاموش (بدون رمزگذاری)</string>
+    <string name="backup_encryption_mode_none_supporting">آرشیو استاندارد .rphone بدون رمزگذاری</string>
+    <string name="backup_encryption_mode_passphrase">عبارت عبور (قابل حمل)</string>
+    <string name="backup_encryption_mode_passphrase_supporting">AES-256-GCM با گذرواژه. بازیابی روی هر دستگاهی.</string>
+    <string name="backup_encryption_mode_keystore">قفل دستگاه (Keystore)</string>
+    <string name="backup_encryption_mode_keystore_supporting">کلید مبتنی بر سخت‌افزار که با بیومتریک یا قفل صفحه باز می‌شود. بازیابی فقط روی این دستگاه، تا زمانی که برنامه حذف، دوباره نصب یا داده‌هایش پاک نشده باشد.</string>
+    <string name="backup_encryption_mode_keystore_unavailable">برای استفاده از رمزگذاری قفل دستگاه، در تنظیمات Android یک قفل صفحه (PIN، الگو، گذرواژه یا بیومتریک) تنظیم کنید.</string>
+    <string name="backup_encryption_passphrase_hint">محمی با AES-256-GCM. هنگام ذخیره یک عبارت عبور وارد می‌کنید و می‌توانید این پشتیبان را روی هر دستگاهی بازیابی کنید.</string>
+    <string name="backup_encryption_keystore_hint">محمی با Android Keystore مبتنی بر سخت‌افزار این دستگاه. کلید را نمی‌توان کپی یا منتقل کرد. این پشتیبان فقط روی این دستگاه و فقط تا زمانی که برنامه حذف، دوباره نصب یا داده‌هایش پاک نشده باشد قابل بازیابی است. به‌روزرسانی برنامه بر بازیابی تأثیری ندارد. پشتیبان پس از تغییر دستگاه، بازنشانی تنظیمات کارخانه، حذف یا نصب مجدد برنامه، یا پاک کردن داده‌های آن غیرقابل بازیابی می‌شود.</string>
+    <string name="backup_encryption_change_passphrase">تغییر عبارت عبور</string>
+    <string name="backup_encryption_change_passphrase_supporting">به‌روزرسانی عبارت عبور استفاده‌شده برای پشتیبان‌گیری‌های خودکار زمان‌بندی‌شده</string>
+    <string name="backup_encryption_passphrase_not_set">عبارت عبور تنظیم نشده • برای پیکربندی ضربه بزنید</string>
+    <string name="backup_passphrase_set_title">تنظیم عبارت عبور پشتیبان</string>
+    <string name="backup_passphrase_set_supporting">پشتیبان شما را با AES-256-GCM رمزگذاری می‌کند. اگر این عبارت عبور را فراموش کنید، پشتیبان قابل بازیابی نخواهد بود.</string>
+    <string name="backup_passphrase_label">عبارت عبور</string>
+    <string name="backup_passphrase_confirm_label">تأیید عبارت عبور</string>
+    <string name="backup_passphrase_show">نمایش عبارت عبور</string>
+    <string name="backup_passphrase_hide">پنهان کردن عبارت عبور</string>
+    <string name="backup_passphrase_error_short">عبارت عبور باید حداقل ۶ کاراکتر باشد</string>
+    <string name="backup_passphrase_error_mismatch">عبارت‌های عبور مطابقت ندارند</string>
+    <string name="backup_passphrase_enter_title">باز کردن پشتیبان رمزگذاری‌شده</string>
+    <string name="backup_passphrase_enter_supporting">عبارت عبوری را که برای رمزگذاری این فایل پشتیبان استفاده شده وارد کنید.</string>
+    <string name="backup_passphrase_unlock_button">باز کردن</string>
+    <string name="backup_passphrase_incorrect">عبارت عبور نادرست است. لطفاً دوباره تلاش کنید.</string>
+    <string name="backup_keystore_prompt_title">باز کردن پشتیبان رمزگذاری‌شده</string>
+    <string name="backup_keystore_prompt_subtitle">برای رمزگشایی این پشتیبان قفل دستگاه، احراز هویت کنید</string>
+    <string name="backup_keystore_wrong_device_title">قفل‌شده به دستگاه دیگر</string>
+    <string name="backup_keystore_wrong_device_message">این پشتیبان با کلید سخت‌افزاری دستگاه دیگر یا نصب قبلی برنامه رمزگذاری شده و در اینجا قابل رمزگشایی نیست.</string>
+    <string name="backup_encrypted_locked_passphrase">رمزگذاری‌شده با عبارت عبور • برای بررسی و بازیابی روی باز کردن ضربه بزنید</string>
+    <string name="backup_encrypted_locked_keystore">رمزگذاری‌شده با قفل دستگاه • برای بررسی و بازیابی احراز هویت کنید</string>
+    <string name="backup_encrypted_badge_passphrase">رمزگذاری‌شده · عبارت عبور (AES-256-GCM)</string>
+    <string name="backup_encrypted_badge_keystore">رمزگذاری‌شده · قفل دستگاه (Keystore)</string>
+    <string name="backup_unlocking_title">در حال باز کردن پشتیبان…</string>
+    <string name="backup_unlocking_message">کلید رمزگذاری استخراج و یکپارچگی پشتیبان بررسی می‌شود.</string>
+    <string name="backup_error_invalid_file">این فایل یک پشتیبان RPhone معتبر یا پشتیبانی‌شده نیست.</string>
+    <string name="backup_error_keystore_unavailable">رمزگذاری قفل دستگاه به یک قفل صفحه (PIN، الگو، گذرواژه یا بیومتریک) پیکربندی‌شده روی این دستگاه نیاز دارد.</string>
+    <string name="backup_error_passphrase_save_failed">ذخیره امن عبارت عبور پشتیبان‌گیری خودکار ممکن نشد.</string>
+
+    <!-- Pocket Mode -->
+    <string name="pocket_mode_active">حالت جیب فعال است</string>
+    <string name="pocket_mode_active_description">لمس‌های صفحه برای جلوگیری از لمس تصادفی در جیب شما قفل شده‌اند.</string>
+    <string name="pocket_mode_dismiss">غیرفعال کردن محافظ لمس</string>
+
+    <!-- Call Analytics -->
+    <string name="settings_call_analytics_title">تحلیل تماس‌ها</string>
+    <string name="settings_call_analytics_supporting">ردیابی معیارهای تماس، آمار زمان مکالمه، ساعات اوج و اطلاعات مخاطبان مکرر</string>
+    <string name="call_analytics_disabled_title">تحلیل تماس‌ها غیرفعال است</string>
+    <string name="call_analytics_disabled_desc">تحلیل تماس‌ها و ردیابی زمان مکالمه در حال حاضر غیرفعال هستند. این گزینه را فعال کنید تا زمان مکالمه، ساعات اوج و اطلاعات مخاطبان محاسبه شود.</string>
+    <string name="call_analytics_enable_action">فعال‌سازی تحلیل</string>
+    <string name="this_week">این هفته</string>
+    <string name="this_month">این ماه</string>
+    <string name="all_time">همه زمان‌ها</string>
+    <string name="total_talk_time">کل زمان مکالمه</string>
+    <string name="total_calls">کل تماس‌ها</string>
+    <string name="avg_duration">میانگین مدت</string>
+    <string name="call_volume">حجم تماس‌ها</string>
+    <string name="call_breakdown">تفکیک تماس‌ها</string>
+    <string name="sim_usage_breakdown">استفاده از سیم‌کارت</string>
+    <string name="most_talked_persons">بیشترین مکالمه با</string>
+    <string name="no_call_records_this_period">هیچ سابقه تماسی برای این دوره یافت نشد</string>
+    <string name="total_calls_in_number">%1$s تماس (ورودی: %2$s، خروجی: %3$s، ازدست‌رفته: %4$s)</string>
+
+    <!-- Busy Mode -->
+    <string name="busy_mode">حالت مشغول</string>
+    <string name="busy_duration_title">روشن کردن حالت مشغول</string>
+    <string name="busy_half_hour">برای 30 دقیقه</string>
+    <string name="busy_one_hour">برای 1 ساعت</string>
+    <string name="busy_two_hours">برای 2 ساعت</string>
+    <string name="busy_indefinite">تا زمانی که خاموشش کنم</string>
+    <string name="busy_active">حالت مشغول روشن است</string>
+    <string name="busy_until">مشغول تا %1$s</string>
+    <string name="busy_turn_on">روشن کردن</string>
+    <string name="busy_turn_off">خاموش کردن</string>
+    <string name="busy_mode_subtitle">رد خودکار تماس‌ها و ارسال پاسخ SMS خودکار. قابل تغییر از طریق تنظیمات سریع</string>
+    <string name="busy_mode_message">پیام پاسخ خودکار</string>
+    <string name="busy_mode_message_subtitle">پیامی که به‌طور خودکار هنگام رد تماس توسط حالت مشغول ارسال می‌شود</string>
+    <string name="busy_mode_default_message">الان مشغولم، بعداً تماس بگیر</string>
+    <string name="busy_mode_call_rejected_toast">تماس رد شد (حالت مشغول).</string>
+    <string name="busy_mode_call_rejected_sent_sms_toast">تماس رد شد (حالت مشغول). SMS ارسال شد.</string>
+    <string name="edit_busy_message">ویرایش پیام حالت مشغول</string>
+    <string name="busy_mode_permission_required">در تنظیمات برنامه اجازه ارسال SMS را اعطا کنید</string>
+    <string name="busy_mode_exceptions">استثناها</string>
+    <string name="busy_mode_exceptions_subtitle">اجازه دادن به مخاطبان و شماره‌های انتخاب‌شده برای زنگ خوردن عادی هنگام فعال بودن حالت مشغول</string>
+    <string name="busy_mode_exceptions_none">بدون استثنا</string>
+    <plurals name="busy_mode_exceptions_count">
+        <item quantity="one">%d استثنا</item>
+        <item quantity="other">%d استثنا</item>
+    </plurals>
+    <string name="busy_mode_exceptions_select_contacts">انتخاب مخاطبان ذخیره‌شده</string>
+    <string name="busy_mode_exceptions_select_contacts_subtitle">یک یا چند مخاطب ذخیره‌شده را انتخاب کنید که مجاز به عبور از حالت مشغول هستند</string>
+    <string name="busy_mode_exceptions_add_number">افزودن شماره تلفن</string>
+    <string name="busy_mode_exceptions_add_number_subtitle">برای عبور از حالت مشغول، یک شماره تلفن را به‌صورت دستی وارد کنید</string>
+    <string name="busy_mode_exceptions_saved_contacts_section">مخاطبان ذخیره‌شده</string>
+    <string name="busy_mode_exceptions_manual_numbers_section">شماره‌های افزوده‌شده به‌صورت دستی</string>
+    <string name="busy_mode_exceptions_empty_title">هیچ استثنایی برای حالت مشغول وجود ندارد</string>
+    <string name="busy_mode_exceptions_empty_description">مخاطبان انتخاب‌شده و شماره‌های افزوده‌شده به‌صورت دستی هنگام فعال بودن حالت مشغول به‌صورت عادی زنگ می‌خورند. شماره‌های مسدودشده همیشه مسدود باقی می‌مانند.</string>
+    <string name="busy_mode_exceptions_invalid_number">یک شماره تلفن معتبر وارد کنید</string>
+    <string name="busy_mode_exceptions_duplicate_number">این شماره تلفن از قبل در استثناهای شما وجود دارد</string>
+    <string name="busy_mode_exceptions_contacts_permission_required">برای انتخاب مخاطبان ذخیره‌شده، مجوز مخاطبان را اعطا کنید</string>
+    <string name="busy_mode_exceptions_remove_action">حذف استثنا</string>
+
+    <!-- Caller UI: Hide Saved Contact Phone Numbers -->
+    <string name="hide_saved_contact_numbers">پنهان کردن شماره تلفن مخاطبان ذخیره‌شده</string>
+    <string name="hide_saved_contact_numbers_subtitle">در طول تماس‌ها و در حباب شناور تماس فقط نام مخاطب را نمایش دهید. تماس‌گیرندگان ناشناس همچنان شماره نمایش می‌دهند</string>
+
+    <!-- Avatar Cropping -->
+    <string name="crop_avatar_title">برش و چرخش</string>
+    <string name="action_crop">برش</string>
+    <string name="action_rotate">چرخش</string>
+
+    <!-- Swipe Actions and Tap -->
+    <string name="settings_swipe_and_taps_title">کشیدن و ضربه</string>
+    <string name="settings_swipe_and_taps_supporting">تعیین کنید هنگام کشیدن یا ضربه زدن چه اتفاقی می‌افتد</string>
+    <string name="settings_swipe_actions_enable">فعال‌سازی حرکات کشیدن</string>
+    <string name="settings_swipe_actions_enable_supporting">برای فعال‌سازی اقدامات، روی موارد فهرست به چپ یا راست بکشید</string>
+    <string name="settings_swipe_right_action">اقدامات کشیدن به راست</string>
+    <string name="settings_swipe_right_action_second">اقدام ثانویه برای کشیدن به راست</string>
+    <string name="settings_swipe_left_action">اقدامات کشیدن به چپ</string>
+    <string name="settings_swipe_left_action_second">اقدام ثانویه برای کشیدن به چپ</string>
+    <string name="settings_swipe_actions_reset">بازنشانی اقدامات کشیدن</string>
+    <string name="swipe_action_none">هیچ‌کدام</string>
+    <string name="swipe_action_copy_number">کپی شماره</string>
+
+    <!-- After-Call Screen & Auto-Redial -->
+    <string name="after_call_section_title">صفحه پس از تماس</string>
+    <string name="after_call_enable_title">نمایش صفحه پس از تماس</string>
+    <string name="after_call_enable_subtitle">نمایش صفحه خلاصه با اقدامات سریع و شماره‌گیری مجدد خودکار هنگام پایان تماس</string>
+    <string name="after_call_auto_close_title">تأخیر بستن خودکار</string>
+    <string name="after_call_auto_close_subtitle">در صورت عدم تعامل با صفحه، به‌طور خودکار بسته می‌شود</string>
+    <string name="after_call_auto_close_never">هرگز (بستن دستی)</string>
+    <string name="after_call_seconds_option">%d ثانیه</string>
+    <string name="after_call_auto_redial_auto_start_title">شروع خودکار شماره‌گیری مجدد در صورت عدم پاسخ</string>
+    <string name="after_call_auto_redial_auto_start_subtitle">شروع خودکار شمارش معکوس شماره‌گیری مجدد وقتی تماس خروجی بی‌پاسخ می‌ماند</string>
+    <string name="after_call_redial_attempts_title">حداکثر تلاش‌های شماره‌گیری مجدد</string>
+    <string name="after_call_redial_attempts_option">%d تلاش</string>
+    <string name="after_call_redial_delay_title">تأخیر بین شماره‌گیری‌های مجدد</string>
+
+    <string name="after_call_outcome_no_answer">بدون پاسخ</string>
+    <string name="after_call_outcome_busy">خط مشغول</string>
+    <string name="after_call_outcome_declined">تماس رد شد</string>
+    <string name="after_call_outcome_failed">تماس ناموفق بود</string>
+    <string name="after_call_outcome_canceled">تماس لغو شد</string>
+    <string name="after_call_closing_in">بسته شدن در %ds</string>
+
+    <string name="after_call_auto_redial_title">شماره‌گیری مجدد خودکار</string>
+    <string name="after_call_auto_redial_idle_subtitle">تا %1$d بار هر %2$ds تا پاسخ تکرار شود</string>
+    <string name="after_call_auto_redial_start">شروع شماره‌گیری مجدد خودکار</string>
+    <string name="after_call_auto_redial_countdown">شماره‌گیری مجدد در %1$ds · تلاش %2$d از %3$d</string>
+    <string name="after_call_auto_redial_dialing">تلاش %1$d از %2$d…</string>
+    <string name="after_call_auto_redial_completed">بدون پاسخ پس از %d تلاش</string>
+    <string name="after_call_auto_redial_call_now">همین حالا تماس بگیر</string>
+    <string name="after_call_action_contact">مخاطب</string>
+
+    <string name="after_call_note_placeholder">یک یادداشت سریع برای این تماس اضافه کنید…</string>
+    <string name="after_call_note_saved">یادداشت ذخیره شد</string>
+    <string name="after_call_block_confirm_title">شماره مسدود شود؟</string>
+    <string name="after_call_block_confirm_message">تماس‌ها و پیام‌های %s مسدود شوند؟</string>
+    <string name="after_call_number_blocked_toast">شماره مسدود شد</string>
+    <string name="after_call_number_unblocked_toast">مسدودیت شماره برداشته شد</string>
+</resources>

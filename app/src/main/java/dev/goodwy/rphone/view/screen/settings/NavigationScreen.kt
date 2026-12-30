@@ -21,6 +21,7 @@ import androidx.compose.material.icons.filled.Dialpad
 import androidx.compose.material.icons.filled.DragHandle
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.Assistant
+import androidx.compose.material.icons.outlined.PanoramaFishEye
 import androidx.compose.material.icons.rounded.AccessTime
 import androidx.compose.material.icons.rounded.CallToAction
 import androidx.compose.material.icons.rounded.History
@@ -48,17 +49,18 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.goodwy.rphone.controller.util.PreferenceManager
+import dev.goodwy.core.controller.util.PreferenceManager
 import dev.goodwy.rphone.view.components.NavigationIcon
 import dev.goodwy.rphone.view.components.RillAnimatedSection
 import dev.goodwy.rphone.view.components.RillExpressiveCard
 import dev.goodwy.rphone.view.components.RillSwitchListItem
 import dev.goodwy.rphone.view.theme.MyColors.cardColor
-import dev.goodwy.rphone.view.theme.customColors
+import dev.goodwy.core.view.theme.customColors
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootGraph
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
+import dev.goodwy.rphone.feature.AppFeatures
 import dev.goodwy.rphone.view.components.RillDialog
 import dev.goodwy.rphone.view.components.RillListItem
 import dev.goodwy.rphone.view.components.Title
@@ -81,6 +83,9 @@ fun NavigationScreen(navigator: DestinationsNavigator) {
     var tabShowCalls        by remember(settingsState) { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_CALLS,      true)) }
     var tabShowContacts     by remember(settingsState) { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_CONTACTS, true)) }
     var tabShowDialpad      by remember(settingsState) { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_DIALPAD, true)) }
+    var tabShowRecordings   by remember(settingsState) {
+        mutableStateOf(AppFeatures.isCallRecorderAvailable && prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_RECORDINGS, true))
+    }
     var tabShowNotes        by remember(settingsState) { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_NOTES, false)) }
     var tabShowSearch       by remember(settingsState) { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_SEARCH, false)) }
     var tabShowSettings     by remember(settingsState) { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_SETTINGS, true)) }
@@ -93,7 +98,16 @@ fun NavigationScreen(navigator: DestinationsNavigator) {
         if (!tabShowFavorites && !tabShowContacts) stringResource(R.string.home_tab) else stringResource(R.string.recents)
     val iconRecents =
         if (!tabShowFavorites && !tabShowContacts) ImageVector.vectorResource(id = R.drawable.ic_house_fill) else Icons.Rounded.AccessTime
-    val tabOptions = listOf(
+    val tabOptions = if (AppFeatures.isCallRecorderAvailable) listOf(
+        TabOption("favorites", stringResource(R.string.favorites),  Icons.Outlined.Assistant,       tabShowFavorites, true),
+        TabOption("contacts",  stringResource(R.string.contacts),   Icons.Filled.AccountCircle,     tabShowContacts, true),
+        TabOption("calls",     labelRecents,                        iconRecents,                    true, false),
+        TabOption("dialpad",   stringResource(R.string.keypad),     Icons.Default.Dialpad, tabShowDialpad, true),
+        TabOption("recordings",stringResource(R.string.call_recordings), Icons.Outlined.PanoramaFishEye, tabShowRecordings, AppFeatures.isCallRecorderAvailable),
+        TabOption("notes",     stringResource(R.string.call_notes), Icons.AutoMirrored.Outlined.StickyNote2, tabShowNotes, true),
+        TabOption("search",    stringResource(R.string.search),     Icons.Default.Search,           tabShowSearch, true),
+        TabOption("settings",  stringResource(R.string.settings),   ImageVector.vectorResource(id = R.drawable.ic_settings), tabShowSettings, true)
+    ) else listOf(
         TabOption("favorites", stringResource(R.string.favorites),  Icons.Outlined.Assistant,       tabShowFavorites, true),
         TabOption("contacts",  stringResource(R.string.contacts),   Icons.Filled.AccountCircle,     tabShowContacts, true),
         TabOption("calls",     labelRecents,                        iconRecents,                    true, false),
@@ -179,6 +193,7 @@ fun NavigationScreen(navigator: DestinationsNavigator) {
             "calls"      -> tabShowCalls
             "contacts"   -> tabShowContacts
             "dialpad"    -> tabShowDialpad
+            "recordings" -> tabShowRecordings
             "notes"      -> tabShowNotes
             "search"     -> tabShowSearch
             "settings"   -> tabShowSettings
@@ -190,6 +205,7 @@ fun NavigationScreen(navigator: DestinationsNavigator) {
                 "calls"      -> { tabShowCalls = value;      prefs.setBoolean(PreferenceManager.KEY_TAB_SHOW_CALLS,      value) }
                 "contacts"   -> { tabShowContacts = value;   prefs.setBoolean(PreferenceManager.KEY_TAB_SHOW_CONTACTS,   value) }
                 "dialpad"    -> { tabShowDialpad = value;    prefs.setBoolean(PreferenceManager.KEY_TAB_SHOW_DIALPAD,    value) }
+                "recordings" -> { tabShowRecordings = value; prefs.setBoolean(PreferenceManager.KEY_TAB_SHOW_RECORDINGS, value) }
                 "notes"      -> { tabShowNotes = value;      prefs.setBoolean(PreferenceManager.KEY_TAB_SHOW_NOTES,      value) }
                 "search"     -> { tabShowSearch = value;     prefs.setBoolean(PreferenceManager.KEY_TAB_SHOW_SEARCH,     value) }
                 "settings"   -> { tabShowSettings = value;   prefs.setBoolean(PreferenceManager.KEY_TAB_SHOW_SETTINGS,   value) }
@@ -215,6 +231,7 @@ fun NavigationScreen(navigator: DestinationsNavigator) {
                         tabShowCalls = true;       prefs.setBoolean(PreferenceManager.KEY_TAB_SHOW_CALLS,      true)
                         tabShowContacts = true;    prefs.setBoolean(PreferenceManager.KEY_TAB_SHOW_CONTACTS,   true)
                         tabShowDialpad = true;     prefs.setBoolean(PreferenceManager.KEY_TAB_SHOW_DIALPAD,    true)
+                        tabShowRecordings = AppFeatures.isCallRecorderAvailable; prefs.setBoolean(PreferenceManager.KEY_TAB_SHOW_RECORDINGS, AppFeatures.isCallRecorderAvailable)
                         tabShowNotes = false;      prefs.setBoolean(PreferenceManager.KEY_TAB_SHOW_NOTES,      false)
                         tabShowSearch = false;     prefs.setBoolean(PreferenceManager.KEY_TAB_SHOW_SEARCH,     false)
                         tabShowSettings = true;    prefs.setBoolean(PreferenceManager.KEY_TAB_SHOW_SETTINGS,   true)

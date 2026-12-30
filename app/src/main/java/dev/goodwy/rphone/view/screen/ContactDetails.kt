@@ -47,7 +47,7 @@ import dev.goodwy.rphone.controller.ContactsViewModel
 import dev.goodwy.rphone.controller.util.NoteManager
 import dev.goodwy.rphone.controller.util.QrCodeUtils
 import dev.goodwy.rphone.controller.util.makeCall
-import dev.goodwy.rphone.controller.util.PreferenceManager
+import dev.goodwy.core.controller.util.PreferenceManager
 import dev.goodwy.rphone.view.components.*
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootGraph
@@ -83,6 +83,7 @@ import androidx.compose.material.icons.rounded.PeopleAlt
 import androidx.compose.material.icons.rounded.PersonAdd
 import androidx.compose.material.icons.rounded.Phone
 import androidx.compose.material.icons.rounded.QrCode2
+import androidx.compose.material.icons.rounded.QuestionMark
 import androidx.compose.material.icons.rounded.Save
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Wallpaper
@@ -109,7 +110,7 @@ import androidx.compose.ui.util.lerp
 import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.ContextCompat
 import androidx.navigation.NavController
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import kotlinx.coroutines.launch
 import org.koin.compose.viewmodel.koinActivityViewModel
@@ -117,6 +118,16 @@ import org.koin.compose.koinInject
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
+import com.ramcosta.composedestinations.generated.destinations.CallLogFullScreenDestination
+import com.ramcosta.composedestinations.generated.destinations.ContactEditScreenDestination
+import com.ramcosta.composedestinations.generated.destinations.PlaybackRouteDestination
+import dev.goodwy.core.view.theme.customColors
+import dev.goodwy.core.controller.util.formatContactEventDate
+import dev.goodwy.core.controller.util.formatPhoneNumber
+import dev.goodwy.core.controller.util.resolveFormatRegion
+import dev.goodwy.core.controller.util.stringToUtcMillis
+import dev.goodwy.core.view.components.RillAvatar
+import dev.goodwy.core.view.components.ScrollToTopButton
 import dev.goodwy.rphone.cardCornerExtraSmall
 import dev.goodwy.rphone.controller.util.ContactNfcHelper
 import dev.goodwy.rphone.controller.util.ContactUtils
@@ -130,9 +141,6 @@ import dev.goodwy.rphone.controller.util.normalizePhoneNumber
 import dev.goodwy.rphone.controller.util.toast
 import dev.goodwy.rphone.modal.data.Contact
 import dev.goodwy.rphone.view.theme.MyColors.cardColor
-import dev.goodwy.rphone.view.theme.customColors
-import com.ramcosta.composedestinations.generated.destinations.CallLogFullScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.ContactEditScreenDestination
 import dev.goodwy.rphone.cardSpacedBy
 import dev.goodwy.rphone.controller.util.BlockedNumbersManager
 import dev.goodwy.rphone.controller.util.CallBackgroundStore
@@ -142,9 +150,8 @@ import dev.goodwy.rphone.controller.util.ContactShortcutUtils
 import dev.goodwy.rphone.controller.util.SocialUtils.openWhatsAppChat
 import dev.goodwy.rphone.controller.util.areNumbersEqual
 import dev.goodwy.rphone.controller.util.forceLtr
-import dev.goodwy.rphone.controller.util.formatContactEventDate
 import dev.goodwy.rphone.controller.util.hasDualSim
-import dev.goodwy.rphone.controller.util.stringToUtcMillis
+import dev.goodwy.rphone.feature.AppFeatures
 import dev.goodwy.rphone.modal.data.ContactEmail
 import dev.goodwy.rphone.modal.data.LOCAL_SOURCE_KEY
 import dev.goodwy.rphone.modal.data.PRIVATE_SOURCE_KEY
@@ -157,6 +164,7 @@ import kotlinx.coroutines.withContext
 import java.util.Calendar
 import java.util.TimeZone
 import kotlin.math.pow
+import kotlin.text.isBlank
 import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
@@ -223,6 +231,7 @@ fun ContactDetailsScreen(
     LaunchedEffect(Unit) {
         callLogViewModel.loadUngroupedLogs()
     }
+    val allRecordings by AppFeatures.rememberRecordings()
     val availableAccountsForMoving = contactsViewModel.availableAccountsForMoving.collectAsStateWithLifecycle().value
 
     var contact by remember { mutableStateOf<Contact?>(null) }
@@ -348,7 +357,16 @@ fun ContactDetailsScreen(
     val displayOrder by remember {
         mutableIntStateOf(prefs.getInt(PreferenceManager.KEY_CONTACT_DISPLAY_ORDER, 0))
     }
+
+    val region = remember { resolveFormatRegion(context) }
     val displayName = contact?.let { getDisplayName(it, displayOrder) }
+        ?: initialName
+        ?: phoneNumber?.let {
+            if (phoneNumber.isBlank()) stringResource(R.string.label_unknown_number)
+            else formatPhoneNumber(it, region).forceLtr()
+        } ?: unknownLabel
+
+    val avatarName = contact?.let { getDisplayName(it, displayOrder) }
         ?: initialName
         ?: phoneNumber?.forceLtr()
         ?: unknownLabel
@@ -425,6 +443,16 @@ fun ContactDetailsScreen(
                     contact!!.phoneNumbers.any { n -> normalizedLogNumber == n.replace(" ", "") }))
                     || (phoneNumber != null && normalizedLogNumber == normalizedPhoneNumber)
         }
+    }
+
+    // Get a list of all the contact's phone numbers
+    val phoneNumbersList = remember(contact) {
+        contact?.phoneDetails?.map { it.number }
+            ?: if (!phoneNumber.isNullOrBlank()) {
+                listOf(phoneNumber)
+            } else {
+                emptyList()
+            }
     }
 
     val isFavorite = contact?.isFavorite ?: false
@@ -960,7 +988,7 @@ fun ContactDetailsScreen(
                                     )
                                 ) { Icon(Icons.Outlined.Edit, stringResource(R.string.edit_contact)) }
                             }
-                        } else if (phoneNumber != null && phoneNumber != unknownLabel) {
+                        } else if (!phoneNumber.isNullOrBlank()) {
                             IconButton(
                                 onClick = {
                                     doHapticIfNeed(context, prefs)
@@ -1031,7 +1059,7 @@ fun ContactDetailsScreen(
                                 contentAlignment = Alignment.Center
                             ) {
                                 RillAvatar(
-                                    name = displayName,
+                                    name = avatarName,
                                     photoUri = contact?.photoUri,
                                     modifier = Modifier
                                         .size(180.dp)
@@ -1177,7 +1205,7 @@ fun ContactDetailsScreen(
                                                     var showOverflowMenu by remember { mutableStateOf(false) }
                                                     val numberBlocked = isNumberBlocked(phoneDetail.number)
                                                     RillListItem(
-                                                        headline = phoneDetail.number.forceLtr(),
+                                                        headline = formatPhoneNumber(phoneDetail.number, region).forceLtr(),
                                                         supporting = label,
                                                         leadingIcon = if (numberBlocked) Icons.Rounded.Block
                                                         else if (isDefault) ImageVector.vectorResource(id = R.drawable.ic_phone_star)
@@ -1326,11 +1354,11 @@ fun ContactDetailsScreen(
                                                     )
                                                 }
                                             }
-                                        } else if (phoneNumber != null && phoneNumber != unknownLabel) {
+                                        } else if (!phoneNumber.isNullOrBlank()) {
                                             Box {
                                                 var showOverflowMenu by remember { mutableStateOf(false) }
                                                 RillListItem(
-                                                    headline = phoneNumber.forceLtr(),
+                                                    headline = formatPhoneNumber(phoneNumber, region).forceLtr(),
                                                     leadingIcon = Icons.Rounded.Phone,
                                                     onClick = { initiateCall(phoneNumber) },
                                                     onLongClick = { showOverflowMenu = true }
@@ -1380,23 +1408,19 @@ fun ContactDetailsScreen(
                                                     )
                                                 }
                                             }
+                                        } else {
+                                            RillListItem(
+                                                headline = stringResource(R.string.label_unknown_number),
+                                                leadingIcon = Icons.Rounded.QuestionMark,
+                                                onClick = {}
+                                            )
                                         }
                                     }
                                 }
 
                                 // Call Notes section (between Contact Info and Recent Activity)
-                                if (!isReadOnly) item {
+                                if (!isReadOnly && phoneNumbersList.isNotEmpty()) item {
                                     var refreshTrigger by remember { mutableIntStateOf(0) }
-
-                                    // Get a list of all the contact's phone numbers
-                                    val phoneNumbersList = remember(contact) {
-                                        contact?.phoneDetails?.map { it.number }
-                                            ?: if (phoneNumber != null && phoneNumber != unknownLabel) {
-                                                listOf(phoneNumber)
-                                            } else {
-                                                emptyList()
-                                            }
-                                    }
 
                                     // Get all the notes for all issues
                                     val allNotes = remember(contact, refreshTrigger) {
@@ -1610,7 +1634,22 @@ fun ContactDetailsScreen(
                                         ) {
                                             Column(modifier = Modifier.animateContentSize()) {
                                                 contactLogs.take(3).forEachIndexed { index, log ->
-                                                    CallLogTileSimple(log, showNumber = hasMultipleNumbers, showSimLabel = showSimLabel)
+                                                    val matchingRecording = remember(log, allRecordings) {
+                                                        findMatchingRecording(log, allRecordings)
+                                                    }
+                                                    CallLogTileSimple(
+                                                        log,
+                                                        showNumber = hasMultipleNumbers,
+                                                        showSimLabel = showSimLabel,
+                                                        matchingRecording = matchingRecording,
+                                                        onRecordingClick = { rec ->
+                                                            navigator.navigate(
+                                                                PlaybackRouteDestination(
+                                                                    recordingUri = rec.uri.toString()
+                                                                )
+                                                            )
+                                                        },
+                                                    )
                                                     if (index < 2 && index < contactLogs.size - 1) {
                                                         Spacer(modifier = Modifier.height(2.dp))
                                                     }
@@ -1648,7 +1687,7 @@ fun ContactDetailsScreen(
                                 }
 
                                 // Contact Settings
-                                item {
+                                if (phoneNumbersList.isNotEmpty()) item {
                                     RillExpressiveCard(title = stringResource(R.string.contacts_settings)) {
                                         if (contact != null && !isReadOnly) {
                                             val customRingtoneLabel = stringResource(R.string.ringtone_custom)
@@ -1831,26 +1870,6 @@ fun ContactDetailsScreen(
                             }
                         }
                     } else {
-//                        Box(
-//                            modifier = Modifier
-//                                .fillMaxWidth()
-////                                .height(340.dp)
-//                        ) {
-//                            Box(
-//                                modifier = Modifier
-//                                    .fillMaxSize()
-//                                    .background(
-//                                        Brush.verticalGradient(
-//                                            startY = 100.0f,
-//                                            colors = listOf(
-//                                                Color.Transparent,
-//                                                MaterialTheme.colorScheme.surface
-//                                            )
-//                                        )
-//                                    )
-//                            )
-//                        }
-
                         LazyColumn(
                             state = listState,
                             modifier = Modifier.fillMaxSize(),
@@ -1868,7 +1887,7 @@ fun ContactDetailsScreen(
                                         contentAlignment = Alignment.Center
                                     ) {
                                         RillAvatar(
-                                            name = displayName,
+                                            name = avatarName,
                                             photoUri = contact?.photoUri,
                                             modifier = Modifier
                                                 .size(180.dp)
@@ -2024,7 +2043,7 @@ fun ContactDetailsScreen(
                                                 var showOverflowMenu by remember { mutableStateOf(false) }
                                                 val numberBlocked = isNumberBlocked(phoneDetail.number)
                                                 RillListItem(
-                                                    headline = phoneDetail.number.forceLtr(),
+                                                    headline = formatPhoneNumber(phoneDetail.number, region).forceLtr(),
                                                     supporting = label,
                                                     leadingIcon = if (numberBlocked) Icons.Rounded.Block
                                                     else if (isDefault) ImageVector.vectorResource(id = R.drawable.ic_phone_star)
@@ -2206,11 +2225,11 @@ fun ContactDetailsScreen(
                                                 )
                                             }
                                         }
-                                    } else if (phoneNumber != null && phoneNumber != unknownLabel) {
+                                    } else if (!phoneNumber.isNullOrBlank()) {
                                         Box {
                                             var showOverflowMenu by remember { mutableStateOf(false) }
                                             RillListItem(
-                                                headline = phoneNumber.forceLtr(),
+                                                headline = formatPhoneNumber(phoneNumber, region).forceLtr(),
                                                 leadingIcon = Icons.Rounded.Phone,
                                                 onClick = { initiateCall(phoneNumber) },
                                                 onLongClick = { showOverflowMenu = true }
@@ -2260,23 +2279,19 @@ fun ContactDetailsScreen(
                                                 )
                                             }
                                         }
+                                    } else {
+                                        RillListItem(
+                                            headline = stringResource(R.string.label_unknown_number),
+                                            leadingIcon = Icons.Rounded.QuestionMark,
+                                            onClick = {}
+                                        )
                                     }
                                 }
                             }
 
                             // Call Notes section (between Contact Info and Recent Activity)
-                            if (!isReadOnly) item {
+                            if (!isReadOnly && phoneNumbersList.isNotEmpty()) item {
                                 var refreshTrigger by remember { mutableIntStateOf(0) }
-
-                                // Get a list of all the contact's phone numbers
-                                val phoneNumbersList = remember(contact) {
-                                    contact?.phoneDetails?.map { it.number }
-                                        ?: if (phoneNumber != null && phoneNumber != unknownLabel) {
-                                            listOf(phoneNumber)
-                                        } else {
-                                            emptyList()
-                                        }
-                                }
 
                                 // Get all the notes for all issues
                                 val allNotes = remember(contact, refreshTrigger) {
@@ -2376,8 +2391,7 @@ fun ContactDetailsScreen(
                             if (contact != null && (contact!!.events.isNotEmpty() || contact!!.addresses.isNotEmpty())) {
                                 item {
                                     RillExpressiveCard(
-                                        title = stringResource(R.string.other_information),
-//                            icon = Icons.Default.Event
+                                        title = stringResource(R.string.other_information)
                                     ) {
                                         contact!!.events.forEachIndexed { index, event ->
                                             val isBirthday =
@@ -2490,7 +2504,22 @@ fun ContactDetailsScreen(
                                     ) {
                                         Column(modifier = Modifier.animateContentSize()) {
                                             contactLogs.take(3).forEachIndexed { index, log ->
-                                                CallLogTileSimple(log, showNumber = hasMultipleNumbers, showSimLabel = showSimLabel)
+                                                val matchingRecording = remember(log, allRecordings) {
+                                                    findMatchingRecording(log, allRecordings)
+                                                }
+                                                CallLogTileSimple(
+                                                    log,
+                                                    showNumber = hasMultipleNumbers,
+                                                    showSimLabel = showSimLabel,
+                                                    matchingRecording = matchingRecording,
+                                                    onRecordingClick = { rec ->
+                                                        navigator.navigate(
+                                                            PlaybackRouteDestination(
+                                                                recordingUri = rec.uri.toString()
+                                                            )
+                                                        )
+                                                    },
+                                                )
                                                 if (index < 2 && index < contactLogs.size - 1) {
                                                     Spacer(modifier = Modifier.height(2.dp))
                                                 }
@@ -2525,7 +2554,7 @@ fun ContactDetailsScreen(
                             }
 
                             // Contact Settings
-                            item {
+                            if (phoneNumbersList.isNotEmpty()) item {
                                 RillExpressiveCard(title = stringResource(R.string.contacts_settings)) {
                                     if (contact != null && !isReadOnly) {
                                         val customRingtoneLabel = stringResource(R.string.ringtone_custom)
@@ -2753,7 +2782,7 @@ fun ContactDetailsScreen(
                                 contentAlignment = Alignment.Center
                             ) {
                                 RillAvatar(
-                                    name = displayName,
+                                    name = avatarName,
                                     photoUri = null,
                                     modifier = Modifier.size(200.dp),
                                 )

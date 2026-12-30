@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    android:enableOnBackInvokedCallback="true"
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.VIBRATE" />
@@ -30,6 +29,7 @@
         tools:replace="android:maxSdkVersion" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.SEND_SMS" />
@@ -107,6 +107,7 @@
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_launcher_name"
+        tools:replace="android:label"
         android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
         android:directBootAware="true"
@@ -469,10 +470,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity-alias>
-
-        <!-- App Name presets combined with the currently selected icon — only one
-             alias total is ever enabled at a time (see applyLauncherAlias in AppIconScreen.kt),
-             so a name change here keeps whatever custom icon is already active. -->
 
         <activity-alias
             android:name=".MainActivityNameAppDefault"

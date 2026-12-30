@@ -24,8 +24,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import dev.goodwy.rphone.R
-import dev.goodwy.rphone.controller.util.PreferenceManager
+import dev.goodwy.core.R
+import dev.goodwy.core.controller.util.PreferenceManager
 import dev.goodwy.rphone.controller.util.getDefaultDialerIntent
 import dev.goodwy.rphone.controller.util.isAlreadyDefaultDialer
 import com.ramcosta.composedestinations.annotation.Destination

@@ -1,5 +1,6 @@
 package dev.goodwy.rphone.view.screen.settings
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.view.Surface
 import androidx.compose.animation.core.*
@@ -39,13 +40,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import dev.goodwy.rphone.GITHUB_URL
 import dev.goodwy.rphone.PRIVACY_POLICY
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
 import dev.goodwy.rphone.SITE_URL
 import dev.goodwy.rphone.controller.util.getAppVersion
 import dev.goodwy.rphone.controller.util.openLink
@@ -54,7 +56,7 @@ import dev.goodwy.rphone.view.components.NavigationIcon
 import dev.goodwy.rphone.view.components.RillAnimatedSection
 import dev.goodwy.rphone.view.components.RillExpressiveCard
 import dev.goodwy.rphone.view.components.RillListItem
-import dev.goodwy.rphone.view.theme.customColors
+import dev.goodwy.core.view.theme.customColors
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootGraph
 import com.ramcosta.composedestinations.generated.destinations.ContributorsScreenDestination
@@ -63,9 +65,15 @@ import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import dev.goodwy.rphone.BuildConfig
 import dev.goodwy.rphone.GP_DEV_URL
 import dev.goodwy.rphone.GP_URL
-import dev.goodwy.rphone.controller.util.PreferenceManager
-import dev.goodwy.rphone.controller.util.PreferenceManager.Companion.KEY_HIGH_SCORE
-import dev.goodwy.rphone.controller.util.PreferenceManager.Companion.KEY_IS_PRO_FOSS
+import dev.goodwy.core.controller.util.PreferenceManager
+import dev.goodwy.core.controller.util.PreferenceManager.Companion.KEY_HIGH_SCORE
+import dev.goodwy.core.controller.util.PreferenceManager.Companion.KEY_IS_PRO_FOSS
+import dev.goodwy.rphone.RS_DEV_URL
+import dev.goodwy.rphone.RS_URL
+import dev.goodwy.rphone.controller.util.isFdroid
+import dev.goodwy.rphone.controller.util.isGplay
+import dev.goodwy.rphone.controller.util.isRuStore
+import dev.goodwy.rphone.controller.util.storeName
 import dev.goodwy.rphone.view.components.Title
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -84,11 +92,7 @@ private const val EASTER_EGG_REQUIRED_CLICKS_NEXT = 10
 fun AboutAppScreen(navigator: DestinationsNavigator) {
     val context = LocalContext.current
     val appInfo = getAppVersion(context)
-    val storeName = when (BuildConfig.FLAVOR_distribution) {
-        "gplay" -> "GPlay"
-        "rustore" -> "RuStore"
-        else -> if (BuildConfig.FLAVOR_version == "fdroid") "F-Droid" else "FOSS"
-    }
+    val storeName = storeName()
 
     var visible by remember { mutableStateOf(false) }
     val scale by animateFloatAsState(
@@ -111,6 +115,7 @@ fun AboutAppScreen(navigator: DestinationsNavigator) {
     var showHorseGame by remember { mutableStateOf(false) }
     var showRatingDialog by remember { mutableStateOf(false) }
 
+    @SuppressLint("LocalContextGetResourceValueCall")
     fun onClickEasterEgg() {
         val currentTime = System.currentTimeMillis()
 
@@ -126,7 +131,7 @@ fun AboutAppScreen(navigator: DestinationsNavigator) {
         clicksSinceFirstClick++
 
         if (clicksSinceFirstClick == EASTER_EGG_REQUIRED_CLICKS) {
-            context.toast("Hello!")
+            context.toast(context.getString(R.string.easter_egg_hello))
         } else if (clicksSinceFirstClick >= EASTER_EGG_REQUIRED_CLICKS_NEXT) {
             firstVersionClickTS = 0L
             clicksSinceFirstClick = 0
@@ -153,7 +158,7 @@ fun AboutAppScreen(navigator: DestinationsNavigator) {
             onDismiss = { showRatingDialog = false },
             onRate = { rating ->
                 if (rating == 5) {
-                    openLink(context, GP_URL)
+                    openLink(context, if (isRuStore()) RS_URL else GP_URL)
                 }
                 showRatingDialog = false
             }
@@ -255,8 +260,9 @@ fun AboutAppScreen(navigator: DestinationsNavigator) {
 
             RillAnimatedSection(delayMs = 150L) {
                 RillExpressiveCard {
-                    val isGPlay = BuildConfig.FLAVOR_distribution == "gplay"
-                    if (isGPlay) {
+                    val isGPlay = isGplay()
+                    val isRuStore = isRuStore()
+                    if (isGPlay || isRuStore) {
                         RillListItem(
                             headline = stringResource(R.string.rate_app),
                             leadingIcon = Icons.Rounded.StarRate,
@@ -268,18 +274,21 @@ fun AboutAppScreen(navigator: DestinationsNavigator) {
                     }
                     RillListItem(
                         headline = stringResource(R.string.other_apps),
-                        leadingIcon = if (isGPlay) ImageVector.vectorResource(id = R.drawable.ic_google_play_vector) else ImageVector.vectorResource(id = R.drawable.ic_goodwy),
+                        leadingIcon =
+                            if (isGPlay) ImageVector.vectorResource(id = R.drawable.ic_google_play_vector)
+                            else if (isRuStore) ImageVector.vectorResource(id = R.drawable.ic_rustore)
+                            else ImageVector.vectorResource(id = R.drawable.ic_goodwy),
                         iconContainerColor = Color.Black,
                         iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorOliva,
                         trailingIcon = Icons.Default.ChevronRight,
                         onClick = {
-                            val url = if (isGPlay) GP_DEV_URL else SITE_URL
+                            val url = if (isGPlay) GP_DEV_URL else if (isRuStore) RS_DEV_URL else SITE_URL
                             openLink(context, url)
                         }
                     )
-                    RillListItem(
+                    if (!isRuStore) RillListItem(
                         headline = stringResource(R.string.source_code),
-                        supporting = "GitHub Repository",
+                        supporting = stringResource(R.string.github_repository),
                         leadingIcon = ImageVector.vectorResource(id = R.drawable.ic_github_vector),
                         iconContainerColor = Color.Black,
                         iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorOliva,
@@ -293,7 +302,7 @@ fun AboutAppScreen(navigator: DestinationsNavigator) {
                         iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorOliva,
                         trailingIcon = Icons.Default.ChevronRight,
                         onClick = { navigator.navigate(DonateScreenDestination) })
-                    RillListItem(
+                    if (!isRuStore) RillListItem(
                         headline = stringResource(R.string.privacy_policy),
                         leadingIcon = Icons.Rounded.PrivacyTip,
                         iconContainerColor = Color.Black,
@@ -368,7 +377,7 @@ fun RatingDialog(
                 Spacer(modifier = Modifier.height(16.dp))
 
                 Text(
-                    text = "Rate This App",
+                    text = stringResource(R.string.rate_dialog_title),
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold
                 )
@@ -376,7 +385,7 @@ fun RatingDialog(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
-                    text = "Your feedback helps us improve!",
+                    text = stringResource(R.string.rate_dialog_subtitle),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -401,7 +410,7 @@ fun RatingDialog(
                         ) {
                             Icon(
                                 if (isSelected) Icons.Rounded.StarRate else Icons.Rounded.StarOutline,
-                                contentDescription = "Star $i",
+                                contentDescription = stringResource(R.string.rate_star_description, i),
                                 modifier = Modifier.size(40.dp),
                                 tint = if (isSelected)
                                     Color(0xFFFFD700)
@@ -415,12 +424,12 @@ fun RatingDialog(
                 // Rating labels
                 Text(
                     text = when (selectedRating) {
-                        1 -> "Terrible"
-                        2 -> "Bad"
-                        3 -> "Okay"
-                        4 -> "Good"
-                        5 -> "Excellent! 🎉"
-                        else -> "Tap a star to rate"
+                        1 -> stringResource(R.string.rate_label_terrible)
+                        2 -> stringResource(R.string.rate_label_bad)
+                        3 -> stringResource(R.string.rate_label_okay)
+                        4 -> stringResource(R.string.rate_label_good)
+                        5 -> stringResource(R.string.rate_label_excellent)
+                        else -> stringResource(R.string.rate_label_tap_hint)
                     },
                     style = MaterialTheme.typography.bodyLarge,
                     color = if (selectedRating == 5)
@@ -436,7 +445,7 @@ fun RatingDialog(
                 // Rating message for non-5 stars
                 if (selectedRating in 1..4) {
                     Text(
-                        text = "We appreciate your feedback!",
+                        text = stringResource(R.string.rate_message_appreciate),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(bottom = 8.dp)
@@ -445,7 +454,7 @@ fun RatingDialog(
 
                 if (selectedRating == 5) {
                     Text(
-                        text = "Thank you!",
+                        text = stringResource(R.string.rate_message_thank_you),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.padding(bottom = 8.dp)
@@ -467,8 +476,8 @@ fun RatingDialog(
                 ) {
                     Text(
                         text = when {
-                            selectedRating in 1..5 -> "Submit Feedback"
-                            else -> "Not Now"
+                            selectedRating in 1..5 -> stringResource(R.string.rate_action_submit)
+                            else -> stringResource(R.string.not_now)
                         },
                         fontWeight = FontWeight.Medium
                     )
@@ -506,7 +515,7 @@ fun ThemeColorsDialog(
                             )
                         }
                     }
-                    Text("Current theme colors", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                    Text(stringResource(R.string.theme_colors_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                 }
                 Spacer(Modifier.height(16.dp))
 
@@ -675,6 +684,7 @@ fun HorseGameDialog(
     }
 }
 
+@SuppressLint("LocalContextGetResourceValueCall")
 @Composable
 fun HorseGameContent(
     onDismiss: () -> Unit
@@ -737,7 +747,7 @@ fun HorseGameContent(
 
     LaunchedEffect(gameState) {
         while (gameState == GameState.PLAYING) {
-            delay(16)
+            delay(16.milliseconds)
 
             if (canvasHeight > 0) {
                 val currentGroundY = canvasHeight - groundHeight
@@ -798,7 +808,7 @@ fun HorseGameContent(
                         }
                         if (finalScore > 9999) {
                             prefs.setBoolean(KEY_IS_PRO_FOSS, true)
-                            context.toast(" App Unlocked")
+                            context.toast(context.getString(R.string.easter_egg_unlocked))
                         }
                     }
                 }
@@ -835,7 +845,7 @@ fun HorseGameContent(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "🏇 Horse Runner",
+                text = stringResource(R.string.game_title),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold
             )
@@ -872,10 +882,10 @@ fun HorseGameContent(
             ) {
                 Text(
                     text = when (dayNightCycle) {
-                        0 -> "☀️ Day"
-                        1 -> "🌅 Sunset"
-                        2 -> "🌙 Night"
-                        else -> "🌅 Dawn"
+                        0 -> stringResource(R.string.game_cycle_day)
+                        1 -> stringResource(R.string.game_cycle_sunset)
+                        2 -> stringResource(R.string.game_cycle_night)
+                        else -> stringResource(R.string.game_cycle_dawn)
                     },
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
                     style = MaterialTheme.typography.labelLarge,
@@ -1399,13 +1409,13 @@ fun HorseGameContent(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(
-                            text = "💀 Game Over!",
+                            text = stringResource(R.string.game_over),
                             style = MaterialTheme.typography.headlineMedium,
                             color = Color.White,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "Score: ${score / 2}",
+                            text = stringResource(R.string.game_score_label, score / 2),
                             style = MaterialTheme.typography.titleLarge,
                             color = Color.White,
                             modifier = Modifier.padding(8.dp)
@@ -1422,7 +1432,7 @@ fun HorseGameContent(
                                     containerColor = MaterialTheme.colorScheme.primary
                                 )
                             ) {
-                                Text("🔄 Replay")
+                                Text(stringResource(R.string.game_replay))
                             }
 //                            Button(
 //                                onClick = onDismiss,
@@ -1430,7 +1440,7 @@ fun HorseGameContent(
 //                                    containerColor = MaterialTheme.colorScheme.secondary
 //                                )
 //                            ) {
-//                                Text("❌ Exit")
+//                                Text(stringResource(R.string.game_exit))
 //                            }
                         }
                     }
@@ -1457,7 +1467,12 @@ fun HorseGameContent(
                     containerColor = MaterialTheme.colorScheme.primary
                 )
             ) {
-                Text("🦘 Jump!", fontSize = 18.sp)
+                Text(
+                    stringResource(R.string.game_jump),
+                    fontSize = 18.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
             }
 
             Button(
@@ -1467,12 +1482,16 @@ fun HorseGameContent(
                     containerColor = MaterialTheme.colorScheme.secondary
                 )
             ) {
-                Text("Close") //"❌ Close"
+                Text(
+                    stringResource(R.string.close),  //"❌ Close"
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
             }
         }
 
         Text(
-            text = "Tap JUMP to avoid obstacles!",
+            text = stringResource(R.string.game_tap_jump_hint),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 4.dp, start  = 2.dp)

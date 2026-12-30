@@ -39,12 +39,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.navigation.NavController
+import dev.goodwy.core.controller.util.PreferenceManager
+import dev.goodwy.core.view.components.RillAvatar
 import dev.goodwy.rphone.controller.ContactsViewModel
-import dev.goodwy.rphone.controller.util.PreferenceManager
 import dev.goodwy.rphone.controller.util.makeCall
 import dev.goodwy.rphone.controller.util.placeCallWithSimPreference
 import dev.goodwy.rphone.modal.data.Contact
-import dev.goodwy.rphone.view.components.RillAvatar
 import dev.goodwy.rphone.view.components.RillScrollAnimatedItem
 import dev.goodwy.rphone.view.components.ScrollHapticsGridEffect
 import dev.goodwy.rphone.view.components.SimPickerDialog
@@ -54,10 +54,10 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.material.icons.automirrored.filled.StarHalf
+import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.rounded.AccountCircle
 import androidx.compose.material.icons.rounded.Call
 import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.CheckBox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.ui.geometry.Offset
@@ -85,9 +85,9 @@ import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import com.ramcosta.composedestinations.generated.destinations.ContactScreenDestination
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
+import dev.goodwy.core.view.components.PlaceholderView
 import dev.goodwy.rphone.controller.util.ContactUtils.getPhoneNumber
-import dev.goodwy.rphone.view.components.PlaceholderView
 import dev.goodwy.rphone.view.components.doHapticIfNeed
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
@@ -694,7 +694,7 @@ fun FavoriteContactCard(
                 DropdownMenuItem(
                     contentPadding = PaddingValues(start = 20.dp, end = 26.dp),
                     text = { Text(stringResource(R.string.select)) },
-                    leadingIcon = { Icon(Icons.Rounded.CheckBox, null) },
+                    leadingIcon = { Icon(Icons.Outlined.CheckCircle, null) },
                     onClick = {
                         doHapticIfNeed(context, prefs)
                         showMenu = false

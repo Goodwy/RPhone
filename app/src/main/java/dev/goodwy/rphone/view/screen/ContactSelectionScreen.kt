@@ -67,19 +67,21 @@ import androidx.core.content.ContextCompat
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.PermissionStatus
 import com.google.accompanist.permissions.rememberPermissionState
-import dev.goodwy.rphone.R
-import dev.goodwy.rphone.controller.ContactsViewModel
-import dev.goodwy.rphone.controller.util.formatPhoneNumber
-import dev.goodwy.rphone.modal.data.Contact
-import dev.goodwy.rphone.view.components.*
-import dev.goodwy.rphone.view.theme.*
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootGraph
 import com.ramcosta.composedestinations.generated.destinations.ContactEditScreenDestination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import com.ramcosta.composedestinations.result.ResultBackNavigator
+import dev.goodwy.core.R
+import dev.goodwy.core.controller.util.formatPhoneNumber
+import dev.goodwy.core.controller.util.PreferenceManager
+import dev.goodwy.core.controller.util.resolveFormatRegion
+import dev.goodwy.core.view.components.PlaceholderView
+import dev.goodwy.rphone.controller.ContactsViewModel
+import dev.goodwy.rphone.modal.data.Contact
+import dev.goodwy.rphone.view.components.*
+import dev.goodwy.rphone.view.theme.*
 import dev.goodwy.rphone.controller.util.ContactUtils.getPhoneNumber
-import dev.goodwy.rphone.controller.util.PreferenceManager
 import dev.goodwy.rphone.controller.util.VoiceSearchContract
 import dev.goodwy.rphone.modal.data.getDisplayName
 import dev.goodwy.rphone.view.theme.MyColors.cardColor
@@ -311,6 +313,10 @@ fun ContactSelectionScreen(
     )
     LaunchedEffect(Unit) { visible = true }
 
+    val region = remember {
+        resolveFormatRegion(context)
+    }
+
     val rotation =
         (context.getSystemService(Context.WINDOW_SERVICE) as android.view.WindowManager).defaultDisplay.rotation
     val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
@@ -332,7 +338,7 @@ fun ContactSelectionScreen(
                                 title.ifBlank { stringResource(R.string.select_contacts) }
                             }
                         )
-                        if (initialPhoneToAssign != null) Title(formatPhoneNumber(initialPhoneToAssign), false)
+                        if (initialPhoneToAssign != null) Title(formatPhoneNumber(initialPhoneToAssign, region), false)
                     }
                 },
                 navigationIcon = {
@@ -652,8 +658,8 @@ fun ContactSelectionScreen(
                                                     }
                                                     else -> {
                                                         if (contact.phoneNumbers.isNotEmpty()) {
-                                                            if (contact.phoneNumbers.size > 1) stringResource(R.string.plus_more, formatPhoneNumber(primaryNumber), contact.phoneNumbers.size - 1)
-                                                            else formatPhoneNumber(primaryNumber)
+                                                            if (contact.phoneNumbers.size > 1) stringResource(R.string.plus_more, formatPhoneNumber(primaryNumber, region), contact.phoneNumbers.size - 1)
+                                                            else formatPhoneNumber(primaryNumber, region)
                                                         } else null
                                                     }
                                                 },

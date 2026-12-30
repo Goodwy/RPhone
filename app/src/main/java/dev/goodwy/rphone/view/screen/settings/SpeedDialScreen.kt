@@ -50,12 +50,15 @@ import androidx.compose.ui.unit.dp
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootGraph
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
+import dev.goodwy.core.controller.util.PreferenceManager
+import dev.goodwy.core.controller.util.formatPhoneNumber
+import dev.goodwy.core.controller.util.resolveFormatRegion
+import dev.goodwy.core.view.components.RillAvatar
+import dev.goodwy.core.view.theme.customColors
 import dev.goodwy.rphone.cardSpacedBy
 import dev.goodwy.rphone.controller.ContactsViewModel
 import dev.goodwy.rphone.controller.util.ContactUtils.getPhoneNumber
-import dev.goodwy.rphone.controller.util.PreferenceManager
-import dev.goodwy.rphone.controller.util.formatPhoneNumber
 import dev.goodwy.rphone.controller.util.getSystemVoicemailNumbers
 import dev.goodwy.rphone.controller.util.toast
 import dev.goodwy.rphone.modal.data.Contact
@@ -63,7 +66,6 @@ import dev.goodwy.rphone.modal.data.ContactPhoneDetail
 import dev.goodwy.rphone.view.components.*
 import dev.goodwy.rphone.view.theme.MyColors.cardColor
 import dev.goodwy.rphone.view.theme.RillShapeDefaults
-import dev.goodwy.rphone.view.theme.customColors
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinActivityViewModel
 
@@ -294,6 +296,7 @@ fun ContactPickerDialog(
     onDismissRequest: () -> Unit,
     onContactSelected: (Contact) -> Unit
 ) {
+    val context = LocalContext.current
     var searchQuery by remember { mutableStateOf("") }
     val filteredContacts = remember(searchQuery, contacts) {
         if (searchQuery.isBlank()) contacts.sortedBy { it.displayName.lowercase() }
@@ -314,6 +317,9 @@ fun ContactPickerDialog(
     val cardCorner  = remember { prefs.getInt(PreferenceManager.KEY_CARD_ROUNDNESS, RillShapeDefaults.DefaultRoundness) }
     val configuration = LocalConfiguration.current
     val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+
+    val region = remember { resolveFormatRegion(context) }
+
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
@@ -479,7 +485,7 @@ fun ContactPickerDialog(
                                             )
                                             val primaryNumber = getPhoneNumber(contact) ?: ""
                                             Text(
-                                                text = formatPhoneNumber(primaryNumber),
+                                                text = formatPhoneNumber(primaryNumber, region),
                                                 style = MaterialTheme.typography.bodySmall,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                                 maxLines = 1
@@ -534,10 +540,10 @@ fun ContactPickerDialog(
                                                 )
                                                 else if (contact.phoneNumbers.size > 1) stringResource(
                                                     R.string.plus_more,
-                                                    formatPhoneNumber(primaryNumber),
+                                                    formatPhoneNumber(primaryNumber, region),
                                                     contact.phoneNumbers.size - 1
                                                 )
-                                                else formatPhoneNumber(primaryNumber),
+                                                else formatPhoneNumber(primaryNumber, region),
                                                 style = MaterialTheme.typography.bodySmall,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                                 maxLines = 1

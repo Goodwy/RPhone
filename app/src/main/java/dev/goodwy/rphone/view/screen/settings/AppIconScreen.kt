@@ -50,13 +50,13 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.goodwy.rphone.controller.util.PreferenceManager
+import dev.goodwy.core.controller.util.PreferenceManager
 import dev.goodwy.rphone.view.components.NavigationIcon
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootGraph
 import com.ramcosta.composedestinations.generated.destinations.DonateScreenDestination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
 import dev.goodwy.rphone.controller.PurchaseHelper
 import dev.goodwy.rphone.view.components.SupportProjectItem
 import dev.goodwy.rphone.view.components.Title
@@ -64,16 +64,15 @@ import dev.goodwy.rphone.view.components.shake
 import dev.goodwy.rphone.view.theme.MyColors.cardColor
 import dev.goodwy.rphone.view.theme.RillShapeDefaults
 import dev.goodwy.rphone.view.theme.color_call_end
-import dev.goodwy.rphone.view.theme.customColors
+import dev.goodwy.core.view.theme.customColors
 import dev.goodwy.rphone.view.theme.rillCornerDp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 import kotlin.time.Duration.Companion.milliseconds
 import androidx.core.graphics.createBitmap
+import dev.goodwy.core.controller.util.PreferenceManager.Companion.KEY_SELECTED_APP_ICON
 import dev.goodwy.rphone.view.components.doHapticIfNeed
-
-internal const val KEY_SELECTED_APP_ICON = "selected_app_icon"
 
 data class AppIconEntry(
     val key: String,
@@ -162,29 +161,46 @@ private fun allLauncherAliasNames(): List<String> =
  * icon×name combo alias, then enables only [targetAliasName].
  */
 internal fun applyLauncherAlias(context: Context, targetAliasName: String) {
-    val pm  = context.packageManager
+    val pm = context.packageManager
     val pkg = context.packageName
 
-    val allAliasComponents = allLauncherAliasNames().map { ComponentName(pkg, "$pkg.$it") }
+    val all = allLauncherAliasNames()
     val target = ComponentName(pkg, "$pkg.$targetAliasName")
 
-    allAliasComponents.forEach { component ->
-        val state = if (component == target)
-            PackageManager.COMPONENT_ENABLED_STATE_ENABLED
-        else
-            PackageManager.COMPONENT_ENABLED_STATE_DISABLED
-        pm.setComponentEnabledSetting(component, state, PackageManager.DONT_KILL_APP)
+    val currentlyEnabled = all.filter { name ->
+        pm.getComponentEnabledSetting(ComponentName(pkg, "$pkg.$name")) ==
+                PackageManager.COMPONENT_ENABLED_STATE_ENABLED
     }
+    if (currentlyEnabled == listOf(targetAliasName)) return
+
+    try {
+        pm.setComponentEnabledSetting(
+            target,
+            PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+            PackageManager.DONT_KILL_APP
+        )
+        all.filter { it != targetAliasName }.forEach { name ->
+            pm.setComponentEnabledSetting(
+                ComponentName(pkg, "$pkg.$name"),
+                PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                PackageManager.DONT_KILL_APP
+            )
+        }
+    } catch (t: Throwable) { }
 }
 
-internal fun applyIcon(context: Context, prefs: PreferenceManager, entry: AppIconEntry) {
-    val currentNameKey = prefs.getString(PreferenceManager.KEY_APP_NAME_PRESET, "default") ?: "default"
-    applyLauncherAlias(context, aliasNameFor(entry.key, currentNameKey))
+internal fun applyIcon(context: Context, iconKey: String, nameKey: String) {
+    applyLauncherAlias(context, aliasNameFor(iconKey, nameKey))
 }
 
-internal fun applyAppNamePreset(context: Context, prefs: PreferenceManager, entry: AppIconEntry) {
-    val currentIconKey = prefs.getString(KEY_SELECTED_APP_ICON, "default") ?: "default"
-    applyLauncherAlias(context, aliasNameFor(currentIconKey, entry.key))
+//internal fun applyAppNamePreset(context: Context, prefs: PreferenceManager, entry: AppIconEntry) {
+//    val currentIconKey = prefs.getString(KEY_SELECTED_APP_ICON, "default") ?: "default"
+//    applyLauncherAlias(context, aliasNameFor(currentIconKey, entry.key))
+//}
+internal suspend fun applyAppNamePreset(context: Context, prefs: PreferenceManager, entry: AppIconEntry) {
+    val currentIconKey = prefs.getStringSuspend(KEY_SELECTED_APP_ICON, "default") ?: "default"
+    prefs.setStringSuspend(PreferenceManager.KEY_APP_NAME_PRESET, entry.key)
+    applyIcon(context, currentIconKey, entry.key)
 }
 
 @SuppressLint("UseCompatLoadingForDrawables")
@@ -376,9 +392,11 @@ fun AppIconScreen(navigator: DestinationsNavigator) {
                                         showSnackbar = false
                                     }
                                 } else {
-                                    selectedKey = entry.key
-                                    prefs.setString(KEY_SELECTED_APP_ICON, entry.key)
-                                    applyIcon(context, prefs, entry)
+                                    scope.launch {
+                                        val nameKey = prefs.getStringSuspend(PreferenceManager.KEY_APP_NAME_PRESET, "default") ?: "default"
+                                        prefs.setStringSuspend(KEY_SELECTED_APP_ICON, entry.key)
+                                        applyIcon(context, entry.key, nameKey)
+                                    }
                                 }
                             },
                             shape = shape,

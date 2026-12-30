@@ -1,6 +1,8 @@
 package dev.goodwy.rphone.view.components
 
 import android.annotation.SuppressLint
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.VibrationEffect
 import android.os.Vibrator
@@ -47,6 +49,9 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
@@ -58,9 +63,13 @@ import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Phone
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.PersonAdd
+import androidx.compose.material.icons.rounded.PlayCircle
+import androidx.compose.material.icons.rounded.PlayCircleOutline
+import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material.icons.rounded.TravelExplore
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
@@ -74,30 +83,39 @@ import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import dev.goodwy.rphone.controller.util.PreferenceManager
+import dev.goodwy.core.controller.util.PreferenceManager
 import kotlinx.coroutines.delay
 import org.koin.compose.koinInject
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.debugInspectorInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
+import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.goodwy.rphone.BuildConfig
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
+import dev.goodwy.core.modal.data.RecordingItem
+import dev.goodwy.core.controller.util.formatDate
+import dev.goodwy.core.view.components.RillAvatar
+import dev.goodwy.core.view.theme.customColors
 import dev.goodwy.rphone.cardCornerExtraSmall
 import dev.goodwy.rphone.cardSpacedBy
 import dev.goodwy.rphone.controller.util.darken
-import dev.goodwy.rphone.controller.util.formatDate
+import dev.goodwy.rphone.controller.util.isFoss
 import dev.goodwy.rphone.controller.util.launchInternetSearch
 import dev.goodwy.rphone.modal.data.CallLogEntry
 import dev.goodwy.rphone.view.theme.MyColors.cardColor
 import dev.goodwy.rphone.view.theme.MyColors.cardColorSelected
 import dev.goodwy.rphone.view.theme.RillShapeDefaults
-import dev.goodwy.rphone.view.theme.customColors
 import dev.goodwy.rphone.view.theme.rillCornerDp
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 /** Calculates grouped card corner shapes for an item based on its position in a section. */
 fun rillGroupedItemShape(
@@ -134,7 +152,6 @@ fun RillGroupedCardContainer(
 }
 
 // App Haptics Helper
-
 fun doHapticIfNeed(context: android.content.Context, prefs: PreferenceManager) {
     if (prefs.getBoolean(PreferenceManager.KEY_APP_HAPTICS, true)) {
         performAppHaptic(
@@ -143,6 +160,14 @@ fun doHapticIfNeed(context: android.content.Context, prefs: PreferenceManager) {
             prefs.getFloat(PreferenceManager.KEY_HAPTICS_CUSTOM_INTENSITY, 0.5f)
         )
     }
+}
+
+fun doHaptic(context: android.content.Context, prefs: PreferenceManager) {
+    performAppHaptic(
+        context,
+        prefs.getString(PreferenceManager.KEY_APP_HAPTICS_STRENGTH, "light") ?: "light",
+        prefs.getFloat(PreferenceManager.KEY_HAPTICS_CUSTOM_INTENSITY, 0.5f)
+    )
 }
 
 /**
@@ -412,24 +437,7 @@ fun RillExpressiveCard(
     }
 }
 
-// Section Header
-
-@Composable
-fun RillSectionHeader(
-    title: String,
-    modifier: Modifier = Modifier.fillMaxWidth().padding(horizontal = 36.dp, vertical = 8.dp)
-) {
-    Text(
-        text = title,
-        style = MaterialTheme.typography.labelLarge,
-        color = MaterialTheme.colorScheme.primary,
-        fontWeight = FontWeight.Bold,
-        modifier = modifier
-    )
-}
-
 // Expressive Button
-
 @Composable
 fun RillExpressiveButton(
     onClick: () -> Unit,
@@ -958,7 +966,6 @@ fun TileMoreItem(
 fun CallLogListItemSimple(
     headline: String,
     supporting: String? = null,
-    trailing: String? = null,
     leadingIcon: ImageVector? = null,
     iconContainerColor: Color? = null,
     iconBgContainerColor: Color? = null,
@@ -966,7 +973,9 @@ fun CallLogListItemSimple(
     onLongClick: (() -> Unit)? = null,
     isMenuOpen: Boolean = false,
     selected: Boolean = false,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    matchingRecording: RecordingItem? = null,
+    onRecordingClick: ((RecordingItem) -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val prefs = koinInject<PreferenceManager>()
@@ -1040,17 +1049,28 @@ fun CallLogListItemSimple(
                 }
             }
 
-            if (trailing != null) {
-                Spacer(modifier = Modifier.width(6.dp))
-                Text(
-                    text = trailing,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+            if (matchingRecording != null && onRecordingClick != null) {
+                val interactionSourceRecording = remember { MutableInteractionSource() }
+                Spacer(modifier = Modifier.width(12.dp))
+                Icon(
+                    Icons.Rounded.PlayCircle, stringResource(R.string.recording),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                    modifier = Modifier
+                        .padding(end = 8.dp)
+                        .size(24.dp)
+                        .combinedClickable(
+                            interactionSource = interactionSourceRecording,
+                            indication = ripple(
+                                bounded = false,
+                                radius = 24.dp
+                            ),
+                            onClick = {
+                                doHapticIfNeed(context, prefs)
+                                onRecordingClick(matchingRecording)
+                            }
+                        )
                 )
-            }
-            Spacer(modifier = Modifier.width(6.dp))
+            } else Spacer(modifier = Modifier.width(6.dp))
         }
     }
 }
@@ -1250,6 +1270,7 @@ fun RillSwitchListItem(
     headline: String,
     supporting: String? = null,
     leadingIcon: ImageVector? = null,
+    leadingImageBitmap: ImageBitmap? = null,
     iconContainerColor: Color? = null,
     iconBgContainerColor: Color? = null,
     checked: Boolean,
@@ -1292,6 +1313,15 @@ fun RillSwitchListItem(
                     icon = leadingIcon,
                     iconContainerColor = iconContainerColor,
                     iconBgContainerColor = iconBgContainerColor
+                )
+                Spacer(modifier = Modifier.width(16.dp))
+            } else if (leadingImageBitmap != null) {
+                Image(
+                    bitmap = leadingImageBitmap,
+                    contentDescription = null,
+                    modifier = Modifier
+                        .size(44.dp)
+                        .clip(CircleShape)
                 )
                 Spacer(modifier = Modifier.width(16.dp))
             }
@@ -1531,6 +1561,22 @@ fun RillSliderListItem(
     modifier: Modifier = Modifier,
     modifierLeadingIcon: Modifier = Modifier,
 ) {
+    val stepSize = remember(valueRange, steps) {
+        if (steps > 0) {
+            (valueRange.endInclusive - valueRange.start) / (steps + 1)
+        } else {
+            1f
+        }
+    }
+
+    fun adjustValue(delta: Float) {
+        val newValue = (value + delta).coerceIn(valueRange.start, valueRange.endInclusive)
+        if (newValue != value) {
+            onValueChange(newValue)
+            onValueChangeFinished()
+        }
+    }
+
     Surface(
         shape = RoundedCornerShape(cardCornerExtraSmall),
         color = cardColor, //Color.Transparent,
@@ -1540,8 +1586,8 @@ fun RillSliderListItem(
     ) {
         Row(
             modifier = Modifier
-                .padding(horizontal = 16.dp,)
-                .padding(top = 10.dp, bottom = 8.dp)
+                .padding(start = 16.dp)
+                .padding(top = 8.dp, bottom = 8.dp)
                 .fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -1557,13 +1603,32 @@ fun RillSliderListItem(
 
             Column(
                 modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
+                verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
-                Row {
+                Row(
+                    modifier = Modifier.padding(end = 12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
                     HeadlineText(
                         text = headline,
                         modifier = Modifier.weight(1f)
                     )
+
+                    AutoRepeatIconButton(
+                        onRepeat = { adjustValue(-stepSize) },
+                        enabled = value > valueRange.start,
+                        modifier = Modifier.size(36.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Remove,
+                            contentDescription = "Decrease",
+                            tint = if (value > valueRange.start)
+                                MaterialTheme.colorScheme.primary
+                            else
+                                MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                        )
+                    }
                     Text(
                         text = supporting,
                         style = MaterialTheme.typography.bodyLarge,
@@ -1577,6 +1642,20 @@ fun RillSliderListItem(
                                 ) { onValueClick(value) } else Modifier
                             )
                     )
+                    AutoRepeatIconButton(
+                        onRepeat = { adjustValue(+stepSize) },
+                        enabled = value < valueRange.endInclusive,
+                        modifier = Modifier.size(36.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Add,
+                            contentDescription = "Increase",
+                            tint = if (value < valueRange.endInclusive)
+                                MaterialTheme.colorScheme.primary
+                            else
+                                MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                        )
+                    }
                 }
                 Slider(
                     value = value,
@@ -1584,11 +1663,57 @@ fun RillSliderListItem(
                     valueRange = valueRange,
                     steps = steps,
                     onValueChangeFinished = onValueChangeFinished,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth().padding(end = 16.dp)
                 )
             }
         }
     }
+}
+
+@Composable
+private fun AutoRepeatIconButton(
+    onRepeat: () -> Unit,
+    enabled: Boolean,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit
+) {
+    val currentOnRepeat by rememberUpdatedState(onRepeat)
+    val scope = rememberCoroutineScope()
+
+    var repeatJob by remember { mutableStateOf<Job?>(null) }
+    var didRepeat by remember { mutableStateOf(false) }
+
+    DisposableEffect(Unit) {
+        onDispose { repeatJob?.cancel() }
+    }
+
+    IconButton(
+        onClick = {
+            if (!didRepeat) currentOnRepeat()
+            didRepeat = false
+        },
+        enabled = enabled,
+        modifier = modifier.pointerInput(Unit) {
+            awaitEachGesture {
+                awaitFirstDown(requireUnconsumed = false)
+                didRepeat = false
+
+                repeatJob?.cancel()
+                repeatJob = scope.launch {
+                    delay(400.milliseconds)
+                    didRepeat = true
+                    while (isActive) {
+                        currentOnRepeat()
+                        delay(60.milliseconds)
+                    }
+                }
+
+                waitForUpOrCancellation()
+                repeatJob?.cancel()
+                repeatJob = null
+            }
+        }
+    ) { content() }
 }
 
 @Composable
@@ -1825,7 +1950,7 @@ fun SupportProjectItem(
                     .wrapContentHeight(),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                val isFoss = BuildConfig.FLAVOR_distribution == "foss"
+                val isFoss = isFoss()
                 Text(
                     modifier = Modifier.graphicsLayer { alpha = 0.999f }, // Forces Compose to render the text on a separate layer to which the MIUI 12 inversion does not apply
                     text = if (!isFoss) stringResource(R.string.project_support)

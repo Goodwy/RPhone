@@ -1,7 +1,7 @@
 package dev.goodwy.rphone.modal.data
 
 import android.content.Context
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
 
 enum class CallLogFilter(val stringRes: Int) {
     All(R.string.filter_all),

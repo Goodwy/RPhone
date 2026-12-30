@@ -9,14 +9,16 @@ import android.provider.CallLog
 import android.telecom.PhoneAccountHandle
 import android.telecom.TelecomManager
 import dev.goodwy.rphone.controller.util.BlockedNumbersManager
-import dev.goodwy.rphone.controller.util.PreferenceManager
+import dev.goodwy.core.controller.util.PreferenceManager
 import dev.goodwy.rphone.controller.util.normalizePhoneNumber
 import dev.goodwy.rphone.modal.`interface`.ICallLogRepository
 import dev.goodwy.rphone.modal.data.CallLogEntry
 import dev.goodwy.rphone.modal.data.Contact
 import dev.goodwy.rphone.modal.`interface`.IContactsRepository
 import androidx.core.net.toUri
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
+import dev.goodwy.core.controller.util.formatPhoneNumber
+import dev.goodwy.core.controller.util.resolveFormatRegion
 import dev.goodwy.rphone.modal.data.getDisplayName
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
@@ -34,6 +36,7 @@ class CallLogRepository(
 ) : ICallLogRepository {
 
     private val telecomManager = context.getSystemService(Context.TELECOM_SERVICE) as? TelecomManager
+    private val formatRegion: String by lazy { resolveFormatRegion(context) }
 
     private var cachedContactMap: Map<String, Contact>? = null
     private var lastContactMapUpdate = 0L
@@ -262,6 +265,7 @@ class CallLogRepository(
                 CallLogEntry(
                     id = callId,
                     number = number,
+                    formattedNumber = formatPhoneNumber(number, formatRegion),
                     name = displayName,
                     type = type,
                     date = date,

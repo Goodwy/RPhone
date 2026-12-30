@@ -103,27 +103,27 @@ import androidx.core.content.ContextCompat
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootGraph
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
+import dev.goodwy.core.controller.util.PreferenceManager
+import dev.goodwy.core.view.components.PlaceholderView
+import dev.goodwy.core.view.components.RillAvatar
+import dev.goodwy.core.view.theme.customColors
 import dev.goodwy.rphone.cardCornerExtraSmall
 import dev.goodwy.rphone.controller.util.AddManualNumberStatus
 import dev.goodwy.rphone.controller.util.BusyModeExceptionsHelper
-import dev.goodwy.rphone.controller.util.PreferenceManager
 import dev.goodwy.rphone.controller.util.forceLtr
 import dev.goodwy.rphone.controller.util.toast
 import dev.goodwy.rphone.modal.data.Contact
 import dev.goodwy.rphone.modal.data.getDisplayName
 import dev.goodwy.rphone.modal.`interface`.IContactsRepository
 import dev.goodwy.rphone.view.components.NavigationIcon
-import dev.goodwy.rphone.view.components.PlaceholderView
 import dev.goodwy.rphone.view.components.RillAnimatedSection
-import dev.goodwy.rphone.view.components.RillAvatar
 import dev.goodwy.rphone.view.components.RillDialog
 import dev.goodwy.rphone.view.components.RillExpressiveCard
 import dev.goodwy.rphone.view.components.RillListItem
 import dev.goodwy.rphone.view.components.Title
 import dev.goodwy.rphone.view.theme.MyColors.cardColor
 import dev.goodwy.rphone.view.theme.RillShapeDefaults
-import dev.goodwy.rphone.view.theme.customColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.koin.compose.koinInject
@@ -378,7 +378,15 @@ fun BusyModeExceptionsScreen(navigator: DestinationsNavigator) {
                                                         number
                                                     )
                                                     exceptionNumbers = updated
-                                                    prefs.setBusyModeExceptionNumbers(updated)
+                                                    val normalized = buildList {
+                                                        for (raw in updated) {
+                                                            val cleaned = BusyModeExceptionsHelper.normalizeManualNumber(raw)
+                                                            if (cleaned.isNotEmpty() && none { BusyModeExceptionsHelper.comparePhoneNumbers(it, cleaned) }) {
+                                                                add(cleaned)
+                                                            }
+                                                        }
+                                                    }
+                                                    prefs.setBusyModeExceptionNumbers(normalized)
                                                 }
                                             ) {
                                                 Icon(

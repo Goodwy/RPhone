@@ -25,10 +25,14 @@ android {
         applicationId = "dev.goodwy.rphone"
         minSdk = 29
         targetSdk = 37
-        versionCode = 90
-        versionName = "0.9.0"
+        versionCode = 91
+        versionName = "0.9.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField "String", "PRODUCT_ID_X1", "\"$productId\""
+        buildConfigField "String", "SUBSCRIPTION_ID_X1", "\"$subscriptionId\""
+        buildConfigField "String", "SUBSCRIPTION_YEAR_ID_X1", "\"$subscriptionYearId\""
     }
 
     base {
@@ -53,10 +57,6 @@ android {
             signingConfig signingConfigs.release
             debuggable = false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-
-            vcsInfo {
-                include = false
-            }
         }
         debug {
         }
@@ -64,24 +64,9 @@ android {
 
     flavorDimensions += ["distribution", "version"]
     productFlavors {
-        register("gplay") {
-            dimension = "distribution"
-            buildConfigField "String", "PRODUCT_ID_X1", "\"$productId\""
-            buildConfigField "String", "SUBSCRIPTION_ID_X1", "\"$subscriptionId\""
-            buildConfigField "String", "SUBSCRIPTION_YEAR_ID_X1", "\"$subscriptionYearId\""
-        }
-        register("foss") {
-            dimension = "distribution"
-            buildConfigField "String", "PRODUCT_ID_X1", '""'
-            buildConfigField "String", "SUBSCRIPTION_ID_X1", '""'
-            buildConfigField "String", "SUBSCRIPTION_YEAR_ID_X1", '""'
-        }
-        register("rustore") {
-            dimension = "distribution"
-            buildConfigField "String", "PRODUCT_ID_X1", "\"$productId\""
-            buildConfigField "String", "SUBSCRIPTION_ID_X1", "\"$subscriptionId\""
-            buildConfigField "String", "SUBSCRIPTION_YEAR_ID_X1", "\"$subscriptionYearId\""
-        }
+        register("gplay") { dimension = "distribution" }
+        register("foss") { dimension = "distribution" }
+        register("rustore") { dimension = "distribution" }
 
         register("github") {
             dimension = "version"
@@ -144,23 +129,6 @@ android {
     androidResources {
         generateLocaleConfig = true
     }
-
-    dependenciesInfo {
-        includeInApk = false
-        includeInBundle = false
-    }
-
-    packaging {
-        jniLibs {
-            keepDebugSymbols += "**/libdatastore_shared_counter.so"
-        }
-    }
-}
-
-tasks.whenTaskAdded { task ->
-    if (task.name.contains("ArtProfile") && !task.name.contains("merge")) {
-        task.enabled = false
-    }
 }
 
 dependencies {
@@ -192,8 +160,8 @@ dependencies {
     implementation 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0'
 
     // Compose Destinations
-    implementation 'io.github.raamcosta.compose-destinations:core:2.3.0'
-    ksp 'io.github.raamcosta.compose-destinations:ksp:2.3.0'
+    implementation 'io.github.raamcosta.compose-destinations:core:2.1.0'
+    ksp 'io.github.raamcosta.compose-destinations:ksp:2.1.0'
 
     // Accompanist
     implementation "com.google.accompanist:accompanist-permissions:0.37.3"
@@ -221,8 +189,11 @@ dependencies {
 
     debugImplementation 'androidx.compose.ui:ui-tooling'
 
-    implementation 'com.googlecode.libphonenumber:libphonenumber:9.0.31'
+//    implementation 'com.googlecode.libphonenumber:libphonenumber:9.0.31'
     gplayImplementation 'com.android.billingclient:billing:8.0.0'
     rustoreImplementation 'ru.rustore.sdk:bom:2026.04.01'
     rustoreImplementation 'ru.rustore.sdk:pay:10.3.1'
+    implementation project(':core')
+    fossImplementation project(':recorder')
+    rustoreImplementation project(':recorder')
 }

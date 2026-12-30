@@ -8,6 +8,7 @@ import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.os.PowerManager
 import android.telecom.Call
 import android.telecom.CallAudioState
 import android.telecom.DisconnectCause
@@ -17,7 +18,7 @@ import android.telephony.SmsManager
 import android.telephony.TelephonyManager
 import android.widget.Toast
 import androidx.core.content.ContextCompat
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
 import dev.goodwy.rphone.controller.util.AfterCallDirection
 import dev.goodwy.rphone.controller.util.AfterCallEngine
 import dev.goodwy.rphone.controller.util.AutoRedialPhase
@@ -27,9 +28,10 @@ import dev.goodwy.rphone.controller.util.BusyModeExceptionsHelper
 import dev.goodwy.rphone.controller.util.CallDisconnectSnapshot
 import dev.goodwy.rphone.controller.util.DisconnectCauseCodes
 import dev.goodwy.rphone.controller.util.IncomingCallDecision
-import dev.goodwy.rphone.controller.util.PreferenceManager
+import dev.goodwy.core.controller.util.PreferenceManager
 import dev.goodwy.rphone.controller.util.isConference
 import dev.goodwy.rphone.controller.util.toast
+import dev.goodwy.rphone.feature.AppFeatures
 import dev.goodwy.rphone.modal.data.AfterCallSession
 import dev.goodwy.rphone.modal.data.CallerMetadata
 import dev.goodwy.rphone.modal.data.SpamCategory
@@ -47,7 +49,6 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
@@ -64,6 +65,7 @@ class CallService : InCallService() {
     private val callRepository: ICallRepository by inject()
     private val contactsRepository: IContactsRepository by inject()
     private val spamRepository: SpamRepository by inject()
+    private var proximityWakeLock: PowerManager.WakeLock? = null
 
     private data class FloatingCallMetadata(
         val contactName: String,
@@ -120,6 +122,19 @@ class CallService : InCallService() {
 
         serviceScope.launch {
             callRepository.isActivityVisible.collect { visible ->
+                if (preferenceManager.getBoolean(PreferenceManager.KEY_PROXIMITY_DISABLE_IN_BACKGROUND, false)) {
+                    // If you minimize the call, the proximity sensor is turned off
+                    val activeCall = calls?.firstOrNull {
+                        it.state == Call.STATE_ACTIVE || it.state == Call.STATE_DIALING
+                    }
+                    if (activeCall != null) {
+                        if (visible && shouldUseProximity()) {
+                            acquireProximityLockForService()
+                        } else {
+                            releaseProximityLockForService()
+                        }
+                    }
+                }
                 callRepository.currentCallSession.value?.call?.let { updateNotification(it) }
                 if (visible) {
                     calls?.find { it.state == Call.STATE_RINGING }?.let { updateNotification(it) }
@@ -184,11 +199,13 @@ class CallService : InCallService() {
             if (state == Call.STATE_ACTIVE) {
                 connectedCalls.add(call)
                 callRepository.updateAutoRedialPhase(AutoRedialStateMachine.onCallActive())
+                AppFeatures.onCallAnswered(this@CallService)
             }
 
             if (state == Call.STATE_DISCONNECTED) {
                 val cause = call.details?.disconnectCause
                 handleDisconnect(call, cause)
+                releaseProximityLockForService(waitForNoProximity = true) // Don't turn on the screen while the phone is up to your ear
 
                 val remaining = calls?.filter { it.state != Call.STATE_DISCONNECTED } ?: emptyList()
                 if (remaining.isEmpty()) {
@@ -203,6 +220,10 @@ class CallService : InCallService() {
                 }
             } else if (!isCallSuppressedOrPendingIncoming(call)) {
                 updateNotification(call)
+            }
+
+            if (state == Call.STATE_ACTIVE || state == Call.STATE_DIALING) {
+                acquireProximityLockForService()
             }
         }
 
@@ -303,7 +324,7 @@ class CallService : InCallService() {
                     metadata?.name?.isNotBlank() == true -> metadata.name
                     !cnam.isNullOrBlank() -> cnam
                     number.isNotBlank() -> number
-                    else -> getString(R.string.label_unknown)
+                    else -> getString(R.string.label_unknown_number)
                 }
                 val accountHandle = details?.accountHandle
                 val simLabel = accountHandle?.let { handle ->
@@ -374,24 +395,27 @@ class CallService : InCallService() {
             }
         }
 
+        val metadataSnapshot = getCallerMetadataFromCache(number)
+        val cnamSnapshot = try {
+            if (details?.callerDisplayNamePresentation == TelecomManager.PRESENTATION_ALLOWED) {
+                details.callerDisplayName?.takeIf { it.isNotBlank() }
+            } else null
+        } catch (_: Exception) { null }
+
         if (isIncoming && wasNeverConnected && (cause?.code == DisconnectCause.MISSED || cause?.code == DisconnectCause.REMOTE || cause?.code == DisconnectCause.REJECTED)) {
             val isHandledSpam = call in handledSpamCalls
             serviceScope.launch {
                 val isBlocked = isNumberBlocked(number) || isHandledSpam
                 val showBlocked = preferenceManager.getInt(PreferenceManager.KEY_BLOCK_LOG_VISIBILITY, 0) == 1
                 if (!isBlocked || showBlocked) {
-                    val cnam = if (details.callerDisplayNamePresentation == TelecomManager.PRESENTATION_ALLOWED) {
-                        details.callerDisplayName?.takeIf { it.isNotBlank() }
-                    } else null
-
-                    val metadata = withTimeoutOrNull(2000L.milliseconds) {
-                        callStateManager.onNewCallReceived(number, cnam)
-                        callStateManager.callerMetadataMap.first { map ->
-                            map.containsKey(number)
-                        }[number]
-                    }
-                    val contactName = metadata?.name?.takeIf { it.isNotEmpty() } ?: number
-                    val photoUri = metadata?.photoUri
+                    val finalMetadata = metadataSnapshot
+                        ?: withTimeoutOrNull(2000L.milliseconds) {
+                            callStateManager.resolveCallerMetadata(number, cnamSnapshot)
+                        }
+                    val contactName = finalMetadata?.name?.takeIf { it.isNotBlank() }
+                        ?: cnamSnapshot
+                        ?: number.ifBlank { getString(R.string.label_unknown_number) }
+                    val photoUri = finalMetadata?.photoUri
                     notificationManager.showMissedCallNotification(call, contactName, photoUri)
                 }
             }
@@ -516,7 +540,7 @@ class CallService : InCallService() {
             val decision = withContext(Dispatchers.IO) {
                 BusyModeExceptionsHelper.evaluateIncomingCall(
                     incomingNumber = number,
-                    isBusyModeEnabled = preferenceManager.getBoolean(PreferenceManager.KEY_BUSY_MODE_ENABLED, false),
+                    isBusyModeEnabled = preferenceManager.isBusyModeActive(),
                     exceptionContactIds = preferenceManager.getBusyModeExceptionContactIds(),
                     exceptionNumbers = preferenceManager.getBusyModeExceptionNumbers(),
                     isNumberBlocked = { num -> isNumberBlocked(num) },
@@ -697,7 +721,7 @@ class CallService : InCallService() {
             val handle = details.handle
             val number = handle?.schemeSpecificPart?.let { Uri.decode(it) } ?: ""
             val metadata = getCallerMetadataFromCache(number)
-            val contactName = getContactNameFromCache(number)
+            val contactName = getContactNameFromCache(number).ifBlank { getString(R.string.label_unknown_number) }
             val photoUri = getContactPhotoFromCache(number)
             val isSavedContact = metadata?.isLocalContact == true
             val hasUsableContactName = metadata?.hasLocalName == true
@@ -806,6 +830,10 @@ class CallService : InCallService() {
         } else {
             proceedWithAllowedCall(call)
         }
+
+        if (call.state == Call.STATE_ACTIVE || call.state == Call.STATE_DIALING) {
+            acquireProximityLockForService()
+        }
     }
 
     override fun onCallRemoved(call: Call) {
@@ -857,6 +885,13 @@ class CallService : InCallService() {
         super.onCallAudioStateChanged(audioState)
         callRepository.updateAudioState(audioState)
         callRepository.currentCallSession.value?.call?.let { updateNotification(it) }
+        val hasActiveCall = calls?.any {
+            it.state == Call.STATE_ACTIVE || it.state == Call.STATE_DIALING
+        } == true
+        if (hasActiveCall) {
+            if (shouldUseProximity()) acquireProximityLockForService()
+            else releaseProximityLockForService(waitForNoProximity = false)
+        }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -924,6 +959,7 @@ class CallService : InCallService() {
 
         (callRepository as? CallRepositoryImpl)?.unbindService()
         serviceScope.cancel()
+        releaseProximityLockForService()
     }
 
     private fun maybeStartFloatingCall(
@@ -961,5 +997,43 @@ class CallService : InCallService() {
         if (number.isBlank()) return false
         val n = android.net.Uri.decode(number).trim()
         return (n.startsWith("*") || n.startsWith("#")) && n.endsWith("#")
+    }
+
+    private fun shouldUseProximity(): Boolean {
+        if (!preferenceManager.getBoolean(PreferenceManager.KEY_PROXIMITY_SENSOR, true)) return false
+        val route = callRepository.audioState.value?.route
+        return route != CallAudioState.ROUTE_SPEAKER &&
+                route != CallAudioState.ROUTE_BLUETOOTH &&
+                route != CallAudioState.ROUTE_WIRED_HEADSET
+    }
+
+    private fun acquireProximityLockForService() {
+        if (!callRepository.isActivityVisible.value) {
+            releaseProximityLockForService(waitForNoProximity = false)
+            return
+        }
+        if (shouldUseProximity()) {
+            if (proximityWakeLock == null) {
+                val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
+                if (pm.isWakeLockLevelSupported(PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK)) {
+                    proximityWakeLock = pm.newWakeLock(
+                        PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK,
+                        "RPhone::CallServiceProximity"
+                    ).apply { setReferenceCounted(false) }
+                }
+            }
+            proximityWakeLock?.takeIf { !it.isHeld }?.acquire(60*60*1000L /*60 minutes*/)
+        } else releaseProximityLockForService()
+    }
+
+    private fun releaseProximityLockForService(waitForNoProximity: Boolean = false) {
+        proximityWakeLock?.let {
+            if (it.isHeld) {
+                val flags = if (waitForNoProximity) {
+                    PowerManager.RELEASE_FLAG_WAIT_FOR_NO_PROXIMITY
+                } else 0
+                it.release(flags)
+            }
+        }
     }
 }

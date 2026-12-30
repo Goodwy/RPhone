@@ -37,24 +37,28 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.goodwy.rphone.R
+import com.ramcosta.composedestinations.annotation.Destination
+import com.ramcosta.composedestinations.annotation.RootGraph
+import com.ramcosta.composedestinations.generated.destinations.PlaybackRouteDestination
+import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import dev.goodwy.core.R
+import dev.goodwy.core.controller.util.formatDateHeader
+import dev.goodwy.core.controller.util.PreferenceManager
+import dev.goodwy.core.view.components.RillSectionHeader
+import dev.goodwy.core.view.components.ScrollToTopButton
 import dev.goodwy.rphone.controller.CallLogViewModel
-import dev.goodwy.rphone.controller.util.formatDateHeader
 import dev.goodwy.rphone.controller.util.makeCall
 import dev.goodwy.rphone.controller.util.placeCallWithSimPreference
-import dev.goodwy.rphone.controller.util.PreferenceManager
 import dev.goodwy.rphone.modal.data.CallLogEntry
 import dev.goodwy.rphone.modal.data.CallLogFilter
 import dev.goodwy.rphone.view.components.*
 import dev.goodwy.rphone.view.theme.MyColors.bottomBarColor
 import dev.goodwy.rphone.view.theme.MyColors.cardColor
 import dev.goodwy.rphone.view.theme.color_call_button
-import com.ramcosta.composedestinations.annotation.Destination
-import com.ramcosta.composedestinations.annotation.RootGraph
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import dev.goodwy.rphone.controller.util.BlockedNumbersManager
 import dev.goodwy.rphone.controller.util.forceLtr
 import dev.goodwy.rphone.controller.util.hasDualSim
+import dev.goodwy.rphone.feature.AppFeatures
 import kotlinx.coroutines.launch
 import org.koin.compose.viewmodel.koinActivityViewModel
 import org.koin.compose.koinInject
@@ -75,6 +79,7 @@ fun CallLogFullScreen(
     LaunchedEffect(Unit) {
         viewModel.loadUngroupedLogs()
     }
+    val allRecordings by AppFeatures.rememberRecordings()
 
     val selectedFilter by viewModel.selectedFilter.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -298,6 +303,9 @@ fun CallLogFullScreen(
                                         .padding(horizontal = 20.dp, vertical = 8.dp))
                                 RillExpressiveCard {
                                     logsInGroup.forEachIndexed { index, lg ->
+                                        val matchingRecording = remember(lg, allRecordings) {
+                                            findMatchingRecording(lg, allRecordings)
+                                        }
                                         CallLogTileSimple(
                                             log = lg,
                                             onClick = {
@@ -318,6 +326,14 @@ fun CallLogFullScreen(
                                             selected = selectedEntries.any { it.id == lg.id },
                                             showNumber = hasMultipleNumbers,
                                             showSimLabel = showSimLabel,
+                                            matchingRecording = matchingRecording,
+                                            onRecordingClick = { rec ->
+                                                navigator.navigate(
+                                                    PlaybackRouteDestination(
+                                                        recordingUri = rec.uri.toString()
+                                                    )
+                                                )
+                                            },
                                         )
                                     }
                                 }

@@ -19,6 +19,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Dialpad
 import androidx.compose.material.icons.rounded.AdUnits
+import androidx.compose.material.icons.rounded.CloseFullscreen
 import androidx.compose.material.icons.rounded.CropFree
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.PhoneInTalk
@@ -35,6 +36,7 @@ import androidx.compose.material.icons.rounded.VideogameAsset
 import androidx.compose.material.icons.rounded.VideogameAssetOff
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -47,24 +49,26 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
-import dev.goodwy.rphone.R
-import dev.goodwy.rphone.controller.util.PreferenceManager
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.ramcosta.composedestinations.annotation.Destination
+import com.ramcosta.composedestinations.annotation.RootGraph
+import com.ramcosta.composedestinations.generated.destinations.BusyModeExceptionsScreenDestination
+import com.ramcosta.composedestinations.generated.destinations.QuickResponsesScreenDestination
+import com.ramcosta.composedestinations.generated.destinations.SpeedDialScreenDestination
+import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import dev.goodwy.core.R
+import dev.goodwy.core.controller.util.PreferenceManager
 import dev.goodwy.rphone.view.components.NavigationIcon
 import dev.goodwy.rphone.view.components.RillAnimatedSection
 import dev.goodwy.rphone.view.components.RillDialog
 import dev.goodwy.rphone.view.components.RillExpressiveCard
 import dev.goodwy.rphone.view.components.RillListItem
 import dev.goodwy.rphone.view.components.RillSwitchListItem
-import dev.goodwy.rphone.view.theme.customColors
-import com.ramcosta.composedestinations.annotation.Destination
-import com.ramcosta.composedestinations.annotation.RootGraph
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import dev.goodwy.core.view.theme.customColors
 import org.koin.compose.koinInject
 import androidx.core.net.toUri
-import com.ramcosta.composedestinations.generated.destinations.BusyModeExceptionsScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.QuickResponsesScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.SpeedDialScreenDestination
 import dev.goodwy.rphone.cardSpacedBy
+import dev.goodwy.rphone.view.BusyDurationSheet
 import dev.goodwy.rphone.view.components.RillSelectListItem
 import dev.goodwy.rphone.view.components.RillSettingsAnimatedVisibility
 import dev.goodwy.rphone.view.components.Title
@@ -83,6 +87,7 @@ fun CallSettingScreen(navigator: DestinationsNavigator) {
 
     val settingsState by prefs.settingsChanged.collectAsState()
     var proximityBg by remember(settingsState) { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_PROXIMITY_SENSOR, true)) }
+    var proximityDisableInBackground by remember(settingsState) { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_PROXIMITY_DISABLE_IN_BACKGROUND, false)) }
     var pocketModePrevention by remember(settingsState) { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_POCKET_MODE, false)) }
     var floatingCall by remember(settingsState) { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_FLOATING_CALL, false)) }
     var autoSpeaker by remember(settingsState) { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_AUTO_SPEAKER, false)) }
@@ -99,7 +104,9 @@ fun CallSettingScreen(navigator: DestinationsNavigator) {
     var redialDelaySeconds by remember(settingsState) { mutableStateOf(prefs.getRedialDelaySeconds()) }
 
     val defaultBusyMsg = stringResource(R.string.busy_mode_default_message)
-    var busyMode by remember(settingsState) { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_BUSY_MODE_ENABLED, false)) }
+    val busyEnd by prefs.busyModeEnd.collectAsStateWithLifecycle(initialValue = null)
+    val busyMode = busyEnd != null
+    var showDuration by rememberSaveable { mutableStateOf(false) }
     var busyMessageEnable by remember(settingsState) { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_BUSY_MODE_MESSAGE_ENABLED, false)) }
     var busyMessage by remember(settingsState) { mutableStateOf(prefs.getString(PreferenceManager.KEY_BUSY_MODE_MESSAGE, defaultBusyMsg) ?: defaultBusyMsg) }
     val busyExceptionsCount = remember(settingsState) {
@@ -108,16 +115,24 @@ fun CallSettingScreen(navigator: DestinationsNavigator) {
     var showBusyMessageDialog by remember { mutableStateOf(false) }
     var editingBusyMsgText by remember { mutableStateOf("") }
 
+    val busyPermissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { isGranted ->
+        showDuration = isGranted
+    }
     val smsPermissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { isGranted ->
-        if (isGranted) {
-            busyMode = true
-            prefs.setBoolean(PreferenceManager.KEY_BUSY_MODE_ENABLED, true)
-        } else {
-            busyMode = false
-            prefs.setBoolean(PreferenceManager.KEY_BUSY_MODE_ENABLED, false)
-        }
+        if (isGranted) prefs.setBoolean(PreferenceManager.KEY_BUSY_MODE_MESSAGE_ENABLED, true)
+    }
+    if (showDuration) {
+        BusyDurationSheet(
+            onDismiss = { showDuration = false },
+            onConfirm = {
+                showDuration = false
+                prefs.setBusyMode(it)
+            }
+        )
     }
 
     var visible by remember { mutableStateOf(false) }
@@ -297,78 +312,83 @@ fun CallSettingScreen(navigator: DestinationsNavigator) {
                                     prefs.setBoolean(PreferenceManager.KEY_POCKET_MODE, it)
                                 }
                             )
-                            RillSwitchListItem(
-                                headline   = stringResource(R.string.busy_mode),
-                                supporting = stringResource(R.string.busy_mode_subtitle),
-                                leadingIcon = ImageVector.vectorResource(id = R.drawable.ic_phone_cancel),
-                                iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkRed,
-                                iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorRed,
-                                checked = busyMode,
-                                onCheckedChange = { enable ->
-                                    if (enable) {
-                                        if (ContextCompat.checkSelfPermission(context, Manifest.permission.SEND_SMS) != PackageManager.PERMISSION_GRANTED) {
-                                            smsPermissionLauncher.launch(Manifest.permission.SEND_SMS)
-                                        } else {
-                                            busyMode = true
-                                            prefs.setBoolean(PreferenceManager.KEY_BUSY_MODE_ENABLED, true)
-                                        }
-                                    } else {
-                                        busyMode = false
-                                        prefs.setBoolean(PreferenceManager.KEY_BUSY_MODE_ENABLED, false)
-                                    }
-                                }
-                            )
-
-                            RillSettingsAnimatedVisibility(visible = busyMode) {
-                                RillSwitchListItem(
-                                    headline = stringResource(R.string.busy_mode_message),
-                                    supporting = busyMessage.ifEmpty { defaultBusyMsg },
-                                    leadingIcon = ImageVector.vectorResource(id = R.drawable.ic_quick_phrases),
-                                    iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkAmber,
-                                    iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorAmber,
-                                    checked = busyMessageEnable,
-                                    onCheckedChange = { enable ->
-                                        if (enable) {
-                                            if (ContextCompat.checkSelfPermission(context, Manifest.permission.SEND_SMS) != PackageManager.PERMISSION_GRANTED) {
-                                                smsPermissionLauncher.launch(Manifest.permission.SEND_SMS)
-                                            } else {
-                                                busyMessageEnable = true
-                                                prefs.setBoolean(PreferenceManager.KEY_BUSY_MODE_MESSAGE_ENABLED, true)
-                                            }
-                                        } else {
-                                            busyMessageEnable = false
-                                            prefs.setBoolean(PreferenceManager.KEY_BUSY_MODE_MESSAGE_ENABLED, false)
-                                        }
-                                    },
-                                    onClick = {
-                                        editingBusyMsgText = busyMessage
-                                        showBusyMessageDialog = true
-                                    }
-                                )
-                            }
-
-                            RillListItem(
-                                headline = stringResource(R.string.busy_mode_exceptions),
-                                supporting = if (busyExceptionsCount == 0) {
-                                    stringResource(R.string.busy_mode_exceptions_none)
-                                } else {
-                                    pluralStringResource(
-                                        R.plurals.busy_mode_exceptions_count,
-                                        busyExceptionsCount,
-                                        busyExceptionsCount
-                                    )
-                                },
-                                leadingIcon = Icons.Rounded.PhoneInTalk,
-                                iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkGreen,
-                                iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorGreen,
-                                trailingIcon = Icons.Default.ChevronRight,
-                                onClick = { navigator.navigate(BusyModeExceptionsScreenDestination) }
-                            )
                         }
                     }
                 }
             }
 
+            // Call Behavior
+            item {
+                RillAnimatedSection(delayMs = 100L) {
+                    RillExpressiveCard {
+                        RillSwitchListItem(
+                            headline   = stringResource(R.string.busy_mode),
+                            supporting = stringResource(R.string.busy_mode_subtitle),
+                            leadingIcon = ImageVector.vectorResource(id = R.drawable.ic_phone_cancel),
+                            iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkRed,
+                            iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorRed,
+                            checked = busyMode,
+                            onCheckedChange = { enable ->
+                                if (enable) {
+                                    if (ContextCompat.checkSelfPermission(context, Manifest.permission.SEND_SMS) != PackageManager.PERMISSION_GRANTED) {
+                                        busyPermissionLauncher.launch(Manifest.permission.SEND_SMS)
+                                    } else {
+                                        showDuration = true
+                                    }
+                                } else {
+                                    prefs.setBusyMode(null)
+                                }
+                            }
+                        )
+
+                        RillSettingsAnimatedVisibility(visible = busyMode) {
+                            RillSwitchListItem(
+                                headline = stringResource(R.string.busy_mode_message),
+                                supporting = busyMessage.ifEmpty { defaultBusyMsg },
+                                leadingIcon = ImageVector.vectorResource(id = R.drawable.ic_quick_phrases),
+                                iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkAmber,
+                                iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorAmber,
+                                checked = busyMessageEnable,
+                                onCheckedChange = { enable ->
+                                    if (enable) {
+                                        if (ContextCompat.checkSelfPermission(context, Manifest.permission.SEND_SMS) != PackageManager.PERMISSION_GRANTED) {
+                                            smsPermissionLauncher.launch(Manifest.permission.SEND_SMS)
+                                        } else {
+                                            busyMessageEnable = true
+                                            prefs.setBoolean(PreferenceManager.KEY_BUSY_MODE_MESSAGE_ENABLED, true)
+                                        }
+                                    } else {
+                                        busyMessageEnable = false
+                                        prefs.setBoolean(PreferenceManager.KEY_BUSY_MODE_MESSAGE_ENABLED, false)
+                                    }
+                                },
+                                onClick = {
+                                    editingBusyMsgText = busyMessage
+                                    showBusyMessageDialog = true
+                                }
+                            )
+                        }
+
+                        RillListItem(
+                            headline = stringResource(R.string.busy_mode_exceptions),
+                            supporting = if (busyExceptionsCount == 0) {
+                                stringResource(R.string.busy_mode_exceptions_none)
+                            } else {
+                                pluralStringResource(
+                                    R.plurals.busy_mode_exceptions_count,
+                                    busyExceptionsCount,
+                                    busyExceptionsCount
+                                )
+                            },
+                            leadingIcon = Icons.Rounded.PhoneInTalk,
+                            iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkGreen,
+                            iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorGreen,
+                            trailingIcon = Icons.Default.ChevronRight,
+                            onClick = { navigator.navigate(BusyModeExceptionsScreenDestination) }
+                        )
+                    }
+                }
+            }
 
             // Call Behavior
             item {
@@ -397,6 +417,20 @@ fun CallSettingScreen(navigator: DestinationsNavigator) {
                                     prefs.setBoolean(PreferenceManager.KEY_PROXIMITY_SENSOR, it)
                                 }
                             )
+                            RillSettingsAnimatedVisibility(visible = proximityBg) {
+                                RillSwitchListItem(
+                                    headline   = stringResource(R.string.proximity_sensor_disable_in_background_title),
+                                    supporting = stringResource(R.string.proximity_sensor_disable_in_background_subtitle),
+                                    leadingIcon = Icons.Rounded.CloseFullscreen,
+                                    iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkOrange,
+                                    iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorOrange,
+                                    checked = proximityDisableInBackground,
+                                    onCheckedChange = {
+                                        proximityDisableInBackground = it
+                                        prefs.setBoolean(PreferenceManager.KEY_PROXIMITY_DISABLE_IN_BACKGROUND, it)
+                                    }
+                                )
+                            }
                             RillSwitchListItem(
                                 headline   = stringResource(R.string.floating_ongoing_call),
                                 supporting = stringResource(R.string.floating_ongoing_call_subtitle),

@@ -10,6 +10,7 @@ import android.os.Build
 import android.provider.Settings
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
+import dev.goodwy.rphone.BuildConfig
 
 fun isAlreadyDefaultDialer(context: Context): Boolean {
     val roleManager = context.getSystemService(Context.ROLE_SERVICE) as RoleManager
@@ -86,4 +87,16 @@ fun Context.openFullScreenIntentSettings() {
             )
         } catch (_: Exception) {}
     }
+}
+
+fun isGithub() = BuildConfig.FLAVOR_version == "github"
+fun isFdroid() = BuildConfig.FLAVOR_version == "fdroid"
+fun isFoss() = BuildConfig.FLAVOR_distribution == "foss"
+fun isGplay() = BuildConfig.FLAVOR_distribution == "gplay"
+fun isRuStore() = BuildConfig.FLAVOR_distribution == "rustore"
+
+fun storeName() = when (BuildConfig.FLAVOR_distribution) {
+    "gplay" -> "GPlay"
+    "rustore" -> "RuStore"
+    else -> if (isFdroid()) "F-Droid" else "FOSS"
 }

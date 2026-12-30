@@ -1,6 +1,8 @@
 package dev.goodwy.rphone.modal.repository
 
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.telecom.Call
 import android.telecom.CallAudioState
 import android.telecom.InCallService
@@ -102,10 +104,16 @@ class CallRepositoryImpl : ICallRepository {
 
     override fun declineCall() {
         val call = _currentCallSession.value?.call ?: return
-        val isRinging = call.state == Call.STATE_RINGING
         try {
-            if (isRinging && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            if (call.state == Call.STATE_RINGING && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 call.reject(Call.REJECT_REASON_DECLINED)
+
+                // If reject() fails, the state will remain RINGING
+                Handler(Looper.getMainLooper()).postDelayed({
+                    if (call.state == Call.STATE_RINGING || call.state == Call.STATE_DIALING) {
+                        try { call.disconnect() } catch (_: Exception) {}
+                    }
+                }, 300)
             } else {
                 call.disconnect()
             }

@@ -9,7 +9,7 @@ import dev.goodwy.rphone.modal.`interface`.IContactsRepository
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import dev.goodwy.rphone.controller.util.ContactUtils
-import dev.goodwy.rphone.controller.util.PreferenceManager
+import dev.goodwy.core.controller.util.PreferenceManager
 import dev.goodwy.rphone.device_only
 import dev.goodwy.rphone.modal.data.Contact
 import dev.goodwy.rphone.modal.data.LOCAL_SOURCE_KEY

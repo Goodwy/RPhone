@@ -22,7 +22,7 @@ import dev.goodwy.rphone.view.components.RillListItem
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootGraph
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
 import dev.goodwy.rphone.view.components.Title
 
 data class Contributor(
@@ -38,8 +38,9 @@ val appContributors = listOf(
 )
 
 val otherContributors = listOf(
-    Contributor("RivoPhoneApp by user-grinch", "This app includes code from RivoPhoneApp (© 2025-2026 RivoPhone Project). Licensed under GPL-3.0.", "https://github.com/user-grinch/RivoPhoneApp"),
     Contributor("Ever-Dialer by hari161008", "Rill Phone is based on Ever-Dialer. Licensed under GPL-3.0.", "https://github.com/hari161008/Ever-Dialer"),
+    Contributor("RivoPhoneApp by user-grinch", "This app includes code from RivoPhoneApp (© 2025-2026 RivoPhone Project). Licensed under GPL-3.0.", "https://github.com/user-grinch/RivoPhone/tree/gplv3"),
+    Contributor("ShizuCallRecorder by kitsumed", "This app includes code from ShizuCallRecorder (© 2025-2026 RivoPhone Project). Licensed under GPL-3.0.", "https://github.com/kitsumed/ShizuCallRecorder"),
     Contributor( "Phone by Google","The user interface of Rill Phone is inspired by the layout and visual patterns of Google's Phone app. No proprietary code or assets from Google's app are used.", "https://play.google.com/store/apps/details?id=com.google.android.dialer"),
 )
 

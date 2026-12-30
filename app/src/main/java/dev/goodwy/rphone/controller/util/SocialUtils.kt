@@ -12,7 +12,7 @@ import android.provider.ContactsContract
 import androidx.core.net.toUri
 import android.telephony.PhoneNumberUtils
 import android.telephony.TelephonyManager
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
 import java.util.Locale
 
 // WhatsApp

@@ -9,7 +9,7 @@ import dev.goodwy.rphone.controller.spam.SpamBlocklistParser
 import dev.goodwy.rphone.controller.spam.SpamDetectionEngine
 import dev.goodwy.rphone.controller.util.BlockedNumbersManager
 import dev.goodwy.rphone.controller.util.BusyModeExceptionsHelper
-import dev.goodwy.rphone.controller.util.PreferenceManager
+import dev.goodwy.core.controller.util.PreferenceManager
 import dev.goodwy.rphone.modal.data.CallerPresentation
 import dev.goodwy.rphone.modal.data.SpamActionMode
 import dev.goodwy.rphone.modal.data.SpamBlocklistImportEntry

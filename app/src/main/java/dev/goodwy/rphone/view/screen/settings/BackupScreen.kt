@@ -57,19 +57,21 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootGraph
 import dev.goodwy.rphone.controller.util.BackupManager
-import dev.goodwy.rphone.controller.util.PreferenceManager
+import dev.goodwy.core.controller.util.PreferenceManager
 import dev.goodwy.rphone.view.components.RillAnimatedSection
 import dev.goodwy.rphone.view.components.RillExpressiveCard
 import dev.goodwy.rphone.view.components.RillSwitchListItem
 import com.ramcosta.composedestinations.generated.destinations.AutoBackupScreenDestination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
 import dev.goodwy.rphone.cardCornerExtraSmall
 import dev.goodwy.rphone.controller.PurchaseHelper
 import dev.goodwy.rphone.controller.util.AutoBackupManager
 import dev.goodwy.rphone.controller.util.BackupCrypto
 import dev.goodwy.rphone.controller.util.BackupEncryptionMode
 import dev.goodwy.rphone.controller.util.BackupKeystoreManager
+import dev.goodwy.rphone.controller.util.BackupManager.getManualBackupEncryptionMode
+import dev.goodwy.rphone.controller.util.BackupManager.setManualBackupEncryptionMode
 import dev.goodwy.rphone.controller.util.ContactUtils.getAccountIcon
 import dev.goodwy.rphone.controller.util.WrongPassphraseException
 import dev.goodwy.rphone.controller.util.findFragmentActivity
@@ -92,7 +94,7 @@ import dev.goodwy.rphone.view.components.doHapticIfNeed
 import dev.goodwy.rphone.view.theme.MyColors.cardColor
 import dev.goodwy.rphone.view.theme.color_call_button
 import dev.goodwy.rphone.view.theme.color_call_end
-import dev.goodwy.rphone.view.theme.customColors
+import dev.goodwy.core.view.theme.customColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -135,12 +137,13 @@ fun BackupScreen(
     var backupContacts by remember { mutableStateOf(false) }
     var backupPrivateContacts by remember { mutableStateOf(false) }
     var backupCallLogs by remember { mutableStateOf(false) }
+    var backupRecordings by remember { mutableStateOf(false) }
 
     val hasAnyBackupSelected = backupSettings || backupCallBackgrounds || backupNotes ||
-            backupContacts || backupPrivateContacts || backupCallLogs
+            backupContacts || backupPrivateContacts || backupCallLogs || backupRecordings
 
     // Encryption options state
-    var manualEncryptionMode by remember { mutableStateOf(prefs.getManualBackupEncryptionMode()) }
+    var manualEncryptionMode by remember { mutableStateOf(getManualBackupEncryptionMode(prefs)) }
     var showEncryptionModeDialog by remember { mutableStateOf(false) }
     var showCreatePassphraseDialog by remember { mutableStateOf(false) }
     var pendingSavePassphrase by remember { mutableStateOf<CharArray?>(null) }
@@ -162,6 +165,7 @@ fun BackupScreen(
     var restoreContacts by remember { mutableStateOf(false) }
     var restorePrivateContacts by remember { mutableStateOf(false) }
     var restoreCallLogs by remember { mutableStateOf(false) }
+    var restoreRecordings by remember { mutableStateOf(false) }
 
     var restoreOriginalName by remember { mutableStateOf<String?>(null) }
     var restoreOriginalSize by remember { mutableStateOf<Long?>(null) }
@@ -194,6 +198,7 @@ fun BackupScreen(
         restoreContacts = contents.hasContacts
         restorePrivateContacts = contents.hasPrivateContacts
         restoreCallLogs = contents.hasCallLogs
+        restoreRecordings = contents.hasRecordings
     }
 
     fun launchKeystoreUnlock(file: File, header: BackupCrypto.BackupHeader.Keystore) {
@@ -285,7 +290,8 @@ fun BackupScreen(
             (restoreNotes && restoreContents!!.hasNotes) ||
             (restoreContacts && restoreContents!!.hasContacts) ||
             (restorePrivateContacts && restoreContents!!.hasPrivateContacts) ||
-            (restoreCallLogs && restoreContents!!.hasCallLogs)
+            (restoreCallLogs && restoreContents!!.hasCallLogs) ||
+            (restoreRecordings && restoreContents!!.hasRecordings)
     )
 
     // File Launchers
@@ -316,6 +322,7 @@ fun BackupScreen(
                         backupContacts = backupContacts,
                         backupPrivateContacts = backupPrivateContacts,
                         backupCallLogs = backupCallLogs,
+                        backupRecordings = backupRecordings,
                         encryption = encryptionConfig,
                     )
                 } ?: false
@@ -401,6 +408,7 @@ fun BackupScreen(
                 backupContacts = backupContacts,
                 backupPrivateContacts = backupPrivateContacts,
                 backupCallLogs = backupCallLogs,
+                backupRecordings = backupRecordings,
             )
             withContext(Dispatchers.Main) {
                 if (file != null) {
@@ -437,6 +445,7 @@ fun BackupScreen(
                     restoreContacts = restoreContacts,
                     restorePrivateContacts = restorePrivateContacts,
                     restoreCallLogs = restoreCallLogs,
+                    restoreRecordings = restoreRecordings,
                     encryptedHeader = unlockedHeader,
                     dek = unlockedDek,
                 )
@@ -697,6 +706,15 @@ fun BackupScreen(
                                     checked = backupNotes,
                                     onCheckedChange = { backupNotes = it }
                                 )
+                                RillSwitchListItem(
+                                    headline = stringResource(R.string.call_recordings),
+                                    supporting = stringResource(R.string.backup_recordings_supporting),
+                                    leadingIcon = Icons.Filled.Lens,
+                                    iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkRed,
+                                    iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorRed,
+                                    checked = backupRecordings,
+                                    onCheckedChange = { backupRecordings = it }
+                                )
                             }
                         }
                     }
@@ -855,7 +873,8 @@ fun BackupScreen(
                                                     restoreContents!!.hasNotes ||
                                                     restoreContents!!.hasContacts ||
                                                     restoreContents!!.hasPrivateContacts ||
-                                                    restoreContents!!.hasCallLogs
+                                                    restoreContents!!.hasCallLogs ||
+                                                    restoreContents!!.hasRecordings
                                             )
                                     val isEncryptedLocked = selectedRestoreFile != null && restoreContents == null && (
                                             restoreProbe is BackupCrypto.BackupProbe.EncryptedPassphrase ||
@@ -1194,6 +1213,16 @@ fun BackupScreen(
                                         onCheckedChange = { restoreNotes = it },
                                         enabled = contents.hasNotes
                                     )
+                                    RillSwitchListItem(
+                                        headline = stringResource(R.string.call_recordings),
+                                        supporting = if (contents.hasRecordings) stringResource(R.string.backup_recordings_supporting) else stringResource(R.string.restore_not_in_backup),
+                                        leadingIcon = Icons.Filled.Lens,
+                                        iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkRed,
+                                        iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorRed,
+                                        checked = restoreRecordings,
+                                        onCheckedChange = { restoreRecordings = it },
+                                        enabled = contents.hasRecordings
+                                    )
                                 }
                             }
                         }
@@ -1298,7 +1327,7 @@ fun BackupScreen(
                     context.toast(context.getString(R.string.backup_error_keystore_unavailable))
                 } else {
                     manualEncryptionMode = selected
-                    prefs.setManualBackupEncryptionMode(selected)
+                    setManualBackupEncryptionMode(selected, prefs)
                 }
             },
             onDismissRequest = { showEncryptionModeDialog = false },

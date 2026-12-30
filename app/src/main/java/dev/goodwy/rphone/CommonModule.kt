@@ -11,7 +11,7 @@ import dev.goodwy.rphone.controller.GetCallerNameUseCase
 import dev.goodwy.rphone.controller.MainViewModel
 import dev.goodwy.rphone.controller.util.DefaultDispatcherProvider
 import dev.goodwy.rphone.controller.util.DispatcherProvider
-import dev.goodwy.rphone.controller.util.PreferenceManager
+import dev.goodwy.core.controller.util.PreferenceManagerProvider
 import dev.goodwy.rphone.modal.db.RillDatabase
 import dev.goodwy.rphone.modal.`interface`.ICallLogRepository
 import dev.goodwy.rphone.modal.`interface`.ICallRepository
@@ -53,7 +53,7 @@ val commonModule = module {
         CallLogRepository(androidContext(), androidContext().contentResolver, get(), get())
     }
     single {
-        PreferenceManager(androidContext()).also {
+        PreferenceManagerProvider.get(androidContext()).also {
             dev.goodwy.rphone.controller.util.CallingCardStore.attach(it)
         }
     }

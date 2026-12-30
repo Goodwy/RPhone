@@ -19,6 +19,7 @@ private val TAB_ROUTES = listOf(
     "contact_screen",
     "recent_screen",
     "dial_pad_screen",
+    "recordings_screen",
     "notes_screen",
     "settings_screen"
 )

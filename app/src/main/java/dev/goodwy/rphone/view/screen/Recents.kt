@@ -32,18 +32,14 @@ import androidx.navigation.NavGraph.Companion.findStartDestination
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.PermissionStatus
 import com.google.accompanist.permissions.rememberPermissionState
-import dev.goodwy.rphone.controller.CallLogViewModel
-import dev.goodwy.rphone.controller.util.formatDateHeader
-import dev.goodwy.rphone.controller.util.makeCall
-import dev.goodwy.rphone.controller.util.placeCallWithSimPreference
-import dev.goodwy.rphone.controller.util.PreferenceManager
-import dev.goodwy.rphone.modal.data.CallLogFilter
-import dev.goodwy.rphone.view.components.*
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootGraph
 import com.ramcosta.composedestinations.generated.destinations.ContactDetailsScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.ContactEditScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.ContactScreenDestination
+import com.ramcosta.composedestinations.generated.destinations.CallLogFullScreenDestination
+import com.ramcosta.composedestinations.generated.destinations.DialPadScreenDestination
+import com.ramcosta.composedestinations.generated.destinations.SettingsScreenDestination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
@@ -51,13 +47,41 @@ import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.shape.CornerSize
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.rounded.Block
 import androidx.compose.material.icons.rounded.Call
 import androidx.compose.material.icons.rounded.Report
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.saveable.rememberSaveable
+import org.koin.compose.viewmodel.koinActivityViewModel
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.core.net.toUri
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.goodwy.core.R
+import dev.goodwy.core.controller.util.formatDateHeader
+import dev.goodwy.core.controller.util.PreferenceManager
+import dev.goodwy.core.controller.util.doHapticIfNeed
+import dev.goodwy.core.modal.data.SwipeActionType
+import dev.goodwy.core.view.components.PlaceholderView
+import dev.goodwy.core.view.components.RillSectionHeader
+import dev.goodwy.core.view.components.ScrollToTopButton
+import dev.goodwy.core.view.components.SwipeableContainer
+import dev.goodwy.core.view.theme.customColors
+import dev.goodwy.rphone.controller.CallLogViewModel
+import dev.goodwy.rphone.controller.util.makeCall
+import dev.goodwy.rphone.controller.util.placeCallWithSimPreference
+import dev.goodwy.rphone.modal.data.CallLogFilter
+import dev.goodwy.rphone.view.components.*
 import dev.goodwy.rphone.bottomBarHeight
 import dev.goodwy.rphone.cardCornerExtraSmall
 import dev.goodwy.rphone.cardSpacedBy
@@ -66,29 +90,9 @@ import dev.goodwy.rphone.liquidglass.effects.lens
 import dev.goodwy.rphone.liquidglass.effects.colorControls
 import dev.goodwy.rphone.liquidglass.highlight.Highlight
 import dev.goodwy.rphone.liquidglass.LocalLiquidGlassBackdrop
-import org.koin.compose.viewmodel.koinActivityViewModel
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.res.vectorResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.core.net.toUri
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.compose.LocalLifecycleOwner
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.goodwy.rphone.R
 import dev.goodwy.rphone.controller.ContactsViewModel
 import dev.goodwy.rphone.modal.data.CallLogEntry
 import dev.goodwy.rphone.modal.data.Contact
-import com.ramcosta.composedestinations.generated.destinations.CallLogFullScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.DialPadScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.DialPadScreenDestination.invoke
-import com.ramcosta.composedestinations.generated.destinations.SettingsScreenDestination
 import dev.goodwy.rphone.controller.CallNotificationManager
 import dev.goodwy.rphone.controller.util.BlockedNumbersManager
 import dev.goodwy.rphone.controller.util.BusyModeExceptionsHelper
@@ -98,11 +102,10 @@ import dev.goodwy.rphone.controller.util.copyToClipboard
 import dev.goodwy.rphone.controller.util.hasDualSim
 import dev.goodwy.rphone.controller.util.toast
 import dev.goodwy.rphone.modal.data.SpamCategory
-import dev.goodwy.rphone.modal.data.SwipeActionType
 import dev.goodwy.rphone.modal.db.SpamNumberEntity
 import dev.goodwy.rphone.modal.repository.SpamRepository
 import dev.goodwy.rphone.view.theme.RillShapeDefaults
-import dev.goodwy.rphone.view.theme.customColors
+import dev.goodwy.rphone.feature.AppFeatures
 import kotlin.collections.component1
 import kotlin.collections.component2
 import kotlin.time.Duration.Companion.milliseconds
@@ -143,9 +146,10 @@ fun RecentScreen(navController: NavController, navigator: DestinationsNavigator)
     val prefs = koinInject<PreferenceManager>()
     val pillNav = remember { prefs.getBoolean(PreferenceManager.KEY_PILL_NAV, false) }
     val favoritesEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_FAVORITES, false)
-    val callsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_CALLS, true)
+//    val callsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_CALLS, true)
     val contactsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_CONTACTS, true)
     val dialpadEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_DIALPAD, true)
+    val recordingsEnabled = AppFeatures.isCallRecorderAvailable && prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_RECORDINGS, true)
     val notesEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_NOTES, false)
     val searchEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_SEARCH, false)
     val settingsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_SETTINGS, true)
@@ -219,7 +223,8 @@ fun RecentScreen(navController: NavController, navigator: DestinationsNavigator)
         }
     }
 
-    val showBottomBar = favoritesEnabled || callsEnabled || contactsEnabled || dialpadEnabled || notesEnabled || searchEnabled || settingsEnabled
+    val showBottomBar =
+        favoritesEnabled || contactsEnabled || dialpadEnabled || recordingsEnabled || notesEnabled || searchEnabled || settingsEnabled
     Scaffold(
         modifier = Modifier
             .fillMaxSize(),
@@ -233,7 +238,6 @@ fun RecentScreen(navController: NavController, navigator: DestinationsNavigator)
             ) { isSelecting ->
                 if (isGranted) {
                     val selectedFilter by viewModel.selectedFilter.collectAsStateWithLifecycle()
-
                     if (!isSelecting) {
                         Column {
                             if (!searchEnabled) TopBar(navController, navigator)
@@ -380,8 +384,8 @@ fun RecentScreen(navController: NavController, navigator: DestinationsNavigator)
                             .navigationBarsPadding()
                             .padding(bottom = if (showBottomBar) 90.dp else 0.dp)
                         else Modifier
-                            .padding(bottom = if (showBottomBar) bottomBarHeight + 24.dp else 0.dp)
-                            .then(if (showBottomBar) Modifier else Modifier.navigationBarsPadding())
+                            .navigationBarsPadding()
+                            .padding(bottom = if (showBottomBar) bottomBarHeight else 0.dp)
                     )
                 if (useLiquidGlass) {
                     Box(
@@ -490,8 +494,6 @@ fun CallLogFullContent(
     val contactsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_CONTACTS, true)
     val cardCornerExtraLarge  = prefs.getInt(PreferenceManager.KEY_CARD_ROUNDNESS, RillShapeDefaults.DefaultRoundness).dp
     val haptics = prefs.getBoolean(PreferenceManager.KEY_APP_HAPTICS, true)
-    val hapticsStrength = prefs.getString(PreferenceManager.KEY_APP_HAPTICS_STRENGTH, "light") ?: "light"
-    val hapticsIntensity = prefs.getFloat(PreferenceManager.KEY_HAPTICS_CUSTOM_INTENSITY, 0.5f)
 
     val scope = rememberCoroutineScope()
 
@@ -505,8 +507,7 @@ fun CallLogFullContent(
         val filteredLogs by viewModel.filteredLogs.collectAsStateWithLifecycle()
         val selectedFilter by viewModel.selectedFilter.collectAsStateWithLifecycle()
 
-        val spamNumbers by spamRepository.observeSpamNumbers()
-            .collectAsStateWithLifecycle(initialValue = emptyList())
+        val spamNumbers by spamRepository.observeSpamNumbers().collectAsStateWithLifecycle(initialValue = emptyList())
         val spamByNumber = remember(spamNumbers) {
             HashMap<String, SpamNumberEntity>(spamNumbers.size).apply {
                 spamNumbers.forEach { put(it.normalizedNumber, it) }
@@ -550,9 +551,9 @@ fun CallLogFullContent(
         val simPref = remember(settingsState) { prefs.getInt(PreferenceManager.KEY_DEFAULT_SIM, prefs.getDefaultSimIndexDefault()) }
         val includeDayOfWeek = remember(settingsState) { prefs.getBoolean(PreferenceManager.KEY_INCLUDE_DAY_OF_WEEK, true) }
         val swipeEnabled by remember(settingsState) { mutableStateOf(prefs.isSwipeActionsEnabled()) }
-        val swipeRightAction by remember(settingsState) { mutableStateOf(SwipeActionType.fromId(prefs.getSwipeRightAction())) }
-        val swipeLeftAction by remember(settingsState) { mutableStateOf(SwipeActionType.fromId(prefs.getSwipeLeftAction())) }
-        val swipeLeftSecondAction by remember(settingsState) { mutableStateOf(SwipeActionType.fromId(prefs.getSwipeLeftSecondAction())) }
+        val swipeRightAction by remember(settingsState) { mutableStateOf(SwipeActionType.fromId(prefs.getSwipeRightActionRecents())) }
+        val swipeLeftAction by remember(settingsState) { mutableStateOf(SwipeActionType.fromId(prefs.getSwipeLeftActionRecents())) }
+        val swipeLeftSecondAction by remember(settingsState) { mutableStateOf(SwipeActionType.fromId(prefs.getSwipeLeftSecondActionRecents())) }
         val protectionEnabled by remember(settingsState) { mutableStateOf(prefs.getBoolean(PreferenceManager.KEY_SPAM_PROTECTION_ENABLED, true)) }
 
         // Track previous filter index for slide direction
@@ -572,6 +573,9 @@ fun CallLogFullContent(
 
         fun swipeAction(lg: CallLogEntry, action: SwipeActionType) {
             when (action) {
+                SwipeActionType.SELECT -> {
+                    onToggleSelection(lg)
+                }
                 SwipeActionType.CALL -> {
                     placeCallWithSimPreference(context, lg.number, simPref) {
                         pendingNumber = lg.number
@@ -876,8 +880,8 @@ fun CallLogFullContent(
                                                         phoneNumber,
                                                         simPref
                                                     ) {
-                                                        pendingNumber =
-                                                            phoneNumber; showSimPicker = true
+                                                        pendingNumber = phoneNumber
+                                                        showSimPicker = true
                                                     }
                                                 } else {
                                                     navigator.navigate(
@@ -917,14 +921,10 @@ fun CallLogFullContent(
                                 logsInGroup.forEachIndexed { index, lg ->
                                     val isFirst = index == 0
                                     val isLast = index == logsInGroup.size - 1
-                                    val topStart =
-                                        if (isFirst) cardCornerExtraLarge else cardCornerExtraSmall
-                                    val topEnd =
-                                        if (isFirst) cardCornerExtraLarge else cardCornerExtraSmall
-                                    val bottomStart =
-                                        if (isLast) cardCornerExtraLarge else cardCornerExtraSmall
-                                    val bottomEnd =
-                                        if (isLast) cardCornerExtraLarge else cardCornerExtraSmall
+                                    val topStart = if (isFirst) cardCornerExtraLarge else cardCornerExtraSmall
+                                    val topEnd = if (isFirst) cardCornerExtraLarge else cardCornerExtraSmall
+                                    val bottomStart = if (isLast) cardCornerExtraLarge else cardCornerExtraSmall
+                                    val bottomEnd = if (isLast) cardCornerExtraLarge else cardCornerExtraSmall
                                     val bottomPadding = if (!isLast) cardSpacedBy else 0.dp
                                     item(
                                         key = "log_${lg.number}_${lg.date}_${index}",
@@ -941,12 +941,10 @@ fun CallLogFullContent(
                                             Box(modifier = Modifier.padding(horizontal = 16.dp)) {
                                                 SwipeableContainer(
                                                     enabled = swipeEnabled && !selectionMode,
-                                                    haptics = haptics,
-                                                    hapticsStrength = hapticsStrength,
-                                                    hapticsIntensity = hapticsIntensity,
                                                     swipeRightAction = swipeRightAction,
                                                     swipeLeftAction = swipeLeftAction,
                                                     swipeLeftSecondAction = swipeLeftSecondAction,
+                                                    doHaptic = { if (haptics) doHapticIfNeed(context) },
                                                     onSwipeRight = { swipeAction(lg, swipeRightAction) },
                                                     onSwipeLeft = { swipeAction(lg, swipeLeftAction) },
                                                     onSwipeLeftSecond = { swipeAction(lg, swipeLeftSecondAction) },

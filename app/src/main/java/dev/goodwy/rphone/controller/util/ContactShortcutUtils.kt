@@ -21,7 +21,7 @@ import androidx.core.net.toUri
 import androidx.core.graphics.scale
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.toColorInt
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
 import androidx.core.graphics.withTranslation
 
 object ContactShortcutUtils {

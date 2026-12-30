@@ -62,8 +62,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.goodwy.rphone.R
-import dev.goodwy.rphone.controller.util.PreferenceManager
+import dev.goodwy.core.R
+import dev.goodwy.core.controller.util.PreferenceManager
 import dev.goodwy.rphone.controller.util.getAppVersion
 import dev.goodwy.rphone.view.components.NavigationIcon
 import dev.goodwy.rphone.view.components.RillAnimatedSection
@@ -71,7 +71,7 @@ import dev.goodwy.rphone.view.components.RillExpressiveCard
 import dev.goodwy.rphone.view.components.RillListItem
 import dev.goodwy.rphone.view.components.ScrollHapticsEffect
 import dev.goodwy.rphone.view.components.SupportProjectItem
-import dev.goodwy.rphone.view.theme.customColors
+import dev.goodwy.core.view.theme.customColors
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootGraph
 import com.ramcosta.composedestinations.generated.destinations.*
@@ -82,13 +82,19 @@ import dev.goodwy.rphone.BuildConfig
 import dev.goodwy.rphone.GITHUB_URL
 import dev.goodwy.rphone.GP_DEV_URL
 import dev.goodwy.rphone.PRIVACY_POLICY
+import dev.goodwy.rphone.RS_DEV_URL
 import dev.goodwy.rphone.SITE_URL
 import dev.goodwy.rphone.bottomBarHeight
 import dev.goodwy.rphone.controller.ContactsViewModel
 import dev.goodwy.rphone.controller.PurchaseHelper
 import dev.goodwy.rphone.controller.update.UpdateManager
 import dev.goodwy.rphone.controller.util.ContactUtils.getAccountIcon
+import dev.goodwy.rphone.controller.util.isFdroid
+import dev.goodwy.rphone.controller.util.isGplay
+import dev.goodwy.rphone.controller.util.isRuStore
 import dev.goodwy.rphone.controller.util.openLink
+import dev.goodwy.rphone.controller.util.storeName
+import dev.goodwy.rphone.feature.AppFeatures
 import dev.goodwy.rphone.icons.background_replace
 import dev.goodwy.rphone.view.components.Title
 import dev.goodwy.rphone.view.components.doHapticIfNeed
@@ -123,11 +129,7 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
     val context = LocalContext.current
     val appInfo = getAppVersion(context)
     val appVersion = appInfo.first
-    val storeName = when (BuildConfig.FLAVOR_distribution) {
-        "gplay" -> "GPlay"
-        "rustore" -> "RuStore"
-        else -> if (BuildConfig.FLAVOR_version == "fdroid") "F-Droid" else "FOSS"
-    }
+    val storeName = storeName()
 
     val listState = rememberLazyListState()
     LaunchedEffect(Unit) {
@@ -148,10 +150,13 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
     val callsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_CALLS, true)
     val contactsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_CONTACTS, true)
     val dialpadEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_DIALPAD, true)
+    val recordingsEnabled   = remember(settingsState) {
+        AppFeatures.isCallRecorderAvailable && prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_RECORDINGS, true)
+    }
     val notesEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_NOTES, false)
     val searchEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_SEARCH, false)
     val settingsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_SETTINGS, true)
-    val showBottomBar = favoritesEnabled || callsEnabled || contactsEnabled || dialpadEnabled || notesEnabled || searchEnabled || settingsEnabled
+    val showBottomBar = (favoritesEnabled || callsEnabled || contactsEnabled || dialpadEnabled || recordingsEnabled || notesEnabled || searchEnabled) && settingsEnabled
 
     val purchaseHelper: PurchaseHelper = koinInject()
     val isPro by purchaseHelper.isPro.collectAsStateWithLifecycle()
@@ -170,6 +175,8 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
     var enabledShake by remember { mutableStateOf(false) }
     var showSnackbar   by remember(settingsState) { mutableStateOf(false) }
     var snackbarJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    var enabledShakeCallRecording by remember { mutableStateOf(false) }
+    var enabledShakeCallAnalytics by remember { mutableStateOf(false) }
 
     fun showProSnackbar() {
         enabledShake = true
@@ -228,7 +235,8 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
 
     // Search in Settings
     var settingsSearchQuery by remember { mutableStateOf("") }
-    val isGPlay = BuildConfig.FLAVOR_distribution == "gplay"
+    val isGPlay = isGplay()
+    val isRuStore = isRuStore()
     val isUpdateSupported = updateManager.isUpdateSupported
     val isAutoBackupOn = prefs.isAutoBackupEnabled()
     val settingsSearchEntries = listOf(
@@ -253,6 +261,8 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
                 stringResource(R.string.hex_color_subtitle),
                 stringResource(R.string.rounding_radius),
                 stringResource(R.string.app_name_change),
+                stringResource(R.string.settings_contacts_shortcut_title),
+                stringResource(R.string.settings_contacts_shortcut_description),
                 stringResource(R.string.language),
                 stringResource(R.string.visual_effects),
                 stringResource(R.string.not_supported_on_this_device),
@@ -273,6 +283,8 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
                 stringResource(R.string.call_ui),
                 stringResource(R.string.incoming_call_ui),
                 stringResource(R.string.incoming_call_ui_subtitle),
+                stringResource(R.string.colorized_call_notification),
+                stringResource(R.string.colorized_call_notification_subtitle),
                 stringResource(R.string.incoming_call_ui_default_swipe),
                 stringResource(R.string.incoming_call_ui_horizontal_swipe),
                 stringResource(R.string.incoming_call_ui_buttons),
@@ -432,6 +444,8 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
                 stringResource(R.string.busy_mode_exceptions_subtitle),
                 stringResource(R.string.proximity_sensor),
                 stringResource(R.string.proximity_sensor_subtitle),
+                stringResource(R.string.proximity_sensor_disable_in_background_title),
+                stringResource(R.string.proximity_sensor_disable_in_background_subtitle),
                 stringResource(R.string.pocket_mode_prevention),
                 stringResource(R.string.pocket_mode_prevention_subtitle),
                 stringResource(R.string.floating_ongoing_call),
@@ -441,6 +455,12 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
                 stringResource(R.string.fullscreen_calls_off_subtitle),
                 stringResource(R.string.open_call_screen_from_notification),
                 stringResource(R.string.open_call_screen_from_notification_subtitle),
+                stringResource(R.string.after_call_enable_title),
+                stringResource(R.string.after_call_enable_subtitle),
+                stringResource(R.string.after_call_auto_close_title),
+                stringResource(R.string.after_call_auto_close_subtitle),
+                stringResource(R.string.after_call_auto_redial_auto_start_title),
+                stringResource(R.string.after_call_auto_redial_auto_start_subtitle),
             )
         ) { navigator.navigate(CallSettingScreenDestination) },
         SettingsSearchEntry(
@@ -596,6 +616,7 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
                 navigator.navigate(CallAnalyticsScreenDestination)
             } else {
                 showProSnackbar()
+                enabledShakeCallAnalytics = true
             }
         },
         SettingsSearchEntry(
@@ -720,23 +741,13 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
         ) { navigator.navigate(AboutAppScreenDestination) },
         SettingsSearchEntry(
             headline = stringResource(R.string.other_apps),
-            leadingIcon = if (isGPlay) ImageVector.vectorResource(id = R.drawable.ic_google_play_vector) else ImageVector.vectorResource(id = R.drawable.ic_goodwy),
+            leadingIcon =
+                if (isGPlay) ImageVector.vectorResource(id = R.drawable.ic_google_play_vector)
+                else if (isRuStore) ImageVector.vectorResource(id = R.drawable.ic_rustore)
+                else ImageVector.vectorResource(id = R.drawable.ic_goodwy),
             iconContainerColor = Color.Black,
             iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorOliva,
-        ) { openLink(context, if (isGPlay) GP_DEV_URL else SITE_URL) },
-        SettingsSearchEntry(
-            headline = stringResource(R.string.source_code),
-            supporting = "GitHub Repository",
-            leadingIcon = ImageVector.vectorResource(id = R.drawable.ic_github_vector),
-            iconContainerColor = Color.Black,
-            iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorOliva,
-        ) { openLink(context, GITHUB_URL) },
-        SettingsSearchEntry(
-            headline = stringResource(R.string.privacy_policy),
-            leadingIcon = Icons.Rounded.PrivacyTip,
-            iconContainerColor = Color.Black,
-            iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorOliva,
-        ) { openLink(context, PRIVACY_POLICY) },
+        ) { openLink(context, if (isGPlay) GP_DEV_URL else if (isRuStore) RS_DEV_URL else SITE_URL) },
         SettingsSearchEntry(
             headline = stringResource(R.string.contributors),
             leadingIcon = Icons.Rounded.LogoDev,
@@ -748,27 +759,69 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
         ) { navigator.navigate(ContributorsScreenDestination) },
     )
 
-    val settingsSearchEntriesFinal = if (isGPlay) {
-        settingsSearchEntries + SettingsSearchEntry(
-            headline = stringResource(R.string.rate_app),
-            leadingIcon = Icons.Rounded.StarRate,
-            iconContainerColor = Color.Black,
-            iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorOliva,
-        ) { navigator.navigate(AboutAppScreenDestination) }
-    } else if (isUpdateSupported) {
-        settingsSearchEntries + SettingsSearchEntry(
-            headline = stringResource(R.string.updates),
-            supporting = stringResource(R.string.check_for_updates_subtitle),
-            leadingIcon = Icons.Rounded.SystemUpdate,
-            iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkBlue,
-            iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorBlue,
-            options = listOf(
-                stringResource(R.string.download_update),
+    val settingsSearchEntriesFinal = buildList {
+        addAll(settingsSearchEntries)
+        if (isGPlay || isRuStore) {
+            add(
+                SettingsSearchEntry(
+                    headline = stringResource(R.string.rate_app),
+                    leadingIcon = Icons.Rounded.StarRate,
+                    iconContainerColor = Color.Black,
+                    iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorOliva,
+                ) { navigator.navigate(AboutAppScreenDestination) }
             )
-        ) { updateManager.openUpdatesScreen(navigator) }
-    } else {
-        settingsSearchEntries
+        }
+        if (!isRuStore) {
+            add(
+                SettingsSearchEntry(
+                    headline = stringResource(R.string.privacy_policy),
+                    leadingIcon = Icons.Rounded.PrivacyTip,
+                    iconContainerColor = Color.Black,
+                    iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorOliva,
+                ) { openLink(context, PRIVACY_POLICY) }
+            )
+        }
+        if (!isRuStore) {
+            add(
+                SettingsSearchEntry(
+                    headline = stringResource(R.string.source_code),
+                    supporting = "GitHub Repository",
+                    leadingIcon = ImageVector.vectorResource(id = R.drawable.ic_github_vector),
+                    iconContainerColor = Color.Black,
+                    iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorOliva,
+                ) { openLink(context, GITHUB_URL) }
+            )
+        }
+        if (isUpdateSupported) {
+            add(
+                SettingsSearchEntry(
+                    headline = stringResource(R.string.updates),
+                    supporting = stringResource(R.string.check_for_updates_subtitle),
+                    leadingIcon = Icons.Rounded.SystemUpdate,
+                    iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkBlue,
+                    iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorBlue,
+                    options = listOf(
+                        stringResource(R.string.download_update),
+                    )
+                ) { updateManager.openUpdatesScreen(navigator) }
+            )
+        }
+        if (AppFeatures.isCallRecorderAvailable) {
+            add(
+                SettingsSearchEntry(
+                    headline = stringResource(R.string.settings_call_recording_title),
+                    supporting = stringResource(R.string.settings_call_recording_subtitle),
+                    leadingIcon = Icons.Filled.Lens,
+                    iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkRed,
+                    iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorRed,
+                    onClick = {
+                        navigator.navigate(CallRecordingSettingsScreenDestination(openedFromSettings = true))
+                    }
+                )
+            )
+        }
     }
+
     val filteredSettingsResults = remember(settingsSearchQuery, settingsSearchEntriesFinal) {
         if (settingsSearchQuery.isBlank()) emptyList()
         else settingsSearchEntriesFinal.filter {
@@ -809,13 +862,7 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
         BackHandler { navigateBack() }
         ScrollHapticsEffect(listState = listState)
         Box(modifier = Modifier
-//            .padding(padding)
-            .padding(
-                top = padding.calculateTopPadding(),
-                start = 0.dp,
-                end = 0.dp,
-                bottom = 0.dp
-            )
+            .padding(top = padding.calculateTopPadding())
             .fillMaxSize()
         ) {
             LazyColumn(
@@ -997,6 +1044,18 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
                                         }
                                     )
                                     RillListItem(
+                                        modifier = Modifier.shake(enabledShakeCallRecording) { enabledShakeCallRecording = false },
+                                        headline = stringResource(R.string.settings_call_recording_title),
+                                        supporting = stringResource(R.string.settings_call_recording_subtitle),
+                                        leadingIcon = Icons.Filled.Lens,
+                                        iconContainerColor = MaterialTheme.colorScheme.customColors.colorDarkRed,
+                                        iconBgContainerColor = MaterialTheme.colorScheme.customColors.colorRed,
+                                        trailingIcon = Icons.Default.ChevronRight, //if (isPro) Icons.Default.ChevronRight else Icons.Rounded.Lock,
+                                        onClick = {
+                                            navigator.navigate(CallRecordingSettingsScreenDestination(openedFromSettings = true))
+                                        }
+                                    )
+                                    RillListItem(
                                         headline = stringResource(R.string.spam_protection),
                                         supporting = stringResource(R.string.spam_protection_subtitle),
                                         leadingIcon = Icons.Rounded.Security,
@@ -1042,7 +1101,7 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
                                         onClick = { navigator.navigate(BiometricScreenDestination) }
                                     )
                                     RillListItem(
-                                        modifier = Modifier.shake(enabledShake) { enabledShake = false },
+                                        modifier = Modifier.shake(enabledShakeCallAnalytics) { enabledShakeCallAnalytics = false },
                                         headline = stringResource(R.string.settings_call_analytics_title),
                                         supporting = stringResource(R.string.settings_call_analytics_supporting),
                                         leadingIcon = Icons.Rounded.BubbleChart,
@@ -1055,6 +1114,7 @@ fun SettingsScreen(navigator: DestinationsNavigator) {
                                                 navigator.navigate(CallAnalyticsScreenDestination)
                                             } else {
                                                 showProSnackbar()
+                                                enabledShakeCallAnalytics = true
                                             }
                                         }
                                     )

@@ -1,0 +1,1221 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_launcher_name">Telefone</string>
+
+    <string name="widget_description">Chamadas recentes com discagem rápida</string>
+    <string name="copy" tools:ignore="PrivateResource">Copiar</string>
+    <string name="copy_path">Copiar caminho</string>
+    <string name="paste">Colar</string>
+    <string name="delete">Excluir</string>
+    <string name="delete_contact">Excluir contato</string>
+    <string name="delete_contact_subtitle">Tem certeza de que deseja excluir este contato? Esta ação não pode ser desfeita.</string>
+    <string name="delete_contacts">Excluir contatos</string>
+    <string name="delete_contacts_subtitle">Tem certeza de que deseja excluir %s contatos selecionados? Esta ação não pode ser desfeita.</string>
+    <string name="selected_items">%s selecionados</string>
+    <string name="select">Selecionar</string>
+    <string name="select_all">Selecionar tudo</string>
+    <string name="deselect_all">Desselecionar tudo</string>
+    <string name="plus_more">%1$s (+%2$s mais)</string>
+    <string name="backspace">Excluir</string>
+    <string name="back">Voltar</string>
+    <string name="edit">Editar</string>
+    <string name="done">Concluído</string>
+    <string name="ok">OK</string>
+    <string name="on">Ativado</string>
+    <string name="off">Desativado</string>
+    <string name="cancel">Cancelar</string>
+    <string name="open">Abrir</string>
+    <string name="save">Salvar</string>
+    <string name="confirm">Confirmar</string>
+    <string name="close">Fechar</string>
+    <string name="clear">Limpar</string>
+    <string name="share">Compartilhar</string>
+    <string name="share_subtitle">Enviar dados de contato para outras pessoas</string>
+    <string name="use">Usar</string>
+    <string name="connect_via_social">Conectar via redes sociais</string>
+    <string name="import_text">Importar</string>
+    <string name="export_text">Exportar</string>
+    <string name="call_is_ongoing">Chamada em andamento — Toque para voltar</string>
+    <string name="filter_all">Todas</string>
+    <string name="filter_missed">Perdidas</string>
+    <string name="filter_incoming">Recebidas</string>
+    <string name="filter_outgoing">Feitas</string>
+    <string name="filter_rejected">Rejeitadas</string>
+    <string name="sim_picker_title">Selecionar cartão SIM</string>
+    <string name="label_unknown_number">Número desconhecido</string>
+    <string name="reset">Redefinir</string>
+    <string name="add">Adicionar</string>
+    <string name="use_number">Usar número: %s</string>
+    <string name="scroll_to_top">Rolar para o topo</string>
+    <string name="details">Detalhes</string>
+    <string name="saved">Salvo</string>
+    <string name="save_failed">Falha ao salvar</string>
+    <string name="warning">Aviso</string>
+    <string name="edit_number_before_call">Editar número antes de ligar</string>
+
+    <!-- Search -->
+    <string name="search">Pesquisar</string>
+    <string name="search_contacts">Pesquisar contatos</string>
+    <string name="no_results">Sem resultados</string>
+    <string name="no_contacts_found">Nenhum contato encontrado</string>
+    <string name="no_calls_found">Nenhuma chamada encontrada</string>
+    <string name="call_query">Ligar para %s</string>
+    <string name="voice_input">Entrada de voz</string>
+    <string name="filter_results">Filtrar resultados</string>
+    <string name="lookup">Pesquisar</string>
+
+    <!-- Billing -->
+    <string name="no_connection">Sem conexão</string>
+    <string name="loading_price">Carregando…</string>
+
+    <!-- Project support -->
+    <string name="project_support">Apoio ao projeto</string>
+    <string name="project_support_summary">Obtenha o aplicativo pago para apoiar desenvolvimentos futuros e recursos extras</string>
+    <string name="project_support_description">
+        <![CDATA[
+        Acreditamos que a privacidade deve ser gratuita. É por isso que todos os recursos essenciais são completamente seus sem gastar um centavo.<br>
+        Se você gosta do que estamos construindo, considere nos pagar um café. Como agradecimento, você receberá:<br> <b>Todos os temas, cores personalizadas e fontes personalizadas.</b><br>
+        Isso não é um nível premium. É um gesto de agradecimento. Seu apoio mantém o Rill independente, privado e sem anúncios.
+        ]]>
+    </string>
+    <string name="support_project_to_unlock">Apoie o projeto para desbloquear</string>
+    <string name="restore_purchase">Restaurar compra</string>
+    <string name="continue_support">Continuar</string>
+    <string name="monthly">Mensal</string>
+    <string name="monthly_description">Flexibilidade para quem deseja fazer contribuições mensais</string>
+    <string name="yearly">Anual</string>
+    <string name="yearly_description">Apoio anual para o melhor aplicativo de chamadas do mundo</string>
+    <string name="lifetime">Para sempre</string>
+    <string name="lifetime_description">Pague uma vez e aproveite a máxima conveniência em todas as suas chamadas para sempre</string>
+    <string name="most_flexible">Mais flexível</string>
+    <string name="bast_value">Melhor custo-benefício</string>
+    <string name="pay_once">Pague uma vez</string>
+    <string name="support_development">Apoiar o desenvolvimento</string>
+    <string name="support_all_options">Apoiar todas as opções</string>
+    <string name="support_development_description1">O Rill Phone é orgulhosamente open-source e completamente gratuito. Seu apoio nos ajuda a mantê-lo assim.</string>
+    <string name="support_development_description2">Ao fazer uma doação, você não está apenas desbloqueando recursos — está investindo em privacidade, transparência e no futuro do desenvolvimento verdadeiramente independente.</string>
+    <string name="support_development_description3">Cada contribuição, independentemente do tamanho, faz a diferença.</string>
+    <string name="unlock_all_features">Desbloquear todos os recursos</string>
+    <string name="all_features_unlocked">✨ Todos os recursos desbloqueados! Obrigado pelo seu apoio!</string>
+    <string name="thank_you_for_your_support">Obrigado pelo seu apoio! ❤️</string>
+    <string name="features_locked">Recursos bloqueados</string>
+    <string name="your_donation_ensures">Sua doação garante:</string>
+    <string name="your_donation_ensures_1">✅ Atualizações regulares e correções de segurança</string>
+    <string name="your_donation_ensures_2">✅ Novos recursos e melhorias</string>
+    <string name="your_donation_ensures_3">✅ Acesso gratuito para todos</string>
+    <string name="your_donation_ensures_4">✅ Desenvolvimento open-source</string>
+
+    <!-- About -->
+    <string name="about">Sobre</string>
+    <string name="rate_app">Avaliar aplicativo</string>
+    <string name="other_apps">Nossos outros aplicativos</string>
+    <string name="source_code">Código-fonte</string>
+    <string name="privacy_policy">Política de privacidade</string>
+    <string name="github_repository">Repositório GitHub</string>
+    <string name="easter_egg_hello">Olá!</string>
+    <string name="easter_egg_unlocked">Aplicativo desbloqueado</string>
+    <string name="theme_colors_title">Cores atuais do tema</string>
+    <string name="game_title">🏇 Corrida de cavalos</string>
+    <string name="game_cycle_day">☀️ Dia</string>
+    <string name="game_cycle_sunset">🌅 Pôr do sol</string>
+    <string name="game_cycle_night">🌙 Noite</string>
+    <string name="game_cycle_dawn">🌅 Amanhecer</string>
+    <string name="game_over">💀 Fim de jogo!</string>
+    <string name="game_score_label">Pontuação: %1$d</string>
+    <string name="game_replay">🔄 Jogar novamente</string>
+    <string name="game_exit">❌ Sair</string>
+    <string name="game_jump">🦘 Pular!</string>
+    <string name="game_tap_jump_hint">Toque em PULAR para evitar obstáculos!</string>
+    <string name="rate_dialog_title">Avaliar este app</string>
+    <string name="rate_dialog_subtitle">Seu feedback nos ajuda a melhorar!</string>
+    <string name="rate_star_description">Estrela %1$d</string>
+    <string name="rate_label_terrible">Terrível</string>
+    <string name="rate_label_bad">Ruim</string>
+    <string name="rate_label_okay">Razoável</string>
+    <string name="rate_label_good">Bom</string>
+    <string name="rate_label_excellent">Excelente! 🎉</string>
+    <string name="rate_label_tap_hint">Toque em uma estrela para avaliar</string>
+    <string name="rate_message_appreciate">Agradecemos seu feedback!</string>
+    <string name="rate_message_thank_you">Obrigado!</string>
+    <string name="rate_action_submit">Enviar feedback</string>
+
+    <!-- Updates -->
+    <string name="updates">Atualizações</string>
+    <string name="check_for_updates">Verificar atualizações</string>
+    <string name="check_for_updates_subtitle">Verificar se há uma nova versão disponível</string>
+    <string name="auto_check_for_updates">Verificação automática de atualizações</string>
+    <string name="auto_check_for_updates_subtitle">Verificar automaticamente novas versões ao iniciar o aplicativo</string>
+    <string name="checking_for_updates">Verificando atualizações…</string>
+    <string name="up_to_date">Atualizado</string>
+    <string name="up_to_date_subtitle">O aplicativo está executando a versão mais recente %1$s.</string>
+    <string name="update_available">Atualização disponível</string>
+    <string name="update_available_subtitle">A versão %1$s está disponível.</string>
+    <string name="update_available_subtitle_dialog">Uma compilação mais recente do Rill Phone está pronta para baixar e explorar.</string>
+    <string name="download_update">Baixar atualização?</string>
+    <string name="download_update_subtitle">O Rill Phone v%1$s está disponível (você tem a v%2$s). O arquivo APK será baixado para a pasta Downloads.</string>
+    <string name="install_update">Instalar atualização?</string>
+    <string name="install_update_subtitle">A atualização v%1$s já foi baixada. Deseja instalá-la agora?</string>
+    <string name="download">Baixar</string>
+    <string name="not_now">Agora não</string>
+    <string name="downloading_update">Baixando atualização</string>
+    <string name="please_wait">Aguarde…</string>
+    <string name="check_failed">Falha na verificação</string>
+    <string name="check_failed_subtitle">Não foi possível verificar atualizações. Tente novamente mais tarde.</string>
+    <string name="download_complete">Download concluído</string>
+    <string name="download_complete_subtitle">A atualização para a versão %1$s foi baixada com sucesso.</string>
+    <string name="open_downloads_folder_manually">Abrir a pasta Downloads manualmente</string>
+    <string name="try_again">Tentar novamente</string>
+    <string name="couldnt_check_for_updates">Não foi possível verificar atualizações</string>
+    <string name="couldnt_check_for_updates_subtitle">Não foi possível acessar o repositório de versões do GitHub. Verifique sua conexão.</string>
+    <string name="no_release_notes">Nenhuma nota de versão foi fornecida para esta versão.</string>
+    <string name="installed">Instalado</string>
+    <string name="latest">Mais recente</string>
+    <string name="later">Mais tarde</string>
+    <string name="view_update">Ver atualização</string>
+
+
+    <!-- Contributors -->
+    <string name="contributors">Colaboradores</string>
+    <string name="development_team">Equipe de desenvolvimento</string>
+    <string name="origin_and_credits">Origem e créditos</string>
+
+    <!-- Settings -->
+    <string name="settings">Configurações</string>
+    <string name="appearance">Aparência</string>
+    <string name="interface_settings">Interface</string>
+    <string name="interface_settings_subtitle">Temas, cores e layout</string>
+    <string name="app_theme">Tema do aplicativo</string>
+    <string name="theme_auto">Automático</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Escuro</string>
+    <string name="theme_auto_black_white">Auto P/B</string>
+    <string name="theme_white">Branco</string>
+    <string name="theme_black">Preto</string>
+    <string name="custom_color">Cores personalizadas</string>
+    <string name="custom_color_subtitle">Esquema de cores baseado em uma cor personalizada</string>
+    <string name="hex_color">Cor hexadecimal</string>
+    <string name="hex_color_subtitle">Insira um código hexadecimal válido de 6 dígitos</string>
+    <string name="font_size">Tamanho da fonte</string>
+    <string name="rounding_radius">Raio de arredondamento</string>
+    <string name="app_icon">Ícone do aplicativo</string>
+    <string name="app_icon_subtitle">Escolha o ícone do aplicativo exibido na tela inicial</string>
+    <string name="app_name_change">Nome do aplicativo</string>
+    <string name="language">Idioma</string>
+    <string name="visual_effects">Efeitos visuais</string>
+    <string name="not_supported_on_this_device">Não suportado neste dispositivo</string>
+    <string name="not_supported_on_this_device_subtitle">Desfoque e Vidro Líquido requerem Android 12 ou superior</string>
+    <string name="material_liquid_you_glass">Vidro Líquido Material You</string>
+    <string name="material_liquid_you_glass_subtitle">Aplicar um efeito de vidro líquido</string>
+    <string name="material_blur_effects">Efeitos de desfoque Material</string>
+    <string name="material_blur_effects_subtitle">Aplicar um efeito de desfoque de fundo</string>
+    <string name="blur_intensity">Intensidade do desfoque</string>
+    <string name="liquid_glass_elements">Elementos de vidro líquido</string>
+    <string name="liquid_glass_elements_subtitle">Escolha quais elementos da interface usam o efeito de vidro líquido</string>
+    <string name="screen_corner_radius">Raio dos cantos da tela</string>
+    <string name="screen_corner_radius_description">Ajuste o arco ao canto da tela</string>
+    <string name="screen_corner_radius_subtitle">Raio dos cantos da tela a corresponder. Afeta como a barra inferior acompanha os cantos arredondados do dispositivo</string>
+    <string name="blur_effect_elements">Elementos com efeito de desfoque</string>
+    <string name="blur_effect_elements_subtitle">Escolha quais elementos da interface usam o efeito de desfoque</string>
+    <string name="bottom_navigation_bar">Barra de navegação inferior</string>
+    <string name="liquid_glass_bottom_navigation_bar">Aplicar o efeito de vidro líquido à barra de navegação inferior</string>
+    <string name="blur_effect_bottom_navigation_bar">Aplicar um efeito de desfoque à barra de navegação inferior</string>
+    <string name="call_screen">Tela de chamada</string>
+    <string name="liquid_glass_call_screen">Aplicar o efeito de vidro líquido à tela de chamada</string>
+    <string name="blur_effect_call_screen">Aplicar um efeito de desfoque à tela de chamada</string>
+    <string name="liquid_glass_dialpad">Aplicar o efeito de vidro líquido ao teclado</string>
+    <string name="blur_effect_dialpad">Aplicar um efeito de desfoque ao teclado</string>
+    <string name="scroll_animation">Animação de rolagem</string>
+    <string name="scroll_animation_device">Animação de aparecimento para itens de lista ao rolar</string>
+    <string name="call_ui">Interface de chamada</string>
+    <string name="incoming_call_ui">Interface de chamada recebida</string>
+    <string name="incoming_call_ui_subtitle">Escolha como atender chamadas recebidas</string>
+    <string name="incoming_call_ui_default_swipe">Deslizar padrão</string>
+    <string name="incoming_call_ui_horizontal_swipe">Deslizar horizontal</string>
+    <string name="incoming_call_ui_buttons">Botões</string>
+    <string name="incoming_call_ui_slide_to_answer">Deslizar para atender (iOS)</string>
+    <string name="incoming_call_ui_vertical_swipe">Deslizar vertical</string>
+    <string name="dialpad_animations">Animações do teclado</string>
+    <string name="dialpad_animations_subtitle">Mostrar animações ao digitar dígitos</string>
+    <string name="hide_dialpad_letters">Ocultar letras do teclado</string>
+    <string name="hide_voice_search">Ocultar pesquisa por voz</string>
+    <string name="hide_voice_search_subtitle">Oculta o botão de pesquisa por voz</string>
+    <string name="settings_contacts_shortcut_title">Ícone de atalho Contatos</string>
+    <string name="settings_contacts_shortcut_description">Adiciona um ícone «Contatos» separado à sua tela inicial que abre diretamente a aba Contatos. Desative para ocultá-lo</string>
+
+    <!-- Font Settings screen -->
+    <string name="font_settings_title">Configurações de fonte</string>
+    <string name="font_settings_description">Escolha a fonte usada no aplicativo e ajuste o tamanho do texto conforme sua preferência</string>
+    <string name="fonts_section_label">Fontes</string>
+    <!-- Custom font row -->
+    <string name="custom_font">Fonte personalizada</string>
+    <string name="custom_font_subtitle">Toque para escolher um arquivo .ttf</string>
+    <string name="custom_font_loaded">Fonte personalizada carregada</string>
+    <string name="custom_font_load_failed">Falha ao carregar o arquivo de fonte: %1$s</string>
+    <string name="custom_font_pick_file">Escolher arquivo .ttf</string>
+    <string name="custom_font_delete">Excluir fonte personalizada</string>
+    <!-- Font info / license dialog -->
+    <string name="font_info_content_description">Sobre e licença de %1$s</string>
+    <string name="font_info_designer_label">DESIGNER</string>
+    <string name="font_info_about_label">SOBRE</string>
+    <string name="font_info_license_label">LICENÇA</string>
+    <string name="font_info_show_license">Mostrar texto da licença</string>
+    <string name="font_info_hide_license">Ocultar texto</string>
+    <string name="font_info_view_upstream">Ver</string>
+    <string name="font_info_license_copied">Licença copiada para a área de transferência</string>
+
+    <string name="avatars_settings">Configurações de avatares</string>
+    <string name="avatars_settings_subtitle">Personalizar cores, molduras e mais</string>
+    <string name="avatar_colors">Cores de avatar</string>
+    <string name="colorful">Coloridos</string>
+    <string name="primary_color">Cor primária</string>
+    <string name="secondary_color">Cor secundária</string>
+    <string name="google_contacts_color">Cor dos Contatos Google</string>
+    <string name="show_first_letter_in_avatar">Mostrar primeira letra no avatar</string>
+    <string name="show_first_letter_in_avatar_subtitle">Mostra a letra quando a imagem está faltando</string>
+    <string name="avatar_frame">Moldura do avatar</string>
+    <string name="avatar_frame_subtitle">Mostrar uma borda ao redor do avatar</string>
+    <string name="show_picture_in_avatar">Mostrar imagem no avatar</string>
+    <string name="show_picture_in_avatar_subtitle">Mostra a foto do contato se disponível</string>
+
+    <string name="сaller_ui">Interface do chamador</string>
+    <string name="сaller_ui_subtitle">Personalizar a tela de chamada e os controles</string>
+    <string name="end_call_button">Botão de encerrar chamada</string>
+    <string name="customize_width">Personalizar largura</string>
+    <string name="customize_width_subtitle">Ajustar a largura do botão de encerrar chamada</string>
+
+    <string name="navigations">Navegação</string>
+    <string name="navigations_subtitle">Visibilidade das guias e estilo</string>
+    <string name="tab_sections">Seções de guias</string>
+    <string name="tab_sections_subtitle">Escolha quais guias estão visíveis e arraste para reorganizá-las na barra de navegação</string>
+    <string name="navigation_style">Estilo de navegação</string>
+    <string name="pill_style_navigation">Navegação estilo pílula</string>
+    <string name="pill_style_navigation_subtitle">Mostrar uma barra de navegação flutuante estilo pílula em vez da barra inferior padrão</string>
+    <string name="icon_only_bottom_bar">Barra inferior apenas com ícones</string>
+    <string name="icon_only_bottom_bar_subtitle">Remove os rótulos de texto da navegação</string>
+    <string name="startup_tab">Aba inicial</string>
+    <string name="startup_tab_subtitle">Escolha qual aba abre ao iniciar o aplicativo</string>
+    <string name="last_used">Última usada</string>
+
+    <string name="calls_and_system">Chamadas e sistema</string>
+    <string name="call_settings">Configurações de chamadas</string>
+    <string name="call_settings_subtitle">Contas, sensor e modo bolso</string>
+    <string name="default_sim">SIM padrão</string>
+    <string name="ask_first">Perguntar primeiro</string>
+    <string name="calling_accounts">Contas de chamadas</string>
+    <string name="system_settings">Configurações do sistema</string>
+    <string name="call_behavior">Comportamento de chamadas</string>
+    <string name="proximity_sensor">Sensor de proximidade em segundo plano</string>
+    <string name="proximity_sensor_subtitle">Desligar a tela quando o telefone está perto do ouvido durante uma chamada</string>
+    <string name="proximity_sensor_disable_in_background_title">Desativar o sensor de proximidade em segundo plano</string>
+    <string name="proximity_sensor_disable_in_background_subtitle">Desativar o sensor de proximidade quando a tela de chamada estiver minimizada</string>
+    <string name="pocket_mode_prevention">Modo bolso</string>
+    <string name="pocket_mode_prevention_subtitle">Evitar resposta/rejeição acidental quando o telefone está no bolso</string>
+    <string name="floating_ongoing_call">Chamada flutuante</string>
+    <string name="floating_ongoing_call_subtitle">Mostrar uma bolha flutuante durante chamadas. Requer permissão \"Mostrar sobre outros aplicativos\"</string>
+    <string name="direct_call_on_tap">Chamada direta ao tocar</string>
+    <string name="direct_call_on_tap_subtitle">Toque em uma entrada do registro de chamadas para ligar diretamente</string>
+    <string name="auto_speaker">Alto-falante automático</string>
+    <string name="auto_speaker_subtitle">Alternar automaticamente para o alto-falante quando o telefone está longe do ouvido, e de volta para o fone quando está perto</string>
+    <string name="fullscreen_calls">Chamadas em tela cheia</string>
+    <string name="fullscreen_calls_subtitle">As chamadas recebidas são sempre exibidas no modo de tela cheia</string>
+    <string name="fullscreen_calls_off_subtitle">As chamadas recebidas são exibidas como notificação sempre que possível</string>
+    <string name="open_call_screen_from_notification">Abrir a tela de chamada após atender</string>
+    <string name="open_call_screen_from_notification_subtitle">Mostrar a tela de chamada quando você atender a partir de uma notificação. Desative para continuar no aplicativo atual</string>
+    <string name="colorized_call_notification">Notificações de chamada coloridas</string>
+    <string name="colorized_call_notification_subtitle">Usa a cor de destaque do sistema como fundo da notificação. Ative se os botões da notificação de chamada forem difíceis de ler no seu dispositivo; desative se o texto e os ícones parecerem inconsistentes (por exemplo, texto preto em um botão escuro)</string>
+
+    <!-- Speed dial -->
+    <string name="settings_speed_dial_title">Discagem rápida</string>
+    <string name="settings_speed_dial_enable">Ativar discagem rápida</string>
+    <string name="settings_speed_dial_enable_supporting">Pressione e segure uma tecla para ligar para o número atribuído</string>
+    <string name="settings_speed_dial_assignments_header">Atribuições</string>
+    <string name="settings_speed_dial_not_assigned">Não atribuído</string>
+    <string name="settings_speed_dial_no_number">Sem número</string>
+    <string name="settings_speed_dial_open">Abrir as configurações de discagem rápida?</string>
+
+    <!-- Call Log -->
+    <string name="settings_call_log_limit">Limite de chamadas recentes</string>
+    <string name="settings_call_log_limit_supporting">Limite o número de entradas recentes do registro de chamadas carregadas para melhorar a velocidade de carregamento e o desempenho</string>
+    <string name="settings_call_log_limit_100">100 chamadas</string>
+    <string name="settings_call_log_limit_250">250 chamadas</string>
+    <string name="settings_call_log_limit_500">500 chamadas</string>
+    <string name="settings_call_log_limit_1000">1.000 chamadas</string>
+    <string name="settings_call_log_limit_unlimited">Ilimitado</string>
+    <string name="settings_include_day_of_week">Mostrar dia da semana nos cabeçalhos de data</string>
+    <string name="settings_include_day_of_week_supporting">Adiciona o dia da semana aos cabeçalhos de data nas suas chamadas recentes</string>
+
+    <string name="quick_response">Resposta rápida</string>
+    <string name="quick_responses">Respostas rápidas</string>
+    <string name="quick_responses_subtitle">Gerenciar respostas SMS predefinidas de recusa para chamadas recebidas</string>
+    <string name="quick_responses_description">Toque no botão de mensagem durante uma chamada recebida para recusar e enviar uma destas respostas predefinidas por SMS.</string>
+    <string name="add_response">Adicionar resposta rápida</string>
+    <string name="edit_response">Editar resposta rápida</string>
+    <string name="default_quick_responses_1">Não posso falar agora. O que aconteceu?</string>
+    <string name="default_quick_responses_2">Te ligo de volta agora mesmo.</string>
+    <string name="default_quick_responses_3">Te ligo mais tarde.</string>
+    <string name="default_quick_responses_4">Não posso falar agora. Me liga mais tarde?</string>
+    <string name="write_your_own">Escreva a sua…</string>
+    <string name="type_message">Digite uma mensagem</string>
+    <string name="canned_responses">Respostas predefinidas (%s)</string>
+    <string name="no_quick_responses_configured">Nenhuma resposta rápida configurada</string>
+    <string name="reset_to_defaults">Restaurar padrões</string>
+    <string name="reset_to_defaults_description">Restaurar as respostas rápidas predefinidas originais?</string>
+    <string name="decline_call_and_reply_to">Recusar chamada e responder a %s</string>
+    <string name="send">Enviar</string>
+
+    <string name="sound_and_vibration">Som e vibração</string>
+    <string name="sound_and_vibration_subtitle">Toques, sons do teclado e háptica em todo o aplicativo</string>
+    <string name="tap_haptics">Háptica de toque</string>
+    <string name="enable_tap_haptics">Ativar háptica de toque</string>
+    <string name="haptics_intensity">Intensidade</string>
+    <string name="haptics_soft">Suave</string>
+    <string name="haptics_strong">Forte</string>
+    <string name="haptics_custom">Personalizada</string>
+    <string name="preview_haptic">Visualização háptica</string>
+    <string name="ringtone_settings">Configurações de toque</string>
+    <string name="dialpad_tones">Sons do teclado</string>
+    <string name="dialpad_tones_subtitle">Som do teclado reproduzido ao pressionar teclas</string>
+    <string name="calls">Chamadas</string>
+    <string name="vibrate_on_answer">Vibrar ao atender</string>
+    <string name="vibrate_on_answer_subtitle">Vibrar quando a outra parte atende</string>
+    <string name="vibrate_on_hang_up">Vibrar ao desligar</string>
+    <string name="vibrate_on_hang_up_subtitle">Vibrar quando a chamada termina</string>
+    <string name="haptics_across_app">Háptica em todo o aplicativo</string>
+    <string name="scroll_haptics">Háptica de rolagem</string>
+    <string name="scroll_haptics_subtitle">Vibrar ao fazer gestos de rolagem no aplicativo</string>
+    <string name="haptic_interval">Intervalo háptico</string>
+    <string name="haptic_interval_value">1 a cada %.1f cm</string>
+    <string name="haptic_strength">Intensidade háptica</string>
+
+    <!-- Flash Notification on Call -->
+    <string name="flash_on_call">Flash na chamada</string>
+    <string name="flash_on_call_subtitle">Piscar o flash da câmera em chamadas recebidas</string>
+    <string name="flash_on_call_mode">Modo flash</string>
+    <string name="flash_mode_always">Sempre</string>
+    <string name="flash_mode_silent_vibrate">Apenas silencioso / vibração</string>
+
+    <string name="manage_blocked">Gerenciar bloqueados</string>
+    <string name="manage_blocked_subtitle">Gerenciar chamadas bloqueadas e spam</string>
+    <string name="blocked_numbers">Números bloqueados</string>
+    <string name="blocked_numbers_system_info">As chamadas de números na lista de bloqueio do sistema são filtradas pelo Android antes de chegarem ao nosso aplicativo. Não temos controle sobre esse comportamento.</string>
+    <string name="blocking_notifications">Notificações de bloqueio</string>
+    <string name="blocking_notifications_subtitle">Mostrar um alerta de baixa prioridade para chamadas bloqueadas</string>
+    <string name="block_method">Método de bloqueio</string>
+    <string name="block_method_subtitle">Como as chamadas bloqueadas são tratadas</string>
+    <string name="decline_automatically">Rejeitar automaticamente</string>
+    <string name="ring_silently">Tocar silenciosamente</string>
+    <string name="log_visibility">Visibilidade no registro</string>
+    <string name="log_visibility_subtitle">Mostrar ou ocultar chamadas bloqueadas nos recentes</string>
+    <string name="hide_from_logs">Ocultar dos registros</string>
+    <string name="show_in_logs">Mostrar nos registros</string>
+    <string name="blocked_size">Bloqueadas: %s</string>
+    <string name="blocking_pattern_notifications">Notificações de bloqueio de chamadas por padrão</string>
+    <string name="blocking_pattern_notifications_subtitle">Mostrar uma notificação de baixa prioridade sobre chamadas bloqueadas por padrão</string>
+    <string name="add_blocked_number">Adicionar número ou padrão</string>
+    <string name="add_blocked_number_subtitle">Bloqueie um número específico ou use * como curinga</string>
+    <string name="blocked_pattern_label">Padrão com curinga</string>
+    <string name="system_blocked_numbers">Lista de bloqueio do sistema</string>
+    <string name="system_blocked_numbers_subtitle">Abrir as configurações da lista de bloqueio do sistema</string>
+    <string name="number_or_pattern">Número ou padrão</string>
+    <string name="pattern_help_text">Use * como curinga.\nExemplos: +1800* (começa com), *1919 (termina com), *800* (contém).</string>
+    <string name="unblock_number">Desbloquear número</string>
+    <string name="unblock_number_confirm">Remover %s da lista de bloqueio?</string>
+    <string name="block_number_failed">Não foi possível bloquear o número. Verifique se o RPhone está definido como o aplicativo de telefone padrão.</string>
+
+    <!-- Call Recorder -->
+    <string name="recording">Gravação de chamadas</string>
+    <string name="recordings">Gravações</string>
+    <string name="call_recordings">Gravações de chamadas</string>
+    <string name="recording_notes">Notas da gravação</string>
+    <string name="add_recording_notes">Adicione notas sobre esta gravação…</string>
+    <string name="settings_call_recording">Configurações de gravação de chamadas</string>
+    <string name="settings_call_recording_title">Gravação de chamadas</string>
+    <string name="settings_call_recording_subtitle">Configure a gravação automática de chamadas, o formato de áudio e onde as gravações são salvas</string>
+    <string name="settings_enable_call_recording_title">Ativar gravação de chamadas</string>
+    <string name="settings_enable_call_recording_on">A gravação de chamadas está ativa. Desative para interromper totalmente o monitoramento de chamadas</string>
+    <string name="settings_enable_call_recording_off">Desativado — as chamadas não estão sendo monitoradas nem gravadas</string>
+    <string name="settings_auto_delete_title">Excluir automaticamente</string>
+    <string name="settings_auto_delete_with_respect_to_time_title">Excluir automaticamente por tempo</string>
+    <string name="settings_auto_delete_with_respect_to_time_subtitle">Excluir gravações mais antigas que:</string>
+    <string name="settings_auto_delete_with_respect_to_time_description">Gravações mais antigas que %1$s %2$s serão excluídas na próxima abertura do app</string>
+    <string name="settings_auto_delete_with_respect_to_space_title">Excluir automaticamente por espaço</string>
+    <string name="settings_auto_delete_with_respect_to_space_subtitle">Excluir as gravações mais antigas quando a pasta exceder:</string>
+    <string name="settings_auto_delete_with_respect_to_space_description">As gravações mais antigas são excluídas quando a pasta exceder %1$s %2$s</string>
+    <string name="recording_info_type">Tipo</string>
+    <string name="recording_info_merged_call">Chamada mesclada (2 pessoas)</string>
+    <string name="recording_info_multi_party_call">Chamada em grupo</string>
+    <string name="recording_info_contact_1">Contato 1</string>
+    <string name="recording_info_number_1">Número 1</string>
+    <string name="recording_info_contact_2">Contato 2</string>
+    <string name="recording_info_number_2">Número 2</string>
+    <string name="size">Tamanho</string>
+    <string name="newest_first">Mais recentes primeiro</string>
+    <string name="oldest_first">Mais antigas primeiro</string>
+    <string name="name_a_z">Nome A → Z</string>
+    <string name="name_z_a">Nome Z → A</string>
+    <string name="date">Data</string>
+    <string name="direction">Direção</string>
+    <string name="time">Hora</string>
+    <string name="duration">Duração</string>
+    <string name="format">Formato</string>
+    <string name="favorite">Favorito</string>
+    <string name="yes">Sim</string>
+    <string name="no">Não</string>
+    <string name="call_recording_disabled_banner_title">A gravação de chamadas está desativada</string>
+    <string name="call_recording_disabled_banner_subtitle">As chamadas não estão sendo monitoradas nem gravadas. Toque para ativar nas Configurações.</string>
+    <string name="no_recordings_yet">Ainda não há gravações</string>
+    <string name="no_recordings_yet_description">As gravações aparecerão aqui assim que as chamadas forem capturadas</string>
+    <string name="no_favorites_recordings_yet_description">Marque a gravação da chamada com um coração para adicioná-la aqui</string>
+    <string name="recording_play">Reproduzir</string>
+    <string name="recording_pause">Pausar</string>
+    <string name="recording_seek_back">Voltar</string>
+    <string name="recording_seek_forward">Avançar</string>
+    <string name="recording_selected">Selecionado</string>
+    <string name="recording_share">Compartilhar gravação</string>
+    <string name="recording_share_multiple">Compartilhar gravações</string>
+    <string name="recording_delete_dialog_title">Excluir gravação?</string>
+    <string name="recording_delete_dialog_message">A gravação de %1$s será excluída permanentemente. Esta ação não pode ser desfeita.</string>
+    <string name="recording_multi_call_one_on_hold">1 ativa, 1 em espera • %1$s &amp; %2$s</string>
+    <string name="recording_multi_call_two_connected">2 chamadas conectadas</string>
+    <string name="setup_progress">Progresso da configuração</string>
+    <string name="recording_banner_shizuku_not_installed_title">O Shizuku não está instalado</string>
+    <string name="recording_banner_shizuku_not_installed_subtitle">Toque para instalar o Shizuku</string>
+    <string name="recording_banner_shizuku_not_installed_warning">É necessária a instalação do Shizuku</string>
+    <string name="recording_banner_shizuku_not_installed_description">O Android restringe a gravação do áudio do interlocutor remoto. O Shizuku permite acesso ADB elevado para capturar áudio de chamada bidirecional nítido sem root.</string>
+    <string name="call_recording_play_restriction_title">A gravação de chamadas não está disponível nesta versão</string>
+    <string name="call_recording_play_restriction_body">A política do Google Play não permite que apps gravem chamadas telefônicas usando a Accessibility API. Esta versão do Rill Phone é distribuída pelo Google Play, portanto a gravação de chamadas não está incluída. Você pode ver o código-fonte e as builds no GitHub.</string>
+    <string name="call_recording_play_restriction_action">Ver no GitHub</string>
+    <string name="recording_banner_shizuku_not_running_title">O Shizuku não está em execução</string>
+    <string name="recording_banner_shizuku_not_running_subtitle">Toque para abrir o Shizuku e ativar o serviço (requer ADB ou root)</string>
+    <string name="recording_banner_shizuku_no_permission_title">Permissão necessária</string>
+    <string name="recording_banner_shizuku_no_permission_subtitle">Toque para conceder ao Shizuku acesso a este app</string>
+
+    <!-- Spam Protection -->
+    <string name="spam_protection">Proteção contra spam</string>
+    <string name="spam_protection_subtitle">Detecção de spam no dispositivo, STIR/SHAKEN e listas de bloqueio offline</string>
+    <string name="spam_enable_protection">Ativar proteção contra spam</string>
+    <string name="spam_enable_protection_subtitle">Filtrar chamadas recebidas localmente sem enviar dados para nenhum servidor</string>
+    <string name="spam_privacy_badge_title">Privacidade 100% no dispositivo</string>
+    <string name="spam_privacy_badge_subtitle">Todas as verificações de spam são executadas localmente no seu dispositivo. Números de telefone e registros de chamadas nunca saem do seu telefone.</string>
+    <string name="spam_screening_role_title">Ativar filtragem de chamadas do sistema</string>
+    <string name="spam_screening_role_subtitle">Conceda a função «Identificação de chamadas e proteção contra spam» para que o Rill Phone possa filtrar chamadas antes de tocarem</string>
+    <string name="spam_screening_role_active">Filtragem de chamadas do sistema ativa</string>
+    <string name="spam_screening_role_active_subtitle">As chamadas recebidas são filtradas pelo Rill Phone antes de tocarem</string>
+    <string name="spam_screening_grant_action">Ativar</string>
+    <string name="spam_action_mode">Quando spam é detectado</string>
+    <string name="spam_action_mode_subtitle">Escolha como as chamadas suspeitas de spam são tratadas</string>
+    <string name="spam_action_warn">Avisar na tela de chamada</string>
+    <string name="spam_action_silence">Silenciar automaticamente</string>
+    <string name="spam_action_decline">Recusar automaticamente</string>
+    <string name="spam_detection_rules">Regras de detecção</string>
+    <string name="spam_silence_unknown">Silenciar chamadores desconhecidos</string>
+    <string name="spam_silence_unknown_subtitle">Silenciar chamadas de números não salvos nos seus contatos</string>
+    <string name="spam_block_private">Filtrar números privados e ocultos</string>
+    <string name="spam_block_private_subtitle">Silenciar ou recusar chamadas com identificação de chamador oculta</string>
+    <string name="spam_stir_shaken">Verificação de falsificação de identificação</string>
+    <string name="spam_stir_shaken_subtitle">Sinalizar chamadas que falham na verificação STIR/SHAKEN da operadora (Android 11+)</string>
+    <string name="spam_burst_protection">Proteção contra chamadas repetidas rápidas</string>
+    <string name="spam_burst_protection_subtitle">Sinalizar números desconhecidos que ligam repetidamente em pouco tempo</string>
+    <string name="spam_neighbor_spoofing">Detecção de falsificação de números vizinhos</string>
+    <string name="spam_neighbor_spoofing_subtitle">Avisar quando um chamador desconhecido imita o prefixo da sua área local</string>
+    <string name="spam_notifications">Notificações de spam</string>
+    <string name="spam_notifications_subtitle">Mostrar uma notificação de baixa prioridade quando uma chamada de spam é filtrada</string>
+    <string name="spam_database_section">Lista de spam local</string>
+    <string name="spam_add_number">Denunciar número de spam</string>
+    <string name="spam_add_number_subtitle">Adicionar um número à sua lista de spam local</string>
+    <string name="spam_view_list">Lista de spam local (%d)</string>
+    <string name="spam_view_list_empty">Nenhum número na lista de spam local</string>
+    <string name="spam_view_list_subtitle">Revisar ou remover números de spam denunciados e importados</string>
+    <string name="spam_import_blocklist">Importar lista de bloqueio offline</string>
+    <string name="spam_import_blocklist_subtitle">Carregar números de um arquivo CSV ou TXT local</string>
+    <string name="spam_export_blocklist">Exportar lista de spam</string>
+    <string name="spam_export_blocklist_subtitle">Salvar seu banco de dados de spam local como arquivo CSV</string>
+    <string name="spam_manage_blocked_link">Números bloqueados e padrões com curinga</string>
+    <string name="spam_manage_blocked_link_subtitle">Gerenciar bloqueios exatos e regras com curinga</string>
+    <string name="spam_category_label">Categoria</string>
+    <string name="spam_category_spam">Spam</string>
+    <string name="spam_category_not_spam">Não é spam</string>
+    <string name="spam_category_telemarketer">Telemarketing</string>
+    <string name="spam_category_scam">Golpe / Fraude</string>
+    <string name="spam_category_robocall">Chamada automatizada</string>
+    <string name="spam_category_spoofed">Provavelmente falsificado</string>
+    <string name="spam_category_private">Número privado</string>
+    <string name="spam_category_unknown">Chamador desconhecido</string>
+    <string name="spam_category_reported">Denunciado pelo usuário</string>
+    <string name="spam_also_block_system">Adicionar também à lista de bloqueio do sistema</string>
+    <string name="spam_report_action">Denunciar como spam</string>
+    <string name="spam_reported_toast">%s denunciado como spam</string>
+    <string name="spam_invalid_number_toast">Digite um número de telefone válido</string>
+    <string name="spam_import_success">%1$d números importados (%2$d ignorados)</string>
+    <string name="spam_import_empty">Nenhum número válido encontrado no arquivo</string>
+    <string name="spam_export_success">Lista de spam exportada</string>
+    <string name="spam_export_empty">A lista de spam local está vazia</string>
+    <string name="spam_add_confirm">Adicionar %s à sua lista de spam local?</string>
+    <string name="spam_remove_confirm">Remover %s da sua lista de spam local?</string>
+    <string name="spam_clear_imported">Limpar listas de bloqueio importadas</string>
+    <string name="spam_clear_imported_confirm">Remover todos os números adicionados por meio de arquivos de listas de bloqueio importados?</string>
+    <string name="spam_badge_suspected">Suspeita de spam</string>
+    <string name="spam_badge_spoofed">Não verificado / provavelmente falsificado</string>
+    <string name="spam_badge_verified">Chamador verificado</string>
+    <string name="notif_spam_call_title">Chamada de spam filtrada</string>
+    <string name="notif_spam_call_text">%1$s (%2$s)</string>
+
+    <string name="authentication">Autenticação</string>
+    <string name="authentication_method">Método de autenticação</string>
+    <string name="system_biometrics">Biometria do sistema</string>
+    <string name="system_biometrics_subtitle">Impressão digital, reconhecimento facial ou credenciais do dispositivo</string>
+    <string name="system_biometrics_not_available">Não disponível neste dispositivo</string>
+    <string name="custom_biometrics">Biometria personalizada</string>
+    <string name="custom_pin">PIN personalizado</string>
+    <string name="custom_password">Senha personalizada</string>
+    <string name="pin">PIN</string>
+    <string name="pin_subtitle">Definir um PIN numérico</string>
+    <string name="password">Senha</string>
+    <string name="password_subtitle">Definir uma senha alfanumérica personalizada</string>
+    <string name="remove_biometric">Remover bloqueio biométrico</string>
+    <string name="not_configured">Não configurado</string>
+    <string name="lock_app_on_open">Bloquear aplicativo ao abrir</string>
+    <string name="lock_app_on_open_subtitle">Exigir autenticação ao abrir o aplicativo</string>
+    <string name="lock_call_actions">Bloquear ações de chamada</string>
+    <string name="lock_call_actions_subtitle">Exigir autenticação para atender ou rejeitar chamadas recebidas</string>
+    <string name="lock_scope">Escopo do bloqueio de chamadas</string>
+    <string name="all_calls">Todas as chamadas</string>
+    <string name="all_calls_subtitle">Biometria necessária para cada chamada recebida</string>
+    <string name="blacklist">Lista negra</string>
+    <string name="blacklist_count">Contatos para os quais a autenticação para atender está ativada: %s</string>
+    <string name="blacklist_subtitle">Escolha contatos que exigem biometria para atender</string>
+    <string name="whitelist">Lista branca</string>
+    <string name="whitelist_count">Contatos para os quais a autenticação para atender está desativada: %s</string>
+    <string name="whitelist_subtitle">Escolha contatos para ignorar o bloqueio biométrico</string>
+    <string name="select_contacts">Selecionar contatos</string>
+    <string name="set_pin">Definir PIN</string>
+    <string name="set_pin_subtitle">Insira um PIN de 4 dígitos</string>
+    <string name="enter_pin">Inserir PIN</string>
+    <string name="confirm_pin">Confirmar PIN</string>
+    <string name="confirm_pin_subtitle">Reinsira seu PIN para confirmar</string>
+    <string name="incorrect_pin">PIN incorreto. Por favor, tente novamente.</string>
+    <string name="pin_dont_match">Os PINs não coincidem. Por favor, comece de novo.</string>
+    <string name="set_password">Definir senha</string>
+    <string name="set_password_subtitle">Insira qualquer senha. Letras, números e caracteres especiais são permitidos.</string>
+    <string name="enter_password">Inserir senha</string>
+    <string name="confirm_password">Confirmar senha</string>
+    <string name="incorrect_password">Senha incorreta</string>
+    <string name="incorrect_password_subtitle">A senha deve ter pelo menos 4 caracteres</string>
+    <string name="password_dont_match">As senhas não coincidem</string>
+    <string name="lock_on_minimize">Bloquear ao minimizar</string>
+    <string name="lock_on_minimize_subtitle">Se esta opção estiver desativada, o aplicativo só será encerrado quando for completamente descarregado da memória</string>
+    <string name="verify_your_identity_to_continue">Verifique sua identidade para continuar</string>
+    <string name="verify_your_identity_to_access_call">Verifique sua identidade para acessar esta chamada</string>
+    <string name="lock_timeout">Tempo limite de bloqueio</string>
+    <string name="immediately_on_exit">Imediatamente ao sair</string>
+    <string name="after_1_minute">Após 1 minuto</string>
+    <string name="after_5_minutes">Após 5 minutos</string>
+    <string name="after_15_minutes">Após 15 minutos</string>
+    <string name="after_30_minutes">Após 30 minutos</string>
+
+    <string name="manage_contacts">Gerenciar contatos</string>
+    <string name="manage_contacts_subtitle">Contatos privados, contas para mostrar e limpar sua lista</string>
+    <string name="display">Tela</string>
+    <string name="sort_by">Ordenar por</string>
+    <string name="name_format">Formato do nome</string>
+    <string name="first_name_first">Nome primeiro</string>
+    <string name="last_name_first">Sobrenome primeiro</string>
+    <string name="merge_and_fix">Mesclar e corrigir</string>
+    <string name="standardize">Padronizar</string>
+    <string name="standardize_phone_numbers">Padronizar números de telefone</string>
+    <string name="standardize_phone_numbers_subtitle">Remover espaços e caracteres especiais dos números de telefone</string>
+    <string name="total_contacts">Total de contatos</string>
+    <string name="contacts_with_changes">Contatos com alterações</string>
+    <string name="numbers_to_standardize">Números a padronizar</string>
+    <string name="all_numbers_are_already_standardized">✅ Todos os números já estão padronizados!</string>
+    <string name="examples_of_changes">Exemplos de alterações:</string>
+    <string name="and_more">E %s mais…</string>
+
+    <string name="contacts_trash_title">Lixeira</string>
+    <string name="contacts_trash_empty_title">A lixeira está vazia</string>
+    <string name="contacts_trash_empty_desc">Os contatos excluídos com a lixeira ativada aparecerão aqui por 30 dias antes de serem removidos permanentemente.</string>
+    <string name="contacts_trash_header_hint">Os itens na lixeira são excluídos permanentemente após 30 dias</string>
+    <string name="contacts_trash_restore_action">Restaurar</string>
+    <string name="contacts_trash_delete_action">Excluir permanentemente</string>
+    <string name="contacts_trash_delete_action_subtitle">Excluir permanentemente «%1$s»? Esta ação não pode ser desfeita.</string>
+    <string name="contacts_trash_empty_all">Esvaziar lixeira</string>
+    <string name="contacts_trash_empty_all_confirm_title">Esvaziar a lixeira?</string>
+    <string name="contacts_trash_empty_all_confirm_msg">Todos os %1$d contatos na lixeira serão excluídos permanentemente. Esta ação não pode ser desfeita.</string>
+    <string name="contacts_trash_restored_toast">%1$s restaurado</string>
+    <string name="contacts_trash_days_left">Restam %1$s dias</string>
+    <string name="settings_contacts_trash_title">Lixeira para contatos excluídos</string>
+    <string name="settings_contacts_trash_supporting">Manter os contatos excluídos na lixeira por 30 dias antes de removê-los permanentemente</string>
+    <string name="settings_contacts_trash_view_supporting">Ver e restaurar contatos excluídos (%1$d na lixeira)</string>
+    <string name="trash_contact">Mover para a lixeira</string>
+    <string name="trash_contact_subtitle">Mover este contato para a lixeira? Ele pode ser restaurado em até 30 dias.</string>
+    <string name="trash_contacts_subtitle">Mover %s contatos selecionados para a lixeira? Eles podem ser restaurados em até 30 dias.</string>
+
+    <string name="merging_contacts">Mesclar contatos</string>
+    <string name="merging_contacts_subtitle">Encontrar e mesclar contatos duplicados</string>
+    <string name="merging_contacts_description">Os contatos mesclados são múltiplas entradas de diferentes contas vinculadas em uma só. Você pode editar cada fonte separadamente ou desvinculá-las.</string>
+    <string name="no_duplicates_found">Nenhum duplicado encontrado</string>
+    <string name="duplicates_in">Duplicados em: %s</string>
+    <string name="merge_duplicates">Mesclar duplicados (%s)</string>
+
+    <string name="unmerging_contacts">Desvincular contatos</string>
+    <string name="unmerging_contacts_subtitle">Encontrar e desvincular contatos mesclados</string>
+    <string name="unmerging_contacts_description">As informações do contato vêm de múltiplas fontes. Selecione uma para editar, ou desvincule todas para tê-las como contatos separados.</string>
+    <string name="no_merged_contacts_found">Nenhum contato mesclado encontrado</string>
+    <string name="merged_from_sources">Mesclado de %s fontes</string>
+    <string name="unlink">Desvincular</string>
+    <string name="warning_cannot_be_undone">⚠️ Esta ação não pode ser desfeita.</string>
+
+    <string name="managing_contact_sources">Gerenciar fontes de contatos</string>
+    <string name="managing_contact_sources_subtitle">Escolha quais contas mostrar em sua lista</string>
+    <string name="managing_contact_sources_description">Selecione quais contas devem estar visíveis em sua lista de contatos. Desmarcar uma conta ocultará seus contatos, mas não os excluirá.</string>
+    <string name="contact_sources">Fontes de contatos</string>
+    <string name="contacts_stored_on_app">Contatos armazenados no aplicativo</string>
+    <string name="contacts_stored_on_device">Contatos armazenados no dispositivo</string>
+
+    <string name="private_contacts">Contatos privados</string>
+    <string name="private_contacts_subtitle">Gerencie seus contatos locais criptografados</string>
+
+    <!-- Voicemail -->
+    <string name="settings_voicemail_title">Correio de voz</string>
+
+    <!-- Call -->
+    <string name="call_failed_airplane_mode">Não é possível fazer chamadas com o modo avião ativado</string>
+    <string name="call_failed_no_network">Falha na chamada: rede celular indisponível</string>
+    <string name="call_failed_restricted">Falha na chamada: chamada restrita</string>
+    <string name="call_failed_generic">Não foi possível completar a chamada</string>
+    <string name="no_valid_app_found">Nenhum aplicativo válido encontrado</string>
+    <string name="video_call">Chamada de vídeo</string>
+    <string name="voice_call">Chamada de voz</string>
+    <string name="call">Chamada</string>
+    <string name="incoming">Recebida</string>
+    <string name="outgoing">Feita</string>
+    <string name="missed">Perdida</string>
+    <string name="rejected">Rejeitada</string>
+    <string name="blocked">Bloqueada</string>
+    <string name="answer">Atender</string>
+    <string name="decline">Rejeitar</string>
+    <string name="answer_and_decline">Atender e encerrar outra chamada</string>
+    <string name="end_call">Encerrar chamada</string>
+    <string name="back_to_call">Voltar à chamada</string>
+    <string name="keypad">Teclado</string>
+    <string name="mute">Silenciar</string>
+    <string name="unmute">Ativar som</string>
+    <string name="audio_route_speaker">Alto-falante</string>
+    <string name="audio_route_handset">Telefone</string>
+    <string name="audio_route_headset">Fone de ouvido</string>
+    <string name="audio_route_bluetooth">Bluetooth</string>
+    <string name="audio_route_bluetooth_short">BT</string>
+    <string name="audio_output_title">Saída de áudio</string>
+    <string name="add_call">Adicionar chamada</string>
+    <string name="resume">Retomar</string>
+    <string name="swap">Trocar</string>
+    <string name="merge">Mesclar</string>
+    <string name="manage">Gerenciar</string>
+    <string name="conference">Conferência</string>
+    <string name="more">Mais</string>
+    <string name="hold">Em espera</string>
+    <string name="call_status_on_hold">Em espera</string>
+    <string name="call_status_ended">Chamada encerrada</string>
+    <string name="call_status_calling">Chamando…</string>
+    <string name="call_status_incoming">Chamada recebida</string>
+    <string name="call_status_connecting">Conectando…</string>
+    <string name="slide_to_answer">Deslize para atender</string>
+    <string name="swipe_up_to_answer">Deslize para cima para atender</string>
+    <string name="swipe_down_to_reject">Deslize para baixo para rejeitar</string>
+
+    <!-- Recents -->
+    <string name="recents">Recentes</string>
+    <string name="home_tab">Início</string>
+    <string name="call_history">Histórico de chamadas</string>
+    <string name="history_with">Histórico com %s</string>
+    <string name="no_call_history_found">Nenhum histórico de chamadas encontrado</string>
+    <string name="delete_call_logs">Excluir registros de chamadas</string>
+    <string name="delete_call_logs_selected">Tem certeza de que deseja excluir %s registros de chamadas selecionados?</string>
+    <string name="deleted_from_call_log">Excluído do registro de chamadas</string>
+    <string name="could_not_delete">Não foi possível excluir</string>
+    <string name="clear_all_filtered_logs">Limpar todos os registros filtrados</string>
+    <string name="clear_all_filtered_logs_selected">Isso excluirá todo o histórico de chamadas exibido. Esta ação não pode ser desfeita.</string>
+
+    <string name="action_block">Bloquear</string>
+    <string name="action_unblock">Desbloquear</string>
+    <string name="action_block_number">Bloquear um número</string>
+    <string name="action_unblock_number">Desbloquear um número</string>
+    <string name="contact_block">Bloquear contato</string>
+    <string name="contact_block_supporting">Bloquear chamadas recebidas e mensagens deste contato</string>
+    <string name="contact_unblock">Desbloquear contato</string>
+    <string name="contact_unblock_supporting">Permitir novamente chamadas e mensagens deste contato</string>
+    <string name="call_log_block_title">Bloquear números?</string>
+    <string name="call_log_block_message">As chamadas das %1$d entradas selecionadas serão bloqueadas.</string>
+
+    <string name="contact_call_background">Fundo da chamada</string>
+    <string name="contact_call_background_set">Imagem personalizada selecionada</string>
+    <string name="contact_call_background_none">Usar o fundo padrão</string>
+    <string name="contact_call_background_choose">Escolher uma imagem</string>
+    <string name="contact_call_background_change">Alterar imagem</string>
+    <string name="contact_call_background_remove">Remover fundo</string>
+    <string name="contact_call_background_saving">Salvando imagem…</string>
+    <string name="contact_call_background_error">Não foi possível salvar essa imagem</string>
+    <string name="contact_call_background_no_target">Salve o número como contato primeiro</string>
+    <string name="contact_call_background_preview">Pré-visualização do fundo da chamada</string>
+    <string name="settings_call_default_background">Fundo de chamada padrão</string>
+    <string name="settings_call_default_background_set">Uma imagem personalizada é exibida em cada chamada</string>
+    <string name="settings_call_default_background_none">Não definido — as chamadas usam o tema do aplicativo</string>
+    <string name="settings_interface_hide_avatar_with_bg">Ocultar foto de perfil com o fundo padrão</string>
+    <string name="settings_interface_hide_avatar_with_bg_supporting">Fundos de chamada personalizados sempre ocultam o avatar do chamador. Esta configuração se aplica apenas ao fundo padrão</string>
+    <string name="calling_card_customize_title">Personalizar</string>
+    <string name="calling_card_next">Próximo</string>
+    <string name="calling_card_no_photo">Nenhuma foto selecionada</string>
+    <string name="calling_card_photo_preview">Foto selecionada para a tela de chamada</string>
+    <string name="calling_card_action_camera">Câmera</string>
+    <string name="calling_card_action_gallery">Galeria</string>
+    <string name="calling_card_action_google_photos">Google Fotos</string>
+    <string name="calling_card_action_remove">Remover</string>
+    <string name="calling_card_camera_unavailable">Nenhum aplicativo de câmera está disponível neste dispositivo.</string>
+    <string name="calling_card_camera_failed">Não foi possível salvar essa foto. Tente novamente.</string>
+    <string name="calling_card_image_unreadable">Não foi possível abrir essa imagem. Escolha outra.</string>
+    <string name="calling_card_google_photos_not_installed">O Google Fotos não está instalado.</string>
+    <string name="calling_card_google_photos_use_gallery">Usar galeria</string>
+    <string name="calling_card_color_default">Tema</string>
+    <string name="calling_card_style_customized">Fonte e cor do texto personalizadas</string>
+    <string name="calling_card_font_system">Padrão</string>
+    <string name="calling_card_overrides_title">Fundos e estilos de chamada</string>
+    <string name="calling_card_overrides_subtitle">Gerenciar fundos e estilos para contatos e números</string>
+    <string name="calling_card_overrides_numbers">Números</string>
+    <string name="calling_card_overrides_empty">Ainda não há fundos ou estilos personalizados</string>
+    <string name="calling_card_override_badge_background">Fundo</string>
+    <string name="calling_card_override_badge_style">Estilo</string>
+    <string name="calling_card_override_deleted">Personalização removida</string>
+    <string name="calling_card_override_saved">Personalização salva</string>
+    <string name="calling_card_override_save_failed">Não foi possível salvar o fundo</string>
+    <string name="calling_card_override_unknown_contact">Contato nº %1$s</string>
+    <string name="calling_card_sync_warning_message">A aparência da tela de chamada é armazenada apenas neste aplicativo. Ela não é sincronizada com os Contatos Google ou outras agendas, porque eles não têm um campo para isso. As alterações aqui afetam apenas as chamadas neste aplicativo. Para transferir essas configurações e imagens de fundo para outro dispositivo, use Backup e restauração.</string>
+    <string name="calling_card_zoom_hint">Faça o gesto de pinça para ampliar, arraste para mover</string>
+    <string name="calling_card_reset_framing">Redefinir enquadramento</string>
+
+    <!-- Shortcuts -->
+    <string name="add_to_home_screen">Adicionar à tela inicial</string>
+    <string name="shortcut_view_contact_subtitle">O atalho abre a página de informações deste contato</string>
+    <string name="shortcut_call_subtitle">O atalho liga imediatamente para este contato</string>
+    <string name="shortcut_save_number">Primeiro, salve este número em seus contatos</string>
+
+    <!-- Contacts -->
+    <string name="contacts">Contatos</string>
+    <string name="view_contact">Ver contato</string>
+    <string name="view_contacts">Ver contatos</string>
+    <string name="contacts_settings">Configurações de contatos</string>
+    <string name="create_contact">Criar contato</string>
+    <string name="add_contact">Adicionar contato</string>
+    <string name="add_to_contact">Adicionar ao contato</string>
+    <string name="edit_contact">Editar contato</string>
+    <string name="contact_info">Informações do contato</string>
+    <string name="favorites">Favoritos</string>
+    <string name="message">Mensagem</string>
+    <string name="video">Vídeo</string>
+    <string name="email">E-mail</string>
+    <string name="default_number">Padrão</string>
+    <string name="recent_number">Recente</string>
+    <string name="recent_activity">Atividade recente</string>
+    <string name="add_to_favorites">Adicionar aos favoritos</string>
+    <string name="remove_from_favorites">Remover dos favoritos</string>
+    <string name="no_favorites_yet">Ainda não há favoritos</string>
+    <string name="no_favorites_yet_subtitle">Marque um contato com estrela para adicioná-lo aqui</string>
+    <string name="move_contact">Mover contato</string>
+    <string name="move_to_another_account">Mover para outra conta</string>
+    <string name="move_to_device_storage">Mover para o armazenamento do dispositivo</string>
+    <string name="contact_moved_successfully">Contato movido com sucesso</string>
+    <string name="save_to_account">Salvar na conta</string>
+    <string name="show_full_history">Mostrar histórico completo</string>
+    <string name="contact_qr">QR do contato</string>
+    <string name="tap_phone_to_share_NFC">Toque no telefone para compartilhar via NFC</string>
+    <string name="nfc_is_turned_off">O NFC está desativado</string>
+    <string name="phone_number">Número de telefone</string>
+    <string name="name">Nome</string>
+    <string name="prefix">Prefixo</string>
+    <string name="prefix_description">Sr., Sra., Dr., etc.</string>
+    <string name="first_name">Primeiro nome</string>
+    <string name="middle_name">Nome do meio</string>
+    <string name="middle_name_description">Nome do meio ou inicial</string>
+    <string name="last_name">Sobrenome</string>
+    <string name="suffix">Sufixo</string>
+    <string name="suffix_description">Jr., Sr., III, etc.</string>
+    <string name="nickname">Apelido</string>
+    <string name="nickname_description">Nome curto ou apelido</string>
+    <string name="company">Empresa</string>
+    <string name="job_title">Cargo</string>
+    <string name="job_title_description">Cargo na empresa</string>
+    <string name="add_field">Adicionar campo</string>
+    <string name="add_phone">Adicionar telefone</string>
+    <string name="add_email">Adicionar e-mail</string>
+    <string name="add_event">Adicionar evento</string>
+    <string name="add_address">Adicionar endereço</string>
+    <string name="add_note">Adicionar nota</string>
+    <string name="add_photo">Adicionar uma foto</string>
+    <string name="contact_ringtone">Toque do contato</string>
+    <string name="unsaved_changes">Alterações não salvas</string>
+    <string name="unsaved_changes_subtitle">Deseja salvar suas alterações antes de sair?</string>
+    <string name="ringtone_custom">Personalizado</string>
+    <plurals name="contacts_count">
+        <item quantity="one">%d contato</item>
+        <item quantity="many">%d contatos</item>
+        <item quantity="other">%d contatos</item>
+    </plurals>
+    <plurals name="add_to_favorites_confirmation">
+        <item quantity="one">Adicionar %d contato aos favoritos?</item>
+        <item quantity="many">Adicionar %d contatos aos favoritos?</item>
+        <item quantity="other">Adicionar %d contatos aos favoritos?</item>
+    </plurals>
+    <plurals name="remove_from_favorites_confirmation">
+        <item quantity="one">Remover %d contato dos favoritos?</item>
+        <item quantity="many">Remover %d contatos dos favoritos?</item>
+        <item quantity="other">Remover %d contatos dos favoritos?</item>
+    </plurals>
+    <string name="view_only">Apenas visualização</string>
+    <string name="no_contact_details">Sem detalhes de contato</string>
+
+    <!-- Permission -->
+    <string name="allow">Permitir</string>
+    <string name="call_history_permission">O Rill Phone precisa de acesso aos seus registros de chamadas para mostrar sua atividade recente e chamadas perdidas.</string>
+    <string name="contacts_permission">Permissão de contatos necessária</string>
+    <string name="contacts_permission_description">Para visualizar seus contatos, permita o acesso aos contatos.</string>
+    <string name="search_contacts_permission_description">Para pesquisar seus contatos e identificar chamadas recebidas, permita o acesso aos contatos.</string>
+    <string name="save_local_blocked_by_system">Não é possível salvar um contato local: a conta padrão do sistema para novos contatos está definida como uma conta na nuvem. Altere-a nas configurações do sistema ou escolha outra conta.</string>
+    <string name="fsi_banner_title">As chamadas em tela cheia são limitadas</string>
+    <string name="fsi_banner_message">As chamadas recebidas podem não ser exibidas corretamente na tela de bloqueio. Permita notificações em tela cheia para que as chamadas apareçam corretamente quando a tela estiver bloqueada.</string>
+
+    <!-- Default Dialer -->
+    <string name="default_phone_number_cleared">Número de telefone padrão limpo</string>
+    <string name="set_as_default">Definir como padrão</string>
+    <string name="clear_default">Limpar padrão</string>
+    <string name="default_phone_set">%s definido como padrão</string>
+    <string name="default_dialer_title">Definir Rill Phone como padrão</string>
+    <string name="default_dialer_subtitle">O Rill Phone só pode iniciar e receber chamadas se for seu aplicativo de telefone padrão</string>
+    <string name="default_dialer_warning">O aplicativo não pode funcionar sem esta permissão. Por favor, tente novamente.</string>
+
+    <!-- Call notes -->
+    <string name="notes">Notas</string>
+    <string name="notes_contact">Observações</string>
+    <string name="call_notes">Notas de chamadas</string>
+    <string name="about_call_notes">Sobre as notas de chamadas</string>
+    <string name="about_call_notes_subtitle">Notas rápidas que você faz durante uma chamada. Elas são armazenadas localmente nos arquivos do aplicativo, vinculadas ao número de telefone (não são sincronizadas com os Contatos Google e outros). Cada número tem sua própria nota privada, que só pode ser acessada a partir do registro de chamadas nos detalhes do contato dentro do aplicativo ou a partir da guia \"Notas de chamadas\".</string>
+    <string name="type_your_note">Digite sua nota…</string>
+    <string name="no_notes_yet">Ainda não há notas</string>
+    <string name="no_notes_yet_subtitle">As notas feitas durante as chamadas aparecem aqui</string>
+    <string name="delete_notes">Excluir notas</string>
+    <string name="delete_notes_subtitle">Tem certeza de que deseja excluir %s notas selecionadas?</string>
+    <string name="delete_note">Excluir nota</string>
+    <string name="delete_note_subtitle">Excluir nota para %s?"</string>
+
+    <!-- Times -->
+    <string name="just_now">Agora mesmo</string>
+    <string name="yesterday">Ontem</string>
+    <string name="today">Hoje</string>
+    <string name="seconds_letter">%ds</string>
+    <string name="minutes_letter">%dm</string>
+    <string name="hours_letter">%dh</string>
+    <string name="days_letter">%dd</string>
+
+    <!-- Phone numbers -->
+    <string name="no_label">Sem rótulo</string>
+    <string name="custom_label">Rótulo personalizado</string>
+    <string name="change_label">Alterar rótulo</string>
+    <string name="mobile">Celular</string>
+    <string name="main_number">Principal</string>
+    <string name="home">Casa</string>
+    <string name="work">Trabalho</string>
+    <string name="work_fax">Fax do trabalho</string>
+    <string name="home_fax">Fax de casa</string>
+    <string name="pager">Pager</string>
+    <string name="other">Outro</string>
+    <string name="send_whatsapp">Enviar pelo WhatsApp</string>
+
+    <!-- Events -->
+    <string name="other_information">Outras informações</string>
+    <string name="birthday">Aniversário</string>
+    <string name="anniversary">Aniversário de casamento</string>
+
+    <!-- Dialpad -->
+    <string name="add_pause">Adicionar pausa de 2 seg.</string>
+    <string name="add_wait">Adicionar espera</string>
+    <string name="suggested">Sugerido</string>
+
+    <!-- Onboarding -->
+    <string name="skip">Pular</string>
+    <string name="page_title_one">Privado por design</string>
+    <string name="page_subtitle_one">Seus contatos permanecem no seu dispositivo. Nunca enviamos, rastreamos ou compartilhamos seus dados com ninguém. Nunca.</string>
+    <string name="page_title_two">Código aberto e transparente</string>
+    <string name="page_subtitle_two">Zero telemetria. Zero anúncios. Zero rastreamento. Controle total sobre sua comunicação.</string>
+    <string name="page_title_three">Rápido e confiável</string>
+    <string name="page_subtitle_three">Pesquisa T9 instantânea, animações suaves e chamadas extremamente rápidas. Apenas um aplicativo de telefone que funciona.</string>
+    <string name="page_title_warning">Em desenvolvimento</string>
+    <string name="page_subtitle_warning">Este aplicativo ainda está em desenvolvimento. Alguns recursos podem não funcionar como esperado. Use com cuidado e relate quaisquer problemas encontrados.</string>
+
+    <!-- Call notifications (CallService) -->
+    <string name="notif_channel_blocked_calls_silent">Chamadas bloqueadas (silenciosas)</string>
+    <string name="notif_channel_locked_screen_incoming_calls">Notificação de chamada na tela bloqueada</string>
+    <string name="notif_channel_silent_in_call">Silencioso durante a chamada</string>
+    <string name="notif_channel_outgoing_calls">Chamadas feitas</string>
+    <string name="notif_channel_incoming_calls">Chamadas recebidas</string>
+    <string name="notif_channel_fullscreen_incoming_calls">Chamadas recebidas (tela cheia)</string>
+    <string name="notif_channel_missed_calls">Chamadas perdidas</string>
+    <string name="notif_blocked_call_title">Chamada bloqueada</string>
+    <string name="notif_blocked_call_text">Chamada bloqueada de %1$s</string>
+    <string name="notif_missed_call_title">Chamada perdida</string>
+    <string name="notif_missed_call_text">Chamada perdida de %1$s às %2$s</string>
+    <string name="notif_via_sim">via %1$s</string>
+    <string name="notif_active_call">Chamada ativa</string>
+    <string name="notif_call_back">Retornar chamada</string>
+
+    <!-- Backup & Restore -->
+    <string name="backup_and_restore">Backup e restauração</string>
+    <string name="backup_and_restore_supporting">Salve as configurações do aplicativo, os fundos de chamada, os contatos e os registros de chamadas em um arquivo</string>
+
+    <!-- Backup screen: tabs -->
+    <string name="create_backup">Criar backup</string>
+    <string name="restore_backup">Restaurar backup</string>
+
+    <!-- Backup screen: create tab -->
+    <string name="select_data_to_backup">Selecione os dados a incluir no seu arquivo de backup</string>
+    <string name="backup_settings_supporting">Preferências do aplicativo, incluindo fontes personalizadas (a aparência da tela de chamada é copiada separadamente)</string>
+    <string name="backup_contacts_supporting">Lista de contatos do dispositivo e locais</string>
+    <string name="backup_private_contacts_supporting">Contatos privados armazenados apenas neste aplicativo (não na agenda do sistema)</string>
+    <string name="backup_call_backgrounds_title">Aparência da tela de chamada</string>
+    <string name="backup_call_backgrounds_supporting">Fundos e estilos dos contatos (fonte, cor, desfoque), a aparência padrão da tela de chamada e todos os arquivos de imagem de fundo</string>
+    <string name="backup_call_logs_supporting">Histórico e registros de chamadas do dispositivo</string>
+    <string name="backup_call_notes_supporting">Notas de contatos e notas independentes gerais</string>
+    <string name="backup_recordings_supporting">Gravações de áudio, favoritos, notas e preferências do gravador</string>
+    <string name="backup_share_button">Compartilhar backup</string>
+    <string name="backup_save_button">Salvar backup</string>
+    <string name="backup_auto_backup_title">Backup automático</string>
+    <string name="backup_auto_backup_enabled">Ativado · Backups automáticos agendados</string>
+    <string name="backup_auto_backup_disabled">Desativado · Configurar backups automáticos</string>
+
+    <!-- Auto backup screen: main -->
+    <string name="auto_backup_settings_title">Configurações de backup automático</string>
+    <string name="auto_backup_enabled_supporting">O backup automático está ativado</string>
+    <string name="auto_backup_disabled_supporting">Ative para criar backups automáticos dos seus dados</string>
+
+    <!-- Auto backup screen: folder -->
+    <string name="auto_backup_folder_title">Pasta de backup</string>
+    <string name="auto_backup_folder_none">Nenhuma pasta selecionada</string>
+    <string name="auto_backup_folder_none_hint">Nenhuma pasta selecionada • Toque para escolher uma pasta de backup</string>
+
+    <!-- Auto backup screen: what to backup -->
+    <string name="auto_backup_what_title">O que fazer backup</string>
+    <string name="auto_backup_what_summary_none">Nada selecionado</string>
+
+    <!-- Auto backup screen: interval -->
+    <string name="auto_backup_every_title">Fazer backup a cada:</string>
+    <string name="auto_backup_interval_value_label">Valor</string>
+    <plurals name="auto_backup_unit_minutes">
+        <item quantity="one">Minuto</item>
+        <item quantity="other">Minutos</item>
+    </plurals>
+    <plurals name="auto_backup_unit_hours">
+        <item quantity="one">Hora</item>
+        <item quantity="other">Horas</item>
+    </plurals>
+    <plurals name="auto_backup_unit_days">
+        <item quantity="one">Dia</item>
+        <item quantity="other">Dias</item>
+    </plurals>
+
+    <!-- Auto backup screen: auto delete section -->
+    <string name="auto_backup_delete_section">Exclusão automática de backups</string>
+    <string name="auto_backup_delete_by_time_title">Excluir backups automaticamente por idade</string>
+    <string name="auto_backup_delete_by_time_supporting">Excluir backups mais antigos que:</string>
+    <string name="auto_backup_delete_amount_label">Quantidade</string>
+    <string name="auto_backup_delete_by_count_title">Excluir backups automaticamente por quantidade</string>
+    <string name="auto_backup_delete_by_count_supporting">Número máximo de backups a manter:</string>
+    <string name="auto_backup_delete_count_label">Número</string>
+
+    <!-- Backup screen: restore tab -->
+    <string name="restore_select_file_hint">Selecione um arquivo de backup .rphone do seu armazenamento</string>
+    <string name="restore_no_file_selected">Nenhum arquivo de backup selecionado</string>
+    <string name="restore_tap_to_choose">Toque para escolher um arquivo de backup para restaurar</string>
+    <string name="restore_tap_to_choose_another">Toque para escolher outro arquivo de backup para restaurar</string>
+    <string name="restore_file_size">%1$d KB</string>
+    <string name="restore_select_items_hint">Selecione os itens a restaurar deste arquivo</string>
+    <string name="restore_not_in_backup">Não presente neste backup</string>
+    <string name="restore_selected_button">Restaurar selecionados</string>
+    <string name="restore_backup_version">Versão do backup: %1$d</string>
+    <string name="restore_backup_created_at">Criado em: %1$s</string>
+    <string name="restore_backup_newer_version_warning">Este backup foi criado por uma versão mais recente do aplicativo (backup v%1$d, aplicativo v%2$d). Alguns dados podem não ser restaurados corretamente.</string>
+
+    <!-- Backup screen: dialogs -->
+    <string name="backup_creating_title">Criando backup…</string>
+    <string name="backup_creating_message">Aguarde enquanto seu arquivo de backup está sendo criado.</string>
+    <string name="backup_restoring_title">Restaurando backup…</string>
+    <string name="backup_restoring_message">Aguarde enquanto os dados selecionados são restaurados.</string>
+    <string name="backup_success_title">Backup criado</string>
+    <string name="backup_success_message">Seu arquivo de backup foi criado com sucesso:\n%1$s</string>
+    <string name="restore_success_title">Restauração concluída</string>
+    <string name="restore_success_message">Seus dados e configurações foram restaurados com sucesso. Recomenda-se reiniciar o aplicativo para aplicar todas as alterações visuais.</string>
+    <string name="backup_error_title">Operação falhou</string>
+    <string name="backup_error_save">Falha ao salvar o backup</string>
+    <string name="backup_error_create">Falha ao criar o backup</string>
+    <string name="backup_error_restore">Falha na restauração</string>
+    <string name="backup_error_read_file">Falha ao ler o arquivo de backup</string>
+    <string name="backup_error_unknown">Erro desconhecido durante a restauração</string>
+
+    <!-- Backup encryption -->
+    <string name="backup_encryption_section">Criptografia de backups</string>
+    <string name="backup_encryption_title">Criptografia</string>
+    <string name="backup_encryption_mode_none">Desativado (sem criptografia)</string>
+    <string name="backup_encryption_mode_none_supporting">Arquivo .rphone padrão sem criptografia</string>
+    <string name="backup_encryption_mode_passphrase">Frase secreta (portátil)</string>
+    <string name="backup_encryption_mode_passphrase_supporting">AES-256-GCM com senha. Restauração em qualquer dispositivo.</string>
+    <string name="backup_encryption_mode_keystore">Bloqueio do dispositivo (Keystore)</string>
+    <string name="backup_encryption_mode_keystore_supporting">Chave de hardware desbloqueada por biometria ou bloqueio de tela. Restauração apenas neste dispositivo, enquanto o aplicativo não for desinstalado, reinstalado ou tiver seus dados apagados.</string>
+    <string name="backup_encryption_mode_keystore_unavailable">Configure um bloqueio de tela (PIN, padrão, senha ou biometria) nas configurações do Android para usar a criptografia Bloqueio do dispositivo.</string>
+    <string name="backup_encryption_passphrase_hint">Protegido com AES-256-GCM. Você digitará uma frase secreta ao salvar e poderá restaurar este backup em qualquer dispositivo.</string>
+    <string name="backup_encryption_keystore_hint">Protegido pelo Keystore de hardware Android deste dispositivo. A chave não pode ser copiada nem transferida. Este backup só pode ser restaurado neste dispositivo, e apenas enquanto o aplicativo não for desinstalado, reinstalado ou tiver seus dados apagados. Atualizar o aplicativo não afeta a restauração. O backup torna-se irrecuperável após trocar de dispositivo, restaurar os padrões de fábrica, desinstalar ou reinstalar o aplicativo, ou apagar seus dados.</string>
+    <string name="backup_encryption_change_passphrase">Alterar frase secreta</string>
+    <string name="backup_encryption_change_passphrase_supporting">Atualizar a frase secreta usada nos backups automáticos agendados</string>
+    <string name="backup_encryption_passphrase_not_set">Frase secreta não definida • Toque para configurar</string>
+    <string name="backup_passphrase_set_title">Definir frase secreta do backup</string>
+    <string name="backup_passphrase_set_supporting">Criptografa seu backup com AES-256-GCM. Se você esquecer esta frase secreta, o backup não poderá ser recuperado.</string>
+    <string name="backup_passphrase_label">Frase secreta</string>
+    <string name="backup_passphrase_confirm_label">Confirmar frase secreta</string>
+    <string name="backup_passphrase_show">Mostrar frase secreta</string>
+    <string name="backup_passphrase_hide">Ocultar frase secreta</string>
+    <string name="backup_passphrase_error_short">A frase secreta deve ter pelo menos 6 caracteres</string>
+    <string name="backup_passphrase_error_mismatch">As frases secretas não coincidem</string>
+    <string name="backup_passphrase_enter_title">Desbloquear backup criptografado</string>
+    <string name="backup_passphrase_enter_supporting">Digite a frase secreta usada para criptografar este arquivo de backup.</string>
+    <string name="backup_passphrase_unlock_button">Desbloquear</string>
+    <string name="backup_passphrase_incorrect">Frase secreta incorreta. Tente novamente.</string>
+    <string name="backup_keystore_prompt_title">Desbloquear backup criptografado</string>
+    <string name="backup_keystore_prompt_subtitle">Autentique-se para descriptografar este backup Bloqueio do dispositivo</string>
+    <string name="backup_keystore_wrong_device_title">Bloqueado em outro dispositivo</string>
+    <string name="backup_keystore_wrong_device_message">Este backup foi criptografado com a chave de hardware de outro dispositivo ou de uma instalação anterior do aplicativo e não pode ser descriptografado aqui.</string>
+    <string name="backup_encrypted_locked_passphrase">Criptografado com frase secreta • Toque em Desbloquear para inspecionar e restaurar</string>
+    <string name="backup_encrypted_locked_keystore">Criptografado com Bloqueio do dispositivo • Autentique-se para inspecionar e restaurar</string>
+    <string name="backup_encrypted_badge_passphrase">Criptografado · Frase secreta (AES-256-GCM)</string>
+    <string name="backup_encrypted_badge_keystore">Criptografado · Bloqueio do dispositivo (Keystore)</string>
+    <string name="backup_unlocking_title">Desbloqueando backup…</string>
+    <string name="backup_unlocking_message">Derivando a chave de criptografia e verificando a integridade do backup.</string>
+    <string name="backup_error_invalid_file">Este arquivo não é um backup RPhone válido ou compatível.</string>
+    <string name="backup_error_keystore_unavailable">A criptografia Bloqueio do dispositivo requer um bloqueio de tela (PIN, padrão, senha ou biometria) configurado neste dispositivo.</string>
+    <string name="backup_error_passphrase_save_failed">Não foi possível salvar com segurança a frase secreta do backup automático.</string>
+
+    <!-- Pocket Mode -->
+    <string name="pocket_mode_active">Modo bolso ativo</string>
+    <string name="pocket_mode_active_description">Os toques na tela estão bloqueados para evitar toques acidentais no bolso.</string>
+    <string name="pocket_mode_dismiss">Desativar proteção de toque</string>
+
+    <!-- Call Analytics -->
+    <string name="settings_call_analytics_title">Análise de chamadas</string>
+    <string name="settings_call_analytics_supporting">Acompanhe métricas de chamadas, estatísticas de tempo de conversa, horários de pico e informações de contatos frequentes</string>
+    <string name="call_analytics_disabled_title">Análise de chamadas desativada</string>
+    <string name="call_analytics_disabled_desc">A análise de chamadas e o acompanhamento do tempo de conversa estão atualmente desativados. Ative esta opção para calcular o tempo de conversa, os horários de pico e as informações de contatos.</string>
+    <string name="call_analytics_enable_action">Ativar análise</string>
+    <string name="this_week">Esta semana</string>
+    <string name="this_month">Este mês</string>
+    <string name="all_time">Todo o período</string>
+    <string name="total_talk_time">Tempo total de conversa</string>
+    <string name="total_calls">Total de chamadas</string>
+    <string name="avg_duration">Duração média</string>
+    <string name="call_volume">Volume de chamadas</string>
+    <string name="call_breakdown">Detalhamento de chamadas</string>
+    <string name="sim_usage_breakdown">Uso de SIM</string>
+    <string name="most_talked_persons">Pessoas mais contatadas</string>
+    <string name="no_call_records_this_period">Nenhum registro de chamada encontrado para este período</string>
+    <string name="total_calls_in_number">%1$s chamadas (rec: %2$s, feit: %3$s, perd: %4$s)</string>
+
+    <!-- Busy Mode -->
+    <string name="busy_mode">Modo ocupado</string>
+    <string name="busy_duration_title">Ativar Modo Ocupado</string>
+    <string name="busy_half_hour">Por 30 minutos</string>
+    <string name="busy_one_hour">Por 1 hora</string>
+    <string name="busy_two_hours">Por 2 horas</string>
+    <string name="busy_indefinite">Até eu desligar</string>
+    <string name="busy_active">Modo Ocupado está ativado</string>
+    <string name="busy_until">Ocupado até %1$s</string>
+    <string name="busy_turn_on">Ativar</string>
+    <string name="busy_turn_off">Desativar</string>
+    <string name="busy_mode_subtitle">Recusar chamadas automaticamente e enviar uma resposta SMS automática. Alternável pelas Configurações rápidas</string>
+    <string name="busy_mode_message">Mensagem de resposta automática</string>
+    <string name="busy_mode_message_subtitle">Mensagem enviada automaticamente quando o modo ocupado recusa uma chamada</string>
+    <string name="busy_mode_default_message">Estou ocupado agora, me ligue mais tarde</string>
+    <string name="busy_mode_call_rejected_toast">Chamada recusada (modo ocupado).</string>
+    <string name="busy_mode_call_rejected_sent_sms_toast">Chamada recusada (modo ocupado). SMS enviado.</string>
+    <string name="edit_busy_message">Editar a mensagem do modo ocupado</string>
+    <string name="busy_mode_permission_required">Conceda permissão para enviar SMS nas configurações do aplicativo</string>
+    <string name="busy_mode_exceptions">Exceções</string>
+    <string name="busy_mode_exceptions_subtitle">Permitir que os contatos e números selecionados toquem normalmente enquanto o modo ocupado está ativado</string>
+    <string name="busy_mode_exceptions_none">Sem exceções</string>
+    <plurals name="busy_mode_exceptions_count">
+        <item quantity="one">%d exceção</item>
+        <item quantity="other">%d exceções</item>
+    </plurals>
+    <string name="busy_mode_exceptions_select_contacts">Selecionar contatos salvos</string>
+    <string name="busy_mode_exceptions_select_contacts_subtitle">Escolha um ou mais contatos salvos com permissão para ignorar o modo ocupado</string>
+    <string name="busy_mode_exceptions_add_number">Adicionar número de telefone</string>
+    <string name="busy_mode_exceptions_add_number_subtitle">Digite um número de telefone manualmente para ignorar o modo ocupado</string>
+    <string name="busy_mode_exceptions_saved_contacts_section">Contatos salvos</string>
+    <string name="busy_mode_exceptions_manual_numbers_section">Números adicionados manualmente</string>
+    <string name="busy_mode_exceptions_empty_title">Sem exceções para o modo ocupado</string>
+    <string name="busy_mode_exceptions_empty_description">Os contatos selecionados e os números adicionados manualmente tocarão normalmente quando o modo ocupado estiver ativado. Os números bloqueados permanecem sempre bloqueados.</string>
+    <string name="busy_mode_exceptions_invalid_number">Digite um número de telefone válido</string>
+    <string name="busy_mode_exceptions_duplicate_number">Este número de telefone já está nas suas exceções</string>
+    <string name="busy_mode_exceptions_contacts_permission_required">Permita o acesso aos contatos para selecionar contatos salvos</string>
+    <string name="busy_mode_exceptions_remove_action">Remover exceção</string>
+
+    <!-- Caller UI: Hide Saved Contact Phone Numbers -->
+    <string name="hide_saved_contact_numbers">Ocultar números dos contatos salvos</string>
+    <string name="hide_saved_contact_numbers_subtitle">Mostrar apenas o nome do contato durante as chamadas e na bolha de chamada flutuante. Os chamadores desconhecidos continuam mostrando números</string>
+
+    <!-- Avatar Cropping -->
+    <string name="crop_avatar_title">Recortar e girar</string>
+    <string name="action_crop">Recortar</string>
+    <string name="action_rotate">Girar</string>
+
+    <!-- Swipe Actions and Tap -->
+    <string name="settings_swipe_and_taps_title">Deslizes e toques</string>
+    <string name="settings_swipe_and_taps_supporting">Defina o que acontece ao deslizar ou tocar</string>
+    <string name="settings_swipe_actions_enable">Ativar gestos de deslize</string>
+    <string name="settings_swipe_actions_enable_supporting">Deslize para a esquerda ou direita sobre os itens da lista para acionar ações</string>
+    <string name="settings_swipe_right_action">Ações ao deslizar para a direita</string>
+    <string name="settings_swipe_right_action_second">Ação secundária ao deslizar para a direita</string>
+    <string name="settings_swipe_left_action">Ações ao deslizar para a esquerda</string>
+    <string name="settings_swipe_left_action_second">Ação secundária ao deslizar para a esquerda</string>
+    <string name="settings_swipe_actions_reset">Redefinir ações de deslize</string>
+    <string name="swipe_action_none">Nenhuma</string>
+    <string name="swipe_action_copy_number">Copiar número</string>
+
+    <!-- After-Call Screen & Auto-Redial -->
+    <string name="after_call_section_title">Tela após chamada</string>
+    <string name="after_call_enable_title">Mostrar tela após chamada</string>
+    <string name="after_call_enable_subtitle">Mostrar uma página de resumo com ações rápidas e rediscagem automática quando uma chamada termina</string>
+    <string name="after_call_auto_close_title">Atraso de fechamento automático</string>
+    <string name="after_call_auto_close_subtitle">Fecha automaticamente se você não interagir com a tela</string>
+    <string name="after_call_auto_close_never">Nunca (fechamento manual)</string>
+    <string name="after_call_seconds_option">%d segundos</string>
+    <string name="after_call_auto_redial_auto_start_title">Iniciar rediscagem automática sem resposta</string>
+    <string name="after_call_auto_redial_auto_start_subtitle">Iniciar automaticamente a contagem regressiva de rediscagem quando uma chamada feita fica sem resposta</string>
+    <string name="after_call_redial_attempts_title">Máximo de tentativas de rediscagem</string>
+    <string name="after_call_redial_attempts_option">%d tentativas</string>
+    <string name="after_call_redial_delay_title">Atraso entre rediscagens</string>
+
+    <string name="after_call_outcome_no_answer">Sem resposta</string>
+    <string name="after_call_outcome_busy">Linha ocupada</string>
+    <string name="after_call_outcome_declined">Chamada recusada</string>
+    <string name="after_call_outcome_failed">Chamada falhou</string>
+    <string name="after_call_outcome_canceled">Chamada cancelada</string>
+    <string name="after_call_closing_in">Fechando em %ds</string>
+
+    <string name="after_call_auto_redial_title">Rediscagem automática</string>
+    <string name="after_call_auto_redial_idle_subtitle">Repetir até %1$d vezes a cada %2$ds até atender</string>
+    <string name="after_call_auto_redial_start">Iniciar rediscagem automática</string>
+    <string name="after_call_auto_redial_countdown">Rediscando em %1$ds · Tentativa %2$d de %3$d</string>
+    <string name="after_call_auto_redial_dialing">Tentativa %1$d de %2$d…</string>
+    <string name="after_call_auto_redial_completed">Sem resposta após %d tentativas</string>
+    <string name="after_call_auto_redial_call_now">Ligar agora</string>
+    <string name="after_call_action_contact">Contato</string>
+
+    <string name="after_call_note_placeholder">Adicione uma nota rápida para esta chamada…</string>
+    <string name="after_call_note_saved">Nota salva</string>
+    <string name="after_call_block_confirm_title">Bloquear número?</string>
+    <string name="after_call_block_confirm_message">Bloquear chamadas e mensagens de %s?</string>
+    <string name="after_call_number_blocked_toast">Número bloqueado</string>
+    <string name="after_call_number_unblocked_toast">Número desbloqueado</string>
+</resources>

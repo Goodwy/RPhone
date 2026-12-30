@@ -15,7 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.navigation.NavController
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
 
 @Composable
 fun MenuTopAppBar(

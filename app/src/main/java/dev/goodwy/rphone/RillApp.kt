@@ -2,17 +2,28 @@ package dev.goodwy.rphone
 
 import android.app.Application
 import dev.goodwy.rphone.controller.util.DialpadT9
-import dev.goodwy.rphone.controller.util.PreferenceManager
-import dev.goodwy.rphone.view.screen.settings.KEY_SELECTED_APP_ICON
+import dev.goodwy.core.controller.util.PreferenceManager
+import dev.goodwy.rphone.feature.AppFeatures
 import dev.goodwy.rphone.view.screen.settings.applyIcon
-import dev.goodwy.rphone.view.screen.settings.buildIcons
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import org.koin.android.ext.koin.androidContext
+import org.koin.core.KoinApplication
 import org.koin.core.context.startKoin
+import kotlin.time.Duration.Companion.milliseconds
 
 class RillApp : Application() {
+
+    private lateinit var koinApp: KoinApplication
+    private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
     override fun onCreate() {
         super.onCreate()
-        startKoin {
+        AppFeatures.init(this)
+        koinApp = startKoin {
             androidContext(this@RillApp)
             modules(appModule)
         }
@@ -21,12 +32,14 @@ class RillApp : Application() {
     }
 
     private fun restoreSavedAppIcon() {
-        try {
-            val prefs = PreferenceManager(this)
-            val savedKey = prefs.getString(KEY_SELECTED_APP_ICON, "default") ?: "default"
-            val icons = buildIcons(this)
-            val entry = icons.find { it.key == savedKey } ?: icons.first()
-            applyIcon(this, prefs, entry)
-        } catch (_: Exception) {}
+        appScope.launch {
+            try {
+                val prefs: PreferenceManager = koinApp.koin.get()
+                val (iconKey, nameKey) = withTimeoutOrNull(3_000.milliseconds) {
+                    prefs.getIconAndNameSuspend()
+                } ?: ("default" to "default")
+                applyIcon(this@RillApp, iconKey, nameKey)
+            } catch (_: Throwable) {}
+        }
     }
 }

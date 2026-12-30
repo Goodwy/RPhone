@@ -14,15 +14,16 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.minus
+import androidx.compose.foundation.layout.plus
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.CallMade
 import androidx.compose.material.icons.automirrored.filled.CallMissed
 import androidx.compose.material.icons.automirrored.filled.CallReceived
 import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.rounded.Block
 import androidx.compose.material.icons.rounded.Call
-import androidx.compose.material.icons.rounded.CheckBox
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.History
@@ -41,16 +42,20 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
+import dev.goodwy.core.controller.util.formatDate
+import dev.goodwy.core.controller.util.formatSecondsToShortTimeString
+import dev.goodwy.core.modal.data.RecordingItem
+import dev.goodwy.core.view.components.RillIconButton
+import dev.goodwy.core.view.components.RillTextButton
+import dev.goodwy.core.view.theme.customColors
 import dev.goodwy.rphone.controller.util.forceLtr
-import dev.goodwy.rphone.controller.util.formatDate
-import dev.goodwy.rphone.controller.util.formatSecondsToShortTimeString
 import dev.goodwy.rphone.controller.util.getPhoneTypeText
 import dev.goodwy.rphone.controller.util.launchInternetSearch
 import dev.goodwy.rphone.modal.data.CallLogEntry
 import dev.goodwy.rphone.modal.data.SpamCategory
 import dev.goodwy.rphone.modal.db.SpamNumberEntity
-import dev.goodwy.rphone.view.theme.customColors
+import dev.goodwy.rphone.controller.util.numbersLikelyMatch
 
 @Composable
 fun CallLogTileSimple(
@@ -60,7 +65,9 @@ fun CallLogTileSimple(
     onCallClick: () -> Unit = {},
     selected: Boolean = false,
     showNumber: Boolean,
-    showSimLabel: Boolean
+    showSimLabel: Boolean,
+    matchingRecording: RecordingItem? = null,
+    onRecordingClick: ((RecordingItem) -> Unit)? = null,
 ) {
     val context   = LocalContext.current
     val icon = when (log.type) {
@@ -80,17 +87,18 @@ fun CallLogTileSimple(
         else                        -> stringResource(R.string.call)
     }
     val headlineText = if (showNumber) log.number.forceLtr() + "  •  " + typeText else typeText
-    val simLabel = if (showSimLabel && log.simLabel != null) " • " + log.simLabel else ""
+    val simLabel = if (showSimLabel && log.simLabel != null) log.simLabel + " • " else ""
+    val duration = if (log.duration > 0) " • " + context.formatSecondsToShortTimeString(log.duration.toInt()) else ""
     CallLogListItemSimple(
         headline = headlineText,
-        supporting = context.formatDate(log.date) + simLabel,
-//        trailing = if (log.duration > 0) "${android.text.format.DateUtils.formatElapsedTime(log.duration)}" else "",
-        trailing = if (log.duration > 0) context.formatSecondsToShortTimeString(log.duration.toInt()) else "",
+        supporting = simLabel + context.formatDate(log.date) + duration,
         leadingIcon = icon,
         iconContainerColor = if (log.type == CallLog.Calls.MISSED_TYPE || log.type == CallLog.Calls.REJECTED_TYPE) MaterialTheme.colorScheme.error else null,
         onClick = onClick,
         onLongClick = onLongClick,
-        selected = selected
+        selected = selected,
+        matchingRecording = matchingRecording,
+        onRecordingClick = onRecordingClick,
     )
 }
 
@@ -131,7 +139,12 @@ fun CallLogTile(
     Box(modifier = Modifier.fillMaxWidth()) {
         val simLabel = if (showSimLabel && log.simLabel != null) " • " + log.simLabel else ""
         val spamLabel = if (spamLabelRes != null) stringResource(spamLabelRes) + " • " else ""
-        val displayName = if (log.name == log.number) log.number.forceLtr() else log.name?.ifEmpty { log.number } ?: log.number.ifEmpty { "Unknown" }
+        val displayNumber = if (log.formattedNumber.isBlank()) stringResource(R.string.label_unknown_number) else log.formattedNumber.forceLtr()
+        val displayName =
+            if (log.name == log.number) displayNumber
+            else log.name?.ifBlank { displayNumber } ?: displayNumber.ifBlank { stringResource(R.string.label_unknown_number) }
+        val avatarName =
+            if (log.name == log.number) log.number.forceLtr() else log.name?.ifBlank { log.number } ?: log.number.ifBlank { "Unknown" }
         CallLogListItem(
             log = log,
             headline = buildString {
@@ -148,7 +161,7 @@ fun CallLogTile(
             },
             supportingTextColor = if (isMissed || spamLabelRes != null) MaterialTheme.colorScheme.error
                     else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.9f),
-            avatarName  = displayName,
+            avatarName  = avatarName,
             photoUri    = log.photoUri,
             supportingIcon = when (log.type) {
                 CallLog.Calls.MISSED_TYPE   -> Icons.AutoMirrored.Filled.CallMissed
@@ -189,7 +202,7 @@ fun CallLogTile(
                 DropdownMenuItem(
                     contentPadding = PaddingValues(start = 20.dp, end = 26.dp),
                     text = { Text(stringResource(R.string.select)) },
-                    leadingIcon = { Icon(Icons.Rounded.CheckBox, null) },
+                    leadingIcon = { Icon(Icons.Outlined.CheckCircle, null) },
                     onClick = {
                         showMenu = false
                         onLongClick(log)
@@ -295,6 +308,45 @@ fun CallLogTile(
                 }
             }
         }
+    }
+}
+
+fun findMatchingRecording(
+    log: CallLogEntry,
+    recordings: List<RecordingItem>,
+//    contactPhoneNumbers: List<String> = emptyList()
+): RecordingItem? {
+    if (recordings.isEmpty()) return null
+
+    // Call timestamps to match against (single or grouped dates)
+    val callTimestamps = listOf(log.date) //if (log.date.isNotEmpty()) log.dates else listOf(log.date)
+
+    // Filter recordings that belong to this phone number / contact
+    val candidateRecordings = recordings.filter { rec ->
+        val recDate = rec.date?.time ?: return@filter false
+        val numberMatches = numbersLikelyMatch(rec.phoneNumber, log.number) ||
+//                contactPhoneNumbers.any { numbersLikelyMatch(rec.phoneNumber, it) } ||
+                ((rec.phoneNumber.isBlank() || rec.phoneNumber == "Unknown") &&
+                        !rec.contactName.isNullOrBlank() && !log.name.isNullOrBlank() &&
+                        rec.contactName.equals(log.name, ignoreCase = true))
+
+        if (!numberMatches) return@filter false
+
+        // Timing match: check if recDate is close to any of the call's timestamps
+        // Allow up to 120s (2 mins) window before/after call start, or within call duration interval
+        callTimestamps.any { callStart ->
+            val diff = kotlin.math.abs(recDate - callStart)
+            val callDurationMs = log.duration * 1000L
+            diff <= 120_000L || (recDate in (callStart - 30_000L)..(callStart + callDurationMs + 30_000L))
+        }
+    }
+
+    if (candidateRecordings.isEmpty()) return null
+
+    // Pick the best match with the smallest timing difference to the closest call timestamp
+    return candidateRecordings.minByOrNull { rec ->
+        val recDate = rec.date!!.time
+        callTimestamps.minOf { callStart -> kotlin.math.abs(recDate - callStart) }
     }
 }
 

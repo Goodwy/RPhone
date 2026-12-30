@@ -56,7 +56,7 @@ import androidx.compose.ui.unit.dp
 import androidx.documentfile.provider.DocumentFile
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.goodwy.rphone.controller.util.AutoBackupManager
-import dev.goodwy.rphone.controller.util.PreferenceManager
+import dev.goodwy.core.controller.util.PreferenceManager
 import dev.goodwy.rphone.view.components.NavBarVisibilityState
 import dev.goodwy.rphone.view.components.RillAnimatedSection
 import dev.goodwy.rphone.view.components.RillExpressiveCard
@@ -66,12 +66,14 @@ import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootGraph
 import com.ramcosta.composedestinations.generated.destinations.DonateScreenDestination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
 import dev.goodwy.rphone.cardCornerExtraSmall
 import dev.goodwy.rphone.cardSpacedBy
 import dev.goodwy.rphone.controller.PurchaseHelper
 import dev.goodwy.rphone.controller.util.BackupEncryptionMode
 import dev.goodwy.rphone.controller.util.BackupKeystoreManager
+import dev.goodwy.rphone.controller.util.BackupManager.getAutoBackupEncryptionMode
+import dev.goodwy.rphone.controller.util.BackupManager.setAutoBackupEncryptionMode
 import dev.goodwy.rphone.controller.util.toast
 import dev.goodwy.rphone.icons.cycle
 import dev.goodwy.rphone.icons.home_storage_gear
@@ -90,7 +92,7 @@ import dev.goodwy.rphone.view.components.backupEncryptionModeLabel
 import dev.goodwy.rphone.view.components.doHapticIfNeed
 import dev.goodwy.rphone.view.components.shake
 import dev.goodwy.rphone.view.theme.MyColors.cardColor
-import dev.goodwy.rphone.view.theme.customColors
+import dev.goodwy.core.view.theme.customColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -149,6 +151,7 @@ fun AutoBackupScreen(
     var backupContacts by remember { mutableStateOf(prefs.isAutoBackupItemContacts()) }
     var backupPrivateContacts by remember { mutableStateOf(prefs.isAutoBackupItemPrivateContacts()) }
     var backupCallLogs by remember { mutableStateOf(prefs.isAutoBackupItemCallLogs()) }
+    var backupRecordings by remember { mutableStateOf(prefs.isAutoBackupItemRecordings()) }
 
     var showItemsDialog by remember { mutableStateOf(false) }
 
@@ -161,7 +164,7 @@ fun AutoBackupScreen(
     var autoDeleteCountValueText by remember { mutableStateOf(prefs.getAutoDeleteBackupsCountValue().toString()) }
 
     // Auto backup encryption state
-    var autoEncryptionMode by remember { mutableStateOf(prefs.getAutoBackupEncryptionMode()) }
+    var autoEncryptionMode by remember { mutableStateOf(getAutoBackupEncryptionMode(prefs)) }
     var hasAutoPassphrase by remember { mutableStateOf(BackupKeystoreManager.hasAutoBackupPassphrase(context)) }
     var showEncryptionModeDialog by remember { mutableStateOf(false) }
     var showAutoPassphraseDialog by remember { mutableStateOf(false) }
@@ -202,7 +205,7 @@ fun AutoBackupScreen(
     // Summary of selected backup items
     val backupItemsSummary = remember(
         backupSettings, backupCallingCards, backupNotes,
-        backupContacts, backupPrivateContacts, backupCallLogs
+        backupContacts, backupPrivateContacts, backupCallLogs, backupRecordings
     ) {
         val list = mutableListOf<String>()
         if (backupSettings) list.add(context.getString(R.string.settings))
@@ -211,6 +214,7 @@ fun AutoBackupScreen(
         if (backupPrivateContacts) list.add(context.getString(R.string.private_contacts))
         if (backupCallLogs) list.add(context.getString(R.string.recents))
         if (backupNotes) list.add(context.getString(R.string.call_notes))
+        if (backupRecordings) list.add(context.getString(R.string.call_recordings))
         if (list.isEmpty()) context.getString(R.string.auto_backup_what_summary_none) else list.joinToString(", ")
     }
 
@@ -773,12 +777,12 @@ fun AutoBackupScreen(
                         BackupKeystoreManager.clearAutoBackupPassphrase(context)
                         hasAutoPassphrase = false
                         autoEncryptionMode = BackupEncryptionMode.NONE
-                        prefs.setAutoBackupEncryptionMode(BackupEncryptionMode.NONE)
+                        setAutoBackupEncryptionMode(BackupEncryptionMode.NONE, prefs)
                     }
                     BackupEncryptionMode.PASSPHRASE -> {
                         if (hasAutoPassphrase) {
                             autoEncryptionMode = BackupEncryptionMode.PASSPHRASE
-                            prefs.setAutoBackupEncryptionMode(BackupEncryptionMode.PASSPHRASE)
+                            setAutoBackupEncryptionMode(BackupEncryptionMode.PASSPHRASE, prefs)
                         } else {
                             pendingSelectPassphraseMode = true
                             showAutoPassphraseDialog = true
@@ -797,7 +801,7 @@ fun AutoBackupScreen(
                                     if (ok) {
                                         hasAutoPassphrase = false
                                         autoEncryptionMode = BackupEncryptionMode.KEYSTORE
-                                        prefs.setAutoBackupEncryptionMode(BackupEncryptionMode.KEYSTORE)
+                                        setAutoBackupEncryptionMode(BackupEncryptionMode.KEYSTORE, prefs)
                                     } else {
                                         context.toast(context.getString(R.string.backup_error_keystore_unavailable))
                                     }
@@ -826,7 +830,7 @@ fun AutoBackupScreen(
                             hasAutoPassphrase = true
                             if (pendingSelectPassphraseMode) {
                                 autoEncryptionMode = BackupEncryptionMode.PASSPHRASE
-                                prefs.setAutoBackupEncryptionMode(BackupEncryptionMode.PASSPHRASE)
+                                setAutoBackupEncryptionMode(BackupEncryptionMode.PASSPHRASE, prefs)
                             }
                         } else {
                             context.toast(context.getString(R.string.backup_error_passphrase_save_failed))
@@ -888,6 +892,10 @@ fun AutoBackupScreen(
                     Triple(stringResource(R.string.call_notes), stringResource(R.string.backup_call_notes_supporting), backupNotes) to { checked: Boolean ->
                         backupNotes = checked
                         prefs.setAutoBackupItemNotes(checked)
+                    },
+                    Triple(stringResource(R.string.call_recordings), stringResource(R.string.backup_recordings_supporting), backupRecordings) to { checked: Boolean ->
+                        backupRecordings = checked
+                        prefs.setAutoBackupItemRecordings(checked)
                     },
                 )
 

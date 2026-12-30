@@ -21,6 +21,11 @@ Rill Phone is a modern, open-source dialer and contact manager designed for priv
   <img src="https://github.com/Goodwy/RPhone/blob/main/screenshots/6.png" width="32%" alt="Call Screen (Light theme)"/>
 </p>
 
+### ⚙️ Requirements
+
+- Android 10 (API 29) or newer
+- Optional: root or Shizuku for advanced call recording modes
+
 ### Key Features:
 
 **Privacy First:** 100% open-source, no trackers, no ads, and no unnecessary permissions.
@@ -37,8 +42,24 @@ Rill Phone is a modern, open-source dialer and contact manager designed for priv
 - Custom color themes.
 - Custom fonts.
 - Toggle and reorder tabs.
+- Customizing the call screen for contacts.
 
 **All-in-One:** A fully featured dialer and contact manager. Easily edit, manage, and organize your contacts.
+
+### 📥 Download
+
+Rill Phone is available in several variants. All of them share the same UI and core features, but differ in how they are distributed and updated.
+
+| | **Google Play** | **GitHub**                                                 | **RuStore** | **F-Droid** |
+|---|---|------------------------------------------------------------|---|---|
+| **Install** | [Google Play Store](https://play.google.com/store/apps/details?id=dev.goodwy.rphone) | [Releases page](https://github.com/Goodwy/RPhone/releases) | [RuStore](https://www.rustore.ru/catalog/app/dev.goodwy.rphone) | *(coming soon)* |
+| **Updates** | ✅ Auto (Play Store) | ✅ Auto (App)                                               | ✅ Auto (RuStore) | ✅ Auto (F-Droid client) |
+| **Call recording** | ❌ Not included | ✅ Included                                                 | ✅ Included | ✅ Included |
+| **Release speed** | After Google review | Immediately after build                                    | After RuStore review | After F-Droid build |
+
+**Why is call recording missing in the Google Play build?**
+
+Google Play policy prohibits apps from recording phone calls via the Accessibility API. The GitHub, RuStore, and F-Droid builds are not distributed through Google Play, so they can include call recording. Everything else — UI, contacts, dialer, CNAP, call log, customization — is identical across all variants.
 
 ## ☕ Support the Project
 
@@ -52,8 +73,8 @@ buying me a coffee! Your support helps me maintain and improve this project.
 
 ## Origin & Credits
 
-Rill Phone is based on [Ever-Dialer](https://github.com/hari161008/Ever-Dialer) by [@hari161008](https://github.com/hari161008).  
-It also includes code and features derived from [RivoPhoneApp](https://github.com/user-grinch/RivoPhoneApp) by [@user-grinch](https://github.com/user-grinch).
+Rill Phone is based on [Ever-Dialer](https://github.com/hari161008/Ever-Dialer) by [hari161008](https://github.com/hari161008).  
+It also includes code and features derived from [RivoPhoneApp](https://github.com/user-grinch/RivoPhone/tree/gplv3) by [user-grinch](https://github.com/user-grinch) and [ShizuCallRecorder](https://github.com/kitsumed/ShizuCallRecorder) by [kitsumed](https://github.com/kitsumed)
 
 We are grateful to the authors of both projects.
 

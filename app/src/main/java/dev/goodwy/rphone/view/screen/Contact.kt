@@ -32,7 +32,7 @@ import androidx.navigation.NavController
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.PermissionStatus
 import com.google.accompanist.permissions.rememberPermissionState
-import dev.goodwy.rphone.controller.util.PreferenceManager
+import dev.goodwy.core.controller.util.PreferenceManager
 import dev.goodwy.rphone.controller.ContactsViewModel
 import dev.goodwy.rphone.view.components.*
 import androidx.activity.compose.BackHandler
@@ -70,14 +70,19 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootGraph
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
-import dev.goodwy.rphone.R
-import dev.goodwy.rphone.bottomBarHeight
-import dev.goodwy.rphone.controller.util.ContactUtils
-import dev.goodwy.rphone.view.theme.customColors
-import dev.goodwy.rphone.view.theme.TabTransitionStyle
 import com.ramcosta.composedestinations.generated.destinations.ContactEditScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.ContactVisibilityScreenDestination
+import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import dev.goodwy.core.R
+import dev.goodwy.core.view.components.PlaceholderView
+import dev.goodwy.core.view.components.RillIconButton
+import dev.goodwy.core.view.components.RillTextButton
+import dev.goodwy.core.view.components.ScrollToTopButton
+import dev.goodwy.core.view.theme.customColors
+import dev.goodwy.rphone.bottomBarHeight
+import dev.goodwy.rphone.controller.util.ContactUtils
+import dev.goodwy.rphone.view.theme.TabTransitionStyle
+import dev.goodwy.rphone.feature.AppFeatures
 import dev.goodwy.rphone.modal.data.LOCAL_SOURCE_KEY
 import dev.goodwy.rphone.modal.data.PRIVATE_SOURCE_KEY
 import dev.goodwy.rphone.modal.data.accountSourceKey
@@ -107,13 +112,16 @@ fun ContactScreen(navController: NavController, navigator: DestinationsNavigator
     val prefs = koinInject<PreferenceManager>()
     val pillNav = remember { prefs.getBoolean(PreferenceManager.KEY_PILL_NAV, false) }
     val favoritesEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_FAVORITES, false)
-    val callsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_CALLS, true)
+//    val callsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_CALLS, true)
     val contactsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_CONTACTS, true)
     val dialpadEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_DIALPAD, true)
+    val recordingsEnabled =
+        AppFeatures.isCallRecorderAvailable && prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_RECORDINGS, true)
     val notesEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_NOTES, false)
     val searchEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_SEARCH, false)
     val settingsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_SETTINGS, true)
-    val showBottomBar = favoritesEnabled || callsEnabled || contactsEnabled || dialpadEnabled || notesEnabled || searchEnabled || settingsEnabled
+    val showBottomBar =
+        favoritesEnabled || contactsEnabled || dialpadEnabled || recordingsEnabled || notesEnabled || searchEnabled || settingsEnabled
     val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
 
     val contactsVM: ContactsViewModel = koinActivityViewModel()

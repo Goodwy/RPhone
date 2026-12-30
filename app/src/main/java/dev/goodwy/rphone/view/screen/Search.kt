@@ -15,10 +15,10 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Dialpad
-import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.outlined.Call
 import androidx.compose.material.icons.rounded.MicNone
 import androidx.compose.material.icons.rounded.People
+import androidx.compose.material.icons.rounded.PlayCircle
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.SearchOff
 import androidx.compose.material3.*
@@ -53,16 +53,25 @@ import com.ramcosta.composedestinations.annotation.RootGraph
 import com.ramcosta.composedestinations.generated.destinations.ContactDetailsScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.DialPadScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.NotesScreenDestination
+import com.ramcosta.composedestinations.generated.destinations.PlaybackRouteDestination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
+import dev.goodwy.core.controller.util.PreferenceManager
+import dev.goodwy.core.controller.util.formatDate
+import dev.goodwy.core.controller.util.formatPhoneNumber
+import dev.goodwy.core.controller.util.resolveFormatRegion
+import dev.goodwy.core.view.components.RillSectionHeader
+import dev.goodwy.core.view.components.ScrollToTopButton
 import dev.goodwy.rphone.cardCornerExtraSmall
 import dev.goodwy.rphone.controller.CallLogViewModel
 import dev.goodwy.rphone.controller.util.NoteManager
-import dev.goodwy.rphone.controller.util.PreferenceManager
 import dev.goodwy.rphone.controller.util.forceLtr
 import dev.goodwy.rphone.controller.util.makeCall
+import dev.goodwy.rphone.controller.util.matchesFuzzySearch
 import dev.goodwy.rphone.controller.util.normalizeNumberDigits
 import dev.goodwy.rphone.controller.util.placeCallWithSimPreference
+import dev.goodwy.rphone.feature.AppFeatures
+import dev.goodwy.rphone.icons.order_play
 import dev.goodwy.rphone.modal.data.CallLogEntry
 import dev.goodwy.rphone.modal.data.getDisplayContactInfo
 import dev.goodwy.rphone.modal.data.getDisplayName
@@ -73,6 +82,15 @@ import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinActivityViewModel
 import kotlin.text.ifEmpty
 import kotlin.time.Duration.Companion.milliseconds
+
+private fun matchesNoteQuery(text: String, query: String): Boolean {
+    if (query.isBlank()) return false
+    fun normalize(s: String) = s.lowercase().map { if (it.isLetterOrDigit()) it else ' ' }.joinToString("")
+    val normalizedText = normalize(text)
+    val tokens = normalize(query).split(" ").filter { it.isNotBlank() }
+    if (tokens.isEmpty()) return text.contains(query, ignoreCase = true)
+    return tokens.all { normalizedText.contains(it) }
+}
 
 @OptIn(ExperimentalPermissionsApi::class)
 @Destination<RootGraph>
@@ -130,7 +148,10 @@ fun ContactSearchContent(
     val prefs = koinInject<PreferenceManager>()
     val contactsVM: ContactsViewModel = koinActivityViewModel()
     val callLogVM: CallLogViewModel = koinActivityViewModel()
+    val recordings by AppFeatures.rememberRecordings()
+
     val settingsVer by prefs.settingsChanged.collectAsStateWithLifecycle()
+    val region = remember { resolveFormatRegion(context) }
 
     LaunchedEffect(settingsVer) {
         contactsVM.fetchContactsFull()
@@ -220,11 +241,28 @@ fun ContactSearchContent(
         else NoteManager.getAllNotes(context).filter { note ->
             note.contactName.contains(query, ignoreCase = true) ||
                     note.phoneNumber.contains(query.filter { c -> c.isDigit() || c == '+' }.ifEmpty { query }, ignoreCase = true) ||
-                    note.content.contains(query, ignoreCase = true)
+                    matchesNoteQuery(note.content, query)
         }
     }
 
-    val totalResults = filteredContacts.size + nonContactResults.size + contactNoteResults.size
+    val recordingsNotesResults = remember(query, recordings, filterState.recordingNotes) {
+        if (!filterState.recordingNotes || query.isBlank()) emptyList()
+        else recordings.filter { it.noteText.isNotBlank() && matchesNoteQuery(it.noteText, query) }
+    }
+
+    val qDigits = query.replace(" ", "")
+    val recordingsResults = remember(query, recordings, filterState.recordings) {
+        if (!filterState.recordings || query.isBlank()) emptyList()
+        else recordings.filter { rec ->
+            val cName = rec.contactName
+            rec !in recordingsNotesResults &&
+                    ((cName != null && matchesFuzzySearch(cName, query)) ||
+                            rec.phoneNumber.replace(" ", "").contains(qDigits))
+        }
+    }
+
+    val totalResults =
+        filteredContacts.size + nonContactResults.size + contactNoteResults.size + recordingsNotesResults.size + recordingsResults.size
     val hasAnyResults = totalResults > 0
 
     // Voice search
@@ -273,8 +311,7 @@ fun ContactSearchContent(
         // Search bar
         Surface(
             modifier = Modifier.fillMaxWidth(),
-//            shape = RoundedCornerShape(28.dp),
-            color = cardColor, //MaterialTheme.colorScheme.surfaceContainerHigh,
+            color = cardColor,
             shadowElevation = 0.dp
         ) {
             TextField(
@@ -283,13 +320,18 @@ fun ContactSearchContent(
                 modifier = Modifier.fillMaxWidth().focusRequester(focusRequester),
                 placeholder = { Text(stringResource(R.string.search)) },
                 leadingIcon = {
-                    if (!searchEnabled) IconButton(
-                        onClick = {
-                            doHapticIfNeed(context, prefs)
-                            navigator.navigateUp()
+                    if (!searchEnabled) {
+                        Row {
+                            Spacer(modifier = Modifier.size(6.dp))
+                            IconButton(
+                                onClick = {
+                                    doHapticIfNeed(context, prefs)
+                                    navigator.navigateUp()
+                                }
+                            ) {
+                                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.back))
+                            }
                         }
-                    ) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 },
                 trailingIcon = {
@@ -449,11 +491,6 @@ fun ContactSearchContent(
                         item(key = "contacts_card") {
                             RillExpressiveCard {
                                 filteredContacts.forEach { contact ->
-//                                    ContactListItem(
-//                                        contact = contact,
-//                                        navigator = navigator,
-//                                        displayOrder = displayOrder
-//                                    )
                                     val displayName = getDisplayName(contact, displayOrder)
                                     val defaultOrFirstPhone = contact.phoneDetails.firstOrNull { it.isPrimary }?.number ?: contact.phoneNumbers.firstOrNull()
                                     SingleTile(
@@ -462,7 +499,6 @@ fun ContactSearchContent(
                                         photoUri = contact.photoUri,
                                         phoneNumber = defaultOrFirstPhone,
                                         trailingContent = {
-//                                                navigator.navigate(DialPadScreenDestination(initialNumber = entry.number))
                                             if (defaultOrFirstPhone != null) {
                                                 IconButton(onClick = {
                                                     doHapticIfNeed(context, prefs)
@@ -506,15 +542,16 @@ fun ContactSearchContent(
                         item(key = "calls_card") {
                             RillExpressiveCard {
                                 nonContactResults.forEach { entry ->
-                                    val displayName = if (entry.name == entry.number) entry.number.forceLtr() else entry.name?.ifEmpty { entry.number } ?: entry.number.ifEmpty { "Unknown" }
+                                    val avatarName = if (entry.name == entry.number) entry.number.forceLtr() else entry.name?.ifEmpty { entry.number } ?: entry.number.ifEmpty { "Unknown" }
+                                    val displayName = if (entry.name == entry.number) formatPhoneNumber(entry.number, region).forceLtr() else entry.name?.ifEmpty { entry.number } ?: formatPhoneNumber(entry.number, region).forceLtr().ifEmpty { "Unknown" }
+                                    val date = context.formatDate(entry.date)
                                     SingleTile(
+                                        avatarName = avatarName,
                                         title = displayName,
-                                        subtitle = if (entry.name.isNullOrEmpty() || entry.name == entry.number) null else entry.number,
-                                        icon = Icons.Default.Person,
+                                        subtitle = if (entry.name.isNullOrEmpty() || entry.name == entry.number) date else entry.number + " • $date",
                                         phoneNumber = entry.number,
                                         trailingContent = {
                                             IconButton(onClick = {
-//                                                navigator.navigate(DialPadScreenDestination(initialNumber = entry.number))
                                                 doHapticIfNeed(context, prefs)
                                                 placeCallWithSimPreference(context, entry.number, simPref) {
                                                     pendingNumber = entry.number; showSimPicker = true
@@ -555,9 +592,15 @@ fun ContactSearchContent(
                             RillExpressiveCard {
                                 contactNoteResults.forEach { note ->
                                     var showNoteEditor by remember { mutableStateOf(false) }
+                                    val avatarName =
+                                        if (note.contactName.filter { it.isDigit() || it == '+' } == note.phoneNumber) note.phoneNumber.forceLtr()
+                                        else note.contactName.ifBlank { note.phoneNumber.forceLtr().ifBlank { "Unknown" } }
+                                    val title =
+                                        if (note.contactName.filter { it.isDigit() || it == '+' } == note.phoneNumber) formatPhoneNumber(note.phoneNumber, region).forceLtr()
+                                        else note.contactName.ifBlank { formatPhoneNumber(note.phoneNumber, region).forceLtr().ifBlank { "Unknown" } }
                                     SingleTile(
-                                        title = note.contactName.ifBlank { note.phoneNumber.ifBlank { "Unknown" } },
-                                        subtitle = note.content,
+                                        avatarName = avatarName,
+                                        title = title,
                                         icon = Icons.AutoMirrored.Outlined.StickyNote2,
                                         phoneNumber = note.phoneNumber,
                                         supportingContent = {
@@ -574,7 +617,7 @@ fun ContactSearchContent(
                                             doHapticIfNeed(context, prefs)
                                             showNoteEditor = true
                                         },
-                                        useLongClick = false
+                                        toCopy = note.content
                                     )
                                     if (showNoteEditor) {
                                         NoteEditorDialog(
@@ -606,6 +649,96 @@ fun ContactSearchContent(
                                     ) {
                                         Text(stringResource(R.string.filter_all))
                                     }
+                                }
+                            }
+                        }
+                    }
+
+                    if (recordingsResults.isNotEmpty()) {
+                        stickyHeader(key = "header_recordings") {
+                            RillSectionHeader(
+                                title = stringResource(R.string.call_recordings),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .background(MaterialTheme.colorScheme.surface)
+                                    .padding(horizontal = 20.dp)
+                                    .padding(top = 16.dp, bottom = 8.dp)
+                            )
+                        }
+                        item(key = "recordings_card") {
+                            RillExpressiveCard {
+                                recordingsResults.forEach { rec ->
+                                    val avatarName = rec.contactName?.ifBlank { null } ?: rec.phoneNumber.forceLtr()
+                                    val date = rec.date?.time?.let { context.formatDate(it) }
+                                    SingleTile(
+                                        avatarName = avatarName,
+                                        title = rec.contactName?.ifBlank { null } ?: rec.phoneNumber,
+                                        subtitle = if (date != null) rec.phoneNumber + " • $date" else rec.phoneNumber,
+                                        icon = Icons.Rounded.PlayCircle,
+                                        phoneNumber = rec.phoneNumber,
+                                        onAvatarClick = {
+                                            keyboardController?.hide()
+                                            navigator.navigate(ContactDetailsScreenDestination(phoneNumber = rec.phoneNumber))
+                                        },
+                                        onClick = {
+                                            keyboardController?.hide()
+                                            navigator.navigate(
+                                                PlaybackRouteDestination(
+                                                    recordingUri = rec.uri.toString()
+                                                )
+                                            )
+                                        }
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    if (recordingsNotesResults.isNotEmpty()) {
+                        stickyHeader(key = "header_recordings_notes") {
+                            RillSectionHeader(
+                                title = stringResource(R.string.recording_notes),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .background(MaterialTheme.colorScheme.surface)
+                                    .padding(horizontal = 20.dp)
+                                    .padding(top = 16.dp, bottom = 8.dp)
+                            )
+                        }
+                        item(key = "recordings_notes_card") {
+                            RillExpressiveCard {
+                                recordingsNotesResults.forEach { rec ->
+                                    val avatarName = rec.contactName?.ifBlank { null } ?: rec.phoneNumber.forceLtr()
+                                    val date = rec.date?.time?.let { context.formatDate(it) }
+                                    SingleTile(
+                                        avatarName = avatarName,
+                                        title = rec.contactName?.ifBlank { rec.phoneNumber } ?: rec.phoneNumber,
+                                        icon = order_play,
+                                        phoneNumber = rec.phoneNumber,
+                                        supportingContent = {
+                                            Text(
+                                                if (date != null) rec.noteText + " • $date" else rec.noteText,
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                maxLines = 2,
+                                                overflow = TextOverflow.Ellipsis,
+                                                modifier = Modifier.padding(top = 4.dp)
+                                            )
+                                        },
+                                        onAvatarClick = {
+                                            keyboardController?.hide()
+                                            navigator.navigate(ContactDetailsScreenDestination(phoneNumber = rec.phoneNumber))
+                                        },
+                                        onClick = {
+                                            keyboardController?.hide()
+                                            navigator.navigate(
+                                                PlaybackRouteDestination(
+                                                    recordingUri = rec.uri.toString()
+                                                )
+                                            )
+                                        },
+                                        toCopy = rec.noteText
+                                    )
                                 }
                             }
                         }

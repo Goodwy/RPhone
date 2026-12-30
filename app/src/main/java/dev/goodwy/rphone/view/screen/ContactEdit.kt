@@ -80,8 +80,19 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.goodwy.rphone.R
+import com.ramcosta.composedestinations.annotation.Destination
+import com.ramcosta.composedestinations.annotation.RootGraph
+import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import dev.goodwy.core.R
+import dev.goodwy.core.controller.util.formatContactEventDate
+import dev.goodwy.core.controller.util.stringToUtcMillis
+import dev.goodwy.core.controller.util.utcMillisToString
+import dev.goodwy.core.controller.util.PreferenceManager
+import dev.goodwy.core.view.components.RillAvatar
+import dev.goodwy.core.view.components.ScrollToTopButton
+import dev.goodwy.core.view.theme.customColors
 import dev.goodwy.rphone.controller.ContactsViewModel
 import dev.goodwy.rphone.controller.util.ContactUtils
 import dev.goodwy.rphone.controller.util.getAddressTypeText
@@ -96,30 +107,16 @@ import dev.goodwy.rphone.modal.data.ContactPhoneDetail
 import dev.goodwy.rphone.modal.data.getDisplayName
 import dev.goodwy.rphone.view.components.MoveToAccountDialog
 import dev.goodwy.rphone.view.components.NavigationIcon
-import dev.goodwy.rphone.view.components.RillAvatar
-import dev.goodwy.rphone.view.components.ScrollToTopButton
-import dev.goodwy.rphone.view.theme.customColors
-import com.ramcosta.composedestinations.annotation.Destination
-import com.ramcosta.composedestinations.annotation.RootGraph
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import dev.goodwy.rphone.controller.util.CallBackgroundStore
 import dev.goodwy.rphone.controller.util.CallingCardStore
 import dev.goodwy.rphone.controller.util.CallingCardStyle
-import dev.goodwy.rphone.controller.util.PreferenceManager
 import dev.goodwy.rphone.private_only
 import dev.goodwy.rphone.view.components.AvatarCropDialog
 import dev.goodwy.rphone.view.components.RillDialog
 import dev.goodwy.rphone.view.theme.RillShapeDefaults
-import kotlinx.coroutines.launch
-import org.koin.compose.koinInject
-import org.koin.compose.viewmodel.koinActivityViewModel
-import androidx.core.net.toUri
 import dev.goodwy.rphone.cardCornerExtraSmall
 import dev.goodwy.rphone.cardSpacedBy
-import dev.goodwy.rphone.controller.util.formatContactEventDate
-import dev.goodwy.rphone.controller.util.stringToUtcMillis
 import dev.goodwy.rphone.controller.util.toast
-import dev.goodwy.rphone.controller.util.utcMillisToString
 import dev.goodwy.rphone.modal.data.LOCAL_SOURCE_KEY
 import dev.goodwy.rphone.modal.data.PRIVATE_SOURCE_KEY
 import dev.goodwy.rphone.modal.data.accountSourceKey
@@ -127,8 +124,11 @@ import dev.goodwy.rphone.modal.repository.ContactsRepository
 import dev.goodwy.rphone.view.components.TitleLight
 import dev.goodwy.rphone.view.components.doHapticIfNeed
 import dev.goodwy.rphone.view.theme.rillCornerDp
-import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import org.koin.compose.koinInject
+import org.koin.compose.viewmodel.koinActivityViewModel
 
 private val blankPhoneDetail = ContactPhoneDetail(Phone.TYPE_MOBILE, null, "")
 private val blankEvent = ContactEvent(Event.TYPE_BIRTHDAY, null, "")

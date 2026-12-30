@@ -1,5 +1,6 @@
 package dev.goodwy.rphone.view.components
 
+import android.annotation.SuppressLint
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -20,8 +21,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.rounded.Call
-import androidx.compose.material.icons.rounded.CheckBox
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -40,17 +41,20 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
-import dev.goodwy.rphone.R
-import dev.goodwy.rphone.controller.util.PreferenceManager
+import dev.goodwy.core.R
+import dev.goodwy.core.controller.util.PreferenceManager
 import dev.goodwy.rphone.view.theme.MyColors.cardColor
 import org.koin.compose.koinInject
 import androidx.core.net.toUri
+import dev.goodwy.core.view.components.RillAvatar
 import dev.goodwy.rphone.cardCornerExtraSmall
 import kotlin.math.abs
 
+@SuppressLint("LocalContextGetResourceValueCall")
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun SingleTile(
+    avatarName: String? = null,
     title: String,
     subtitle: String? = null,
     photoUri: String? = null,
@@ -68,7 +72,8 @@ fun SingleTile(
     showCreateContact: Boolean = false,
     onSelectMode: (() -> Unit)? = null,
     menuOffset: DpOffset = DpOffset(56.dp, 64.dp),
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    toCopy: String? = null
 ) {
     val context = LocalContext.current
     val haptic  = LocalHapticFeedback.current
@@ -131,7 +136,7 @@ fun SingleTile(
             verticalAlignment = Alignment.CenterVertically
         ) {
             RillAvatar(
-                name               = title,
+                name               = avatarName ?: title,
                 photoUri           = photoUri,
                 icon               = icon,
                 iconContainerColor = iconContainerColor,
@@ -209,7 +214,7 @@ fun SingleTile(
                     DropdownMenuItem(
                         contentPadding = PaddingValues(start = 20.dp, end = 26.dp),
                         text = { Text(stringResource(R.string.select)) },
-                        leadingIcon = { Icon(Icons.Rounded.CheckBox, null) },
+                        leadingIcon = { Icon(Icons.Outlined.CheckCircle, null) },
                         onClick = {
                             doHapticIfNeed(context, prefs)
                             showMenu = false
@@ -271,7 +276,7 @@ fun SingleTile(
                         doHapticIfNeed(context, prefs)
                         showMenu = false
                         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                        clipboard.setPrimaryClip(ClipData.newPlainText("Phone number", numberForMenu ?: title))
+                        clipboard.setPrimaryClip(ClipData.newPlainText(context.getString(R.string.copy), toCopy ?: numberForMenu ?: title))
                     }
                 )
             }

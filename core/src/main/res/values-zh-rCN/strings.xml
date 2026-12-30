@@ -1,0 +1,1212 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_launcher_name">电话</string>
+
+    <string name="widget_description">带快速拨号的最近通话</string>
+    <string name="copy" tools:ignore="PrivateResource">复制</string>
+    <string name="copy_path">复制路径</string>
+    <string name="paste">粘贴</string>
+    <string name="delete">删除</string>
+    <string name="delete_contact">删除联系人</string>
+    <string name="delete_contact_subtitle">确定要删除此联系人吗？此操作无法撤销。</string>
+    <string name="delete_contacts">删除联系人</string>
+    <string name="delete_contacts_subtitle">确定要删除所选的 %s 个联系人吗？此操作无法撤销。</string>
+    <string name="selected_items">已选择 %s</string>
+    <string name="select">选择</string>
+    <string name="select_all">全选</string>
+    <string name="deselect_all">取消全选</string>
+    <string name="plus_more">%1$s（+ 另外 %2$s）</string>
+    <string name="backspace">退格</string>
+    <string name="back">返回</string>
+    <string name="edit">编辑</string>
+    <string name="done">完成</string>
+    <string name="ok">确定</string>
+    <string name="on">开</string>
+    <string name="off">关</string>
+    <string name="cancel">取消</string>
+    <string name="open">打开</string>
+    <string name="save">保存</string>
+    <string name="confirm">确认</string>
+    <string name="close">关闭</string>
+    <string name="clear">清除</string>
+    <string name="share">分享</string>
+    <string name="share_subtitle">将联系人详情发送给他人</string>
+    <string name="use">使用</string>
+    <string name="connect_via_social">通过社交网络连接</string>
+    <string name="import_text">导入</string>
+    <string name="export_text">导出</string>
+    <string name="call_is_ongoing">通话进行中 — 点击返回</string>
+    <string name="filter_all">全部</string>
+    <string name="filter_missed">未接</string>
+    <string name="filter_incoming">来电</string>
+    <string name="filter_outgoing">去电</string>
+    <string name="filter_rejected">已拒接</string>
+    <string name="sim_picker_title">选择 SIM 卡</string>
+    <string name="label_unknown_number">未知号码</string>
+    <string name="reset">重置</string>
+    <string name="add">添加</string>
+    <string name="use_number">使用号码：%s</string>
+    <string name="scroll_to_top">滚动到顶部</string>
+    <string name="details">详情</string>
+    <string name="saved">已保存</string>
+    <string name="save_failed">保存失败</string>
+    <string name="warning">警告</string>
+    <string name="edit_number_before_call">拨号前编辑号码</string>
+
+    <!-- Search -->
+    <string name="search">搜索</string>
+    <string name="search_contacts">搜索联系人</string>
+    <string name="no_results">无结果</string>
+    <string name="no_contacts_found">未找到联系人</string>
+    <string name="no_calls_found">未找到通话</string>
+    <string name="call_query">呼叫 %s</string>
+    <string name="voice_input">语音输入</string>
+    <string name="filter_results">筛选结果</string>
+    <string name="lookup">号码查询</string>
+
+    <!-- Billing -->
+    <string name="no_connection">无网络连接</string>
+    <string name="loading_price">正在加载…</string>
+
+    <!-- Project support -->
+    <string name="project_support">支持项目</string>
+    <string name="project_support_summary">购买付费版以支持后续开发并获得额外功能</string>
+    <string name="project_support_description">
+        <![CDATA[
+        我们相信隐私应当免费。因此，所有核心功能都完全归你使用，无需花费一分钱。<br>
+        如果你喜欢我们正在打造的产品，可以考虑请我们喝杯咖啡。作为感谢，你将获得：<br> <b>所有主题、自定义颜色、字体以及通话界面背景设置。</b><br>
+        这不是高级会员等级，而是一份感谢。你的支持让 Rill 保持独立、私密且无广告。
+        ]]>
+    </string>
+    <string name="support_project_to_unlock">支持项目以解锁</string>
+    <string name="restore_purchase">恢复购买</string>
+    <string name="continue_support">继续</string>
+    <string name="monthly">每月支持</string>
+    <string name="monthly_description">适合希望每月支持项目的人的灵活选项</string>
+    <string name="yearly">每年支持</string>
+    <string name="yearly_description">对全球最佳通话应用的年度支持</string>
+    <string name="lifetime">一次性支持</string>
+    <string name="lifetime_description">一次付费，终身享受极致便捷的通话体验</string>
+    <string name="most_flexible">最灵活</string>
+    <string name="bast_value">最受欢迎</string>
+    <string name="pay_once">无需订阅</string>
+    <string name="support_development">支持开发</string>
+    <string name="support_all_options">所有支持选项</string>
+    <string name="support_development_description1">Rill Phone 是一款自豪地开源且完全免费的应用。你的支持帮助我们保持这一点。</string>
+    <string name="support_development_description2">通过捐赠，你不仅解锁功能，更是在投资隐私、透明度以及真正独立开发的未来。</string>
+    <string name="support_development_description3">每一份贡献，无论大小，都很重要。</string>
+    <string name="unlock_all_features">解锁所有功能</string>
+    <string name="all_features_unlocked">✨ 所有功能已解锁！感谢你的支持！</string>
+    <string name="thank_you_for_your_support">感谢你的支持！❤️</string>
+    <string name="features_locked">功能已锁定</string>
+    <string name="your_donation_ensures">你的捐赠可确保：</string>
+    <string name="your_donation_ensures_1">✅ 定期更新和修复</string>
+    <string name="your_donation_ensures_2">✅ 添加新功能和改进</string>
+    <string name="your_donation_ensures_3">✅ 让所有人免费使用</string>
+    <string name="your_donation_ensures_4">✅ 继续开源开发</string>
+
+    <!-- About -->
+    <string name="about">关于</string>
+    <string name="rate_app">评价应用</string>
+    <string name="other_apps">我们的其他应用</string>
+    <string name="source_code">源代码</string>
+    <string name="privacy_policy">隐私政策</string>
+    <string name="github_repository">GitHub 仓库</string>
+    <string name="easter_egg_hello">你好！</string>
+    <string name="easter_egg_unlocked">应用已解锁</string>
+    <string name="theme_colors_title">当前主题颜色</string>
+    <string name="game_title">🏇 赛马</string>
+    <string name="game_cycle_day">☀️ 白天</string>
+    <string name="game_cycle_sunset">🌅 日落</string>
+    <string name="game_cycle_night">🌙 夜晚</string>
+    <string name="game_cycle_dawn">🌅 黎明</string>
+    <string name="game_over">💀 游戏结束！</string>
+    <string name="game_score_label">得分：%1$d</string>
+    <string name="game_replay">🔄 再玩一次</string>
+    <string name="game_exit">❌ 退出</string>
+    <string name="game_jump">🦘 跳跃！</string>
+    <string name="game_tap_jump_hint">点击“跳跃”以躲避障碍物！</string>
+    <string name="rate_dialog_title">评价此应用</string>
+    <string name="rate_dialog_subtitle">你的反馈帮助我们改进！</string>
+    <string name="rate_star_description">%1$d 星</string>
+    <string name="rate_label_terrible">糟糕</string>
+    <string name="rate_label_bad">差</string>
+    <string name="rate_label_okay">一般</string>
+    <string name="rate_label_good">好</string>
+    <string name="rate_label_excellent">优秀！🎉</string>
+    <string name="rate_label_tap_hint">点击星星进行评价</string>
+    <string name="rate_message_appreciate">感谢你的反馈！</string>
+    <string name="rate_message_thank_you">谢谢！</string>
+    <string name="rate_action_submit">提交反馈</string>
+
+    <!-- Updates -->
+    <string name="updates">更新</string>
+    <string name="check_for_updates">检查更新</string>
+    <string name="check_for_updates_subtitle">检查是否有新版本可用</string>
+    <string name="auto_check_for_updates">自动检查更新</string>
+    <string name="auto_check_for_updates_subtitle">应用启动时自动检查新版本</string>
+    <string name="checking_for_updates">正在检查更新…</string>
+    <string name="up_to_date">已是最新版本</string>
+    <string name="up_to_date_subtitle">应用正在运行最新版本 %1$s。</string>
+    <string name="update_available">有可用更新</string>
+    <string name="update_available_subtitle">版本 %s 可用。</string>
+    <string name="update_available_subtitle_dialog">新版 Rill Phone 已可下载并体验。</string>
+    <string name="download_update">下载更新？</string>
+    <string name="download_update_subtitle">Rill Phone %1$s 可用（你当前是 %2$s）。APK 将下载到“下载”文件夹。</string>
+    <string name="install_update">安装更新？</string>
+    <string name="install_update_subtitle">更新 v%1$s 已下载。现在安装吗？</string>
+    <string name="download">下载</string>
+    <string name="not_now">暂不</string>
+    <string name="downloading_update">正在下载更新</string>
+    <string name="please_wait">请稍候…</string>
+    <string name="check_failed">检查失败</string>
+    <string name="check_failed_subtitle">无法检查更新。请稍后再试。</string>
+    <string name="download_complete">下载完成</string>
+    <string name="download_complete_subtitle">到版本 %1$s 的更新已成功下载。</string>
+    <string name="open_downloads_folder_manually">手动打开“下载”文件夹</string>
+    <string name="try_again">重试</string>
+    <string name="couldnt_check_for_updates">无法检查更新</string>
+    <string name="couldnt_check_for_updates_subtitle">无法连接到 GitHub 发布仓库。请检查网络连接。</string>
+    <string name="no_release_notes">此版本未提供发行说明。</string>
+    <string name="installed">已安装</string>
+    <string name="latest">最新版本</string>
+    <string name="later">稍后</string>
+    <string name="view_update">查看更新</string>
+
+    <!-- Contributors -->
+    <string name="contributors">贡献者</string>
+    <string name="development_team">开发团队</string>
+    <string name="origin_and_credits">来源与致谢</string>
+
+    <!-- Settings -->
+    <string name="settings">设置</string>
+    <string name="appearance">外观</string>
+    <string name="interface_settings">界面</string>
+    <string name="interface_settings_subtitle">主题、颜色和布局</string>
+    <string name="app_theme">应用主题</string>
+    <string name="theme_auto">自动</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="theme_auto_black_white">自动黑白</string>
+    <string name="theme_white">白色</string>
+    <string name="theme_black">黑色</string>
+    <string name="custom_color">自定义颜色</string>
+    <string name="custom_color_subtitle">基于自定义颜色的配色方案</string>
+    <string name="hex_color">Hex 颜色</string>
+    <string name="hex_color_subtitle">输入有效的 6 位 Hex 颜色代码</string>
+    <string name="font_size">字体大小</string>
+    <string name="rounding_radius">圆角半径</string>
+    <string name="app_icon">应用图标</string>
+    <string name="app_icon_subtitle">选择主屏幕上显示的应用图标</string>
+    <string name="app_name_change">应用名称</string>
+    <string name="language">语言</string>
+    <string name="visual_effects">视觉效果</string>
+    <string name="not_supported_on_this_device">此设备不支持</string>
+    <string name="not_supported_on_this_device_subtitle">模糊和液态玻璃效果需要 Android 12 或更高版本</string>
+    <string name="material_liquid_you_glass">液态玻璃效果</string>
+    <string name="material_liquid_you_glass_subtitle">应用液态玻璃效果</string>
+    <string name="material_blur_effects">模糊效果</string>
+    <string name="material_blur_effects_subtitle">应用背景模糊效果</string>
+    <string name="blur_intensity">模糊强度</string>
+    <string name="liquid_glass_elements">液态玻璃元素</string>
+    <string name="liquid_glass_elements_subtitle">选择哪些界面元素应用液态玻璃效果</string>
+    <string name="screen_corner_radius">屏幕圆角半径</string>
+    <string name="screen_corner_radius_description">将弧线与屏幕圆角匹配</string>
+    <string name="screen_corner_radius_subtitle">要对齐的显示屏圆角半径。影响底部栏如何贴合设备的圆角</string>
+    <string name="blur_effect_elements">模糊效果元素</string>
+    <string name="blur_effect_elements_subtitle">选择哪些界面元素应用模糊效果</string>
+    <string name="bottom_navigation_bar">底部导航栏</string>
+    <string name="liquid_glass_bottom_navigation_bar">对底部导航栏应用液态玻璃效果</string>
+    <string name="blur_effect_bottom_navigation_bar">对底部导航栏应用模糊效果</string>
+    <string name="call_screen">通话界面</string>
+    <string name="liquid_glass_call_screen">对通话界面应用液态玻璃效果</string>
+    <string name="blur_effect_call_screen">对通话界面应用模糊效果</string>
+    <string name="liquid_glass_dialpad">对拨号键盘应用液态玻璃效果</string>
+    <string name="blur_effect_dialpad">对拨号键盘应用模糊效果</string>
+    <string name="scroll_animation">滚动动画</string>
+    <string name="scroll_animation_device">滚动时列表项淡入动画</string>
+    <string name="call_ui">通话界面</string>
+    <string name="incoming_call_ui">来电界面</string>
+    <string name="incoming_call_ui_subtitle">选择接听来电的方式</string>
+    <string name="incoming_call_ui_default_swipe">默认滑动</string>
+    <string name="incoming_call_ui_horizontal_swipe">水平滑动（Google）</string>
+    <string name="incoming_call_ui_buttons">按钮</string>
+    <string name="incoming_call_ui_slide_to_answer">滑动接听（iOS）</string>
+    <string name="incoming_call_ui_vertical_swipe">垂直滑动</string>
+    <string name="dialpad_animations">拨号动画</string>
+    <string name="dialpad_animations_subtitle">输入数字时显示动画</string>
+    <string name="hide_dialpad_letters">隐藏拨号键盘字母</string>
+    <string name="hide_voice_search">隐藏语音搜索</string>
+    <string name="hide_voice_search_subtitle">隐藏语音搜索按钮</string>
+    <string name="settings_contacts_shortcut_title">“联系人”快捷方式</string>
+    <string name="settings_contacts_shortcut_description">在主屏幕添加单独的“联系人”图标，可直接打开联系人标签页。关闭以隐藏</string>
+
+    <!-- Font Settings screen -->
+    <string name="font_settings_title">字体设置</string>
+    <string name="font_settings_description">选择应用中使用的字体，并按喜好调整文字大小</string>
+    <string name="fonts_section_label">字体</string>
+    <!-- Custom font row -->
+    <string name="custom_font">自定义字体</string>
+    <string name="custom_font_subtitle">点击选择 .ttf 文件</string>
+    <string name="custom_font_loaded">自定义字体已加载</string>
+    <string name="custom_font_load_failed">无法加载字体文件：%1$s</string>
+    <string name="custom_font_pick_file">选择 .ttf 文件</string>
+    <string name="custom_font_delete">删除自定义字体</string>
+    <!-- Font info / license dialog -->
+    <string name="font_info_content_description">关于 %1$s 及许可证</string>
+    <string name="font_info_designer_label">设计师</string>
+    <string name="font_info_about_label">关于</string>
+    <string name="font_info_license_label">许可证</string>
+    <string name="font_info_show_license">显示许可证文本</string>
+    <string name="font_info_hide_license">隐藏文本</string>
+    <string name="font_info_view_upstream">查看</string>
+    <string name="font_info_license_copied">许可证已复制到剪贴板</string>
+
+    <string name="avatars_settings">头像设置</string>
+    <string name="avatars_settings_subtitle">自定义颜色、边框等</string>
+    <string name="avatar_colors">头像颜色</string>
+    <string name="colorful">彩色</string>
+    <string name="primary_color">主色</string>
+    <string name="secondary_color">辅助色</string>
+    <string name="google_contacts_color">Google 联系人颜色</string>
+    <string name="show_first_letter_in_avatar">在头像中显示首字母</string>
+    <string name="show_first_letter_in_avatar_subtitle">没有图片时显示字母</string>
+    <string name="avatar_frame">头像边框</string>
+    <string name="avatar_frame_subtitle">在头像周围显示边框</string>
+    <string name="show_picture_in_avatar">在头像中显示照片</string>
+    <string name="show_picture_in_avatar_subtitle">有联系人照片时显示</string>
+
+    <string name="сaller_ui">通话界面</string>
+    <string name="сaller_ui_subtitle">自定义通话中的界面布局和控件</string>
+    <string name="end_call_button">“结束通话”按钮</string>
+    <string name="customize_width">自定义宽度</string>
+    <string name="customize_width_subtitle">调整结束通话按钮的宽度</string>
+
+    <string name="navigations">导航</string>
+    <string name="navigations_subtitle">标签页可见性和样式</string>
+    <string name="tab_sections">标签页</string>
+    <string name="tab_sections_subtitle">选择要显示的标签页，并拖动以更改它们在导航栏中的顺序</string>
+    <string name="navigation_style">导航栏样式</string>
+    <string name="pill_style_navigation">悬浮胶囊导航栏</string>
+    <string name="pill_style_navigation_subtitle">显示悬浮胶囊样式导航栏，而不是标准底部栏</string>
+    <string name="icon_only_bottom_bar">底部栏仅显示图标</string>
+    <string name="icon_only_bottom_bar_subtitle">移除导航栏中的文字标签</string>
+    <string name="startup_tab">启动标签页</string>
+    <string name="startup_tab_subtitle">选择应用启动时打开的标签页</string>
+    <string name="last_used">上次使用的</string>
+
+    <string name="calls_and_system">通话与系统</string>
+    <string name="call_settings">通话设置</string>
+    <string name="call_settings_subtitle">账户、传感器和口袋模式</string>
+    <string name="default_sim">默认 SIM 卡</string>
+    <string name="ask_first">先询问</string>
+    <string name="calling_accounts">通话账户</string>
+    <string name="system_settings">系统设置</string>
+    <string name="call_behavior">通话行为</string>
+    <string name="proximity_sensor">距离传感器</string>
+    <string name="proximity_sensor_subtitle">通话时手机靠近耳朵则关闭屏幕</string>
+    <string name="proximity_sensor_disable_in_background_title">在后台禁用距离传感器</string>
+    <string name="proximity_sensor_disable_in_background_subtitle">通话界面最小化时关闭距离传感器</string>
+    <string name="pocket_mode_prevention">口袋模式</string>
+    <string name="pocket_mode_prevention_subtitle">手机在口袋中时防止意外接听/拒接</string>
+    <string name="floating_ongoing_call">悬浮通话按钮</string>
+    <string name="floating_ongoing_call_subtitle">通话期间显示可移动的悬浮按钮。需要“显示在其他应用上层”权限</string>
+    <string name="direct_call_on_tap">点击最近通话直接呼叫</string>
+    <string name="direct_call_on_tap_subtitle">点击通话记录条目即可直接拨号</string>
+    <string name="auto_speaker">自动扬声器</string>
+    <string name="auto_speaker_subtitle">手机远离耳朵时自动切换到扬声器，靠近时切回听筒</string>
+    <string name="fullscreen_calls">全屏来电</string>
+    <string name="fullscreen_calls_subtitle">来电始终以全屏模式显示</string>
+    <string name="fullscreen_calls_off_subtitle">尽可能以来电通知形式显示</string>
+    <string name="open_call_screen_from_notification">接听后打开通话界面</string>
+    <string name="open_call_screen_from_notification_subtitle">从通知接听时显示通话界面。关闭则停留在当前应用</string>
+    <string name="colorized_call_notification">彩色通话通知</string>
+    <string name="colorized_call_notification_subtitle">使用系统强调色作为通知背景。如果通话通知按钮难以辨认请启用；如果文字和图标看起来不一致（例如深色按钮上的黑色文字）请禁用</string>
+
+    <!-- Speed dial -->
+    <string name="settings_speed_dial_title">快速拨号</string>
+    <string name="settings_speed_dial_enable">启用快速拨号</string>
+    <string name="settings_speed_dial_enable_supporting">长按按键呼叫已分配号码</string>
+    <string name="settings_speed_dial_assignments_header">按键分配</string>
+    <string name="settings_speed_dial_not_assigned">未分配</string>
+    <string name="settings_speed_dial_no_number">无号码</string>
+    <string name="settings_speed_dial_open">打开快速拨号设置？</string>
+
+    <!-- Call Log Limit -->
+    <string name="settings_call_log_limit">最近通话数量限制</string>
+    <string name="settings_call_log_limit_supporting">限制加载的最近通话记录数量，以提高加载速度和性能</string>
+    <string name="settings_call_log_limit_100">100 条通话</string>
+    <string name="settings_call_log_limit_250">250 条通话</string>
+    <string name="settings_call_log_limit_500">500 条通话</string>
+    <string name="settings_call_log_limit_1000">1000 条通话</string>
+    <string name="settings_call_log_limit_unlimited">无限制</string>
+    <string name="settings_include_day_of_week">在日期标题中显示星期</string>
+    <string name="settings_include_day_of_week_supporting">在最近通话的日期标题中添加星期</string>
+
+    <string name="quick_response">快速回复</string>
+    <string name="quick_responses">快速回复</string>
+    <string name="quick_responses_subtitle">管理来电拒接时发送的预设 SMS 回复</string>
+    <string name="quick_responses_description">来电时点击“消息”按钮，拒接并发送其中一条预设回复短信。</string>
+    <string name="add_response">添加快速回复</string>
+    <string name="edit_response">编辑快速回复</string>
+    <string name="default_quick_responses_1">现在不方便说话。有什么事？</string>
+    <string name="default_quick_responses_2">我马上给你回电。</string>
+    <string name="default_quick_responses_3">我稍后给你回电。</string>
+    <string name="default_quick_responses_4">现在不方便说话。稍后打给我？</string>
+    <string name="write_your_own">输入自己的回复…</string>
+    <string name="type_message">输入消息</string>
+    <string name="canned_responses">预设回复（%s）</string>
+    <string name="no_quick_responses_configured">未配置快速回复</string>
+    <string name="reset_to_defaults">恢复默认</string>
+    <string name="reset_to_defaults_description">恢复原始预设快速回复？</string>
+    <string name="decline_call_and_reply_to">拒接并回复 %s</string>
+    <string name="send">发送</string>
+
+    <string name="sound_and_vibration">声音与振动</string>
+    <string name="sound_and_vibration_subtitle">铃声、拨号键盘音和应用内触感反馈</string>
+    <string name="tap_haptics">点击触感反馈</string>
+    <string name="enable_tap_haptics">启用点击触感反馈</string>
+    <string name="haptics_intensity">强度</string>
+    <string name="haptics_soft">柔和</string>
+    <string name="haptics_strong">强</string>
+    <string name="haptics_custom">自定义</string>
+    <string name="preview_haptic">预览触感反馈</string>
+    <string name="ringtone_settings">铃声设置</string>
+    <string name="dialpad_tones">拨号键盘音</string>
+    <string name="dialpad_tones_subtitle">按键时播放的拨号键盘音</string>
+    <string name="calls">通话</string>
+    <string name="vibrate_on_answer">接听时振动</string>
+    <string name="vibrate_on_answer_subtitle">对方接听时振动</string>
+    <string name="vibrate_on_hang_up">挂断时振动</string>
+    <string name="vibrate_on_hang_up_subtitle">通话结束时振动</string>
+    <string name="haptics_across_app">应用内触感反馈</string>
+    <string name="scroll_haptics">滚动触感反馈</string>
+    <string name="scroll_haptics_subtitle">在应用内滚动手势时振动</string>
+    <string name="haptic_interval">间隔</string>
+    <string name="haptic_interval_value">每 %.1f 厘米 1 次</string>
+    <string name="haptic_strength">强度</string>
+
+    <!-- Flash Notification on Call -->
+    <string name="flash_on_call">来电闪光灯</string>
+    <string name="flash_on_call_subtitle">来电时闪烁相机闪光灯</string>
+    <string name="flash_on_call_mode">闪光灯模式</string>
+    <string name="flash_mode_always">始终</string>
+    <string name="flash_mode_silent_vibrate">静音 / 仅振动</string>
+
+    <string name="manage_blocked">管理拦截</string>
+    <string name="manage_blocked_subtitle">管理已拦截通话和垃圾信息</string>
+    <string name="blocked_numbers">已拦截号码</string>
+    <string name="blocked_numbers_system_info">系统拦截列表中的号码来电会在进入本应用前被 Android 过滤。我们无法影响此行为。</string>
+    <string name="blocking_notifications">拦截通知</string>
+    <string name="blocking_notifications_subtitle">显示低优先级的已拦截通话通知</string>
+    <string name="block_method">拦截方式</string>
+    <string name="block_method_subtitle">如何处理已拦截通话</string>
+    <string name="decline_automatically">自动拒接</string>
+    <string name="ring_silently">静音响铃</string>
+    <string name="log_visibility">记录可见性</string>
+    <string name="log_visibility_subtitle">在最近通话中显示或隐藏已拦截通话</string>
+    <string name="hide_from_logs">从记录中隐藏</string>
+    <string name="show_in_logs">在记录中显示</string>
+    <string name="blocked_size">已拦截：%s</string>
+    <string name="blocking_pattern_notifications">按模式拦截通话通知</string>
+    <string name="blocking_pattern_notifications_subtitle">显示低优先级的按模式拦截通话通知</string>
+    <string name="add_blocked_number">添加号码或模式</string>
+    <string name="add_blocked_number_subtitle">拦截特定号码，或使用 * 代替任意数字</string>
+    <string name="blocked_pattern_label">模式</string>
+    <string name="system_blocked_numbers">系统拦截列表</string>
+    <string name="system_blocked_numbers_subtitle">打开系统拦截列表设置</string>
+    <string name="number_or_pattern">号码或模式</string>
+    <string name="pattern_help_text">符号 * 可代替任意数字。\n示例：+1800*（以…开头）、*1919（以…结尾）、*800*（包含）。</string>
+    <string name="unblock_number">解除拦截号码</string>
+    <string name="unblock_number_confirm">从拦截列表中删除 %s？</string>
+    <string name="block_number_failed">无法拦截该号码。请确保 RPhone 已设为默认电话应用。</string>
+
+    <!-- Call Recorder -->
+    <string name="recording">通话录音</string>
+    <string name="recordings">录音</string>
+    <string name="call_recordings">通话录音</string>
+    <string name="recording_notes">录音备注</string>
+    <string name="add_recording_notes">为此录音添加备注…</string>
+    <string name="settings_call_recording">通话录音设置</string>
+    <string name="settings_call_recording_title">通话录音</string>
+    <string name="settings_call_recording_subtitle">配置自动通话录音、音频格式和录音保存位置</string>
+    <string name="settings_enable_call_recording_title">启用通话录音</string>
+    <string name="settings_enable_call_recording_on">通话录音已启用。关闭以完全停止跟踪通话</string>
+    <string name="settings_enable_call_recording_off">已关闭 — 不会跟踪或录制通话</string>
+    <string name="settings_auto_delete_title">自动删除</string>
+    <string name="settings_auto_delete_with_respect_to_time_title">按时间自动删除</string>
+    <string name="settings_auto_delete_with_respect_to_time_subtitle">删除早于以下时间的录音：</string>
+    <string name="settings_auto_delete_with_respect_to_time_description">早于 %1$s %2$s 的录音将在下次打开应用时删除</string>
+    <string name="settings_auto_delete_with_respect_to_space_title">按大小自动删除</string>
+    <string name="settings_auto_delete_with_respect_to_space_subtitle">当文件夹超过以下大小时删除最旧的录音：</string>
+    <string name="settings_auto_delete_with_respect_to_space_description">当文件夹超过 %1$s %2$s 时删除最旧的录音</string>
+    <string name="recording_info_type">类型</string>
+    <string name="recording_info_merged_call">合并通话（2 人）</string>
+    <string name="recording_info_multi_party_call">多方通话</string>
+    <string name="recording_info_contact_1">联系人 1</string>
+    <string name="recording_info_number_1">号码 1</string>
+    <string name="recording_info_contact_2">联系人 2</string>
+    <string name="recording_info_number_2">号码 2</string>
+    <string name="size">大小</string>
+    <string name="newest_first">最新优先</string>
+    <string name="oldest_first">最旧优先</string>
+    <string name="name_a_z">名称 A → Z</string>
+    <string name="name_z_a">名称 Z → A</string>
+    <string name="date">日期</string>
+    <string name="direction">方向</string>
+    <string name="time">时间</string>
+    <string name="duration">时长</string>
+    <string name="format">格式</string>
+    <string name="favorite">收藏</string>
+    <string name="yes">是</string>
+    <string name="no">否</string>
+    <string name="call_recording_disabled_banner_title">通话录音已关闭</string>
+    <string name="call_recording_disabled_banner_subtitle">不会跟踪或录制通话。点击在设置中启用。</string>
+    <string name="no_recordings_yet">暂无录音</string>
+    <string name="no_recordings_yet_description">旦捕获通话，录音将显示在此处</string>
+    <string name="no_favorites_recordings_yet_description">用爱心标记通话录音以将其添加到此</string>
+    <string name="recording_play">播放</string>
+    <string name="recording_pause">暂停</string>
+    <string name="recording_seek_back">后退</string>
+    <string name="recording_seek_forward">前进</string>
+    <string name="recording_selected">已选择</string>
+    <string name="recording_share">分享录音</string>
+    <string name="recording_share_multiple">分享录音</string>
+    <string name="recording_delete_dialog_title">删除录音？</string>
+    <string name="recording_delete_dialog_message">通话录音 %1$s 将被永久删除。此操作无法撤销。</string>
+    <string name="recording_multi_call_one_on_hold">1 个通话活跃，1 个保持 • %1$s 和 %2$s</string>
+    <string name="recording_multi_call_two_connected">2 个通话已连接</string>
+    <string name="setup_progress">进度</string>
+    <string name="recording_banner_shizuku_not_installed_title">Shizuku 未安装</string>
+    <string name="recording_banner_shizuku_not_installed_subtitle">点按以安装 Shizuku</string>
+    <string name="recording_banner_shizuku_not_installed_warning">需要安装 Shizuku</string>
+    <string name="recording_banner_shizuku_not_installed_description">Android 限制录制远端通话者的音频。Shizuku 提供提升的 ADB 访问权限，无需 root 即可捕获清晰的双向通话音频。</string>
+    <string name="call_recording_play_restriction_title">此版本不提供通话录音</string>
+    <string name="call_recording_play_restriction_body">Google Play 政策不允许应用使用 Accessibility API 录制电话通话。此版本的 Rill Phone 通过 Google Play 分发，因此不包含通话录音。你可以在 GitHub 上查看源代码和构建版本。</string>
+    <string name="call_recording_play_restriction_action">在 GitHub 上查看</string>
+    <string name="recording_banner_shizuku_not_running_title">Shizuku 未运行</string>
+    <string name="recording_banner_shizuku_not_running_subtitle">点按以打开 Shizuku 并激活服务（需要 ADB 或 root）</string>
+    <string name="recording_banner_shizuku_no_permission_title">需要权限</string>
+    <string name="recording_banner_shizuku_no_permission_subtitle">点按以授予 Shizuku 访问此应用的权限</string>
+
+    <!-- Spam Protection -->
+    <string name="spam_protection">垃圾信息防护</string>
+    <string name="spam_protection_subtitle">本地垃圾信息检测、STIR/SHAKEN 和离线黑名单</string>
+    <string name="spam_enable_protection">启用垃圾信息防护</string>
+    <string name="spam_enable_protection_subtitle">在设备上检查来电，不向服务器发送数据</string>
+    <string name="spam_privacy_badge_title">100% 设备端隐私</string>
+    <string name="spam_privacy_badge_subtitle">所有垃圾信息检查均在本地进行。电话号码和通话记录绝不会离开你的设备。</string>
+    <string name="spam_screening_role_title">启用系统来电筛选</string>
+    <string name="spam_screening_role_subtitle">授予“来电显示和垃圾信息防护”角色，以便 Rill Phone 在来电前筛选通话</string>
+    <string name="spam_screening_role_active">系统来电筛选已启用</string>
+    <string name="spam_screening_role_active_subtitle">来电会在响铃前由 Rill Phone 检查</string>
+    <string name="spam_screening_grant_action">启用</string>
+    <string name="spam_action_mode">检测到垃圾信息时</string>
+    <string name="spam_action_mode_subtitle">选择如何处理可疑垃圾来电</string>
+    <string name="spam_action_warn">在来电界面警告</string>
+    <string name="spam_action_silence">自动静音</string>
+    <string name="spam_action_decline">自动拒接</string>
+    <string name="spam_detection_rules">检测规则</string>
+    <string name="spam_silence_unknown">对未知来电者静音</string>
+    <string name="spam_silence_unknown_subtitle">对未保存在联系人中的号码来电静音</string>
+    <string name="spam_block_private">过滤隐藏和私人号码</string>
+    <string name="spam_block_private_subtitle">对隐藏来电显示的通话静音或拒接</string>
+    <string name="spam_stir_shaken">号码伪造检查</string>
+    <string name="spam_stir_shaken_subtitle">标记未通过运营商 STIR/SHAKEN 验证的通话（Android 11+）</string>
+    <string name="spam_burst_protection">重复来电防护</string>
+    <string name="spam_burst_protection_subtitle">标记短时间内多次呼叫的未知号码</string>
+    <string name="spam_neighbor_spoofing">邻近号码伪造检测</string>
+    <string name="spam_neighbor_spoofing_subtitle">当未知来电者模仿你所在地区前缀时发出警告</string>
+    <string name="spam_notifications">垃圾信息通知</string>
+    <string name="spam_notifications_subtitle">过滤垃圾来电时显示低优先级通知</string>
+    <string name="spam_database_section">本地垃圾号码列表</string>
+    <string name="spam_add_number">举报垃圾号码</string>
+    <string name="spam_add_number_subtitle">将号码添加到本地垃圾号码列表</string>
+    <string name="spam_view_list">本地垃圾号码列表（%d）</string>
+    <string name="spam_view_list_empty">本地垃圾号码列表中没有号码</string>
+    <string name="spam_view_list_subtitle">查看或删除已添加和导入的垃圾号码</string>
+    <string name="spam_import_blocklist">导入离线黑名单</string>
+    <string name="spam_import_blocklist_subtitle">从本地 CSV 或 TXT 文件加载号码</string>
+    <string name="spam_export_blocklist">导出垃圾号码列表</string>
+    <string name="spam_export_blocklist_subtitle">将本地垃圾号码数据库保存为 CSV 文件</string>
+    <string name="spam_manage_blocked_link">已拦截号码和模式</string>
+    <string name="spam_manage_blocked_link_subtitle">管理精确拦截和规则</string>
+    <string name="spam_category_label">类别</string>
+    <string name="spam_category_spam">垃圾信息</string>
+    <string name="spam_category_not_spam">非垃圾信息</string>
+    <string name="spam_category_telemarketer">电话营销</string>
+    <string name="spam_category_scam">诈骗</string>
+    <string name="spam_category_robocall">机器人呼叫</string>
+    <string name="spam_category_spoofed">可能伪造</string>
+    <string name="spam_category_private">私人号码</string>
+    <string name="spam_category_unknown">未知来电者</string>
+    <string name="spam_category_reported">用户举报</string>
+    <string name="spam_also_block_system">同时添加到系统黑名单</string>
+    <string name="spam_report_action">举报垃圾信息</string>
+    <string name="spam_reported_toast">%s 已标记为垃圾信息</string>
+    <string name="spam_invalid_number_toast">请输入有效的电话号码</string>
+    <string name="spam_import_success">已导入 %1$d 个号码（跳过 %2$d 个）</string>
+    <string name="spam_import_empty">文件中未找到有效号码</string>
+    <string name="spam_export_success">垃圾号码列表已导出</string>
+    <string name="spam_export_empty">本地垃圾号码列表为空</string>
+    <string name="spam_add_confirm">将 %s 添加到本地垃圾号码列表？</string>
+    <string name="spam_remove_confirm">从本地垃圾号码列表删除 %s？</string>
+    <string name="spam_clear_imported">清除已导入的黑名单</string>
+    <string name="spam_clear_imported_confirm">删除所有从导入文件添加的号码？</string>
+    <string name="spam_badge_suspected">疑似垃圾信息</string>
+    <string name="spam_badge_spoofed">未验证 / 可能伪造</string>
+    <string name="spam_badge_verified">已验证来电者</string>
+    <string name="notif_spam_call_title">已过滤垃圾来电</string>
+    <string name="notif_spam_call_text">%1$s（%2$s）</string>
+
+    <string name="authentication">身份验证</string>
+    <string name="authentication_method">验证方式</string>
+    <string name="system_biometrics">系统生物识别</string>
+    <string name="system_biometrics_subtitle">指纹、面容解锁或设备凭据</string>
+    <string name="system_biometrics_not_available">此设备不可用</string>
+    <string name="custom_biometrics">自定义生物识别</string>
+    <string name="custom_pin">自定义 PIN 码</string>
+    <string name="custom_password">自定义密码</string>
+    <string name="pin">PIN 码</string>
+    <string name="pin_subtitle">设置数字 PIN 码</string>
+    <string name="password">密码</string>
+    <string name="password_subtitle">设置字母数字密码</string>
+    <string name="remove_biometric">关闭身份验证</string>
+    <string name="not_configured">未配置</string>
+    <string name="lock_app_on_open">打开应用时锁定</string>
+    <string name="lock_app_on_open_subtitle">启动应用时要求身份验证</string>
+    <string name="lock_call_actions">锁定来电操作</string>
+    <string name="lock_call_actions_subtitle">接听或拒接来电时要求身份验证</string>
+    <string name="lock_scope">通话验证范围</string>
+    <string name="all_calls">所有通话</string>
+    <string name="all_calls_subtitle">每个来电都需要验证</string>
+    <string name="blacklist">黑名单</string>
+    <string name="blacklist_count">接听需要验证的联系人：%s</string>
+    <string name="blacklist_subtitle">选择接听时需要验证的联系人</string>
+    <string name="whitelist">白名单</string>
+    <string name="whitelist_count">接听无需验证的联系人：%s</string>
+    <string name="whitelist_subtitle">选择无需验证的联系人</string>
+    <string name="select_contacts">选择联系人</string>
+    <string name="set_pin">设置 PIN 码</string>
+    <string name="set_pin_subtitle">输入 4 位 PIN 码</string>
+    <string name="enter_pin">输入 PIN 码</string>
+    <string name="confirm_pin">确认 PIN 码</string>
+    <string name="confirm_pin_subtitle">再次输入 PIN 码以确认</string>
+    <string name="incorrect_pin">PIN 码错误。请重试。</string>
+    <string name="pin_dont_match">PIN 码不匹配。请重新开始。</string>
+    <string name="set_password">设置密码</string>
+    <string name="set_password_subtitle">输入任意密码。允许字母、数字和特殊字符。</string>
+    <string name="enter_password">输入密码</string>
+    <string name="confirm_password">确认密码</string>
+    <string name="incorrect_password">密码错误</string>
+    <string name="incorrect_password_subtitle">密码至少需要 4 个字符</string>
+    <string name="password_dont_match">密码不匹配</string>
+    <string name="lock_on_minimize">最小化时锁定</string>
+    <string name="lock_on_minimize_subtitle">如果关闭，应用仅在从内存中完全卸载时锁定</string>
+    <string name="verify_your_identity_to_continue">验证身份以继续</string>
+    <string name="verify_your_identity_to_access_call">验证身份以接听或拒接来电</string>
+    <string name="lock_timeout">锁定超时</string>
+    <string name="immediately_on_exit">立即</string>
+    <string name="after_1_minute">1 分钟后</string>
+    <string name="after_5_minutes">5 分钟后</string>
+    <string name="after_15_minutes">15 分钟后</string>
+    <string name="after_30_minutes">30 分钟后</string>
+
+    <string name="manage_contacts">管理联系人</string>
+    <string name="manage_contacts_subtitle">私密联系人、账户显示和清理联系人</string>
+    <string name="display">显示</string>
+    <string name="sort_by">列表排序</string>
+    <string name="name_format">姓名格式</string>
+    <string name="first_name_first">名在前</string>
+    <string name="last_name_first">姓在前</string>
+    <string name="merge_and_fix">合并和修复</string>
+    <string name="standardize">标准化</string>
+    <string name="standardize_phone_numbers">标准化电话号码</string>
+    <string name="standardize_phone_numbers_subtitle">删除电话号码中的空格和特殊字符</string>
+    <string name="total_contacts">联系人总数</string>
+    <string name="contacts_with_changes">需要更改的联系人</string>
+    <string name="numbers_to_standardize">需要更改的号码</string>
+    <string name="all_numbers_are_already_standardized">✅ 所有号码已统一格式！</string>
+    <string name="examples_of_changes">更改示例：</string>
+    <string name="and_more">还有 %s…</string>
+
+    <string name="contacts_trash_title">回收站</string>
+    <string name="contacts_trash_empty_title">回收站为空</string>
+    <string name="contacts_trash_empty_desc">删除的联系人（启用回收站时）将在此显示 30 天，之后会被永久删除。</string>
+    <string name="contacts_trash_header_hint">回收站中的项目将在 30 天后永久删除</string>
+    <string name="contacts_trash_restore_action">恢复</string>
+    <string name="contacts_trash_delete_action">永久删除</string>
+    <string name="contacts_trash_delete_action_subtitle">永久删除“%1$s”？此操作无法撤销。</string>
+    <string name="contacts_trash_empty_all">清空回收站</string>
+    <string name="contacts_trash_empty_all_confirm_title">清空回收站？</string>
+    <string name="contacts_trash_empty_all_confirm_msg">回收站中的所有 %1$d 个联系人将被永久删除。此操作无法撤销。</string>
+    <string name="contacts_trash_restored_toast">“%1$s”已恢复</string>
+    <string name="contacts_trash_days_left">剩余 %1$s 天</string>
+    <string name="settings_contacts_trash_title">已删除联系人回收站</string>
+    <string name="settings_contacts_trash_supporting">将删除的联系人保留在回收站 30 天后再永久删除</string>
+    <string name="settings_contacts_trash_view_supporting">查看和恢复已删除联系人（回收站中有 %1$d 个）</string>
+    <string name="trash_contact">移到回收站</string>
+    <string name="trash_contact_subtitle">将此联系人移到回收站？可在 30 天内恢复。</string>
+    <string name="trash_contacts_subtitle">将所选的 %s 个联系人移到回收站？可在 30 天内恢复。</string>
+
+    <string name="merging_contacts">合并联系人</string>
+    <string name="merging_contacts_subtitle">查找并合并重复联系人</string>
+    <string name="merging_contacts_description">合并联系人是指将来自不同账户的多条记录关联为一个。你可以分别编辑每个来源，或将其拆分。</string>
+    <string name="no_duplicates_found">未找到重复项</string>
+    <string name="duplicates_in">重复项位于：%s</string>
+    <string name="merge_duplicates">合并重复项（%s）</string>
+
+    <string name="unmerging_contacts">拆分联系人</string>
+    <string name="unmerging_contacts_subtitle">查找并拆分已合并联系人</string>
+    <string name="unmerging_contacts_description">联系人数据来自多个来源。选择一个来源进行编辑，或拆分使其成为单独联系人。</string>
+    <string name="no_merged_contacts_found">未找到已合并联系人</string>
+    <string name="merged_from_sources">合并自 %s 个来源</string>
+    <string name="unlink">拆分</string>
+    <string name="warning_cannot_be_undone">⚠️ 此操作无法撤销。</string>
+
+    <string name="managing_contact_sources">管理联系人来源</string>
+    <string name="managing_contact_sources_subtitle">选择要在列表中显示的账户</string>
+    <string name="managing_contact_sources_description">选择要在联系人列表中显示哪些账户。取消勾选账户后，其联系人会被隐藏但不会删除。</string>
+    <string name="contact_sources">联系人来源</string>
+    <string name="contacts_stored_on_app">保存在应用中的联系人</string>
+    <string name="contacts_stored_on_device">保存在设备上的联系人</string>
+
+    <string name="private_contacts">私密联系人</string>
+    <string name="private_contacts_subtitle">管理加密的本地联系人</string>
+
+    <!-- Voicemail -->
+    <string name="settings_voicemail_title">语音信箱</string>
+
+    <!-- Call -->
+    <string name="call_failed_airplane_mode">开启飞行模式时无法拨打电话</string>
+    <string name="call_failed_no_network">呼叫失败：蜂窝网络不可用</string>
+    <string name="call_failed_restricted">呼叫失败：呼叫受限</string>
+    <string name="call_failed_generic">无法拨打</string>
+    <string name="no_valid_app_found">未找到合适的应用</string>
+    <string name="video_call">视频通话</string>
+    <string name="voice_call">语音通话</string>
+    <string name="call">呼叫</string>
+    <string name="incoming">来电</string>
+    <string name="outgoing">去电</string>
+    <string name="missed">未接</string>
+    <string name="rejected">已拒接</string>
+    <string name="blocked">已拦截</string>
+    <string name="answer">接听</string>
+    <string name="decline">拒接</string>
+    <string name="answer_and_decline">接听并结束当前通话</string>
+    <string name="end_call">结束通话</string>
+    <string name="back_to_call">返回通话</string>
+    <string name="keypad">键盘</string>
+    <string name="mute">静音</string>
+    <string name="unmute">取消静音</string>
+    <string name="audio_route_speaker">扬声器</string>
+    <string name="audio_route_handset">听筒</string>
+    <string name="audio_route_headset">耳机</string>
+    <string name="audio_route_bluetooth">蓝牙</string>
+    <string name="audio_route_bluetooth_short">BT</string>
+    <string name="audio_output_title">音频输出</string>
+    <string name="add_call">添加通话</string>
+    <string name="resume">恢复</string>
+    <string name="swap">切换</string>
+    <string name="merge">合并</string>
+    <string name="manage">管理</string>
+    <string name="conference">电话会议</string>
+    <string name="more">更多</string>
+    <string name="hold">保持</string>
+    <string name="call_status_on_hold">通话保持中</string>
+    <string name="call_status_ended">通话已结束</string>
+    <string name="call_status_calling">正在呼叫…</string>
+    <string name="call_status_incoming">来电</string>
+    <string name="call_status_connecting">正在连接…</string>
+    <string name="slide_to_answer">滑动接听</string>
+    <string name="swipe_up_to_answer">向上滑动接听</string>
+    <string name="swipe_down_to_reject">向下滑动拒接</string>
+
+    <!-- Recents -->
+    <string name="recents">最近</string>
+    <string name="home_tab">主屏幕</string>
+    <string name="call_history">通话记录</string>
+    <string name="history_with">%s 的记录</string>
+    <string name="no_call_history_found">未找到通话记录</string>
+    <string name="delete_call_logs">删除通话记录</string>
+    <string name="delete_call_logs_selected">确定要删除所选的 %s 条通话记录吗？</string>
+    <string name="deleted_from_call_log">已从通话记录中删除</string>
+    <string name="could_not_delete">无法删除</string>
+    <string name="clear_all_filtered_logs">清除所有筛选后的记录</string>
+    <string name="clear_all_filtered_logs_selected">这将删除所有当前显示的通话记录。此操作无法撤销。</string>
+
+    <!-- Blocking -->
+    <string name="action_block">拦截</string>
+    <string name="action_unblock">解除拦截</string>
+    <string name="action_block_number">拦截号码</string>
+    <string name="action_unblock_number">解除拦截号码</string>
+    <string name="contact_block">拦截联系人</string>
+    <string name="contact_block_supporting">拦截此联系人的来电和消息</string>
+    <string name="contact_unblock">解除拦截联系人</string>
+    <string name="contact_unblock_supporting">允许此联系人的来电和消息</string>
+    <string name="call_log_block_title">拦截号码？</string>
+    <string name="call_log_block_message">所选 %1$d 个号码的来电将被拦截。</string>
+
+    <!-- Contact call screen background -->
+    <string name="contact_call_background">通话界面背景</string>
+    <string name="contact_call_background_set">已选择自定义图片</string>
+    <string name="contact_call_background_none">使用默认背景</string>
+    <string name="contact_call_background_choose">选择图片</string>
+    <string name="contact_call_background_change">更改图片</string>
+    <string name="contact_call_background_remove">删除背景</string>
+    <string name="contact_call_background_saving">正在保存图片…</string>
+    <string name="contact_call_background_error">无法保存此图片</string>
+    <string name="contact_call_background_no_target">请先将号码保存到联系人</string>
+    <string name="contact_call_background_preview">通话界面背景预览</string>
+    <string name="settings_call_default_background">默认通话背景</string>
+    <string name="settings_call_default_background_set">每次通话显示单独图片</string>
+    <string name="settings_call_default_background_none">未设置 — 通话时使用应用主题</string>
+    <string name="settings_interface_hide_avatar_with_bg">默认背景时隐藏头像</string>
+    <string name="settings_interface_hide_avatar_with_bg_supporting">自定义通话背景始终隐藏头像。此设置仅适用于默认背景</string>
+    <string name="calling_card_customize_title">自定义</string>
+    <string name="calling_card_next">下一步</string>
+    <string name="calling_card_no_photo">未选择照片</string>
+    <string name="calling_card_photo_preview">为通话界面背景选择的图片</string>
+    <string name="calling_card_action_camera">相机</string>
+    <string name="calling_card_action_gallery">相册</string>
+    <string name="calling_card_action_google_photos">Google 相册</string>
+    <string name="calling_card_action_remove">删除</string>
+    <string name="calling_card_camera_unavailable">此设备上没有相机应用。</string>
+    <string name="calling_card_camera_failed">无法保存此照片。请重试。</string>
+    <string name="calling_card_image_unreadable">无法打开此图片。请选择其他图片。</string>
+    <string name="calling_card_google_photos_not_installed">未安装 Google 相册应用。</string>
+    <string name="calling_card_google_photos_use_gallery">使用相册</string>
+    <string name="calling_card_color_default">主题</string>
+    <string name="calling_card_style_customized">自定义字体和文字颜色</string>
+    <string name="calling_card_font_system">默认</string>
+    <string name="calling_card_overrides_title">联系人壁纸和样式</string>
+    <string name="calling_card_overrides_subtitle">管理联系人和号码的壁纸与样式</string>
+    <string name="calling_card_overrides_numbers">号码</string>
+    <string name="calling_card_overrides_empty">尚无自定义壁纸或样式</string>
+    <string name="calling_card_override_badge_background">壁纸</string>
+    <string name="calling_card_override_badge_style">样式</string>
+    <string name="calling_card_override_deleted">设置已删除</string>
+    <string name="calling_card_override_saved">设置已保存</string>
+    <string name="calling_card_override_save_failed">无法保存壁纸</string>
+    <string name="calling_card_override_unknown_contact">联系人 #%1$s</string>
+    <string name="calling_card_sync_warning_message">通话界面外观仅存储在此应用中。它不会与 Google 联系人和其他通讯录同步，因为它们没有此字段。此处的更改仅影响本应用中的通话。要将这些设置和背景图片迁移到另一台设备，请使用“备份与恢复”。</string>
+    <string name="calling_card_zoom_hint">双指缩放，拖动移动</string>
+    <string name="calling_card_reset_framing">重置裁剪</string>
+
+    <!-- Shortcuts -->
+    <string name="add_to_home_screen">添加到主屏幕</string>
+    <string name="shortcut_view_contact_subtitle">打开联系人详情的快捷方式</string>
+    <string name="shortcut_call_subtitle">立即呼叫联系人的快捷方式</string>
+    <string name="shortcut_save_number">请先将此号码保存到联系人</string>
+
+    <!-- Contacts -->
+    <string name="contacts">联系人</string>
+    <string name="view_contact">查看联系人</string>
+    <string name="view_contacts">查看联系人</string>
+    <string name="contacts_settings">联系人设置</string>
+    <string name="create_contact">创建联系人</string>
+    <string name="add_contact">添加联系人</string>
+    <string name="add_to_contact">添加到联系人</string>
+    <string name="edit_contact">编辑联系人</string>
+    <string name="contact_info">联系人信息</string>
+    <string name="favorites">收藏</string>
+    <string name="message">消息</string>
+    <string name="video">视频通话</string>
+    <string name="email">电子邮件</string>
+    <string name="default_number">（默认）</string>
+    <string name="recent_number">最近</string>
+    <string name="recent_activity">最近活动</string>
+    <string name="add_to_favorites">添加到收藏</string>
+    <string name="remove_from_favorites">从收藏中移除</string>
+    <string name="no_favorites_yet">暂无收藏</string>
+    <string name="no_favorites_yet_subtitle">给联系人加星标即可添加到这里</string>
+    <string name="move_contact">移动联系人</string>
+    <string name="move_to_another_account">移动到其他账户</string>
+    <string name="move_to_device_storage">移动到设备存储</string>
+    <string name="contact_moved_successfully">联系人移动成功</string>
+    <string name="save_to_account">保存到账户</string>
+    <string name="show_full_history">显示所有通话</string>
+    <string name="contact_qr">联系人 QR 码</string>
+    <string name="tap_phone_to_share_NFC">贴近手机以通过 NFC 分享</string>
+    <string name="nfc_is_turned_off">NFC 功能已关闭</string>
+    <string name="phone_number">号码</string>
+    <string name="name">姓名</string>
+    <string name="prefix">前缀</string>
+    <string name="prefix_description">称谓 - 先生、女士、博士等</string>
+    <string name="first_name">名</string>
+    <string name="middle_name">中间名</string>
+    <string name="middle_name_description">中间名、第二名字或首字母缩写</string>
+    <string name="last_name">姓</string>
+    <string name="suffix">后缀</string>
+    <string name="suffix_description">头衔或称号 - Jr.、Sr.、III 等</string>
+    <string name="nickname">昵称</string>
+    <string name="nickname_description">别名或简短名称</string>
+    <string name="company">公司</string>
+    <string name="job_title">职位</string>
+    <string name="job_title_description">公司中的职位</string>
+    <string name="add_field">添加字段</string>
+    <string name="add_phone">添加号码</string>
+    <string name="add_email">添加邮箱</string>
+    <string name="add_event">添加事件</string>
+    <string name="add_address">添加地址</string>
+    <string name="add_note">添加备注</string>
+    <string name="add_photo">添加照片</string>
+    <string name="contact_ringtone">联系人铃声</string>
+    <string name="unsaved_changes">未保存的更改</string>
+    <string name="unsaved_changes_subtitle">退出前要保存更改吗？</string>
+    <string name="ringtone_custom">自定义</string>
+    <plurals name="contacts_count">
+        <item quantity="other">%d 个联系人</item>
+    </plurals>
+    <plurals name="add_to_favorites_confirmation">
+        <item quantity="other">将 %d 个联系人添加到收藏？</item>
+    </plurals>
+    <plurals name="remove_from_favorites_confirmation">
+        <item quantity="other">从收藏中移除 %d 个联系人？</item>
+    </plurals>
+    <string name="view_only">仅查看</string>
+    <string name="no_contact_details">无联系人详情</string>
+
+    <!-- Permission -->
+    <string name="allow">允许</string>
+    <string name="call_history_permission">Rill Phone 需要访问你的通话记录，以显示最近活动和未接来电。</string>
+    <string name="contacts_permission">需要联系人访问权限</string>
+    <string name="contacts_permission_description">要查看联系人，请授予联系人访问权限。</string>
+    <string name="search_contacts_permission_description">要搜索联系人并识别来电，请授予应用联系人访问权限。</string>
+    <string name="save_local_blocked_by_system">无法保存本地联系人：新联系人默认使用云账户。请在系统设置中更改，或选择其他账户。</string>
+    <string name="fsi_banner_title">全屏来电受限</string>
+    <string name="fsi_banner_message">来电在锁屏上可能无法正确显示。请允许全屏通知，以便锁屏时来电正常显示。</string>
+
+    <!-- Default Dialer -->
+    <string name="default_phone_number_cleared">已清除默认号码标记</string>
+    <string name="set_as_default">设为默认</string>
+    <string name="clear_default">清除默认设置</string>
+    <string name="default_phone_set">已将 %s 设为默认</string>
+    <string name="default_dialer_title">将 Rill Phone 设为默认应用</string>
+    <string name="default_dialer_subtitle">只有将 Rill Phone 选为默认通话应用，它才能拨打和接听电话</string>
+    <string name="default_dialer_warning">没有此权限应用无法工作。请重试。</string>
+
+    <!-- Call notes -->
+    <string name="notes">备注</string>
+    <string name="notes_contact">备注</string>
+    <string name="call_notes">通话备注</string>
+    <string name="about_call_notes">关于备注</string>
+    <string name="about_call_notes_subtitle">你在通话期间记录的简要信息。它本地存储在应用文件中，并与电话号码关联（不会与 Google 联系人等同步）。每个号码都有自己的私人备注，只能从应用内的通话记录联系人详情或“通话备注”标签页访问。</string>
+    <string name="type_your_note">输入备注文本…</string>
+    <string name="no_notes_yet">暂无备注</string>
+    <string name="no_notes_yet_subtitle">这里显示通话期间所做的备注</string>
+    <string name="delete_notes">删除备注</string>
+    <string name="delete_notes_subtitle">确定要删除所选的 %s 条备注吗？</string>
+    <string name="delete_note">删除备注</string>
+    <string name="delete_note_subtitle">删除 %s 的备注？</string>
+
+    <!-- Times -->
+    <string name="just_now">刚刚</string>
+    <string name="yesterday">昨天</string>
+    <string name="today">今天</string>
+    <string name="seconds_letter">%d秒</string>
+    <string name="minutes_letter">%d分</string>
+    <string name="hours_letter">%d时</string>
+    <string name="days_letter">%d天</string>
+
+    <!-- Phone numbers -->
+    <string name="no_label">无标签</string>
+    <string name="custom_label">新类型</string>
+    <string name="change_label">更改类型</string>
+    <string name="mobile">手机</string>
+    <string name="main_number">主要</string>
+    <string name="home">住宅</string>
+    <string name="work">工作</string>
+    <string name="work_fax">工作传真</string>
+    <string name="home_fax">住宅传真</string>
+    <string name="pager">寻呼机</string>
+    <string name="other">其他</string>
+    <string name="send_whatsapp">通过 WhatsApp 发送</string>
+
+    <!-- Events -->
+    <string name="other_information">其他信息</string>
+    <string name="birthday">生日</string>
+    <string name="anniversary">纪念日</string>
+
+    <!-- Dialpad -->
+    <string name="add_pause">添加两秒暂停</string>
+    <string name="add_wait">添加等待</string>
+    <string name="suggested">建议</string>
+
+    <!-- Onboarding -->
+    <string name="skip">跳过</string>
+    <string name="page_title_one">默认隐私</string>
+    <string name="page_subtitle_one">你的联系人保留在你的设备上。我们绝不会上传、跟踪或向任何人传输你的数据。绝不。</string>
+    <string name="page_title_two">开源与透明</string>
+    <string name="page_subtitle_two">无遥测。无广告。无跟踪。完全掌控你的通信。</string>
+    <string name="page_title_three">快速可靠</string>
+    <string name="page_subtitle_three">即时 T9 搜索、流畅动画和闪电般通话。只是一个能正常工作的电话应用。</string>
+    <string name="page_title_warning">开发中</string>
+    <string name="page_subtitle_warning">此应用仍处于开发阶段。某些功能可能无法按预期工作。请谨慎使用，并报告遇到的任何问题。</string>
+
+    <!-- Call notifications (CallService) -->
+    <string name="notif_channel_blocked_calls_silent">已拦截通话（静音）</string>
+    <string name="notif_channel_locked_screen_incoming_calls">锁屏来电通知</string>
+    <string name="notif_channel_silent_in_call">通话中静音模式</string>
+    <string name="notif_channel_outgoing_calls">去电</string>
+    <string name="notif_channel_incoming_calls">来电</string>
+    <string name="notif_channel_fullscreen_incoming_calls">来电（全屏模式）</string>
+    <string name="notif_channel_missed_calls">未接来电</string>
+    <string name="notif_blocked_call_title">通话已拦截</string>
+    <string name="notif_blocked_call_text">来自 %1$s 的已拦截通话</string>
+    <string name="notif_missed_call_title">未接来电</string>
+    <string name="notif_missed_call_text">来自 %1$s 的未接来电，时间 %2$s</string>
+    <string name="notif_via_sim">通过 %1$s</string>
+    <string name="notif_active_call">通话中</string>
+    <string name="notif_call_back">回拨</string>
+
+    <!-- Backup & Restore -->
+    <string name="backup_and_restore">备份与恢复</string>
+    <string name="backup_and_restore_supporting">将设置、通话背景、联系人和通话记录保存到文件</string>
+
+    <!-- Backup screen: tabs -->
+    <string name="create_backup">创建备份</string>
+    <string name="restore_backup">从备份恢复</string>
+
+    <!-- Backup screen: create tab -->
+    <string name="select_data_to_backup">选择要包含在备份中的数据</string>
+    <string name="backup_settings_supporting">应用设置，包括自定义字体（通话界面外观单独复制）</string>
+    <string name="backup_contacts_supporting">设备联系人和本地联系人列表</string>
+    <string name="backup_private_contacts_supporting">仅存储在此应用中的私密联系人（不在系统通讯录中）</string>
+    <string name="backup_call_backgrounds_title">通话界面外观</string>
+    <string name="backup_call_backgrounds_supporting">联系人背景和样式（字体、颜色、模糊）、默认通话界面外观以及所有背景图片文件</string>
+    <string name="backup_call_logs_supporting">设备通话历史和通话记录</string>
+    <string name="backup_call_notes_supporting">联系人备注和单独备注</string>
+    <string name="backup_recordings_supporting">音频录音、收藏、备注和录音器偏好设置</string>
+    <string name="backup_share_button">分享备份</string>
+    <string name="backup_save_button">保存备份</string>
+    <string name="backup_auto_backup_title">自动备份</string>
+    <string name="backup_auto_backup_enabled">已启用 · 已计划自动备份</string>
+    <string name="backup_auto_backup_disabled">已关闭 · 配置自动备份</string>
+
+    <!-- Auto backup screen: main -->
+    <string name="auto_backup_settings_title">自动备份设置</string>
+    <string name="auto_backup_enabled_supporting">自动备份已启用</string>
+    <string name="auto_backup_disabled_supporting">启用后自动创建数据备份</string>
+
+    <!-- Auto backup screen: folder -->
+    <string name="auto_backup_folder_title">备份文件夹</string>
+    <string name="auto_backup_folder_none">未选择文件夹</string>
+    <string name="auto_backup_folder_none_hint">未选择文件夹 • 点击选择备份文件夹</string>
+
+    <!-- Auto backup screen: what to backup -->
+    <string name="auto_backup_what_title">备份内容</string>
+    <string name="auto_backup_what_summary_none">未选择任何内容</string>
+
+    <!-- Auto backup screen: interval -->
+    <string name="auto_backup_every_title">创建备份间隔：</string>
+    <string name="auto_backup_interval_value_label">数值</string>
+    <plurals name="auto_backup_unit_minutes">
+        <item quantity="other">分钟</item>
+    </plurals>
+    <plurals name="auto_backup_unit_hours">
+        <item quantity="other">小时</item>
+    </plurals>
+    <plurals name="auto_backup_unit_days">
+        <item quantity="other">天</item>
+    </plurals>
+
+    <!-- Auto backup screen: auto delete section -->
+    <string name="auto_backup_delete_section">自动删除备份</string>
+    <string name="auto_backup_delete_by_time_title">按时间自动删除</string>
+    <string name="auto_backup_delete_by_time_supporting">删除早于以下时间的备份：</string>
+    <string name="auto_backup_delete_amount_label">数量</string>
+    <string name="auto_backup_delete_by_count_title">按数量自动删除</string>
+    <string name="auto_backup_delete_by_count_supporting">最大备份数：</string>
+    <string name="auto_backup_delete_count_label">数量</string>
+
+    <!-- Backup screen: restore tab -->
+    <string name="restore_select_file_hint">从存储中选择 .rphone 备份文件</string>
+    <string name="restore_no_file_selected">未选择备份文件</string>
+    <string name="restore_tap_to_choose">点击选择要恢复的文件</string>
+    <string name="restore_tap_to_choose_another">点击选择其他要恢复的文件</string>
+    <string name="restore_file_size">%1$d KB</string>
+    <string name="restore_select_items_hint">选择要从此文件恢复的项目</string>
+    <string name="restore_not_in_backup">此备份中不存在</string>
+    <string name="restore_selected_button">恢复所选内容</string>
+    <string name="restore_backup_version">备份版本：%1$d</string>
+    <string name="restore_backup_created_at">创建时间：%1$s</string>
+    <string name="restore_backup_newer_version_warning">此备份由较新版本的应用创建（备份 v%1$d，应用 v%2$d）。某些数据可能无法正确恢复。</string>
+
+    <!-- Backup screen: dialogs -->
+    <string name="backup_creating_title">正在创建备份…</string>
+    <string name="backup_creating_message">请稍候，正在创建备份归档。</string>
+    <string name="backup_restoring_title">正在从备份恢复…</string>
+    <string name="backup_restoring_message">请稍候，正在恢复所选数据。</string>
+    <string name="backup_success_title">备份已创建</string>
+    <string name="backup_success_message">备份文件已成功创建：\n%1$s</string>
+    <string name="restore_success_title">恢复完成</string>
+    <string name="restore_success_message">数据和设置已成功恢复。建议重启应用以应用所有视觉更改。</string>
+    <string name="backup_error_title">操作未完成</string>
+    <string name="backup_error_save">无法保存备份</string>
+    <string name="backup_error_create">无法创建备份</string>
+    <string name="backup_error_restore">无法恢复数据</string>
+    <string name="backup_error_read_file">无法读取备份文件</string>
+    <string name="backup_error_unknown">恢复时发生未知错误</string>
+
+    <!-- Backup encryption -->
+    <string name="backup_encryption_section">备份加密</string>
+    <string name="backup_encryption_title">加密</string>
+    <string name="backup_encryption_mode_none">关闭（不加密）</string>
+    <string name="backup_encryption_mode_none_supporting">标准 .rphone 归档，不加密</string>
+    <string name="backup_encryption_mode_passphrase">密码短语（可移植）</string>
+    <string name="backup_encryption_mode_passphrase_supporting">使用密码的 AES-256-GCM。可在任何设备上恢复。</string>
+    <string name="backup_encryption_mode_keystore">设备锁定（Keystore）</string>
+    <string name="backup_encryption_mode_keystore_supporting">硬件密钥，通过生物识别或屏幕锁定解锁。仅可在本设备恢复，前提是应用未被删除、重装或数据未清除。</string>
+    <string name="backup_encryption_mode_keystore_unavailable">请在 Android 设置中配置屏幕锁定（PIN、图案、密码或生物识别），以使用“设备锁定”加密。</string>
+    <string name="backup_encryption_passphrase_hint">受 AES-256-GCM 保护。保存时需输入密码短语，可在任何设备上恢复备份。</string>
+    <string name="backup_encryption_keystore_hint">受此设备的硬件密钥库（Android Keystore）保护。密钥无法复制或迁移。只能在本设备恢复此备份，且仅在应用未被删除、重装且数据未清除时可行。应用更新不影响恢复能力。更换设备、恢复出厂设置、删除/重装应用或清除其数据后，备份将无法访问。</string>
+    <string name="backup_encryption_change_passphrase">更改密码短语</string>
+    <string name="backup_encryption_change_passphrase_supporting">更新用于计划自动备份的密码短语</string>
+    <string name="backup_encryption_passphrase_not_set">未设置密码短语 • 点击配置</string>
+    <string name="backup_passphrase_set_title">设置备份密码短语</string>
+    <string name="backup_passphrase_set_supporting">使用 AES-256-GCM 加密备份。如果忘记此密码短语，将无法恢复备份。</string>
+    <string name="backup_passphrase_label">密码短语</string>
+    <string name="backup_passphrase_confirm_label">确认密码短语</string>
+    <string name="backup_passphrase_show">显示密码短语</string>
+    <string name="backup_passphrase_hide">隐藏密码短语</string>
+    <string name="backup_passphrase_error_short">密码短语至少需要 6 个字符</string>
+    <string name="backup_passphrase_error_mismatch">密码短语不匹配</string>
+    <string name="backup_passphrase_enter_title">解锁加密备份</string>
+    <string name="backup_passphrase_enter_supporting">输入用于加密此备份文件的密码短语。</string>
+    <string name="backup_passphrase_unlock_button">解锁</string>
+    <string name="backup_passphrase_incorrect">密码短语错误。请重试。</string>
+    <string name="backup_keystore_prompt_title">解锁加密备份</string>
+    <string name="backup_keystore_prompt_subtitle">进行身份验证以解密此“设备锁定”备份</string>
+    <string name="backup_keystore_wrong_device_title">绑定到其他设备</string>
+    <string name="backup_keystore_wrong_device_message">此备份使用其他设备或应用先前安装时的硬件密钥加密，无法在此解密</string>
+    <string name="backup_encrypted_locked_passphrase">已用密码短语加密 • 点击“解锁”以查看和恢复</string>
+    <string name="backup_encrypted_locked_keystore">已用设备锁定加密 • 进行身份验证以查看和恢复</string>
+    <string name="backup_encrypted_badge_passphrase">已加密 · 密码短语（AES-256-GCM）</string>
+    <string name="backup_encrypted_badge_keystore">已加密 · 设备锁定（Keystore）</string>
+    <string name="backup_unlocking_title">正在解锁备份…</string>
+    <string name="backup_unlocking_message">正在派生加密密钥并验证备份完整性。</string>
+    <string name="backup_error_invalid_file">此文件不是有效或受支持的 RPhone 备份。</string>
+    <string name="backup_error_keystore_unavailable">“设备锁定”加密要求此设备已配置屏幕锁定（PIN、图案、密码或生物识别）。</string>
+    <string name="backup_error_passphrase_save_failed">无法安全保存自动备份的密码短语。</string>
+
+    <!-- Pocket Mode -->
+    <string name="pocket_mode_active">口袋模式已开启</string>
+    <string name="pocket_mode_active_description">触摸控制已锁定，以防止在口袋中意外操作。</string>
+    <string name="pocket_mode_dismiss">关闭保护</string>
+
+    <!-- Call Analytics -->
+    <string name="settings_call_analytics_title">通话分析</string>
+    <string name="settings_call_analytics_supporting">跟踪通话指标、通话时长统计、高峰时段和联系人分析数据</string>
+    <string name="call_analytics_disabled_title">通话分析已关闭</string>
+    <string name="call_analytics_disabled_desc">通话分析和通话时长跟踪当前已关闭。启用此选项以计算通话时长、高峰时段和联系人统计。</string>
+    <string name="call_analytics_enable_action">启用分析</string>
+    <string name="this_week">本周</string>
+    <string name="this_month">本月</string>
+    <string name="all_time">全部时间</string>
+    <string name="total_talk_time">通话时长</string>
+    <string name="total_calls">通话总数</string>
+    <string name="avg_duration">平均时长</string>
+    <string name="call_volume">通话数量</string>
+    <string name="call_breakdown">通话类型</string>
+    <string name="sim_usage_breakdown">SIM 卡使用情况</string>
+    <string name="most_talked_persons">通话最多的人</string>
+    <string name="no_call_records_this_period">此期间没有通话记录</string>
+    <string name="total_calls_in_number">%1$s 次（来电：%2$s，去电：%3$s，未接：%4$s）</string>
+
+    <!-- Busy Mode -->
+    <string name="busy_mode">忙碌模式</string>
+    <string name="busy_duration_title">开启忙碌模式</string>
+    <string name="busy_half_hour">持续 30 分钟</string>
+    <string name="busy_one_hour">持续 1 小时</string>
+    <string name="busy_two_hours">持续 2 小时</string>
+    <string name="busy_indefinite">直到我关闭</string>
+    <string name="busy_active">忙碌模式已开启</string>
+    <string name="busy_until">忙碌至 %1$s</string>
+    <string name="busy_turn_on">开启</string>
+    <string name="busy_turn_off">关闭</string>
+    <string name="busy_mode_subtitle">自动拒接来电并发送 SMS 回复。可通过快捷设置磁贴切换</string>
+    <string name="busy_mode_message">忙碌模式消息</string>
+    <string name="busy_mode_message_subtitle">在忙碌模式拒接来电时自动发送的消息</string>
+    <string name="busy_mode_default_message">我现在很忙，请稍后打给我</string>
+    <string name="busy_mode_call_rejected_toast">来电已拒接（忙碌模式）。</string>
+    <string name="busy_mode_call_rejected_sent_sms_toast">来电已拒接（忙碌模式）。SMS 已发送。</string>
+    <string name="edit_busy_message">编辑忙碌模式消息</string>
+    <string name="busy_mode_permission_required">请在应用设置中授予发送 SMS 权限</string>
+    <string name="busy_mode_exceptions">例外</string>
+    <string name="busy_mode_exceptions_subtitle">允许所选联系人和号码在忙碌模式开启时正常呼叫</string>
+    <string name="busy_mode_exceptions_none">无例外</string>
+    <plurals name="busy_mode_exceptions_count">
+        <item quantity="other">%d 个例外</item>
+    </plurals>
+    <string name="busy_mode_exceptions_select_contacts">选择已保存的联系人</string>
+    <string name="busy_mode_exceptions_select_contacts_subtitle">选择一个或多个可绕过忙碌模式的已保存联系人</string>
+    <string name="busy_mode_exceptions_add_number">添加电话号码</string>
+    <string name="busy_mode_exceptions_add_number_subtitle">手动输入可绕过忙碌模式的电话号码</string>
+    <string name="busy_mode_exceptions_saved_contacts_section">已保存的联系人</string>
+    <string name="busy_mode_exceptions_manual_numbers_section">手动添加的号码</string>
+    <string name="busy_mode_exceptions_empty_title">忙碌模式没有例外</string>
+    <string name="busy_mode_exceptions_empty_description">所选联系人和手动添加的号码在忙碌模式开启时将正常呼叫。已拦截号码始终被拦截。</string>
+    <string name="busy_mode_exceptions_invalid_number">请输入有效的电话号码</string>
+    <string name="busy_mode_exceptions_duplicate_number">此号码已在例外中</string>
+    <string name="busy_mode_exceptions_contacts_permission_required">请允许访问联系人以选择已保存的联系人</string>
+    <string name="busy_mode_exceptions_remove_action">删除例外</string>
+
+    <!-- Caller UI: Hide Saved Contact Phone Numbers -->
+    <string name="hide_saved_contact_numbers">隐藏已保存联系人的号码</string>
+    <string name="hide_saved_contact_numbers_subtitle">通话期间和来电弹窗中仅显示联系人姓名。未知来电者的号码仍会显示</string>
+
+    <!-- Avatar Cropping -->
+    <string name="crop_avatar_title">裁剪和旋转</string>
+    <string name="action_crop">裁剪</string>
+    <string name="action_rotate">旋转</string>
+
+    <!-- Swipe Actions and Tap -->
+    <string name="settings_swipe_and_taps_title">滑动和点击手势</string>
+    <string name="settings_swipe_and_taps_supporting">滑动和点击元素时的操作</string>
+    <string name="settings_swipe_actions_enable">启用滑动手势</string>
+    <string name="settings_swipe_actions_enable_supporting">在列表项上左右滑动以执行操作</string>
+    <string name="settings_swipe_right_action">向右滑动操作</string>
+    <string name="settings_swipe_right_action_second">向右滑动附加操作</string>
+    <string name="settings_swipe_left_action">向左滑动操作</string>
+    <string name="settings_swipe_left_action_second">向左滑动附加操作</string>
+    <string name="settings_swipe_actions_reset">重置手势设置</string>
+    <string name="swipe_action_none">无</string>
+    <string name="swipe_action_copy_number">复制号码</string>
+
+    <!-- After-Call Screen & Auto-Redial -->
+    <string name="after_call_section_title">通话后界面</string>
+    <string name="after_call_enable_title">显示通话后界面</string>
+    <string name="after_call_enable_subtitle">通话结束后显示包含快捷操作和自动重拨的摘要</string>
+    <string name="after_call_auto_close_title">自动关闭延迟</string>
+    <string name="after_call_auto_close_subtitle">如果未与界面交互，则自动关闭</string>
+    <string name="after_call_auto_close_never">从不（手动关闭）</string>
+    <string name="after_call_seconds_option">%d 秒</string>
+    <string name="after_call_auto_redial_auto_start_title">未接听时自动开始自动重拨</string>
+    <string name="after_call_auto_redial_auto_start_subtitle">如果去电未接听，自动启动自动重拨倒计时</string>
+    <string name="after_call_redial_attempts_title">最大自动重拨次数</string>
+    <string name="after_call_redial_attempts_option">%d 次</string>
+    <string name="after_call_redial_delay_title">自动重拨间隔</string>
+
+    <string name="after_call_outcome_no_answer">无应答</string>
+    <string name="after_call_outcome_busy">占线</string>
+    <string name="after_call_outcome_declined">呼叫被拒接</string>
+    <string name="after_call_outcome_failed">呼叫失败</string>
+    <string name="after_call_outcome_canceled">呼叫已取消</string>
+    <string name="after_call_closing_in">%d 秒后关闭</string>
+
+    <string name="after_call_auto_redial_title">自动重拨</string>
+    <string name="after_call_auto_redial_idle_subtitle">最多重复 %1$d 次，每 %2$d 秒一次，直到接听</string>
+    <string name="after_call_auto_redial_start">开始自动重拨</string>
+    <string name="after_call_auto_redial_countdown">%1$d 秒后自动重拨 · 第 %2$d 次，共 %3$d 次</string>
+    <string name="after_call_auto_redial_dialing">第 %1$d 次，共 %2$d 次…</string>
+    <string name="after_call_auto_redial_completed">%d 次尝试后无应答</string>
+    <string name="after_call_auto_redial_call_now">立即呼叫</string>
+    <string name="after_call_action_contact">联系人</string>
+
+    <string name="after_call_note_placeholder">为此通话添加简短备注…</string>
+    <string name="after_call_note_saved">备注已保存</string>
+    <string name="after_call_block_confirm_title">拦截号码？</string>
+    <string name="after_call_block_confirm_message">拦截来自 %s 的通话和消息？</string>
+    <string name="after_call_number_blocked_toast">号码已拦截</string>
+    <string name="after_call_number_unblocked_toast">号码已解除拦截</string>
+</resources>

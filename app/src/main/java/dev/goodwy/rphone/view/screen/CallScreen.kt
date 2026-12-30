@@ -60,7 +60,12 @@ import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
+import dev.goodwy.core.controller.util.PreferenceManager
+import dev.goodwy.core.controller.util.formatDuration
+import dev.goodwy.core.controller.util.formatPhoneNumber
+import dev.goodwy.core.controller.util.resolveFormatRegion
+import dev.goodwy.core.view.components.RillAvatar
 import dev.goodwy.rphone.controller.CallViewModel
 import dev.goodwy.rphone.modal.`interface`.IContactsRepository
 import dev.goodwy.rphone.cardCornerExtraSmall
@@ -76,8 +81,6 @@ import dev.goodwy.rphone.view.theme.MyColors.bottomBarColor
 import dev.goodwy.rphone.view.theme.MyColors.cardColor
 import dev.goodwy.rphone.view.theme.MyColors.dialpadKeyColor
 import dev.goodwy.rphone.view.theme.color_call_end
-import dev.goodwy.rphone.controller.util.formatDuration
-import dev.goodwy.rphone.controller.util.PreferenceManager
 import dev.goodwy.rphone.controller.util.forceLtr
 import dev.goodwy.rphone.controller.util.hasCapability
 import dev.goodwy.rphone.controller.util.hasDualSim
@@ -93,7 +96,6 @@ import dev.goodwy.rphone.liquidglass.effects.colorControls
 import dev.goodwy.rphone.liquidglass.effects.lens
 import dev.goodwy.rphone.liquidglass.highlight.Highlight
 import dev.goodwy.rphone.liquidglass.shadow.Shadow
-import dev.goodwy.rphone.view.components.RillAvatar
 import dev.goodwy.rphone.view.screen.settings.PasswordSetupDialog
 import dev.goodwy.rphone.view.screen.settings.PinSetupDialog
 import kotlinx.coroutines.CoroutineScope
@@ -127,6 +129,7 @@ fun ExpressiveCallScreen(
     val contactsRepo = koinInject<IContactsRepository>()
     val callViewModel = koinInject<CallViewModel>()
     // telecomManager removed as it's now handled by ViewModel
+    val region = remember { resolveFormatRegion(context) }
 
     val allCalls by callViewModel.allCalls.collectAsStateWithLifecycle()
     val spamEvaluationMap by callViewModel.spamEvaluationMap.collectAsStateWithLifecycle()
@@ -159,7 +162,23 @@ fun ExpressiveCallScreen(
 
     fun callDisconnect(isIncoming: Boolean = false) {
         if (isIncoming) isEnding = true
-        try { call.disconnect() } catch (_: Exception) { }
+//        try { call.disconnect() } catch (_: Exception) { }
+        try {
+            if (call.state == Call.STATE_RINGING && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                call.reject(Call.REJECT_REASON_DECLINED)
+
+                // If reject() fails, the state will remain RINGING
+                view.postDelayed({
+                    if (call.state == Call.STATE_RINGING || call.state == Call.STATE_DIALING) {
+                        try { call.disconnect() } catch (_: Exception) {}
+                    }
+                }, 300)
+            } else {
+                call.disconnect()
+            }
+        } catch (_: Exception) {
+            try { call.disconnect() } catch (_: Exception) {}
+        }
     }
 
     val settingsState by preferenceManager.settingsChanged.collectAsStateWithLifecycle()
@@ -188,6 +207,7 @@ fun ExpressiveCallScreen(
     val blurIntensity = remember(settingsState) { preferenceManager.getInt(PreferenceManager.KEY_BLUR_INTENSITY, 20).toFloat() }
     val useLgCallScreen = liquidGlass && lgCallScreen && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && globalBackdrop != null
     val useBlurCallScreen = blurEffects && blurCallScreen && !useLgCallScreen
+    val screenRoundness = remember(settingsState) { preferenceManager.getInt(PreferenceManager.KEY_SCREEN_ROUNDNESS, 0) }
 
     val configuration = LocalConfiguration.current
     val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
@@ -449,8 +469,16 @@ fun ExpressiveCallScreen(
                             overflow = TextOverflow.Ellipsis
                         )
                         Spacer(modifier = Modifier.height(12.dp))
+
+                        val showPhoneNumber = shouldShowCallPhoneNumber(
+                            contactName = contactName,
+                            phoneNumber = phoneNumber,
+                            isSavedContact = isSavedContact,
+                            hasUsableContactName = hasUsableContactName,
+                            hideSavedContactNumber = hideSavedContactNumber
+                        )
                         Text(
-                            text = contactName,
+                            text = if (showPhoneNumber) contactName else formatPhoneNumber(contactName, region).forceLtr(),
                             style = MaterialTheme.typography.headlineSmall.copy(
                                 fontSize = callingCardStyle.fontSizeSp.sp,
                                 fontFamily = callingCardStyle.font.family,
@@ -464,17 +492,10 @@ fun ExpressiveCallScreen(
                             overflow = TextOverflow.Ellipsis
                         )
 
-                        val showPhoneNumber = shouldShowCallPhoneNumber(
-                            contactName = contactName,
-                            phoneNumber = phoneNumber,
-                            isSavedContact = isSavedContact,
-                            hasUsableContactName = hasUsableContactName,
-                            hideSavedContactNumber = hideSavedContactNumber
-                        )
                         if (showPhoneNumber) {
                             Spacer(modifier = Modifier.height(10.dp))
                             Text(
-                                text = phoneNumber,
+                                text = formatPhoneNumber(phoneNumber, region).forceLtr(),
                                 style = MaterialTheme.typography.titleMedium.copy(
                                     fontFamily = callingCardStyle.font.family,
                                     shadow = nameShadow
@@ -1032,7 +1053,11 @@ fun ExpressiveCallScreen(
                     }
                 }
 
-                val controlShape = MaterialTheme.shapes.extraExtraLarge.copy(bottomStart = CornerSize(0.dp), bottomEnd = CornerSize(0.dp))
+                val controlShape =
+                    MaterialTheme.shapes.extraExtraLarge.copy(
+                        bottomStart = CornerSize(screenRoundness.dp),
+                        bottomEnd = CornerSize(screenRoundness.dp)
+                    )
 
                 if (useLgCallScreen) {
                     Surface(
@@ -1499,6 +1524,7 @@ fun ExpressiveCallScreen(
                         val childDetails = childCall.details
                         val childNumber = childDetails?.handle?.schemeSpecificPart ?: ""
                         var childName by remember(childCall) { mutableStateOf(childNumber) }
+                        var childNameFormat by remember(childCall) { mutableStateOf(childNumber) }
                         var childPhotoUri by remember(childCall) { mutableStateOf("") }
                         var childIsSavedContact by remember(childCall) { mutableStateOf(false) }
                         var childHasUsableName by remember(childCall) { mutableStateOf(false) }
@@ -1515,6 +1541,7 @@ fun ExpressiveCallScreen(
                             childIsSavedContact = contact != null
                             childHasUsableName = localName != null
                             childName = localName ?: cnam ?: contact?.let { getDisplayName(it, displayOrder) }?.takeIf { it.isNotBlank() } ?: childNumber.forceLtr()
+                            childNameFormat = localName ?: cnam ?: contact?.let { getDisplayName(it, displayOrder) }?.takeIf { it.isNotBlank() } ?: formatPhoneNumber(childNumber, region).forceLtr()
                             childPhotoUri = contact?.photoUri ?: ""
                         }
 
@@ -1533,7 +1560,7 @@ fun ExpressiveCallScreen(
                             Spacer(Modifier.width(16.dp))
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = childName,
+                                    text = childNameFormat,
                                     style = MaterialTheme.typography.bodyLarge,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
@@ -1547,7 +1574,7 @@ fun ExpressiveCallScreen(
                                 )
                                 if (showChildNumber) {
                                     Text(
-                                        text = childNumber,
+                                        text = formatPhoneNumber(childNumber, region).forceLtr(),
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )

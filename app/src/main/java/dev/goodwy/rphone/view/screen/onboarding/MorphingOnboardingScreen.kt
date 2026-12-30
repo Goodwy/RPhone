@@ -58,7 +58,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
 import kotlin.math.cos
 import kotlin.math.sin
 

@@ -3,7 +3,7 @@ package dev.goodwy.rphone.controller.util
 import android.app.DownloadManager
 import android.content.Context
 import android.os.Environment
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject

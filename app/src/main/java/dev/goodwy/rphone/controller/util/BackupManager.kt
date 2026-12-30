@@ -2,6 +2,7 @@ package dev.goodwy.rphone.controller.util
 
 import android.content.Context
 import androidx.core.net.toUri
+import dev.goodwy.core.controller.util.PreferenceManager
 import dev.goodwy.rphone.modal.`interface`.IContactsRepository
 import org.json.JSONArray
 import org.json.JSONObject
@@ -17,15 +18,31 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
 import dev.goodwy.rphone.modal.data.Contact
+import dev.goodwy.rphone.view.screen.settings.setExtraLauncherAliasEnabled
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.util.UUID
+import androidx.core.content.edit
+import androidx.documentfile.provider.DocumentFile
+import dev.goodwy.rphone.BuildConfig
 
 object BackupManager {
 
-    const val BACKUP_VERSION = 1
+    const val BACKUP_VERSION = BuildConfig.VERSION_CODE
+    private const val PREF_RECORDER_MAIN = "rillcallrecorder_prefs"
+    private const val PREF_RECORDER_SORT = "sort_config"
+    private const val PREF_RECORDER_DURATION = "recording_duration"
+    private const val PREF_RECORDER_FAV = "home_favourites"
+    private const val PREF_RECORDER_NOTES = "recording_notes"
+    private const val DIR_RECORDER_PREFS = "recorder_prefs"
+    private const val DIR_RECORDINGS = "recordings"
+
+    private val RECORDER_PREFS_RAW = listOf(
+        PREF_RECORDER_MAIN,
+        PREF_RECORDER_SORT,
+        PREF_RECORDER_DURATION,
+    )
 
     private val backupJson = Json {
         ignoreUnknownKeys = true
@@ -57,6 +74,7 @@ object BackupManager {
         val hasContacts: Boolean = false,
         val hasPrivateContacts: Boolean = false,
         val hasCallLogs: Boolean = false,
+        val hasRecordings: Boolean = false,
         val encryptionMode: BackupEncryptionMode = BackupEncryptionMode.NONE,
     )
 
@@ -76,6 +94,7 @@ object BackupManager {
         backupContacts: Boolean = false,
         backupPrivateContacts: Boolean = false,
         backupCallLogs: Boolean = false,
+        backupRecordings: Boolean = false,
         encryption: BackupEncryptionConfig = BackupEncryptionConfig.None,
     ): Boolean = withContext(Dispatchers.IO) {
         return@withContext try {
@@ -216,10 +235,89 @@ object BackupManager {
                         android.util.Log.e("BackupManager", "Failed to backup call logs", e)
                     }
                 }
+
+                // 6. Backup Recordings
+                if (backupRecordings) {
+                    backupRecorderPrefsToZip(context, zip)
+                    backupRecordingsToZip(context, zip)
+                }
             }
             true
         } catch (_: Exception) {
             false
+        }
+    }
+
+    private fun backupRecorderPrefsToZip(context: Context, zip: ZipOutputStream) {
+        RECORDER_PREFS_RAW.forEach { prefName ->
+            val prefs = context.getSharedPreferences(prefName, Context.MODE_PRIVATE)
+            if (prefs.all.isNotEmpty()) {
+                val safeMap: Map<String, Any> = prefs.all.entries.associate { (k, v) ->
+                    k to (v ?: "")
+                }
+                val json = prefsToJson(safeMap)
+                zip.putNextEntry(ZipEntry("$DIR_RECORDER_PREFS/$prefName.json"))
+                zip.write(json.toByteArray(Charsets.UTF_8))
+                zip.closeEntry()
+            }
+        }
+    }
+
+    private fun backupRecordingsToZip(context: Context, zip: ZipOutputStream) {
+        if (!RecorderBridge.isAvailable) return
+
+        val backedUpNames = mutableSetOf<String>()
+        val metaArray = JSONArray()
+        val favPrefs = context.getSharedPreferences(PREF_RECORDER_FAV, Context.MODE_PRIVATE)
+        val notesPrefs = context.getSharedPreferences(PREF_RECORDER_NOTES, Context.MODE_PRIVATE)
+        val authority = RecorderBridge.authority(context)
+
+        fun archive(name: String, openInput: () -> java.io.InputStream, uriString: String?) {
+            if (!backedUpNames.add(name)) return
+            try {
+                zip.putNextEntry(ZipEntry("$DIR_RECORDINGS/$name"))
+                openInput().use { it.copyTo(zip) }
+                zip.closeEntry()
+
+                val isFav = uriString?.let { favPrefs.getBoolean(it, false) } ?: false
+                val note = uriString?.let { notesPrefs.getString(it, "") } ?: ""
+                if (isFav || note.isNotBlank()) {
+                    val item = JSONObject()
+                    item.put("fileName", name)
+                    item.put("isFavourite", isFav)
+                    item.put("noteText", note)
+                    metaArray.put(item)
+                }
+            } catch (_: Exception) { }
+        }
+
+        // Private folder
+        RecorderBridge.privateDir(context).listFiles()?.filter { it.isFile }?.forEach { f ->
+            val uri = runCatching {
+                androidx.core.content.FileProvider.getUriForFile(context, authority, f).toString()
+            }.getOrNull()
+            archive(f.name, { FileInputStream(f) }, uri)
+        }
+
+        // The SAF folder, if the user has selected it
+        RecorderBridge.folderUri(context)?.let { treeUri ->
+            runCatching {
+                val dir = DocumentFile.fromTreeUri(context, treeUri)
+                dir?.listFiles()?.filter { it.isFile && it.name != null }?.forEach { doc ->
+                    val name = doc.name!!
+                    archive(
+                        name,
+                        { context.contentResolver.openInputStream(doc.uri) ?: throw java.io.FileNotFoundException() },
+                        doc.uri.toString()
+                    )
+                }
+            }
+        }
+
+        if (metaArray.length() > 0) {
+            zip.putNextEntry(ZipEntry("$DIR_RECORDINGS/recordings_meta.json"))
+            zip.write(metaArray.toString().toByteArray(Charsets.UTF_8))
+            zip.closeEntry()
         }
     }
 
@@ -271,6 +369,7 @@ object BackupManager {
         backupContacts: Boolean = false,
         backupPrivateContacts: Boolean = false,
         backupCallLogs: Boolean = false,
+        backupRecordings: Boolean = false,
         encryption: BackupEncryptionConfig = BackupEncryptionConfig.None,
     ): File? = withContext(Dispatchers.IO) {
         return@withContext try {
@@ -289,6 +388,7 @@ object BackupManager {
                     backupContacts = backupContacts,
                     backupPrivateContacts = backupPrivateContacts,
                     backupCallLogs = backupCallLogs,
+                    backupRecordings = backupRecordings,
                     encryption = encryption,
                 )
             }
@@ -330,6 +430,7 @@ object BackupManager {
         var hasContacts = false
         var hasPrivateContacts = false
         var hasCallLogs = false
+        var hasRecordings = false
 
         val mode = when (encryptedHeader) {
             is BackupCrypto.BackupHeader.Passphrase -> BackupEncryptionMode.PASSPHRASE
@@ -369,6 +470,12 @@ object BackupManager {
                         name == "call_logs/call_logs.json" -> {
                             hasCallLogs = isNonEmptyJsonArray(zip)
                         }
+                        name.startsWith("$DIR_RECORDINGS/") -> {
+                            if (!name.endsWith("/") && !name.endsWith(".json")) hasRecordings = true
+                        }
+                        name.startsWith("$DIR_RECORDER_PREFS/") -> {
+                            if (!name.endsWith("/")) hasRecordings = true
+                        }
                     }
                     zip.closeEntry()
                     entry = zip.nextEntry
@@ -385,6 +492,7 @@ object BackupManager {
             hasContacts = hasContacts,
             hasPrivateContacts = hasPrivateContacts,
             hasCallLogs = hasCallLogs,
+            hasRecordings = hasRecordings,
             encryptionMode = mode,
         )
     }
@@ -410,12 +518,16 @@ object BackupManager {
         restoreContacts: Boolean = true,
         restorePrivateContacts: Boolean = true,
         restoreCallLogs: Boolean = true,
+        restoreRecordings: Boolean = false,
         encryptedHeader: BackupCrypto.BackupHeader? = null,
         dek: ByteArray? = null,
     ): Boolean = withContext(Dispatchers.IO) {
         return@withContext try {
             var restoredAny = false
             var backgroundsRestored = false
+            var settingsRestored = false
+            var recordingsRestoredCount = 0
+            var restoredRecordingsMetaJson: String? = null
 
             // 1: Photos for keepsakes (map name -> bytes)
             val photos = mutableMapOf<String, ByteArray>()
@@ -432,6 +544,17 @@ object BackupManager {
                 }
             }
 
+            val safTargetDir: DocumentFile? = run {
+                if (!restoreRecordings || !RecorderBridge.isAvailable) return@run null
+                if (!RecorderBridge.isSafFolderMode(context)) return@run null
+                val folderUri = RecorderBridge.folderUri(context) ?: return@run null
+                try {
+                    val dir = DocumentFile.fromTreeUri(context, folderUri)
+                    if (dir != null && dir.exists() && dir.canWrite()) dir else null
+                } catch (_: Exception) { null }
+            }
+            val useSaf = safTargetDir != null
+
             // 2: Everything else
             openZipInputStream(backupFile, encryptedHeader, dek).use { zip ->
                 var entry = zip.nextEntry
@@ -442,6 +565,7 @@ object BackupManager {
                             if (restoreSettings) {
                                 val json = zip.readBytes().toString(Charsets.UTF_8)
                                 restorePrefs(context, json)
+                                settingsRestored = true
                                 restoredAny = true
                             }
                         }
@@ -581,15 +705,203 @@ object BackupManager {
                                 }
                             }
                         }
+
+                        name.startsWith("$DIR_RECORDER_PREFS/") && name.endsWith(".json") -> {
+                            if (restoreRecordings) {
+                                val prefName = name.removePrefix("$DIR_RECORDER_PREFS/").removeSuffix(".json")
+                                val json = zip.readBytes().toString(Charsets.UTF_8)
+                                restoreRawPrefs(context, prefName, json)
+                                restoredAny = true
+                            }
+                        }
+                        name == "$DIR_RECORDINGS/recordings_meta.json" -> {
+                            if (restoreRecordings) {
+                                restoredRecordingsMetaJson = zip.readBytes().toString(Charsets.UTF_8)
+                                restoredAny = true
+                            }
+                        }
+                        name.startsWith("$DIR_RECORDINGS/") -> {
+                            if (restoreRecordings && RecorderBridge.isAvailable) {
+                                val fileName = name.removePrefix("$DIR_RECORDINGS/")
+                                if (fileName.isNotEmpty() && !fileName.endsWith(".json") && !fileName.contains("..")) {
+                                    val ok = if (useSaf) {
+                                        restoreRecordingToSaf(context, safTargetDir, fileName, zip)
+                                    } else {
+                                        restoreRecordingToPrivate(context, fileName, zip)
+                                    }
+                                    if (ok) {
+                                        recordingsRestoredCount++
+                                        restoredAny = true
+                                    }
+                                }
+                            }
+                        }
                     }
                     zip.closeEntry()
                     entry = zip.nextEntry
                 }
             }
 
+            // 1. Set to PRIVATE mode, since the entries have been restored to the private folder
+            if (recordingsRestoredCount > 0 && restoreRecordings && !useSaf) {
+                RecorderBridge.forcePrivateMode(context)
+            }
+
+            // 2. Re-linking favorites/notes to current URIs
+            if (!restoredRecordingsMetaJson.isNullOrBlank() && restoreRecordings && RecorderBridge.isAvailable) {
+                runCatching {
+                    val metaArray = JSONArray(restoredRecordingsMetaJson)
+                    val favPrefs = context.getSharedPreferences(PREF_RECORDER_FAV, Context.MODE_PRIVATE)
+                    val notesPrefs = context.getSharedPreferences(PREF_RECORDER_NOTES, Context.MODE_PRIVATE)
+                    val favEd = favPrefs.edit()
+                    val notesEd = notesPrefs.edit()
+                    val authority = RecorderBridge.authority(context)
+                    val privateDir = RecorderBridge.privateDir(context)
+
+                    for (i in 0 until metaArray.length()) {
+                        val item = metaArray.getJSONObject(i)
+                        val fileName = item.optString("fileName", "")
+                        if (fileName.isEmpty() || fileName.contains("..")) continue
+
+                        val uri: String? = if (useSaf) {
+                            safTargetDir.findFile(fileName)?.uri?.toString()
+                        } else {
+                            val localFile = File(privateDir, fileName)
+                            if (localFile.exists())
+                                androidx.core.content.FileProvider
+                                    .getUriForFile(context, authority, localFile).toString()
+                            else null
+                        }
+
+                        if (uri.isNullOrEmpty()) continue
+                        if (item.optBoolean("isFavourite", false)) favEd.putBoolean(uri, true)
+                        val note = item.optString("noteText", "")
+                        if (note.isNotEmpty()) notesEd.putString(uri, note)
+                    }
+                    favEd.apply()
+                    notesEd.apply()
+                }
+            }
+
+            if (settingsRestored) {
+                val manager = PreferenceManager(context)
+                try {
+                    val enabled = manager.getBoolean(PreferenceManager.KEY_CONTACTS_LAUNCHER_ICON_ENABLED, true)
+                    setExtraLauncherAliasEnabled(context, enabled)
+                } catch (e: Exception) {
+                    android.util.Log.e("BackupManager", "Failed to apply contacts alias", e)
+                }
+            }
+
             if (backgroundsRestored) remapBackgroundPaths(context)
             restoredAny
         } catch (_: Exception) { false }
+    }
+
+    private fun restoreRecordingToPrivate(
+        context: Context,
+        fileName: String,
+        zip: ZipInputStream
+    ): Boolean {
+        return try {
+            val privateDir = RecorderBridge.privateDir(context)
+            val target = File(privateDir, fileName)
+            target.parentFile?.mkdirs()
+            FileOutputStream(target).use { zip.copyTo(it) }
+            true
+        } catch (_: Exception) { false }
+    }
+
+    private fun restoreRecordingToSaf(
+        context: Context,
+        safDir: DocumentFile,
+        fileName: String,
+        zip: ZipInputStream
+    ): Boolean {
+        return try {
+            // Удаляем существующий файл — иначе createFile сделает "name (1).ext"
+            safDir.findFile(fileName)?.delete()
+
+            val newDoc = safDir.createFile(mimeFromExtension(fileName), fileName) ?: return false
+            context.contentResolver.openOutputStream(newDoc.uri)?.use { out ->
+                zip.copyTo(out)
+            } ?: return false
+            true
+        } catch (_: Exception) { false }
+    }
+
+    private fun mimeFromExtension(fileName: String): String {
+        val ext = fileName.substringAfterLast('.', "").lowercase()
+        return when (ext) {
+            "m4a"  -> "audio/mp4"
+            "aac"  -> "audio/aac"
+            "mp3"  -> "audio/mpeg"
+            "opus" -> "audio/opus"
+            "ogg"  -> "audio/ogg"
+            "flac" -> "audio/flac"
+            "wav"  -> "audio/wav"
+            "amr"  -> "audio/amr"
+            "3gp"  -> "audio/3gpp"
+            "webm" -> "audio/webm"
+            else   -> "audio/*"
+        }
+    }
+
+    private fun restoreRawPrefs(context: Context, prefName: String, json: String) {
+        try {
+            val prefs = context.getSharedPreferences(prefName, Context.MODE_PRIVATE)
+            val raw = JSONObject(json)
+            val jsonObj = if (raw.has("data")) raw.getJSONObject("data") else raw
+            val meta = if (raw.has("meta")) raw.getJSONObject("meta") else JSONObject()
+
+            val excluded: Set<String> = if (prefName == PREF_RECORDER_MAIN) {
+                setOf(
+                    "storage_mode",
+                    "recording_folder_uri",
+                    "shizuku_auth_key",
+                    "disclaimer_accepted",
+                    "welcome_shown"
+                )
+            } else emptySet()
+
+            val incomingKeys: Set<String> = jsonObj.keys().asSequence().toSet()
+
+            val existingKeys: Set<String> = prefs.all.keys.toSet()
+            val keysToRemove: Set<String> = existingKeys - incomingKeys - excluded
+
+            prefs.edit {
+                for (key in keysToRemove) remove(key)
+
+                for (key in incomingKeys) {
+                    if (key in excluded) continue
+                    val type = meta.optString(key, "")
+                    when (type) {
+                        "boolean" -> putBoolean(key, jsonObj.getBoolean(key))
+                        "int"     -> putInt(key, jsonObj.getInt(key))
+                        "long"    -> putLong(key, jsonObj.getLong(key))
+                        "float"   -> putFloat(key, jsonObj.getDouble(key).toFloat())
+                        "string"  -> putString(key, jsonObj.optString(key, ""))
+                        "string_set" -> {
+                            val arr = jsonObj.optJSONArray(key)
+                            if (arr != null) {
+                                val set = mutableSetOf<String>()
+                                for (i in 0 until arr.length()) set.add(arr.getString(i))
+                                putStringSet(key, set)
+                            }
+                        }
+                        else -> {
+                            when (val v = jsonObj.get(key)) {
+                                is Boolean -> putBoolean(key, v)
+                                is Int     -> putInt(key, v)
+                                is Long    -> putLong(key, v)
+                                is Double  -> putFloat(key, v.toFloat())
+                                is String  -> putString(key, v)
+                            }
+                        }
+                    }
+                }
+            }
+        } catch (_: Exception) {}
     }
 
     private suspend fun restoreContactsFromJson(
@@ -761,4 +1073,16 @@ object BackupManager {
         }
         if (updates.isNotEmpty()) manager.updateContactBackgroundEntriesSuspend(updates)
     }
+
+    fun getManualBackupEncryptionMode(prefs: PreferenceManager): BackupEncryptionMode =
+        BackupEncryptionMode.fromPrefValue(prefs.getString(PreferenceManager.KEY_MANUAL_BACKUP_ENCRYPTION_MODE, BackupEncryptionMode.NONE.prefValue))
+
+    fun setManualBackupEncryptionMode(mode: BackupEncryptionMode, prefs: PreferenceManager) =
+        prefs.setString(PreferenceManager.KEY_MANUAL_BACKUP_ENCRYPTION_MODE, mode.prefValue)
+
+    fun getAutoBackupEncryptionMode(prefs: PreferenceManager): BackupEncryptionMode =
+        BackupEncryptionMode.fromPrefValue(prefs.getString(PreferenceManager.KEY_AUTO_BACKUP_ENCRYPTION_MODE, BackupEncryptionMode.NONE.prefValue))
+
+    fun setAutoBackupEncryptionMode(mode: BackupEncryptionMode, prefs: PreferenceManager) =
+        prefs.setString(PreferenceManager.KEY_AUTO_BACKUP_ENCRYPTION_MODE, mode.prefValue)
 }

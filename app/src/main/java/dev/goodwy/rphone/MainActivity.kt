@@ -26,13 +26,13 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.core.view.WindowCompat
 import androidx.fragment.app.FragmentActivity
 import androidx.navigation.compose.rememberNavController
-import dev.goodwy.rphone.controller.util.PreferenceManager
+import dev.goodwy.core.controller.util.PreferenceManager
+import dev.goodwy.core.view.theme.Rill4Theme
 import dev.goodwy.rphone.controller.CallActivity
 import dev.goodwy.rphone.view.components.BottomBar
 import dev.goodwy.rphone.liquidglass.LocalLiquidGlassBackdrop
 import dev.goodwy.rphone.liquidglass.backdrops.rememberLayerBackdrop
 import dev.goodwy.rphone.liquidglass.backdrops.layerBackdrop
-import dev.goodwy.rphone.view.theme.Rill4Theme
 import dev.goodwy.rphone.view.theme.TabTransitionStyle
 import com.ramcosta.composedestinations.DestinationsNavHost
 import com.ramcosta.composedestinations.generated.NavGraphs
@@ -54,9 +54,11 @@ import androidx.compose.material.icons.automirrored.outlined.StickyNote2
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Assistant
 import androidx.compose.material.icons.filled.Dialpad
+import androidx.compose.material.icons.filled.Lens
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.Assistant
+import androidx.compose.material.icons.outlined.PanoramaFishEye
 import androidx.compose.material.icons.rounded.AccessTime
 import androidx.compose.material.icons.rounded.AccessTimeFilled
 import androidx.compose.material.icons.rounded.NotificationsOff
@@ -74,9 +76,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
-import dev.goodwy.rphone.controller.util.isAlreadyDefaultDialer
-import dev.goodwy.rphone.view.screen.onboarding.MorphingOnboardingScreen
-import dev.goodwy.rphone.view.theme.MyColors.bottomBarColor
 import com.ramcosta.composedestinations.generated.destinations.AboutAppScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.AppIconScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.AvatarsPreferenceScreenDestination
@@ -107,6 +106,7 @@ import com.ramcosta.composedestinations.generated.destinations.NotesScreenDestin
 import com.ramcosta.composedestinations.generated.destinations.PrivateContactsScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.QuickResponsesScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.RecentScreenDestination
+import com.ramcosta.composedestinations.generated.destinations.RecordingsScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.SearchScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.SettingsScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.SoundVibrationScreenDestination
@@ -114,6 +114,9 @@ import com.ramcosta.composedestinations.generated.destinations.SpamScreenDestina
 import com.ramcosta.composedestinations.generated.destinations.SpeedDialScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.SwipeActionsScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.TrashContactsScreenDestination
+import dev.goodwy.rphone.controller.util.isAlreadyDefaultDialer
+import dev.goodwy.rphone.view.screen.onboarding.MorphingOnboardingScreen
+import dev.goodwy.rphone.view.theme.MyColors.bottomBarColor
 import dev.goodwy.rphone.controller.CallViewModel
 import dev.goodwy.rphone.controller.MainViewModel
 import dev.goodwy.rphone.controller.NavigationTarget
@@ -122,11 +125,14 @@ import dev.goodwy.rphone.controller.lock.AppLockManager
 import dev.goodwy.rphone.controller.update.UpdateManager
 import dev.goodwy.rphone.controller.util.canUseFullScreenIntent
 import dev.goodwy.rphone.controller.util.openFullScreenIntentSettings
+import dev.goodwy.rphone.feature.AppFeatures
+import dev.goodwy.rphone.view.BusyModeBanner
 import dev.goodwy.rphone.view.components.TabSpec
 import dev.goodwy.rphone.view.components.parseTabOrder
 import dev.goodwy.rphone.view.components.doHapticIfNeed
 import dev.goodwy.rphone.view.theme.color_call_button
 import dev.goodwy.rphone.view.theme.isLandscapeMode
+import dev.goodwy.core.R
 import kotlinx.coroutines.delay
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -164,6 +170,8 @@ class MainActivity : FragmentActivity() {
 
                 val favouritesEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_FAVORITES, false)
                 val contactsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_CONTACTS, true)
+                val recordingsEnabled =
+                    AppFeatures.isCallRecorderAvailable && prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_RECORDINGS, true)
                 val notesEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_NOTES, false)
                 val searchEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_SEARCH, false)
                 val settingsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_SETTINGS, true)
@@ -247,6 +255,7 @@ class MainActivity : FragmentActivity() {
                                         lastOpenedTab == null -> RecentScreenDestination
                                         lastOpenedTab.contains(FavoritesScreenDestination.route) && favouritesEnabled -> FavoritesScreenDestination
                                         lastOpenedTab.contains(ContactScreenDestination.route) && contactsEnabled -> ContactScreenDestination
+                                        lastOpenedTab.contains(RecordingsScreenDestination.route) && recordingsEnabled -> RecordingsScreenDestination()
                                         lastOpenedTab.contains(NotesScreenDestination.route) && notesEnabled -> NotesScreenDestination()
                                         lastOpenedTab.contains(DialPadScreenDestination.route) && dialpadEnabled -> DialPadScreenDestination()
                                         lastOpenedTab.contains(SearchScreenDestination.route) && searchEnabled -> SearchScreenDestination()
@@ -255,6 +264,7 @@ class MainActivity : FragmentActivity() {
                                 }
                                 "favorites" -> if (favouritesEnabled) FavoritesScreenDestination else RecentScreenDestination
                                 "contacts" -> if (contactsEnabled) ContactScreenDestination else RecentScreenDestination
+                                "recordings" -> if (AppFeatures.isCallRecorderAvailable) RecordingsScreenDestination() else RecentScreenDestination
                                 "notes" -> if (notesEnabled) NotesScreenDestination() else RecentScreenDestination
                                 "dialpad" -> DialPadScreenDestination(initialNumber = "")
                                 "search" -> SearchScreenDestination()
@@ -443,6 +453,7 @@ class MainActivity : FragmentActivity() {
                             val showCallsRail = prefs2.getBoolean(PreferenceManager.KEY_TAB_SHOW_CALLS,     true)
                             val showContactsRail = prefs2.getBoolean(PreferenceManager.KEY_TAB_SHOW_CONTACTS, true)
                             val showDialpadRail = prefs2.getBoolean(PreferenceManager.KEY_TAB_SHOW_DIALPAD, true)
+                            val showRecordingsRail = AppFeatures.isCallRecorderAvailable && prefs2.getBoolean(PreferenceManager.KEY_TAB_SHOW_RECORDINGS, true)
                             val showNotesRail = prefs2.getBoolean(PreferenceManager.KEY_TAB_SHOW_NOTES, false)
                             val tabOrder = parseTabOrder(prefs2.getString(PreferenceManager.KEY_TAB_ORDER, null))
 
@@ -450,7 +461,19 @@ class MainActivity : FragmentActivity() {
                             val isRecentsSelected   = currentDest?.hierarchy?.any { it.route == RecentScreenDestination.route }     == true
                             val isContactsSelected  = currentDest?.hierarchy?.any { it.route == ContactScreenDestination.route }    == true
                             val isDialpadSelected   = currentDest?.hierarchy?.any { it.route == DialPadScreenDestination.route }    == true
+                            val isRecordingsSelected = currentDest?.hierarchy?.any { it.route == RecordingsScreenDestination.route } == true
                             val isNotesSelected     = currentDest?.hierarchy?.any { it.route == NotesScreenDestination.route }      == true
+
+                            val busyEnd by prefs.busyModeEnd.collectAsStateWithLifecycle(initialValue = null)
+                            val showBusyBanner = busyEnd != null && !isAppLocked && (
+                                    isFavoritesSelected || isRecentsSelected || isContactsSelected ||
+                                            isDialpadSelected || isNotesSelected ||
+                                            currentDest?.route == SearchScreenDestination.route ||
+                                            currentDest?.route == SettingsScreenDestination.route
+                                    )
+                            if (showBusyBanner) {
+                                BusyModeBanner(requireNotNull(busyEnd)) { prefs.setBusyMode(null) }
+                            }
 
                             fun saveCurrentTab(route: String) {
                                 when {
@@ -459,6 +482,9 @@ class MainActivity : FragmentActivity() {
 
                                     route.contains(ContactScreenDestination.route) ->
                                         prefs.setString(PreferenceManager.KEY_LAST_OPENED_TAB, ContactScreenDestination.route)
+
+                                    AppFeatures.isCallRecorderAvailable && route.contains(RecordingsScreenDestination.route) ->
+                                        prefs.setString(PreferenceManager.KEY_LAST_OPENED_TAB, RecordingsScreenDestination.route)
 
                                     route.contains(NotesScreenDestination.route) ->
                                         prefs.setString(PreferenceManager.KEY_LAST_OPENED_TAB, NotesScreenDestination.route)
@@ -515,10 +541,11 @@ class MainActivity : FragmentActivity() {
                                     else stringResource(R.string.recents)
                                 val labelContacts = stringResource(R.string.contacts)
                                 val labelKeypad = stringResource(R.string.keypad)
+                                val labelRecordings = stringResource(R.string.recordings)
                                 val labelNotes = stringResource(R.string.notes)
                                 val orderedTabs: List<TabSpec> = remember(
-                                    tabOrder, showFavoritesRail, showCallsRail, showContactsRail, showDialpadRail, showNotesRail,
-                                    isFavoritesSelected, isRecentsSelected, isContactsSelected, isDialpadSelected, isNotesSelected
+                                    tabOrder, showFavoritesRail, showCallsRail, showContactsRail, showDialpadRail, showRecordingsRail, showNotesRail,
+                                    isFavoritesSelected, isRecentsSelected, isContactsSelected, isDialpadSelected, isRecordingsSelected, isNotesSelected
                                 ) {
                                     tabOrder.mapNotNull { key ->
                                         when (key) {
@@ -557,6 +584,15 @@ class MainActivity : FragmentActivity() {
                                                 unselectedIcon = Icons.Filled.Dialpad,
                                                 label          = labelKeypad,
                                                 onClick        = { doHaptic(); navTo(DialPadScreenDestination(initialNumber = "").route) }
+                                            ) else null
+                                            "recordings" -> if (showRecordingsRail) TabSpec(
+                                                key            = key,
+                                                route          = RecordingsScreenDestination().route,
+                                                selected       = isRecordingsSelected,
+                                                selectedIcon   = Icons.Filled.Lens,
+                                                unselectedIcon = Icons.Outlined.PanoramaFishEye,
+                                                label          = labelRecordings,
+                                                onClick        = { doHaptic(); navTo(RecordingsScreenDestination().route) }
                                             ) else null
                                             "notes" -> if (showNotesRail) TabSpec(
                                                 key            = key,
@@ -692,7 +728,7 @@ class MainActivity : FragmentActivity() {
                             } else {
                                 val liquidGlassBackdrop = rememberLayerBackdrop()
                                 val showBottomBar =
-                                    showFavoritesRail || showCallsRail || showContactsRail || showDialpadRail || notesEnabled || searchEnabled || settingsEnabled
+                                    showFavoritesRail || showContactsRail || showDialpadRail || recordingsEnabled || notesEnabled || searchEnabled || settingsEnabled
                                 CompositionLocalProvider(LocalLiquidGlassBackdrop provides liquidGlassBackdrop) {
                                     Scaffold(
                                         bottomBar = { if (showBottomBar) BottomBar(navController) },
@@ -705,7 +741,7 @@ class MainActivity : FragmentActivity() {
                                                 .padding(scaffoldPadding)
                                                 .layerBackdrop(liquidGlassBackdrop)
                                                 .then(
-                                                    if (showCallBanner || showFsiBanner)
+                                                    if (showCallBanner || showFsiBanner || showBusyBanner)
                                                         Modifier.consumeWindowInsets(WindowInsets.statusBars)
                                                     else
                                                         Modifier

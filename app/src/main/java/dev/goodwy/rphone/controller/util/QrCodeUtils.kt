@@ -162,7 +162,7 @@ object QrCodeUtils {
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
 
-            val chooser = Intent.createChooser(intent, context.getString(dev.goodwy.rphone.R.string.share))
+            val chooser = Intent.createChooser(intent, context.getString(dev.goodwy.core.R.string.share))
             chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             context.startActivity(chooser)
         } catch (e: Exception) {

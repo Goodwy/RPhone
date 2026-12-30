@@ -21,7 +21,8 @@ data class CallLogEntry(
     val subLogs: List<CallLogEntry> = emptyList(),
     val isCallerIdName: Boolean = false,
     val phoneType: Int? = null,         // Mobile, Home, Work
-    val phoneLabel: String? = null      // Custom type
+    val phoneLabel: String? = null,      // Custom type
+    val formattedNumber: String = number,
 ) {
     val count: Int get() = types.size.coerceAtLeast(1)
 }

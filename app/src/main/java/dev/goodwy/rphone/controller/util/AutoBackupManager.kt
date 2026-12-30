@@ -15,6 +15,8 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import androidx.core.net.toUri
+import dev.goodwy.core.controller.util.PreferenceManagerProvider
+import dev.goodwy.rphone.controller.util.BackupManager.getAutoBackupEncryptionMode
 
 object AutoBackupManager {
 
@@ -26,7 +28,7 @@ object AutoBackupManager {
      * Cancels existing scheduled alarms if auto backup is disabled.
      */
     fun scheduleAutoBackup(context: Context) {
-        val prefs = PreferenceManager(context)
+        val prefs = PreferenceManagerProvider.get(context)
         if (!prefs.isAutoBackupEnabled()) {
             cancelAutoBackup(context)
             return
@@ -81,10 +83,10 @@ object AutoBackupManager {
         CoroutineScope(Dispatchers.IO).launch {
             var loadedPassphrase: CharArray? = null
             try {
-                val prefs = PreferenceManager(context)
+                val prefs = PreferenceManagerProvider.get(context)
                 if (!prefs.isAutoBackupEnabled()) return@launch
 
-                val encryptionMode = prefs.getAutoBackupEncryptionMode()
+                val encryptionMode = getAutoBackupEncryptionMode(prefs)
                 val encryptionConfig: BackupManager.BackupEncryptionConfig = when (encryptionMode) {
                     BackupEncryptionMode.NONE -> BackupManager.BackupEncryptionConfig.None
                     BackupEncryptionMode.PASSPHRASE -> {
@@ -156,6 +158,7 @@ object AutoBackupManager {
                         backupContacts = prefs.isAutoBackupItemContacts(),
                         backupPrivateContacts = prefs.isAutoBackupItemPrivateContacts(),
                         backupCallLogs = prefs.isAutoBackupItemCallLogs(),
+                        backupRecordings = prefs.isAutoBackupItemRecordings(),
                         encryption = encryptionConfig,
                     )
                 }
@@ -183,7 +186,7 @@ object AutoBackupManager {
      * Deletes backups based on age (time) and/or count limits configured by the user.
      */
     fun performAutoDelete(context: Context) {
-        val prefs = PreferenceManager(context)
+        val prefs = PreferenceManagerProvider.get(context)
         val timeEnabled = prefs.isAutoDeleteBackupsTimeEnabled()
         val timeValue = prefs.getAutoDeleteBackupsTimeValue()
         val timeUnit = prefs.getAutoDeleteBackupsTimeUnit() // "hours", "days"

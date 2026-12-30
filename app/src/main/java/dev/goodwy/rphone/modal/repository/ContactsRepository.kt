@@ -876,6 +876,18 @@ class ContactsRepository(
         return Pair(null, null)
     }
 
+    private val MANAGED_MIME_TYPES = listOf(
+        CommonDataKinds.StructuredName.CONTENT_ITEM_TYPE,
+        CommonDataKinds.Nickname.CONTENT_ITEM_TYPE,
+        CommonDataKinds.Organization.CONTENT_ITEM_TYPE,
+        CommonDataKinds.Photo.CONTENT_ITEM_TYPE,
+        CommonDataKinds.Phone.CONTENT_ITEM_TYPE,
+        CommonDataKinds.Email.CONTENT_ITEM_TYPE,
+        CommonDataKinds.StructuredPostal.CONTENT_ITEM_TYPE,
+        CommonDataKinds.Event.CONTENT_ITEM_TYPE,
+        CommonDataKinds.Note.CONTENT_ITEM_TYPE
+    )
+
     override suspend fun saveContact(contact: Contact): String? = withContext(Dispatchers.IO) {
         if (contact.isPrivate) {
             val localIdParam = contact.id.removePrefix("p").toLongOrNull()
@@ -1102,14 +1114,25 @@ class ContactsRepository(
                 )
 
                 // Delete all existing data
-                ops.add(
-                    ContentProviderOperation.newDelete(ContactsContract.Data.CONTENT_URI)
-                        .withSelection(
-                            "${ContactsContract.Data.RAW_CONTACT_ID}=?",
-                            arrayOf(rawContactId)
-                        )
-                        .build()
-                )
+//                ops.add(
+//                    ContentProviderOperation.newDelete(ContactsContract.Data.CONTENT_URI)
+//                        .withSelection(
+//                            "${ContactsContract.Data.RAW_CONTACT_ID}=?",
+//                            arrayOf(rawContactId)
+//                        )
+//                        .build()
+//                )
+                MANAGED_MIME_TYPES.forEach { mime ->
+                    ops.add(
+                        ContentProviderOperation.newDelete(ContactsContract.Data.CONTENT_URI)
+                            .withSelection(
+                                "${ContactsContract.Data.RAW_CONTACT_ID}=? AND " +
+                                        "${ContactsContract.Data.MIMETYPE}=?",
+                                arrayOf(rawContactId, mime)
+                            )
+                            .build()
+                    )
+                }
 
                 // Add new name
                 val nameBuilder = ContentProviderOperation.newInsert(ContactsContract.Data.CONTENT_URI)
@@ -2781,17 +2804,18 @@ class ContactsRepository(
                 values = mapOf(CommonDataKinds.Photo.PHOTO to photoBytes),
                 checkNotEmpty = { true }
             )
-        } else {
-            ops.add(
-                ContentProviderOperation.newDelete(ContactsContract.Data.CONTENT_URI)
-                    .withSelection(
-                        "${ContactsContract.Data.RAW_CONTACT_ID} = ? AND " +
-                                "${ContactsContract.Data.MIMETYPE} = ?",
-                        arrayOf(rawContactId, CommonDataKinds.Photo.CONTENT_ITEM_TYPE)
-                    )
-                    .build()
-            )
         }
+//        else {
+//            ops.add(
+//                ContentProviderOperation.newDelete(ContactsContract.Data.CONTENT_URI)
+//                    .withSelection(
+//                        "${ContactsContract.Data.RAW_CONTACT_ID} = ? AND " +
+//                                "${ContactsContract.Data.MIMETYPE} = ?",
+//                        arrayOf(rawContactId, CommonDataKinds.Photo.CONTENT_ITEM_TYPE)
+//                    )
+//                    .build()
+//            )
+//        }
 
         // 5. Phone numbers
         ops.add(

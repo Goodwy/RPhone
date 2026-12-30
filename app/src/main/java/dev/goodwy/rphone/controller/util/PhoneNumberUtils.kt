@@ -2,26 +2,7 @@ package dev.goodwy.rphone.controller.util
 
 import android.provider.ContactsContract
 import android.telephony.PhoneNumberUtils
-import com.google.i18n.phonenumbers.PhoneNumberUtil
 import dev.goodwy.rphone.modal.data.ContactPhoneDetail
-import java.util.Locale
-
-private val phoneUtil = PhoneNumberUtil.getInstance()
-
-fun formatPhoneNumberRaw(raw: String, region: String): String {
-    if (raw.isEmpty()) return raw
-    if (raw.any { it == '*' || it == '#' }) return raw
-    return try {
-        val f = phoneUtil.getAsYouTypeFormatter(region)
-        var out = ""
-        for (ch in raw) out = f.inputDigit(ch)
-        out
-    } catch (_: Exception) { raw }
-}
-
-fun formatPhoneNumber(number: String): String {
-    return PhoneNumberUtils.formatNumber(number, Locale.getDefault().country) ?: number
-}
 
 fun normalizePhoneNumber(number: String): String {
     return PhoneNumberUtils.normalizeNumber(number)
@@ -79,14 +60,26 @@ fun deduplicatePhoneDetails(details: List<ContactPhoneDetail>): List<ContactPhon
 fun normalizeNumberDigits(number: String): String =
     number.filter { it.isDigit() || it == '+' }
 
-/** Compares the last 9 digits to match numbers across formatting or country-code differences. */
+private const val MIN_TRUSTED_SUFFIX_MATCH_LEN = 7
+
 fun numbersLikelyMatch(a: String, b: String): Boolean {
+    if (a.isBlank() || b.isBlank()) return false
+    if (a == b) return true
+    try {
+        if (PhoneNumberUtils.compare(a, b)) return true
+    } catch (_: Exception) {}
     val da = normalizeNumberDigits(a).filter { it.isDigit() }
     val db = normalizeNumberDigits(b).filter { it.isDigit() }
     if (da.isEmpty() || db.isEmpty()) return false
-    val tailLen = minOf(9, da.length, db.length)
-    if (tailLen <= 0) return false
-    return da.takeLast(tailLen) == db.takeLast(tailLen)
+    if (da == db) return true
+    val shorterLen = minOf(da.length, db.length)
+    if (shorterLen < MIN_TRUSTED_SUFFIX_MATCH_LEN) return false
+    if (da.endsWith(db) || db.endsWith(da)) return true
+    val matchLen = minOf(shorterLen, 10)
+    for (len in matchLen downTo MIN_TRUSTED_SUFFIX_MATCH_LEN) {
+        if (da.takeLast(len) == db.takeLast(len)) return true
+    }
+    return false
 }
 
 fun String.isPhoneNumber(): Boolean {

@@ -18,14 +18,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
+import dev.goodwy.core.controller.util.PreferenceManager
+import dev.goodwy.core.view.theme.Rill4Theme
 import dev.goodwy.rphone.controller.CallActivity
 import dev.goodwy.rphone.controller.CallViewModel
 import dev.goodwy.rphone.controller.lock.AppLockManager
-import dev.goodwy.rphone.controller.util.PreferenceManager
 import dev.goodwy.rphone.view.screen.settings.PasswordDialogContent
 import dev.goodwy.rphone.view.screen.settings.PinDialogContent
-import dev.goodwy.rphone.view.theme.Rill4Theme
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 

@@ -22,8 +22,8 @@ import androidx.compose.material.icons.automirrored.outlined.Help
 import androidx.compose.material.icons.automirrored.outlined.StickyNote2
 import androidx.compose.material.icons.automirrored.rounded.Help
 import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.CheckBox
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.*
 import androidx.compose.material3.ButtonDefaults
@@ -49,27 +49,30 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
-import dev.goodwy.rphone.R
+import com.ramcosta.composedestinations.annotation.Destination
+import com.ramcosta.composedestinations.annotation.RootGraph
+import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import dev.goodwy.core.R
+import dev.goodwy.core.controller.util.PreferenceManager
+import dev.goodwy.core.controller.util.formatPhoneNumber
+import dev.goodwy.core.controller.util.resolveFormatRegion
+import dev.goodwy.core.view.components.PlaceholderView
+import dev.goodwy.core.view.components.RillAvatar
+import dev.goodwy.core.view.components.RillIconButton
+import dev.goodwy.core.view.components.RillTextButton
+import dev.goodwy.core.view.theme.customColors
 import dev.goodwy.rphone.controller.ContactsViewModel
 import dev.goodwy.rphone.controller.util.NoteEntry
 import dev.goodwy.rphone.controller.util.NoteManager
-import dev.goodwy.rphone.controller.util.PreferenceManager
-import dev.goodwy.rphone.view.components.PlaceholderView
-import dev.goodwy.rphone.view.components.RillAvatar
 import dev.goodwy.rphone.view.components.RillDialog
 import dev.goodwy.rphone.view.components.RillScrollAnimatedItem
 import dev.goodwy.rphone.view.components.ScrollHapticsEffect
 import dev.goodwy.rphone.view.theme.MyColors.cardColor
 import dev.goodwy.rphone.view.theme.MyColors.cardColorSelected
-import dev.goodwy.rphone.view.theme.customColors
-import com.ramcosta.composedestinations.annotation.Destination
-import com.ramcosta.composedestinations.annotation.RootGraph
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import dev.goodwy.rphone.controller.util.copyToClipboard
+import dev.goodwy.rphone.controller.util.forceLtr
 import dev.goodwy.rphone.view.components.NavBarVisibilityState
 import dev.goodwy.rphone.view.components.NavigationIcon
-import dev.goodwy.rphone.view.components.RillIconButton
-import dev.goodwy.rphone.view.components.RillTextButton
 import dev.goodwy.rphone.view.components.Title
 import dev.goodwy.rphone.view.components.TopBar
 import dev.goodwy.rphone.view.components.doHapticIfNeed
@@ -100,6 +103,7 @@ fun NotesScreen(navController: NavController, navigator: DestinationsNavigator, 
     val haptic = LocalHapticFeedback.current
     val contactsVM: ContactsViewModel = koinActivityViewModel()
     val allContacts by contactsVM.allContacts.collectAsStateWithLifecycle()
+    val region = remember { resolveFormatRegion(context) }
 
     val listState = rememberLazyListState()
     LaunchedEffect(Unit) {
@@ -220,67 +224,11 @@ fun NotesScreen(navController: NavController, navigator: DestinationsNavigator, 
         }
     }
 
-//    val coroutineScope = rememberCoroutineScope()
-//
-//    val pillNav = remember { prefs.getBoolean(PreferenceManager.KEY_PILL_NAV, false) }
-//    val favouritesEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_FAVORITES, false)
-//    val contactsEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_CONTACTS, true)
-//    val dialpadEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_DIALPAD, true)
     val searchEnabled = prefs.getBoolean(PreferenceManager.KEY_TAB_SHOW_SEARCH, false)
     val cardCornerExtraLarge  = prefs.getInt(PreferenceManager.KEY_CARD_ROUNDNESS, RillShapeDefaults.DefaultRoundness).dp
 
     Scaffold(
-        modifier = Modifier
-            .fillMaxSize(),
-//            .pointerInput(Unit) {
-//                awaitPointerEventScope {
-//                    while (true) {
-//                        val down = awaitPointerEvent(PointerEventPass.Final).changes.firstOrNull() ?: continue
-//                        if (!down.pressed) continue
-//                        val startX = down.position.x
-//                        val startY = down.position.y
-//                        val startTime = System.currentTimeMillis()
-//                        var triggered = false
-//                        while (true) {
-//                            val event = awaitPointerEvent(PointerEventPass.Final)
-//                            val change = event.changes.firstOrNull() ?: break
-//                            val dx = change.position.x - startX
-//                            val dy = change.position.y - startY
-//                            val elapsed = System.currentTimeMillis() - startTime
-//                            if (!triggered && elapsed >= 150L && !change.isConsumed && abs(dx) > 700f && abs(dx) > abs(dy) * 5.5f) {
-//                                triggered = true
-//                                if (dx > 0) {
-//                                    val route = when {
-//                                        dialpadEnabled -> DialPadScreenDestination().route
-//                                        contactsEnabled -> ContactScreenDestination.route
-//                                        else -> RecentScreenDestination.route
-//                                    }
-//                                    // swipe right from Notes -> Contacts
-//                                    coroutineScope.launch {
-//                                        navController.navigate(route) {
-//                                            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
-//                                            launchSingleTop = true; restoreState = true
-//                                        }
-//                                    }
-//                                } else {
-//                                    val route = when {
-//                                        favouritesEnabled -> FavoritesScreenDestination.route
-//                                        else -> RecentScreenDestination.route
-//                                    }
-//                                    // swipe left from Notes -> Favorites (wrap)
-//                                    coroutineScope.launch {
-//                                        navController.navigate(route) {
-//                                            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
-//                                            launchSingleTop = true; restoreState = true
-//                                        }
-//                                    }
-//                                }
-//                            }
-//                            if (!change.pressed) break
-//                        }
-//                    }
-//                }
-//            },
+        modifier = Modifier.fillMaxSize(),
         topBar = {
             AnimatedContent(
                 targetState = selectedNotes.isNotEmpty(),
@@ -413,9 +361,11 @@ fun NotesScreen(navController: NavController, navigator: DestinationsNavigator, 
         containerColor = MaterialTheme.colorScheme.surface,
         contentWindowInsets = WindowInsets(0)
     ) { innerPadding ->
-        Box(modifier = Modifier
-            .padding(innerPadding)
-            .fillMaxSize()) {
+        Box(
+            modifier = Modifier
+                .padding(innerPadding)
+                .fillMaxSize()
+        ) {
             Column(modifier = Modifier.fillMaxSize()) {
                 if (notes.isEmpty()) {
                     PlaceholderView(
@@ -440,6 +390,7 @@ fun NotesScreen(navController: NavController, navigator: DestinationsNavigator, 
                                 NoteCard(
                                     note = note,
                                     photoUri = photoUri,
+                                    region = region,
                                     isSelected = selectedNotes.contains(note.file.absolutePath),
                                     highlightQuery = if (isHighlighted) highlightQuery else null,
                                     cardCorner = cardCornerExtraLarge,
@@ -492,7 +443,7 @@ fun NotesScreen(navController: NavController, navigator: DestinationsNavigator, 
                         DropdownMenuItem(
                             contentPadding = PaddingValues(start = 20.dp, end = 26.dp),
                             text = { Text(stringResource(R.string.select)) },
-                            leadingIcon = { Icon(Icons.Rounded.CheckBox, null) },
+                            leadingIcon = { Icon(Icons.Outlined.CheckCircle, null) },
                             onClick = {
                                 doHapticIfNeed(context, prefs)
                                 selectedNote?.let { selectedNotes = setOf(it.file.absolutePath) }
@@ -609,6 +560,7 @@ private fun highlightedText(text: String, query: String?): androidx.compose.ui.t
 fun NoteCard(
     note: NoteEntry,
     photoUri: String? = null,
+    region: String,
     isSelected: Boolean = false,
     highlightQuery: String? = null,
     cardCorner: Dp,
@@ -680,8 +632,11 @@ fun NoteCard(
                         iconContainerColor = MaterialTheme.colorScheme.primary
                     )
                 } else {
+                    val avatarName =
+                        if (note.contactName.filter { it.isDigit() || it == '+' } == note.phoneNumber) note.phoneNumber.forceLtr()
+                        else note.contactName.ifBlank { note.phoneNumber.forceLtr().ifBlank { "Unknown" } }
                     RillAvatar(
-                        name = note.contactName,
+                        name = avatarName,
                         photoUri = photoUri,
                         modifier = Modifier
                             .size(44.dp)
@@ -724,7 +679,7 @@ fun NoteCard(
                     if (note.phoneNumber.isNotEmpty()) {
                         Spacer(Modifier.height(2.dp))
                         Text(
-                            note.phoneNumber,
+                            formatPhoneNumber(note.phoneNumber, region).forceLtr(),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )

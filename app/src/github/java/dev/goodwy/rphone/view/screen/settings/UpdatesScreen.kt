@@ -61,7 +61,7 @@ import com.ramcosta.composedestinations.annotation.RootGraph
 import dev.goodwy.rphone.APP_VERSION
 import dev.goodwy.rphone.GITHUB_API_RELEASES
 import dev.goodwy.rphone.GITHUB_API_RELEASES_LIST
-import dev.goodwy.rphone.controller.util.PreferenceManager
+import dev.goodwy.core.controller.util.PreferenceManager
 import dev.goodwy.rphone.controller.util.ReleaseInfo
 import dev.goodwy.rphone.controller.util.enqueueApkDownload
 import dev.goodwy.rphone.controller.util.fetchLatestRelease
@@ -72,7 +72,7 @@ import dev.goodwy.rphone.view.components.RillAnimatedSection
 import dev.goodwy.rphone.view.components.RillExpressiveCard
 import dev.goodwy.rphone.view.components.RillSwitchListItem
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
 import dev.goodwy.rphone.cardCornerExtraSmall
 import dev.goodwy.rphone.controller.util.toast
 import dev.goodwy.rphone.view.components.NavigationIcon
@@ -80,7 +80,7 @@ import dev.goodwy.rphone.view.components.RillPullToRefreshIndicator
 import dev.goodwy.rphone.view.components.Title
 import dev.goodwy.rphone.view.components.doHapticIfNeed
 import dev.goodwy.rphone.view.theme.MyColors.cardColor
-import dev.goodwy.rphone.view.theme.customColors
+import dev.goodwy.core.view.theme.customColors
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject

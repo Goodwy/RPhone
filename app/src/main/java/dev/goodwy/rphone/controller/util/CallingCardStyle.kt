@@ -11,7 +11,7 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
-import dev.goodwy.rphone.R
+import dev.goodwy.core.R
 import java.util.Locale
 
 /** Font presets available for the contact name on a calling card (bundled under OFL 1.1). */
