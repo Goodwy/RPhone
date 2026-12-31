@@ -30,14 +30,14 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Build FOSS Release APK
+      - name: Build Fdroid Release APK
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: ./gradlew clean :app:assembleFossFdroidRelease
+        run: ./gradlew clean :app:assembleFdroidRelease
 
       - name: Upload APK to Release
         uses: softprops/action-gh-release@v2
         with:
-          files: app/build/outputs/apk/fossFdroid/release/*.apk
+          files: app/build/outputs/apk/fdroid/release/*.apk
