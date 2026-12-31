@@ -2,6 +2,7 @@ package dev.goodwy.rphone
 
 import androidx.compose.ui.unit.dp
 
+val APP_VERSION = BuildConfig.VERSION_NAME
 val GITHUB_DEV = "https://github.com/Goodwy"
 val GITHUB_URL = "https://github.com/Goodwy/RPhone"
 val SITE_URL = "https://www.goodwy.dev"

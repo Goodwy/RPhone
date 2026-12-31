@@ -876,18 +876,6 @@ class ContactsRepository(
         return Pair(null, null)
     }
 
-    private val MANAGED_MIME_TYPES = listOf(
-        CommonDataKinds.StructuredName.CONTENT_ITEM_TYPE,
-        CommonDataKinds.Nickname.CONTENT_ITEM_TYPE,
-        CommonDataKinds.Organization.CONTENT_ITEM_TYPE,
-        CommonDataKinds.Photo.CONTENT_ITEM_TYPE,
-        CommonDataKinds.Phone.CONTENT_ITEM_TYPE,
-        CommonDataKinds.Email.CONTENT_ITEM_TYPE,
-        CommonDataKinds.StructuredPostal.CONTENT_ITEM_TYPE,
-        CommonDataKinds.Event.CONTENT_ITEM_TYPE,
-        CommonDataKinds.Note.CONTENT_ITEM_TYPE
-    )
-
     override suspend fun saveContact(contact: Contact): String? = withContext(Dispatchers.IO) {
         if (contact.isPrivate) {
             val localIdParam = contact.id.removePrefix("p").toLongOrNull()
@@ -1102,9 +1090,8 @@ class ContactsRepository(
             // Update existing contact
             val rawContactIds = getRawContactIds(contact.id)
             if (rawContactIds.isEmpty()) return@withContext null
-
             rawContactIds.forEach { rawContactId ->
-                // Update Account (Move contact)
+                // 0. Move account
                 ops.add(
                     ContentProviderOperation.newUpdate(ContactsContract.RawContacts.CONTENT_URI)
                         .withSelection("${ContactsContract.RawContacts._ID}=?", arrayOf(rawContactId))
@@ -1113,51 +1100,41 @@ class ContactsRepository(
                         .build()
                 )
 
-                // Delete all existing data
-//                ops.add(
-//                    ContentProviderOperation.newDelete(ContactsContract.Data.CONTENT_URI)
-//                        .withSelection(
-//                            "${ContactsContract.Data.RAW_CONTACT_ID}=?",
-//                            arrayOf(rawContactId)
-//                        )
-//                        .build()
-//                )
-                MANAGED_MIME_TYPES.forEach { mime ->
+                // 1. StructuredName - update in place (preserves PHONETIC_*)
+                val existingNameId = findDataRowId(rawContactId, CommonDataKinds.StructuredName.CONTENT_ITEM_TYPE)
+                if (existingNameId != null) {
                     ops.add(
-                        ContentProviderOperation.newDelete(ContactsContract.Data.CONTENT_URI)
-                            .withSelection(
-                                "${ContactsContract.Data.RAW_CONTACT_ID}=? AND " +
-                                        "${ContactsContract.Data.MIMETYPE}=?",
-                                arrayOf(rawContactId, mime)
-                            )
+                        ContentProviderOperation.newUpdate(ContactsContract.Data.CONTENT_URI)
+                            .withSelection("${ContactsContract.Data._ID}=?", arrayOf(existingNameId))
+                            .withValue(CommonDataKinds.StructuredName.DISPLAY_NAME, contact.displayName)
+                            .withValue(CommonDataKinds.StructuredName.PREFIX, contact.namePrefix)
+                            .withValue(CommonDataKinds.StructuredName.GIVEN_NAME, contact.givenName)
+                            .withValue(CommonDataKinds.StructuredName.MIDDLE_NAME, contact.middleName)
+                            .withValue(CommonDataKinds.StructuredName.FAMILY_NAME, contact.familyName)
+                            .withValue(CommonDataKinds.StructuredName.SUFFIX, contact.nameSuffix)
                             .build()
                     )
+                } else {
+                    val b = ContentProviderOperation.newInsert(ContactsContract.Data.CONTENT_URI)
+                        .withValue(ContactsContract.Data.RAW_CONTACT_ID, rawContactId)
+                        .withValue(ContactsContract.Data.MIMETYPE, CommonDataKinds.StructuredName.CONTENT_ITEM_TYPE)
+                        .withValue(CommonDataKinds.StructuredName.DISPLAY_NAME, contact.displayName)
+                    if (contact.namePrefix.isNotBlank()) b.withValue(CommonDataKinds.StructuredName.PREFIX, contact.namePrefix)
+                    if (contact.givenName.isNotBlank()) b.withValue(CommonDataKinds.StructuredName.GIVEN_NAME, contact.givenName)
+                    if (contact.middleName.isNotBlank()) b.withValue(CommonDataKinds.StructuredName.MIDDLE_NAME, contact.middleName)
+                    if (contact.familyName.isNotBlank()) b.withValue(CommonDataKinds.StructuredName.FAMILY_NAME, contact.familyName)
+                    if (contact.nameSuffix.isNotBlank()) b.withValue(CommonDataKinds.StructuredName.SUFFIX, contact.nameSuffix)
+                    ops.add(b.build())
                 }
 
-                // Add new name
-                val nameBuilder = ContentProviderOperation.newInsert(ContactsContract.Data.CONTENT_URI)
-                    .withValue(ContactsContract.Data.RAW_CONTACT_ID, rawContactId)
-                    .withValue(ContactsContract.Data.MIMETYPE, CommonDataKinds.StructuredName.CONTENT_ITEM_TYPE)
-                    .withValue(CommonDataKinds.StructuredName.DISPLAY_NAME, contact.displayName)
-
-                if (contact.namePrefix.isNotBlank()) {
-                    nameBuilder.withValue(CommonDataKinds.StructuredName.PREFIX, contact.namePrefix)
-                }
-                if (contact.givenName.isNotBlank()) {
-                    nameBuilder.withValue(CommonDataKinds.StructuredName.GIVEN_NAME, contact.givenName)
-                }
-                if (contact.middleName.isNotBlank()) {
-                    nameBuilder.withValue(CommonDataKinds.StructuredName.MIDDLE_NAME, contact.middleName)
-                }
-                if (contact.familyName.isNotBlank()) {
-                    nameBuilder.withValue(CommonDataKinds.StructuredName.FAMILY_NAME, contact.familyName)
-                }
-                if (contact.nameSuffix.isNotBlank()) {
-                    nameBuilder.withValue(CommonDataKinds.StructuredName.SUFFIX, contact.nameSuffix)
-                }
-                ops.add(nameBuilder.build())
-
-                // Add nickname
+                // 2. Nickname - delete+insert
+                ops.add(
+                    ContentProviderOperation.newDelete(ContactsContract.Data.CONTENT_URI)
+                        .withSelection(
+                            "${ContactsContract.Data.RAW_CONTACT_ID}=? AND ${ContactsContract.Data.MIMETYPE}=?",
+                            arrayOf(rawContactId, CommonDataKinds.Nickname.CONTENT_ITEM_TYPE)
+                        ).build()
+                )
                 if (contact.nickname.isNotBlank()) {
                     ops.add(
                         ContentProviderOperation.newInsert(ContactsContract.Data.CONTENT_URI)
@@ -1169,8 +1146,17 @@ class ContactsRepository(
                     )
                 }
 
-                // Add organization
-                if (contact.company.isNotBlank() || contact.jobTitle.isNotBlank()) {
+                // 3. Organization - update in place (сохраняет DEPARTMENT, JOB_DESCRIPTION, OFFICE_LOCATION, SYMBOL)
+                val existingOrgId = findDataRowId(rawContactId, CommonDataKinds.Organization.CONTENT_ITEM_TYPE)
+                if (existingOrgId != null) {
+                    ops.add(
+                        ContentProviderOperation.newUpdate(ContactsContract.Data.CONTENT_URI)
+                            .withSelection("${ContactsContract.Data._ID}=?", arrayOf(existingOrgId))
+                            .withValue(CommonDataKinds.Organization.COMPANY, contact.company)
+                            .withValue(CommonDataKinds.Organization.TITLE, contact.jobTitle)
+                            .build()
+                    )
+                } else if (contact.company.isNotBlank() || contact.jobTitle.isNotBlank()) {
                     ops.add(
                         ContentProviderOperation.newInsert(ContactsContract.Data.CONTENT_URI)
                             .withValue(ContactsContract.Data.RAW_CONTACT_ID, rawContactId)
@@ -1181,52 +1167,82 @@ class ContactsRepository(
                     )
                 }
 
-                // Add photo
+                // 4. Photo - only if the model has a photo; leave the existing one as is
                 if (photoBytes != null) {
-                    ops.add(
-                        ContentProviderOperation.newInsert(ContactsContract.Data.CONTENT_URI)
-                            .withValue(ContactsContract.Data.RAW_CONTACT_ID, rawContactId)
-                            .withValue(ContactsContract.Data.MIMETYPE, CommonDataKinds.Photo.CONTENT_ITEM_TYPE)
-                            .withValue(CommonDataKinds.Photo.PHOTO, photoBytes)
-                            .build()
-                    )
+                    val existingPhotoId = findDataRowId(rawContactId, CommonDataKinds.Photo.CONTENT_ITEM_TYPE)
+                    if (existingPhotoId != null) {
+                        ops.add(
+                            ContentProviderOperation.newUpdate(ContactsContract.Data.CONTENT_URI)
+                                .withSelection("${ContactsContract.Data._ID}=?", arrayOf(existingPhotoId))
+                                .withValue(CommonDataKinds.Photo.PHOTO, photoBytes)
+                                .build()
+                        )
+                    } else {
+                        ops.add(
+                            ContentProviderOperation.newInsert(ContactsContract.Data.CONTENT_URI)
+                                .withValue(ContactsContract.Data.RAW_CONTACT_ID, rawContactId)
+                                .withValue(ContactsContract.Data.MIMETYPE, CommonDataKinds.Photo.CONTENT_ITEM_TYPE)
+                                .withValue(CommonDataKinds.Photo.PHOTO, photoBytes)
+                                .build()
+                        )
+                    }
                 }
 
-                // Add phone numbers
-                if (dedupPhoneDetails.isNotEmpty()) {
-                    dedupPhoneDetails.forEach { phoneDetail ->
+                // 5. Phone - matches by number; update saves IS_SUPER_PRIMARY
+                val existingPhones = getPhoneRowsForRawContact(rawContactId)
+                val usedPhoneIds = mutableSetOf<String>()
+
+                val phonesToWrite: List<ContactPhoneDetail> = when {
+                    dedupPhoneDetails.isNotEmpty() -> dedupPhoneDetails
+                    dedupPhoneNumbers.isNotEmpty() -> dedupPhoneNumbers.map {
+                        ContactPhoneDetail(CommonDataKinds.Phone.TYPE_MOBILE, null, it)
+                    }
+                    else -> emptyList()
+                }
+
+                phonesToWrite.forEach { pd ->
+                    val match = existingPhones.firstOrNull { it.id !in usedPhoneIds && areNumbersEqual(it.number, pd.number) }
+                    if (match != null) {
+                        usedPhoneIds.add(match.id)
+                        ops.add(
+                            ContentProviderOperation.newUpdate(ContactsContract.Data.CONTENT_URI)
+                                .withSelection("${ContactsContract.Data._ID}=?", arrayOf(match.id))
+                                .withValue(CommonDataKinds.Phone.NUMBER, pd.number)
+                                .withValue(CommonDataKinds.Phone.TYPE, pd.type)
+                                .withValue(CommonDataKinds.Phone.LABEL, pd.label)
+                                .withValue(CommonDataKinds.Phone.IS_PRIMARY, if (pd.isPrimary) 1 else 0)
+                                // IS_SUPER_PRIMARY намеренно не трогаем
+                                .build()
+                        )
+                    } else {
                         ops.add(
                             ContentProviderOperation.newInsert(ContactsContract.Data.CONTENT_URI)
                                 .withValue(ContactsContract.Data.RAW_CONTACT_ID, rawContactId)
                                 .withValue(ContactsContract.Data.MIMETYPE, CommonDataKinds.Phone.CONTENT_ITEM_TYPE)
-                                .withValue(CommonDataKinds.Phone.NUMBER, phoneDetail.number)
-                                .withValue(CommonDataKinds.Phone.TYPE, phoneDetail.type)
-                                .withValue(CommonDataKinds.Phone.LABEL, phoneDetail.label)
-                                .withValue(CommonDataKinds.Phone.IS_PRIMARY, if (phoneDetail.isPrimary) 1 else 0)
-                                .build()
-                        )
-                    }
-                } else {
-                    // Private users don't have phoneDetails
-                    dedupPhoneNumbers.forEach { number ->
-                        ops.add(
-                            ContentProviderOperation.newInsert(ContactsContract.Data.CONTENT_URI)
-                                .withValue(ContactsContract.Data.RAW_CONTACT_ID, rawContactId)
-                                .withValue(
-                                    ContactsContract.Data.MIMETYPE,
-                                    CommonDataKinds.Phone.CONTENT_ITEM_TYPE
-                                )
-                                .withValue(CommonDataKinds.Phone.NUMBER, number)
-                                .withValue(
-                                    CommonDataKinds.Phone.TYPE,
-                                    CommonDataKinds.Phone.TYPE_MOBILE
-                                )
+                                .withValue(CommonDataKinds.Phone.NUMBER, pd.number)
+                                .withValue(CommonDataKinds.Phone.TYPE, pd.type)
+                                .withValue(CommonDataKinds.Phone.LABEL, pd.label)
+                                .withValue(CommonDataKinds.Phone.IS_PRIMARY, if (pd.isPrimary) 1 else 0)
                                 .build()
                         )
                     }
                 }
+                existingPhones.filter { it.id !in usedPhoneIds }.forEach { row ->
+                    ops.add(
+                        ContentProviderOperation.newDelete(ContactsContract.Data.CONTENT_URI)
+                            .withSelection("${ContactsContract.Data._ID}=?", arrayOf(row.id))
+                            .build()
+                    )
+                }
 
-                // Add emails
+                // 6. Email - delete+insert
+                ops.add(
+                    ContentProviderOperation.newDelete(ContactsContract.Data.CONTENT_URI)
+                        .withSelection(
+                            "${ContactsContract.Data.RAW_CONTACT_ID}=? AND ${ContactsContract.Data.MIMETYPE}=?",
+                            arrayOf(rawContactId, CommonDataKinds.Email.CONTENT_ITEM_TYPE)
+                        ).build()
+                )
                 contact.emails.forEach { email ->
                     ops.add(
                         ContentProviderOperation.newInsert(ContactsContract.Data.CONTENT_URI)
@@ -1239,20 +1255,51 @@ class ContactsRepository(
                     )
                 }
 
-                // Add addresses
+                // 7. StructuredPostal - match by formattedAddress; update saves city/state/ZIP/...
+                val existingAddresses = getAddressRowsForRawContact(rawContactId)
+                val usedAddressIds = mutableSetOf<String>()
+
                 contact.addresses.forEach { address ->
+                    val match = existingAddresses.firstOrNull {
+                        it.id !in usedAddressIds && it.formatted == address.formattedAddress
+                    }
+                    if (match != null) {
+                        usedAddressIds.add(match.id)
+                        ops.add(
+                            ContentProviderOperation.newUpdate(ContactsContract.Data.CONTENT_URI)
+                                .withSelection("${ContactsContract.Data._ID}=?", arrayOf(match.id))
+                                .withValue(CommonDataKinds.StructuredPostal.TYPE, address.type)
+                                .withValue(CommonDataKinds.StructuredPostal.LABEL, address.label)
+                                .build()
+                        )
+                    } else {
+                        ops.add(
+                            ContentProviderOperation.newInsert(ContactsContract.Data.CONTENT_URI)
+                                .withValue(ContactsContract.Data.RAW_CONTACT_ID, rawContactId)
+                                .withValue(ContactsContract.Data.MIMETYPE, CommonDataKinds.StructuredPostal.CONTENT_ITEM_TYPE)
+                                .withValue(CommonDataKinds.StructuredPostal.FORMATTED_ADDRESS, address.formattedAddress)
+                                .withValue(CommonDataKinds.StructuredPostal.TYPE, address.type)
+                                .withValue(CommonDataKinds.StructuredPostal.LABEL, address.label)
+                                .build()
+                        )
+                    }
+                }
+                existingAddresses.filter { it.id !in usedAddressIds }.forEach { row ->
                     ops.add(
-                        ContentProviderOperation.newInsert(ContactsContract.Data.CONTENT_URI)
-                            .withValue(ContactsContract.Data.RAW_CONTACT_ID, rawContactId)
-                            .withValue(ContactsContract.Data.MIMETYPE, CommonDataKinds.StructuredPostal.CONTENT_ITEM_TYPE)
-                            .withValue(CommonDataKinds.StructuredPostal.FORMATTED_ADDRESS, address.formattedAddress)
-                            .withValue(CommonDataKinds.StructuredPostal.TYPE, address.type)
-                            .withValue(CommonDataKinds.StructuredPostal.LABEL, address.label)
+                        ContentProviderOperation.newDelete(ContactsContract.Data.CONTENT_URI)
+                            .withSelection("${ContactsContract.Data._ID}=?", arrayOf(row.id))
                             .build()
                     )
                 }
 
-                // Add events
+                // 8. Events - delete+insert
+                ops.add(
+                    ContentProviderOperation.newDelete(ContactsContract.Data.CONTENT_URI)
+                        .withSelection(
+                            "${ContactsContract.Data.RAW_CONTACT_ID}=? AND ${ContactsContract.Data.MIMETYPE}=?",
+                            arrayOf(rawContactId, CommonDataKinds.Event.CONTENT_ITEM_TYPE)
+                        ).build()
+                )
                 contact.events.forEach { event ->
                     ops.add(
                         ContentProviderOperation.newInsert(ContactsContract.Data.CONTENT_URI)
@@ -1265,7 +1312,14 @@ class ContactsRepository(
                     )
                 }
 
-                // Add notes
+                // 9. Note - delete+insert
+                ops.add(
+                    ContentProviderOperation.newDelete(ContactsContract.Data.CONTENT_URI)
+                        .withSelection(
+                            "${ContactsContract.Data.RAW_CONTACT_ID}=? AND ${ContactsContract.Data.MIMETYPE}=?",
+                            arrayOf(rawContactId, CommonDataKinds.Note.CONTENT_ITEM_TYPE)
+                        ).build()
+                )
                 if (contact.notes != null) {
                     ops.add(
                         ContentProviderOperation.newInsert(ContactsContract.Data.CONTENT_URI)
@@ -1312,6 +1366,66 @@ class ContactsRepository(
             e.printStackTrace()
         }
         return@withContext null
+    }
+
+    private fun findDataRowId(rawContactId: String, mimeType: String): String? {
+        var id: String? = null
+        try {
+            contentResolver.query(
+                ContactsContract.Data.CONTENT_URI,
+                arrayOf(ContactsContract.Data._ID),
+                "${ContactsContract.Data.RAW_CONTACT_ID} = ? AND ${ContactsContract.Data.MIMETYPE} = ?",
+                arrayOf(rawContactId, mimeType),
+                "${ContactsContract.Data._ID} ASC"
+            )?.use { c -> if (c.moveToFirst()) id = c.getString(0) }
+        } catch (_: Exception) {}
+        return id
+    }
+
+    private data class RawPhoneRow(val id: String, val number: String)
+
+    private fun getPhoneRowsForRawContact(rawContactId: String): List<RawPhoneRow> {
+        val rows = mutableListOf<RawPhoneRow>()
+        try {
+            contentResolver.query(
+                ContactsContract.Data.CONTENT_URI,
+                arrayOf(ContactsContract.Data._ID, CommonDataKinds.Phone.NUMBER),
+                "${ContactsContract.Data.RAW_CONTACT_ID} = ? AND ${ContactsContract.Data.MIMETYPE} = ?",
+                arrayOf(rawContactId, CommonDataKinds.Phone.CONTENT_ITEM_TYPE),
+                "${ContactsContract.Data._ID} ASC"
+            )?.use { c ->
+                val idIdx = c.getColumnIndex(ContactsContract.Data._ID)
+                val numIdx = c.getColumnIndex(CommonDataKinds.Phone.NUMBER)
+                while (c.moveToNext()) {
+                    val id = c.getString(idIdx) ?: continue
+                    rows.add(RawPhoneRow(id, c.getString(numIdx) ?: ""))
+                }
+            }
+        } catch (_: Exception) {}
+        return rows
+    }
+
+    private data class RawAddressRow(val id: String, val formatted: String)
+
+    private fun getAddressRowsForRawContact(rawContactId: String): List<RawAddressRow> {
+        val rows = mutableListOf<RawAddressRow>()
+        try {
+            contentResolver.query(
+                ContactsContract.Data.CONTENT_URI,
+                arrayOf(ContactsContract.Data._ID, CommonDataKinds.StructuredPostal.FORMATTED_ADDRESS),
+                "${ContactsContract.Data.RAW_CONTACT_ID} = ? AND ${ContactsContract.Data.MIMETYPE} = ?",
+                arrayOf(rawContactId, CommonDataKinds.StructuredPostal.CONTENT_ITEM_TYPE),
+                "${ContactsContract.Data._ID} ASC"
+            )?.use { c ->
+                val idIdx = c.getColumnIndex(ContactsContract.Data._ID)
+                val fmtIdx = c.getColumnIndex(CommonDataKinds.StructuredPostal.FORMATTED_ADDRESS)
+                while (c.moveToNext()) {
+                    val id = c.getString(idIdx) ?: continue
+                    rows.add(RawAddressRow(id, c.getString(fmtIdx) ?: ""))
+                }
+            }
+        } catch (_: Exception) {}
+        return rows
     }
 
     private suspend fun clearCallBackground(contactId: String) {

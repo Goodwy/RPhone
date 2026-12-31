@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <full-backup-content>
-    
+    <exclude domain="database" path="rill_database"/>
+    <exclude domain="database" path="rill_database-wal"/>
+    <exclude domain="database" path="rill_database-shm"/>
 </full-backup-content>

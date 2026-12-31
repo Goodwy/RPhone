@@ -181,7 +181,8 @@ fun RecordingsScreen(
                     onContinue = {
                         AppPreferences(context).setDisclaimerAccepted(true)
                         appNavViewModel.refresh()
-                    }
+                    },
+                    onBack = { navigator.navigateUp() }
                 )
             }
             !onboardingStatus.isComplete() -> {

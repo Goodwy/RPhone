@@ -25,14 +25,10 @@ android {
         applicationId = "dev.goodwy.rphone"
         minSdk = 29
         targetSdk = 37
-        versionCode = 91
-        versionName = "0.9.1"
+        versionCode = 92
+        versionName = "0.9.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-
-        buildConfigField "String", "PRODUCT_ID_X1", "\"$productId\""
-        buildConfigField "String", "SUBSCRIPTION_ID_X1", "\"$subscriptionId\""
-        buildConfigField "String", "SUBSCRIPTION_YEAR_ID_X1", "\"$subscriptionYearId\""
     }
 
     base {
@@ -57,24 +53,44 @@ android {
             signingConfig signingConfigs.release
             debuggable = false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+
+            vcsInfo {
+                include = false
+            }
         }
         debug {
         }
     }
 
-    flavorDimensions += ["distribution", "version"]
+    flavorDimensions += ["distribution"]
     productFlavors {
-        register("gplay") { dimension = "distribution" }
-        register("foss") { dimension = "distribution" }
-        register("rustore") { dimension = "distribution" }
-
-        register("github") {
-            dimension = "version"
-            buildConfigField "boolean", "ENABLE_IN_APP_UPDATES", "true"
-        }
         register("fdroid") {
-            dimension = "version"
+            dimension = "distribution"
             buildConfigField "boolean", "ENABLE_IN_APP_UPDATES", "false"
+            buildConfigField "String", "PRODUCT_ID_X1", '""'
+            buildConfigField "String", "SUBSCRIPTION_ID_X1", '""'
+            buildConfigField "String", "SUBSCRIPTION_YEAR_ID_X1", '""'
+        }
+        register("github") {
+            dimension = "distribution"
+            buildConfigField "boolean", "ENABLE_IN_APP_UPDATES", "true"
+            buildConfigField "String", "PRODUCT_ID_X1", '""'
+            buildConfigField "String", "SUBSCRIPTION_ID_X1", '""'
+            buildConfigField "String", "SUBSCRIPTION_YEAR_ID_X1", '""'
+        }
+        register("gplay") {
+            dimension = "distribution"
+            buildConfigField "boolean", "ENABLE_IN_APP_UPDATES", "false"
+            buildConfigField "String", "PRODUCT_ID_X1", "\"$productId\""
+            buildConfigField "String", "SUBSCRIPTION_ID_X1", "\"$subscriptionId\""
+            buildConfigField "String", "SUBSCRIPTION_YEAR_ID_X1", "\"$subscriptionYearId\""
+        }
+        register("rustore") {
+            dimension = "distribution"
+            buildConfigField "boolean", "ENABLE_IN_APP_UPDATES", "false"
+            buildConfigField "String", "PRODUCT_ID_X1", "\"$productId\""
+            buildConfigField "String", "SUBSCRIPTION_ID_X1", "\"$subscriptionId\""
+            buildConfigField "String", "SUBSCRIPTION_YEAR_ID_X1", "\"$subscriptionYearId\""
         }
     }
 
@@ -84,15 +100,11 @@ android {
 
     androidComponents {
         beforeVariants(selector().all()) { variantBuilder ->
-            def flavors = variantBuilder.productFlavors
-            def dist = flavors.find { it.first == "distribution" }?.second
-            def ver = flavors.find { it.first == "version" }?.second
-            // Only the FOSS distribution can ship the GitHub self-updater.
-            if (ver == "github" && dist != "foss") {
-                variantBuilder.enable = false
-            }
-            if (isFdroidFlag && dist == "rustore") {
-                variantBuilder.enable = false
+            if (isFdroidFlag) {
+                def flavor = variantBuilder.productFlavors.find { it.first == "distribution" }?.second
+                if (flavor != "fdroid") {
+                    variantBuilder.enable = false
+                }
             }
         }
     }
@@ -128,6 +140,23 @@ android {
 
     androidResources {
         generateLocaleConfig = true
+    }
+
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+
+    packaging {
+        jniLibs {
+            keepDebugSymbols += "**/libdatastore_shared_counter.so"
+        }
+    }
+}
+
+tasks.whenTaskAdded { task ->
+    if (task.name.contains("ArtProfile") && !task.name.contains("merge")) {
+        task.enabled = false
     }
 }
 
@@ -190,10 +219,10 @@ dependencies {
     debugImplementation 'androidx.compose.ui:ui-tooling'
 
 //    implementation 'com.googlecode.libphonenumber:libphonenumber:9.0.31'
+    implementation project(':core')
+    githubImplementation project(':recorder')
     gplayImplementation 'com.android.billingclient:billing:8.0.0'
+    rustoreImplementation project(':recorder')
     rustoreImplementation 'ru.rustore.sdk:bom:2026.04.01'
     rustoreImplementation 'ru.rustore.sdk:pay:10.3.1'
-    implementation project(':core')
-    fossImplementation project(':recorder')
-    rustoreImplementation project(':recorder')
 }

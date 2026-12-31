@@ -89,14 +89,14 @@ fun Context.openFullScreenIntentSettings() {
     }
 }
 
-fun isGithub() = BuildConfig.FLAVOR_version == "github"
-fun isFdroid() = BuildConfig.FLAVOR_version == "fdroid"
-fun isFoss() = BuildConfig.FLAVOR_distribution == "foss"
-fun isGplay() = BuildConfig.FLAVOR_distribution == "gplay"
-fun isRuStore() = BuildConfig.FLAVOR_distribution == "rustore"
+fun isGithub() = BuildConfig.FLAVOR == "github"
+fun isFdroid() = BuildConfig.FLAVOR == "fdroid"
+fun isFoss() = BuildConfig.FLAVOR == "github" || BuildConfig.FLAVOR == "fdroid"
+fun isGplay() = BuildConfig.FLAVOR == "gplay"
+fun isRuStore() = BuildConfig.FLAVOR == "rustore"
 
-fun storeName() = when (BuildConfig.FLAVOR_distribution) {
+fun storeName() = when (BuildConfig.FLAVOR) {
     "gplay" -> "GPlay"
     "rustore" -> "RuStore"
-    else -> if (isFdroid()) "F-Droid" else "FOSS"
+    else -> if (isFdroid()) "F-Droid" else "GitHub"
 }
