@@ -25,8 +25,8 @@ android {
         applicationId = "dev.goodwy.rphone"
         minSdk = 29
         targetSdk = 37
-        versionCode = 93
-        versionName = "0.9.3"
+        versionCode = 94
+        versionName = "0.9.4"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -189,8 +189,8 @@ dependencies {
     implementation 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0'
 
     // Compose Destinations
-    implementation 'io.github.raamcosta.compose-destinations:core:2.1.0'
-    ksp 'io.github.raamcosta.compose-destinations:ksp:2.1.0'
+    implementation 'io.github.raamcosta.compose-destinations:core:2.3.0'
+    ksp 'io.github.raamcosta.compose-destinations:ksp:2.3.0'
 
     // Accompanist
     implementation "com.google.accompanist:accompanist-permissions:0.37.3"

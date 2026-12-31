@@ -54,7 +54,7 @@ Rill Phone is available in several variants. All of them share the same UI and c
 |---|---|------------------------------------------------------------|---|---|
 | **Install** | [Google Play Store](https://play.google.com/store/apps/details?id=dev.goodwy.rphone) | [Releases page](https://github.com/Goodwy/RPhone/releases) | [RuStore](https://www.rustore.ru/catalog/app/dev.goodwy.rphone) | *(coming soon)* |
 | **Updates** | ✅ Auto (Play Store) | ✅ Auto (App)                                               | ✅ Auto (RuStore) | ✅ Auto (F-Droid client) |
-| **Call recording** | ❌ Not included | ✅ Included                                                 | ✅ Included | ✅ Included |
+| **Call recording** | ❌ Not included | ✅ Included                                                 | ✅ Included | ❌ Not included |
 | **Release speed** | After Google review | Immediately after build                                    | After RuStore review | After F-Droid build |
 
 **Why is call recording missing in the Google Play build?**
