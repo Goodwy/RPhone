@@ -16,7 +16,13 @@ object AppFeatures {
         } catch (_: Throwable) {}
     }
 
-    fun onCallAnswered(context: Context) {}
+    fun onCallAnswered(
+        context: Context,
+        phoneNumber: String? = null,
+        direction: String = "CALL",
+    ) {}
+
+    fun onCallDisconnected(context: Context) {}
 
     fun updateMultiCall(context: Context, number2: String, isMerged: Boolean) {}
 

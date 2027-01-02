@@ -40,6 +40,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -101,6 +102,7 @@ fun RecordingsScreen(
     var isRecordingSelectionMode by remember { mutableStateOf(false) }
     var directEntryUriToOpen by remember { mutableStateOf(openedRecordingUri) }
     var multiCallItemToSelect by remember { mutableStateOf<RecordingItem?>(null) }
+    var showDspRecordingsDialog by remember { mutableStateOf(false) }
 
     val onOpenContactInfo: (RecordingItem) -> Unit = { item ->
         if (item.isMultiCall && !item.secondPhoneNumber.isNullOrBlank()) {
@@ -227,6 +229,15 @@ fun RecordingsScreen(
                                             )
                                         },
                                         actions = {
+                                            IconButton(onClick = {
+                                                doHapticIfNeed(context, prefs)
+                                                showDspRecordingsDialog = true
+                                            }) {
+                                                Icon(
+                                                    Icons.Rounded.GraphicEq,
+                                                    contentDescription = stringResource(dev.goodwy.rphone.R.string.dsp_recorder_dialog_title),
+                                                )
+                                            }
                                             Box {
                                                 IconButton(onClick = {
                                                     doHapticIfNeed(context, prefs)
@@ -243,6 +254,22 @@ fun RecordingsScreen(
                                         navController,
                                         navigator,
                                         content = {
+                                            Spacer(modifier = Modifier.size(12.dp))
+                                            val dspSource = remember { MutableInteractionSource() }
+                                            Icon(
+                                                Icons.Rounded.GraphicEq,
+                                                contentDescription = stringResource(dev.goodwy.rphone.R.string.dsp_recorder_dialog_title),
+                                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                modifier = Modifier
+                                                    .combinedClickable(
+                                                        onClick = {
+                                                            doHapticIfNeed(context, prefs)
+                                                            showDspRecordingsDialog = true
+                                                        },
+                                                        interactionSource = dspSource,
+                                                        indication = ripple(bounded = false, radius = 22.dp)
+                                                    ),
+                                            )
                                             Spacer(modifier = Modifier.size(12.dp))
                                             val settingsSource = remember { MutableInteractionSource() }
                                             Icon(
@@ -368,6 +395,11 @@ fun RecordingsScreen(
                     }
                 }
             }
+        }
+        if (showDspRecordingsDialog) {
+            dev.goodwy.rphone.recorder.DspRecordingsDialog(
+                onDismiss = { showDspRecordingsDialog = false },
+            )
         }
     }
 }

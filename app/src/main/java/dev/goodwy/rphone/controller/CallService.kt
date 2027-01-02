@@ -199,7 +199,13 @@ class CallService : InCallService() {
             if (state == Call.STATE_ACTIVE) {
                 connectedCalls.add(call)
                 callRepository.updateAutoRedialPhase(AutoRedialStateMachine.onCallActive())
-                AppFeatures.onCallAnswered(this@CallService)
+                val number = call.details?.handle?.schemeSpecificPart?.let { Uri.decode(it) }
+                val direction = when (call.details?.callDirection) {
+                    Call.Details.DIRECTION_INCOMING -> "IN"
+                    Call.Details.DIRECTION_OUTGOING -> "OUT"
+                    else -> "CALL"
+                }
+                AppFeatures.onCallAnswered(this@CallService, number, direction)
             }
 
             if (state == Call.STATE_DISCONNECTED) {
@@ -209,6 +215,7 @@ class CallService : InCallService() {
 
                 val remaining = calls?.filter { it.state != Call.STATE_DISCONNECTED } ?: emptyList()
                 if (remaining.isEmpty()) {
+                    AppFeatures.onCallDisconnected(this@CallService)
                     serviceScope.launch {
                         delay(150.milliseconds)
                         val stillRemaining = calls?.filter { it.state != Call.STATE_DISCONNECTED } ?: emptyList()
