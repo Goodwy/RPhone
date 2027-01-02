@@ -94,6 +94,21 @@ android {
         }
     }
 
+    // Shared AudioRecord DSP call recording subsystem (GitHub & RuStore ONLY;
+    // excluded from Google Play, F-Droid, and IzzyOnDroid builds).
+    sourceSets {
+        github {
+            java.srcDirs += 'src/dspRecorder/java'
+            kotlin.srcDirs += 'src/dspRecorder/java'
+            res.srcDirs += 'src/dspRecorder/res'
+        }
+        rustore {
+            java.srcDirs += 'src/dspRecorder/java'
+            kotlin.srcDirs += 'src/dspRecorder/java'
+            res.srcDirs += 'src/dspRecorder/res'
+        }
+    }
+
     def isFdroidFlag = providers.gradleProperty("fdroid").isPresent() ||
             providers.gradleProperty("noRustore").isPresent() ||
             providers.environmentVariable("FDROID").isPresent()

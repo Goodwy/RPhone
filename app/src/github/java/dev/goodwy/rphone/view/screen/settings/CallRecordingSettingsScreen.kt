@@ -213,6 +213,17 @@ fun CallRecordingSettingsScreen(
                     item {
                         RillAnimatedSection(delayMs = 80L) {
                             Column {
+                                SettingsSectionLabel(stringResource(dev.goodwy.rphone.R.string.dsp_recorder_section_title))
+                                dev.goodwy.rphone.recorder.DspRecorderControlsCard(
+                                    containerColor = cardColor,
+                                )
+                            }
+                        }
+                    }
+
+                    item {
+                        RillAnimatedSection(delayMs = 100L) {
+                            Column {
                                 SettingsSectionLabel(stringResource(R.string.settings_call_recording_title))
                                 RillExpressiveCard {
                                     ToggleListItem(
@@ -233,11 +244,14 @@ fun CallRecordingSettingsScreen(
             }
         }
     } else {
-        RecorderSettingsScreen(
-            viewModel = recorderSettingsViewModel,
-            onBack = { navigator.navigateUp() },
-            enableBackHandler = false,
-            modifier = Modifier.fillMaxSize()
-        )
+        Column(modifier = Modifier.fillMaxSize()) {
+            RecorderSettingsScreen(
+                viewModel = recorderSettingsViewModel,
+                onBack = { navigator.navigateUp() },
+                enableBackHandler = false,
+                modifier = Modifier.weight(1f)
+            )
+            dev.goodwy.rphone.recorder.DspRecorderCompactBar()
+        }
     }
 }

@@ -27,9 +27,46 @@ object AppFeatures {
         } catch (_: Throwable) {}
     }
 
-    fun onCallAnswered(context: Context) {
+    fun onCallAnswered(
+        context: Context,
+        phoneNumber: String? = null,
+        direction: String = "CALL",
+    ) {
+        val shizukuReady = runCatching {
+            dev.goodwy.callrecorder.system.permissions.PermissionChecks.isShizukuRunning() &&
+                dev.goodwy.callrecorder.system.permissions.PermissionChecks.hasShizukuPermission(context)
+        }.getOrDefault(false)
+        val dspEnabled = runCatching {
+            dev.goodwy.rphone.recorder.DspRecorderPreferences(context).isEnabled()
+        }.getOrDefault(false)
+
+        // When using the non-root DSP recorder without Shizuku, skip ShizuCallRecorder
+        // so it doesn't time out after 30s and post a "Shizuku is not running" error.
+        if (shizukuReady || !dspEnabled) {
+            try {
+                CallSessionManager.getInstance(context).notifyCallAnsweredInDialer()
+            } catch (_: Throwable) {}
+        }
+
         try {
-            CallSessionManager.getInstance(context).notifyCallAnsweredInDialer()
+            // GitHub & RuStore fallback: start AudioRecord DSP engine via AccessibilityService
+            // when enabled and Shizuku is not actively available to avoid mic contention.
+            if (!shizukuReady &&
+                dspEnabled &&
+                dev.goodwy.rphone.recorder.CallAccessibilityService.isServiceEnabled()
+            ) {
+                dev.goodwy.rphone.recorder.CallAccessibilityService.startCallRecording(
+                    fallbackContext = context,
+                    phoneNumber = phoneNumber,
+                    direction = direction,
+                )
+            }
+        } catch (_: Throwable) {}
+    }
+
+    fun onCallDisconnected(context: Context) {
+        try {
+            dev.goodwy.rphone.recorder.CallAccessibilityService.stopCallRecording(context)
         } catch (_: Throwable) {}
     }
 

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AudioRecord DSP Call Recording Subsystem (GitHub & RuStore Flavors Only)
+
+  Copyright (C) 2024–2027 Goodwy
+
+  This file is part of Rill Phone (GitHub and RuStore distribution builds ONLY).
+  Excluded from Google Play, F-Droid, and IzzyOnDroid builds due to
+  AccessibilityService call-recording policies.
+
+  Licensed under the GNU General Public License v3.0 or later.
+  See LICENSE at the repository root for full terms.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Required for low-level AudioRecord capture -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Required for microphone foreground service on Android 14+ (API 34+) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"
+        android:minSdkVersion="34" />
+
+    <application>
+
+        <!--
+            GitHub & RuStore privacy-preserving AccessibilityService anchor.
+            Grants while-in-use microphone FGS eligibility on Android 10–15+ without
+            Root, Shizuku, or Wireless Debugging. Does not read screen content.
+        -->
+        <service
+            android:name="dev.goodwy.rphone.recorder.CallAccessibilityService"
+            android:exported="true"
+            android:label="@string/dsp_recorder_accessibility_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <!--
+            Dedicated foreground service hosting CallAudioEngine (AudioRecord + AGC/NS DSP
+            + software PCM gain + MediaCodec AAC + MediaMuxer -> MediaStore Recordings/Call).
+        -->
+        <service
+            android:name="dev.goodwy.rphone.recorder.CallRecordingService"
+            android:exported="false"
+            android:foregroundServiceType="microphone"
+            tools:targetApi="30" />
+
+        <!--
+            Modular non-UI secondary InCallService monitoring STATE_ACTIVE -> STATE_DISCONNECTED.
+            When Rill Phone is the default dialer, CallService (IN_CALL_SERVICE_UI=true) also
+            forwards lifecycle events via AppFeatures; CallAccessibilityService deduplicates starts.
+        -->
+        <service
+            android:name="dev.goodwy.rphone.recorder.MyInCallService"
+            android:exported="true"
+            android:permission="android.permission.BIND_INCALL_SERVICE">
+            <meta-data
+                android:name="android.telecom.IN_CALL_SERVICE_UI"
+                android:value="false" />
+            <meta-data
+                android:name="android.telecom.INCLUDE_SELF_MANAGED_CALLS"
+                android:value="true" />
+            <intent-filter>
+                <action android:name="android.telecom.InCallService" />
+            </intent-filter>
+        </service>
+
+    </application>
+
+</manifest>

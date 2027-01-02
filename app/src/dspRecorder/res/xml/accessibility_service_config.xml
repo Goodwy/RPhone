@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AudioRecord DSP Call Recording Subsystem (GitHub & RuStore Flavors Only)
+
+  Copyright (C) 2024–2027 Goodwy
+
+  Excluded from Google Play, F-Droid, and IzzyOnDroid builds.
+  Licensed under the GNU General Public License v3.0 or later.
+  Privacy-first configuration: canRetrieveWindowContent is explicitly false.
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagDefault"
+    android:canPerformGestures="false"
+    android:canRetrieveWindowContent="false"
+    android:description="@string/dsp_recorder_accessibility_description"
+    android:notificationTimeout="100" />

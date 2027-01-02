@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AudioRecord DSP Call Recording Subsystem (GitHub & RuStore Flavors Only)
+
+  Copyright (C) 2024–2027 Goodwy
+
+  Excluded from Google Play, F-Droid, and IzzyOnDroid builds.
+  Licensed under the GNU General Public License v3.0 or later.
+-->
+<resources>
+    <string name="dsp_recorder_accessibility_label">Rill Phone Call Recorder</string>
+    <string name="dsp_recorder_accessibility_description">Enables automatic non-root call recording during active phone calls in the GitHub and RuStore editions of Rill Phone. This service does not read screen content, messages, or passwords.</string>
+
+    <string name="dsp_recorder_channel_name">DSP Call Recording</string>
+    <string name="dsp_recorder_channel_description">Shows ongoing status while recording an active phone call.</string>
+    <string name="dsp_recorder_notification_title">Recording call</string>
+    <string name="dsp_recorder_notification_text">Call audio recording is active.</string>
+    <string name="dsp_recorder_notification_text_with_number">Recording call with %1$s</string>
+    <string name="dsp_recorder_action_stop">Stop</string>
+
+    <string name="dsp_recorder_section_title">Non-Root Call Recorder (DSP)</string>
+    <string name="dsp_recorder_toggle_title">Auto call recording (No Root/Shizuku)</string>
+    <string name="dsp_recorder_toggle_on">On — Records active calls via AudioRecord + AGC/Noise Suppressor</string>
+    <string name="dsp_recorder_toggle_off">Off — Tap to enable non-root call recording</string>
+    <string name="dsp_recorder_mic_title">Microphone permission</string>
+    <string name="dsp_recorder_mic_granted">Granted</string>
+    <string name="dsp_recorder_mic_missing">Required — Tap to grant</string>
+    <string name="dsp_recorder_a11y_title">Accessibility service</string>
+    <string name="dsp_recorder_a11y_enabled">Active</string>
+    <string name="dsp_recorder_a11y_disabled">Required — Tap to open Accessibility Settings</string>
+    <string name="dsp_recorder_gain_label">Voice gain boost: %1$.1fx</string>
+    <string name="dsp_recorder_view_files">Saved recordings (%1$s)</string>
+    <string name="dsp_recorder_dialog_title">DSP Call Recordings</string>
+    <string name="dsp_recorder_dialog_empty">No non-root call recordings found in %1$s yet.</string>
+    <string name="dsp_recorder_dialog_close">Close</string>
+    <string name="dsp_recorder_play">Play</string>
+    <string name="dsp_recorder_pause">Pause</string>
+    <string name="dsp_recorder_share">Share</string>
+    <string name="dsp_recorder_delete">Delete</string>
+    <string name="dsp_recorder_options">Options</string>
+</resources>
